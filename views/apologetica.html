@@ -172,7 +172,7 @@
 
           <div class="accar-apo-medallon-stage">
             <div class="accar-apo-medallon">
-              <img src="/assets/icons/icono_papado.png?v=2" alt="Papado y Primado de Pedro">
+              <img src="/assets/icons/icono_papado.png?v=3" alt="Papado y Primado de Pedro">
             </div>
           </div>
 
@@ -195,7 +195,7 @@
 
           <div class="accar-apo-medallon-stage">
             <div class="accar-apo-medallon">
-              <img src="/assets/icons/icono_maria.png?v=2" alt="Santa María, Madre de Dios">
+              <img src="/assets/icons/icono_maria.png?v=3" alt="Santa María, Madre de Dios">
             </div>
           </div>
 
@@ -218,7 +218,7 @@
 
           <div class="accar-apo-medallon-stage">
             <div class="accar-apo-medallon">
-              <img src="/assets/icons/icono_sacramentos.png?v=2" alt="Los Siete Sacramentos">
+              <img src="/assets/icons/icono_sacramentos.png?v=3" alt="Los Siete Sacramentos">
             </div>
           </div>
 
@@ -241,7 +241,7 @@
 
           <div class="accar-apo-medallon-stage">
             <div class="accar-apo-medallon">
-              <img src="/assets/icons/icono_objeciones.png?v=2" alt="Objeciones doctrinales">
+              <img src="/assets/icons/icono_objeciones.png?v=3" alt="Objeciones doctrinales">
             </div>
           </div>
 
@@ -264,7 +264,7 @@
 
           <div class="accar-apo-medallon-stage">
             <div class="accar-apo-medallon">
-              <img src="/assets/icons/icono_herejias.png?v=2" alt="Herejías y Concilios Ecuménicos">
+              <img src="/assets/icons/icono_herejias.png?v=3" alt="Herejías y Concilios Ecuménicos">
             </div>
           </div>
 
@@ -287,7 +287,7 @@
 
           <div class="accar-apo-medallon-stage">
             <div class="accar-apo-medallon">
-              <img src="/assets/icons/icono_faq.png?v=2" alt="Códice de Preguntas Frecuentes">
+              <img src="/assets/icons/icono_faq.png?v=3" alt="Códice de Preguntas Frecuentes">
             </div>
           </div>
 
@@ -576,6 +576,7 @@
 ========================================================= */
 .accar-apo-sanpedro-stage {
   position: relative;
+  z-index: 1;
   border-top: 1px solid rgba(212, 175, 55, 0.26);
 }
 
@@ -592,6 +593,7 @@
   width: 100%;
   height: 100vh;
   height: 100lvh;
+  max-height: 100%;
   background-color: #050c1e;
   background-image: url('/assets/img/bg_apologetica.webp');
   background-size: cover;
@@ -599,23 +601,23 @@
   background-repeat: no-repeat;
 }
 
-/* Velo cinematográfico muy sutil para lucir íntegros cúpula, libros y crucifijo */
+/* Conserva el color original de la imagen con un velo mínimo en los extremos */
 .accar-apo-stage-bg::before {
   content: "";
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(3, 8, 20, 0.42) 0%, rgba(3, 8, 20, 0.08) 26%, rgba(3, 8, 20, 0.14) 74%, rgba(3, 8, 22, 0.62) 100%);
+    linear-gradient(180deg, rgba(3, 8, 20, 0.24) 0%, rgba(3, 8, 20, 0.02) 22%, rgba(3, 8, 20, 0.05) 78%, rgba(3, 8, 22, 0.42) 100%);
 }
 
-/* Fundido inferior suave hacia Cátedras Principales sin línea de corte */
+/* Fundido inferior suave hacia Cátedras Principales */
 .accar-apo-stage-bg-wrap::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 170px;
+  height: 150px;
   background: linear-gradient(180deg, rgba(3, 8, 22, 0) 0%, #030816 100%);
   z-index: 2;
 }
@@ -762,11 +764,11 @@
   margin-bottom: 24px;
   border-radius: 28px;
   border: 1px solid rgba(212, 175, 55, 0.56);
-  background: linear-gradient(135deg, rgba(6, 16, 38, 0.78) 0%, rgba(3, 9, 24, 0.86) 62%, rgba(2, 6, 16, 0.90) 100%);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: linear-gradient(135deg, rgba(5, 14, 34, 0.68) 0%, rgba(3, 9, 24, 0.76) 62%, rgba(2, 6, 16, 0.82) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   box-shadow:
-    0 28px 60px rgba(0, 0, 0, 0.72),
+    0 28px 60px rgba(0, 0, 0, 0.68),
     inset 0 1px 0 rgba(255, 242, 198, 0.20);
   overflow: hidden;
 }
@@ -976,6 +978,7 @@
 ========================================================= */
 .accar-apo-temas {
   position: relative;
+  z-index: 3;
   padding: 96px 0 104px;
   border-top: 1px solid rgba(212, 175, 55, 0.20);
   background:
