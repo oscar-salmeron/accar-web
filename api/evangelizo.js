@@ -576,7 +576,9 @@ export default async function handler(req, res) {
 
     const dataEWTN = await response.json();
     const fiestaRaw = String(dataEWTN.fiesta || '').trim();
-    const { colorMisa, colorSanto } = inferirColorCelebracion(fiestaRaw, dataEWTN.color, cal.colorTiempo);
+    const inferido = inferirColorCelebracion(fiestaRaw, dataEWTN.color, cal.colorTiempo);
+    const colorMisa = cal.esDiaSupremo ? cal.colorTiempo : inferido.colorMisa;
+    const colorSanto = inferido.colorSanto;
 
     const lec = dataEWTN.lecturas || {};
     const antifonaSalmo = lec.salmo ? await resolverAntifonaSalmo(dateParam, dataEWTN) : '';
