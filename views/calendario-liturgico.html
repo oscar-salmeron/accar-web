@@ -94,6 +94,17 @@
       <div class="accar-cal-board">
         <span class="accar-cal-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 
+        <!-- MEMBRETE INSTITUCIONAL EXCLUSIVO PARA IMPRESIÓN -->
+        <div class="accar-print-header" aria-hidden="true">
+          <img src="/assets/img/logo-accar.png" alt="Sello ACCAR" class="accar-print-logo">
+          <div class="accar-print-head-center">
+            <span class="accar-print-kicker">✠ Apologética Católica Cristiana Apostólica Romana · ACCAR ✠</span>
+            <h2 class="accar-print-title" id="print-month-title">Calendario Litúrgico · Noviembre 2026</h2>
+            <span class="accar-print-sub" id="print-month-summary">Tabula Temporum · Rito Romano</span>
+          </div>
+          <img src="/assets/img/escudo_santa_sede.png" alt="Escudo de la Santa Sede" class="accar-print-shield">
+        </div>
+
         <!-- CABECERA DE NAVEGACIÓN DE AÑO Y MES -->
         <div class="accar-cal-nav-top">
           <div class="accar-cal-month-nav">
@@ -159,6 +170,21 @@
 
         <!-- CUADRÍCULA MENSUAL -->
         <div class="accar-cal-grid" id="cal-days-grid" role="grid" aria-label="Días del mes litúrgico"></div>
+
+        <!-- COLOFÓN Y MARCA OFICIAL EXCLUSIVA PARA IMPRESIÓN -->
+        <div class="accar-print-footer" aria-hidden="true">
+          <div class="accar-print-foot-left">
+            <strong>✠ ACCAR · Apologética Católica</strong>
+            <span>En fidelidad a la Escritura, la Tradición y el Magisterio</span>
+          </div>
+          <div class="accar-print-foot-center">
+            <em>« Extra Ecclesiam nulla salus »</em>
+          </div>
+          <div class="accar-print-foot-right">
+            <strong>www.apologeticaccar.com</strong>
+            <span>© <span id="print-copy-year">2026</span> Apologética ACCAR · Rito Romano</span>
+          </div>
+        </div>
       </div>
 
       <!-- COLUMNA DERECHA: RELICARIO DEL DÍA SELECCIONADO -->
@@ -1648,27 +1674,261 @@
   }
 }
 
-/* ===== IMPRESIÓN LIMPIA DEL MES ===== */
+/* Ocultos en pantalla; visibles únicamente en la lámina impresa */
+.accar-print-header,
+.accar-print-footer {
+  display: none;
+}
+
+/* ===== IMPRESIÓN OFICIAL ESTILO ORDO ROMANO CON MARCA ACCAR ===== */
+@page {
+  size: landscape;
+  margin: 0;
+}
+
 @media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #1c1917 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
   #siteHeader,
   #siteFooter,
+  #accarLiturgicalFixedBg,
   #accar-share-fab,
   .accar-cal-breadcrumb,
-  .accar-cal-hero-actions,
+  .accar-cal-hero,
+  .accar-cal-nav-top,
+  .accar-cal-months-ribbon,
+  .accar-cal-filter-toggle,
   .accar-cal-inspector,
   .accar-cal-paschalis,
-  .accar-cal-teologia {
+  .accar-cal-teologia,
+  .accar-cal-corners {
     display: none !important;
   }
 
   #accar-calendario-root {
-    padding: 0 !important;
+    min-height: 0 !important;
+    padding: 9mm 12mm !important;
+    border: none !important;
     background: #ffffff !important;
-    color: #000000 !important;
+    color: #1c1917 !important;
+  }
+
+  .accar-cal-inner {
+    max-width: 100% !important;
   }
 
   .accar-cal-workspace {
-    grid-template-columns: 1fr !important;
+    display: block !important;
+    margin: 0 !important;
+  }
+
+  .accar-cal-board {
+    padding: 14px 18px 12px !important;
+    border-radius: 12px !important;
+    border: 1.5px solid #b08a22 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+  }
+
+  .accar-cal-board::after {
+    display: none !important;
+  }
+
+  /* Membrete Institucional Superior */
+  .accar-print-header {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1.5px solid #b08a22;
+  }
+
+  .accar-print-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+  }
+
+  .accar-print-shield {
+    width: auto;
+    height: 46px;
+    object-fit: contain;
+  }
+
+  .accar-print-head-center {
+    flex: 1;
+    text-align: center;
+  }
+
+  .accar-print-kicker {
+    display: block;
+    font-size: 8.5pt;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #7f1d1d;
+    margin-bottom: 2px;
+  }
+
+  .accar-print-title {
+    margin: 0;
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 18pt;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #0c1f3f;
+  }
+
+  .accar-print-sub {
+    display: block;
+    margin-top: 2px;
+    font-size: 9pt;
+    font-style: italic;
+    color: #574932;
+  }
+
+  /* Leyenda y Días en Tinta Limpia */
+  .accar-cal-legend-bar {
+    justify-content: center !important;
+    padding: 5px 10px !important;
+    margin-bottom: 8px !important;
+    border: 1px solid #e2d5b5 !important;
+    background: #faf6eb !important;
+  }
+
+  .accar-leg-item {
+    color: #292524 !important;
+    font-size: 7.5pt !important;
+    font-weight: 600;
+  }
+
+  .leg-dot {
+    box-shadow: none !important;
+  }
+
+  .leg-blanco {
+    background: #d4af37 !important;
+  }
+
+  .accar-cal-weekdays {
+    gap: 5px !important;
+    margin-bottom: 5px !important;
+  }
+
+  .accar-cal-weekdays span {
+    padding: 4px 2px !important;
+    font-size: 7.5pt !important;
+    color: #3f3626 !important;
+    border-bottom: 1px solid #d6c79c;
+  }
+
+  .accar-cal-weekdays span.is-sunday {
+    color: #8b1a1a !important;
+  }
+
+  .accar-cal-grid {
+    gap: 5px !important;
+  }
+
+  .accar-cal-day {
+    min-height: 68px !important;
+    padding: 6px 6px 5px !important;
+    border-radius: 7px !important;
+    border: 1px solid #d6c79c !important;
+    background: #fcfaf5 !important;
+    box-shadow: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .accar-cal-day::before {
+    height: 4px !important;
+  }
+
+  .accar-cal-day[data-color="blanco"] {
+    --day-bar: #d4af37;
+  }
+
+  .accar-cal-day--empty {
+    min-height: 68px !important;
+    border: 1px dashed #e7dec8 !important;
+    background: #faf8f3 !important;
+  }
+
+  .accar-day-num {
+    font-size: 10pt !important;
+    color: #1c1917 !important;
+    background: none !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .accar-cal-day.is-sunday .accar-day-num {
+    color: #8b1a1a !important;
+  }
+
+  .accar-day-rank-mark {
+    font-size: 6.5pt !important;
+    color: #855d10 !important;
+  }
+
+  .accar-day-title {
+    font-size: 7pt !important;
+    line-height: 1.22 !important;
+    color: #292524 !important;
+    -webkit-line-clamp: 3 !important;
+  }
+
+  .accar-cal-day.is-major .accar-day-title {
+    color: #0c1f3f !important;
+    font-weight: 700 !important;
+  }
+
+  /* Colofón Institucional ACCAR al Pie */
+  .accar-print-footer {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1.5px solid #b08a22;
+    font-size: 7.5pt;
+    color: #3f3626;
+  }
+
+  .accar-print-foot-left,
+  .accar-print-foot-right {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .accar-print-foot-right {
+    text-align: right;
+  }
+
+  .accar-print-foot-left strong,
+  .accar-print-foot-right strong {
+    color: #0c1f3f;
+    font-size: 8pt;
+  }
+
+  .accar-print-foot-center em {
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: #7f1d1d;
+    letter-spacing: 0.04em;
   }
 }
 </style>
@@ -2646,8 +2906,29 @@ function renderizarMes() {
   daysGrid.innerHTML = '';
   daysGrid.appendChild(fragment);
 
+  const resumenTiempos = Array.from(tiemposDelMes).join(' · ');
   if (monthSummaryEl) {
-    monthSummaryEl.textContent = Array.from(tiemposDelMes).join(' · ');
+    monthSummaryEl.textContent = resumenTiempos;
+  }
+
+  const printTitleEl = document.getElementById('print-month-title');
+  const printSummaryEl = document.getElementById('print-month-summary');
+  const printCopyYearEl = document.getElementById('print-copy-year');
+
+  const inicioMesInfo = calcularDiaLiturgicoCompleto(`${viewYear}-${String(viewMonth + 1).padStart(2, '0')}-01`, santoralIndexData);
+  const finMesInfo = calcularDiaLiturgicoCompleto(`${viewYear}-${String(viewMonth + 1).padStart(2, '0')}-${String(totalDiasMes).padStart(2, '0')}`, santoralIndexData);
+  const cicloInicio = `${inicioMesInfo.ciclo} · ${inicioMesInfo.anioFerial}`;
+  const cicloFin = `${finMesInfo.ciclo} · ${finMesInfo.anioFerial}`;
+  const textoCiclosMes = cicloInicio === cicloFin ? cicloInicio : `${cicloInicio}  →  ${cicloFin}`;
+
+  if (printTitleEl) {
+    printTitleEl.textContent = `${NOMBRES_MESES[viewMonth]} ${viewYear} · Calendario Litúrgico`;
+  }
+  if (printSummaryEl) {
+    printSummaryEl.textContent = `${resumenTiempos}   |   Leccionario Romano: ${textoCiclosMes}`;
+  }
+  if (printCopyYearEl) {
+    printCopyYearEl.textContent = new Date().getFullYear();
   }
 
   renderizarTabulaPaschalis(viewYear);
