@@ -11,32 +11,30 @@
     width: 100%;
     margin: 0 !important;
     overflow: hidden;
-    padding: 68px 0 78px;
+    padding: 82px 0 92px;
     color: #f8efd3;
     font-family: Georgia, "Times New Roman", serif;
     border: none;
     background-color: #040916;
-    background-image: url("/assets/img/footer_bg_iglesia.webp");
-    background-position: center center;
+    background-image: url("/assets/img/footer_bg_iglesia.webp?v=2");
+    background-position: center 62%;
     background-size: cover;
     background-repeat: no-repeat;
-    background-attachment: fixed;
+    background-attachment: scroll;
   }
 
-  /* Fundido superior e inferior sin líneas de corte */
+  /* Fundido superior sin línea de corte y apertura lateral para lucir el óleo vaticano */
   .footer-global-overlay {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background:
-      linear-gradient(
-        180deg,
-        rgba(4, 10, 24, 0.94) 0%,
-        rgba(5, 13, 30, 0.52) 18%,
-        rgba(6, 16, 36, 0.24) 52%,
-        rgba(3, 8, 20, 0.88) 100%
-      ),
-      radial-gradient(ellipse at center, rgba(8, 22, 48, 0.06) 0%, rgba(2, 6, 16, 0.55) 100%);
+    background: linear-gradient(
+      180deg,
+      rgba(3, 7, 20, 0.92) 0%,
+      rgba(4, 10, 24, 0.28) 18%,
+      rgba(4, 10, 24, 0.12) 62%,
+      rgba(2, 6, 15, 0.68) 100%
+    );
   }
 
   .footer-global-wrap {
@@ -55,9 +53,9 @@
     padding: 44px 44px 32px;
     border-radius: 22px;
     border: 1px solid rgba(212, 175, 55, 0.56);
-    background: linear-gradient(180deg, rgba(6, 16, 36, 0.85) 0%, rgba(3, 8, 22, 0.93) 100%);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: linear-gradient(180deg, rgba(6, 16, 36, 0.78) 0%, rgba(3, 8, 22, 0.88) 100%);
+    backdrop-filter: blur(9px);
+    -webkit-backdrop-filter: blur(9px);
     box-shadow:
       0 26px 56px rgba(0, 0, 0, 0.68),
       inset 0 1px 0 rgba(255, 238, 186, 0.16),
