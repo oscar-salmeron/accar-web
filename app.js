@@ -35,7 +35,7 @@ function runScripts(container) {
 }
 
 async function loadComponent(id, url) {
-  const res = await fetch(url);
+  const res = await fetch(url, { cache: "no-cache" });
   const html = await res.text();
   document.getElementById(id).innerHTML = html;
   runScripts(document.getElementById(id));
