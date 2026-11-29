@@ -1624,28 +1624,61 @@ body {
   margin-top: 4px;
 }
 
-/* ===== RESPONSIVE TRÍPTICO Y RETABLO MAYOR ===== */
-@media (max-width: 1060px) {
+/* ===== RESPONSIVE TRÍPTICO Y RETABLO MAYOR (IPAD HORIZONTAL, IPAD VERTICAL Y MÓVIL) ===== */
+@media (max-width: 1120px) and (min-width: 921px) {
   .accar-espiritualidad .accar-espiritualidad-grid {
-    grid-template-columns: 1fr;
-    max-width: 680px;
-    margin: 0 auto;
+    gap: 20px;
   }
 
   .accar-espiritualidad .accar-lit-card {
-    min-height: auto;
+    padding: 30px 18px 26px;
+    min-height: 510px;
+  }
+
+  .accar-espiritualidad .accar-lit-card h3 {
+    font-size: 1.42rem;
   }
 
   .accar-espiritualidad .accar-lit-card--santo {
+    padding: 28px 30px;
+    gap: 28px;
+    min-height: 0;
+  }
+
+  .accar-espiritualidad .accar-santo-img-wrap {
+    flex: 0 0 246px;
+    width: 246px;
+  }
+
+  .accar-espiritualidad .accar-santo-data h3 {
+    font-size: 1.92rem;
+  }
+}
+
+@media (max-width: 920px) {
+  .accar-espiritualidad .accar-espiritualidad-grid {
+    grid-template-columns: 1fr;
+    max-width: 424px;
+    margin: 0 auto;
+    gap: 26px;
+  }
+
+  .accar-espiritualidad .accar-lit-card {
+    min-height: 512px;
+    padding: 34px 24px 30px;
+  }
+
+  .accar-espiritualidad .accar-lit-card--santo {
+    min-height: 0;
     flex-direction: column;
     text-align: center;
-    padding: 34px 26px 32px;
-    gap: 24px;
+    padding: 32px 24px 30px;
+    gap: 22px;
   }
 
   .accar-espiritualidad .accar-santo-img-wrap {
     flex: none;
-    width: min(100%, 300px);
+    width: min(100%, 252px);
     margin: 0 auto;
   }
 
@@ -1659,8 +1692,13 @@ body {
     justify-content: center;
   }
 
-  .accar-espiritualidad .accar-santo-data h3,
+  .accar-espiritualidad .accar-santo-data h3 {
+    font-size: 1.88rem;
+    text-align: center;
+  }
+
   .accar-espiritualidad .accar-santo-data p {
+    font-size: 0.96rem;
     text-align: center;
   }
 
@@ -1682,20 +1720,25 @@ body {
 }
 
 @media (max-width: 640px) {
+  .accar-espiritualidad .accar-espiritualidad-grid {
+    max-width: 400px;
+  }
+
   .accar-espiritualidad .accar-lit-card {
-    padding: 32px 20px 28px;
+    min-height: auto;
+    padding: 30px 20px 26px;
   }
 
   .accar-espiritualidad .accar-santo-img-wrap {
-    width: min(100%, 268px);
+    width: min(100%, 236px);
   }
 
   .accar-espiritualidad .accar-santo-data h3 {
-    font-size: 1.78rem;
+    font-size: 1.72rem;
   }
 
   .accar-espiritualidad .accar-santo-data p {
-    font-size: 0.96rem;
+    font-size: 0.94rem;
   }
 }
 
