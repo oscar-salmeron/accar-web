@@ -1609,10 +1609,11 @@
 
       function applyLiturgicalHeader(){
         const season = getLiturgicalSeason(new Date());
-        heroHeader.style.backgroundImage = "url('" + season.image + "')";
+        const imgActualizada = season.image + "?v=2";
+        heroHeader.style.backgroundImage = "url('" + imgActualizada + "')";
         heroHeader.style.backgroundPosition = season.position;
         if (fixedBg) {
-          fixedBg.style.backgroundImage = "url('" + season.image + "')";
+          fixedBg.style.backgroundImage = "url('" + imgActualizada + "')";
           fixedBg.style.backgroundPosition = season.position;
         }
         if (heroKicker) {
