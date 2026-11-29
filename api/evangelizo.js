@@ -302,10 +302,22 @@ export default async function handler(req, res) {
   }
 
   const rawDate = req.query?.date || req.url?.split('date=')[1]?.split('&')[0];
-  const formatter = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota' });
+  const rawTz =
+    req.query?.tz ||
+    req.headers?.['x-vercel-ip-timezone'] ||
+    (!process.env.VERCEL ? Intl.DateTimeFormat().resolvedOptions().timeZone : '') ||
+    'America/Los_Angeles';
+
+  let hoyVisitante = '';
+  try {
+    hoyVisitante = new Intl.DateTimeFormat('en-CA', { timeZone: rawTz }).format(new Date());
+  } catch (_) {
+    hoyVisitante = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date());
+  }
+
   const dateParam = /^\d{4}-\d{2}-\d{2}$/.test(String(rawDate || ''))
     ? rawDate
-    : formatter.format(new Date());
+    : hoyVisitante;
 
   const targetUrl = `https://raw.githubusercontent.com/oscar-salmeron/accar-leccionario-script/refs/heads/main/datos/${dateParam}.json`;
 
