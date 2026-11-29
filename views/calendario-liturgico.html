@@ -1611,18 +1611,25 @@
     grid-template-columns: 1fr;
   }
 
+  /* Ancho exacto entre el borde derecho de la col. 1 (día 29) y el borde izquierdo de la col. 7 (día 28) */
   .accar-cal-inspector {
     position: relative;
     top: 0;
-    width: 100%;
-    max-width: 520px;
+    width: calc(71.43% - 28px);
+    max-width: calc(71.43% - 28px);
     margin: 6px auto 0;
-    padding: 30px 28px 28px;
+    padding: 30px 32px 28px;
+  }
+
+  .accar-cal-inspector .accar-insp-art-frame.is-portrait {
+    width: min(100%, 252px);
   }
 
   .accar-paschalis-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 520px;
+    gap: 18px;
+    width: calc(71.43% - 28px);
+    max-width: calc(71.43% - 28px);
     margin: 0 auto;
   }
 
@@ -1647,7 +1654,12 @@
 
   .accar-cal-inspector,
   .accar-paschalis-grid {
-    max-width: 410px;
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .accar-cal-inspector {
+    padding: 26px 20px 24px;
   }
 
   .accar-cal-hero-stats,
