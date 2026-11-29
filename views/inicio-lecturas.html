@@ -1385,10 +1385,37 @@ async function obtenerSantoPorFecha(fechaISO) {
   }
 }
 
-// Estado compartido entre Lecturas y Oficio Divino
+function obtenerFechaLocalDispositivo() {
+  const ahora = new Date();
+  const anio = ahora.getFullYear();
+  const mes = String(ahora.getMonth() + 1).padStart(2, '0');
+  const dia = String(ahora.getDate()).padStart(2, '0');
+  return `${anio}-${mes}-${dia}`;
+}
+
+// Estado compartido entre Lecturas y Oficio Divino (sincronizado a la medianoche local del visitante)
 const estadoGuardado = window.__accarSalaLiturgica || {};
-const hoyBogota = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Bogota' });
-let currentDate = (estadoGuardado.keepDateOnce && estadoGuardado.fecha) ? estadoGuardado.fecha : hoyBogota;
+let hoyLocal = obtenerFechaLocalDispositivo();
+let currentDate = (estadoGuardado.keepDateOnce && estadoGuardado.fecha) ? estadoGuardado.fecha : hoyLocal;
+
+if (window.__accarLecturasMidnightTimer) {
+  clearInterval(window.__accarLecturasMidnightTimer);
+}
+window.__accarLecturasMidnightTimer = setInterval(() => {
+  if (!document.getElementById('accar-lecturas-root')) {
+    clearInterval(window.__accarLecturasMidnightTimer);
+    return;
+  }
+  const nuevaFechaLocal = obtenerFechaLocalDispositivo();
+  if (nuevaFechaLocal !== hoyLocal) {
+    const seguiaEnHoy = (currentDate === hoyLocal);
+    hoyLocal = nuevaFechaLocal;
+    if (seguiaEnHoy) {
+      if (datePicker) datePicker.value = nuevaFechaLocal;
+      cargarLecturas(nuevaFechaLocal);
+    }
+  }
+}, 30000);
 let currentSizeKey = MAPA_TAMANOS[estadoGuardado.sizeKey] ? estadoGuardado.sizeKey : 'md';
 let isLightMode = typeof estadoGuardado.isLightMode === 'boolean' ? estadoGuardado.isLightMode : true;
 
