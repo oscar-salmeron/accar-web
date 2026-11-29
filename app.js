@@ -874,11 +874,30 @@ function cargarVistaDesdeURL() {
 }
 window.addEventListener("popstate", cargarVistaDesdeURL);
 
+function obtenerFechaLocalApp() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
+  let fechaActivaApp = obtenerFechaLocalApp();
+
   await Promise.all([
     loadComponent('siteHeader', '/components/header.html'),
     loadComponent('siteFooter', '/components/footer.html')
   ]);
   inicializarBotonCompartirUniversal();
   cargarVistaDesdeURL();
+
+  // Cambio automático del encabezado y portada a las 12:00 de la medianoche local de cada país
+  setInterval(async () => {
+    const nuevaFecha = obtenerFechaLocalApp();
+    if (nuevaFecha !== fechaActivaApp) {
+      fechaActivaApp = nuevaFecha;
+      await loadComponent('siteHeader', '/components/header.html');
+      if (vistaActualPath === 'views/inicio.html') {
+        window.loadView('views/inicio.html', false);
+      }
+    }
+  }, 30000);
 });
