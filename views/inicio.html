@@ -300,7 +300,25 @@ body {
     if (inRange(date, christmasStartPrev, christmasEndPrev)) return IMG.navidad;
     if (inRange(date, palmSunday, holySaturday)) return IMG.semanaSanta;
     if (inRange(date, easter, pentecost)) return IMG.pascua;
-    if (inRange(date, adventStartCurrent, normalizeDate(addDays(christmasStartCurrent, -1)))) return IMG.adviento;
+    
+    // Rango de Adviento con cálculo progresivo de los 4 domingos
+    if (inRange(date, adventStartCurrent, normalizeDate(addDays(christmasStartCurrent, -1)))) {
+      const msPorDia = 24 * 60 * 60 * 1000;
+      const diasDesdeInicio = Math.floor((date - adventStartCurrent) / msPorDia);
+      const semanaDeAdviento = Math.floor(diasDesdeInicio / 7) + 1; // 1, 2, 3 o 4
+      
+      let imagenAdviento = "/assets/img/header_adviento.webp";
+      if (semanaDeAdviento === 2) imagenAdviento = "/assets/img/header_adviento_2.webp";
+      if (semanaDeAdviento === 3) imagenAdviento = "/assets/img/header_adviento_3.webp";
+      if (semanaDeAdviento >= 4) imagenAdviento = "/assets/img/header_adviento_4.webp";
+
+      return {
+        image: imagenAdviento,
+        position: IMG.adviento.position,
+        color: IMG.adviento.color
+      };
+    }
+    
     if (inRange(date, christmasStartCurrent, christmasEndCurrent)) return IMG.navidad;
 
     return IMG.tiempoOrdinario;
