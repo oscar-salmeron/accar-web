@@ -14,9 +14,10 @@
     margin-top:0 !important;
   }
 
-  /* ===== COLOR AZUL PERSONALIZADO (#030736) PARA TICKER ===== */
+  /* ===== FRISO LITÚRGICO DINÁMICO PARA TICKER ===== */
   .accar-top-ticker {
-    background: #030736 !important;
+    background: var(--accar-ticker-bg, #092618) !important;
+    transition: background 0.65s ease, border-color 0.65s ease;
   }
 
   /* Efecto de Llama Encendida para el botón de Adoración en menú móvil */
@@ -51,19 +52,12 @@
 <div id="accarGlobalHeader">
 
   <!-- ===== INICIO TICKER SUPERIOR ===== -->
-  <div class="accar-top-ticker" aria-label="Mensajes superiores de Apologética Católica">
-    <div class="accar-top-ticker-track">
-      <span>✠ Extra Ecclesiam Nulla Salus</span>
+  <div class="accar-top-ticker" id="accarTopTicker" aria-label="Mensajes litúrgicos y apologéticos">
+    <div class="accar-top-ticker-track" id="accarTopTickerTrack">
       <span>✠ Fides et Ratio al servicio de la verdad</span>
-      <span>✠ Defensa de la fe católica con fidelidad al Magisterio</span>
       <span>✠ Sagrada Escritura, Tradición y Magisterio</span>
-      <span>✠ Apologética Católica Cristiana Apostólica Romana</span>
-
-      <span>✠ Extra Ecclesiam Nulla Salus</span>
       <span>✠ Fides et Ratio al servicio de la verdad</span>
-      <span>✠ Defensa de la fe católica con fidelidad al Magisterio</span>
       <span>✠ Sagrada Escritura, Tradición y Magisterio</span>
-      <span>✠ Apologética Católica Cristiana Apostólica Romana</span>
     </div>
   </div>
   <!-- ===== FIN TICKER SUPERIOR ===== -->
@@ -1607,8 +1601,155 @@
         document.body.classList.toggle("accar-is-home", isHome);
       }
 
+      const topTicker = document.getElementById("accarTopTicker");
+      const topTickerTrack = document.getElementById("accarTopTickerTrack");
+
+      const ESTILOS_TICKER = {
+        verde: "linear-gradient(90deg, #051810 0%, #0b2d1d 50%, #051810 100%)",
+        morado: "linear-gradient(90deg, #12061e 0%, #260d3d 50%, #12061e 100%)",
+        rosado: "linear-gradient(90deg, #240916 0%, #47122b 50%, #240916 100%)",
+        oro: "linear-gradient(90deg, #071124 0%, #17233b 50%, #071124 100%)",
+        carmesi: "linear-gradient(90deg, #1c0409 0%, #3b0813 50%, #1c0409 100%)",
+        negro: "linear-gradient(90deg, #040507 0%, #111318 50%, #040507 100%)"
+      };
+
+      const ANTIFONAS_O = {
+        17: "✠ O Sapientia · Ven, Sabiduría salida de la boca del Altísimo",
+        18: "✠ O Adonai · Ven, Señor y Guía de la casa de Israel",
+        19: "✠ O Radix Jesse · Ven, Renuevo de la raíz de Jesé",
+        20: "✠ O Clavis David · Ven, Llave de David y Cetro de Israel",
+        21: "✠ O Oriens · Ven, Sol que nace de lo alto, resplandor de Luz eterna",
+        22: "✠ O Rex Gentium · Ven, Rey de las naciones y Deseado de los pueblos",
+        23: "✠ O Emmanuel · Ven, Emmanuel, Rey y Legislador nuestro"
+      };
+
+      function toRomanHeader(n){
+        const map = { X: 10, IX: 9, V: 5, IV: 4, I: 1 };
+        let num = n;
+        let out = "";
+        for (const k in map) {
+          while (num >= map[k]) {
+            out += k;
+            num -= map[k];
+          }
+        }
+        return out;
+      }
+
+      function obtenerContextoTicker(today){
+        const d = normalizeDate(today);
+        const y = d.getFullYear();
+        const easter = normalizeDate(getEasterSunday(y));
+        const ashWednesday = normalizeDate(addDays(easter, -46));
+        const lentEnd = normalizeDate(addDays(easter, -8));
+        const palmSunday = normalizeDate(addDays(easter, -7));
+        const holyWednesday = normalizeDate(addDays(easter, -4));
+        const holyThursday = normalizeDate(addDays(easter, -3));
+        const holySaturday = normalizeDate(addDays(easter, -1));
+        const pentecost = normalizeDate(addDays(easter, 49));
+        const advent1 = getFirstSundayOfAdvent(y);
+        const christmas = new Date(y, 11, 25);
+
+        const litYear = d >= advent1 ? y + 1 : y;
+        const mod3 = litYear % 3;
+        const ciclo = mod3 === 1 ? "Ciclo A" : (mod3 === 2 ? "Ciclo B" : "Ciclo C");
+        const anioFerial = litYear % 2 === 1 ? "Año I" : "Año II";
+        const etiquetaCiclo = `${ciclo} · ${anioFerial}`;
+
+        if (d >= advent1 && d < christmas) {
+          const sem = Math.floor((d - advent1) / 86400000 / 7) + 1;
+          const esGaudete = d.getDay() === 0 && sem === 3;
+          const antOficina = (d.getMonth() === 11 && ANTIFONAS_O[d.getDate()])
+            ? ANTIFONAS_O[d.getDate()]
+            : "✠ Veni, Domine Iesu · Ven, Señor Jesús, Luz de las naciones";
+          return {
+            fondo: esGaudete ? ESTILOS_TICKER.rosado : ESTILOS_TICKER.morado,
+            frases: [
+              `✠ Tiempo de Adviento · ${toRomanHeader(sem)} Semana · ${etiquetaCiclo}`,
+              antOficina,
+              "✠ Parate viam Domini · Preparad el camino del Señor",
+              "✠ Fides et Ratio al servicio de la verdad"
+            ]
+          };
+        }
+
+        if (inRange(d, ashWednesday, lentEnd)) {
+          const lent1 = addDays(ashWednesday, 4);
+          const esLaetare = d.getDay() === 0 && d >= lent1 && Math.floor((d - lent1) / 86400000 / 7) + 1 === 4;
+          return {
+            fondo: esLaetare ? ESTILOS_TICKER.rosado : ESTILOS_TICKER.morado,
+            frases: [
+              `✠ Tiempo de Cuaresma · ${etiquetaCiclo}`,
+              "✠ Convertimini et credite Evangelio · Conviértanse y crean en el Evangelio",
+              "✠ Oración, ayuno y limosna en camino hacia la Pascua",
+              "✠ Sagrada Escritura, Tradición y Magisterio"
+            ]
+          };
+        }
+
+        if (inRange(d, palmSunday, holyWednesday)) {
+          return {
+            fondo: ESTILOS_TICKER.carmesi,
+            frases: [
+              `✠ Semana Santa · ${etiquetaCiclo}`,
+              "✠ Hosanna Filio David · Bendito el que viene en el nombre del Señor",
+              "✠ Christus factus est pro nobis obediens usque ad mortem",
+              "✠ Fides et Ratio al servicio de la verdad"
+            ]
+          };
+        }
+
+        if (inRange(d, holyThursday, holySaturday)) {
+          return {
+            fondo: ESTILOS_TICKER.negro,
+            frases: [
+              "✠ Sagrado Triduo Pascual · Silencio y Adoración",
+              "✠ Adoramus te, Christe, et benedicimus tibi · Por tu Santa Cruz redimiste al mundo",
+              "✠ In nocte Paschali · Vela la Iglesia junto al Sepulcro del Señor",
+              "✠ Sagrada Escritura, Tradición y Magisterio"
+            ]
+          };
+        }
+
+        if (inRange(d, easter, pentecost)) {
+          return {
+            fondo: ESTILOS_TICKER.oro,
+            frases: [
+              `✠ Tiempo Pascual · ${etiquetaCiclo}`,
+              "✠ Christus resurrexit, vere resurrexit, Alleluia!",
+              "✠ Lumen Christi · Cristo, Luz del mundo, vence las tinieblas",
+              "✠ Fides et Ratio al servicio de la verdad"
+            ]
+          };
+        }
+
+        const isChristmas = (d.getMonth() === 11 && d.getDate() >= 25) || (d.getMonth() === 0 && d.getDate() <= 13);
+        if (isChristmas) {
+          return {
+            fondo: ESTILOS_TICKER.oro,
+            frases: [
+              `✠ Tiempo de Navidad · ${etiquetaCiclo}`,
+              "✠ Et Verbum caro factum est · Y el Verbo se hizo carne entre nosotros",
+              "✠ Gloria in excelsis Deo · Paz en la tierra a los hombres",
+              "✠ Sagrada Escritura, Tradición y Magisterio"
+            ]
+          };
+        }
+
+        return {
+          fondo: ESTILOS_TICKER.verde,
+          frases: [
+            `✠ Tiempo Ordinario · ${etiquetaCiclo}`,
+            "✠ Christus heri et hodie · Jesucristo es el mismo ayer, hoy y por los siglos",
+            "✠ Sagrada Escritura, Tradición y Magisterio",
+            "✠ Fides et Ratio al servicio de la verdad"
+          ]
+        };
+      }
+
       function applyLiturgicalHeader(){
-        const season = getLiturgicalSeason(new Date());
+        const now = new Date();
+        const season = getLiturgicalSeason(now);
         const imgActualizada = season.image + "?v=2";
         heroHeader.style.backgroundImage = "url('" + imgActualizada + "')";
         heroHeader.style.backgroundPosition = season.position;
@@ -1618,6 +1759,17 @@
         }
         if (heroKicker) {
           heroKicker.textContent = season.label;
+        }
+
+        const tickerCfg = obtenerContextoTicker(now);
+        if (topTicker && tickerCfg.fondo) {
+          topTicker.style.setProperty("--accar-ticker-bg", tickerCfg.fondo);
+        }
+        if (topTickerTrack && Array.isArray(tickerCfg.frases)) {
+          const repetidas = tickerCfg.frases.concat(tickerCfg.frases);
+          topTickerTrack.innerHTML = repetidas.map(function(txt){
+            return "<span>" + txt + "</span>";
+          }).join("");
         }
       }
 
