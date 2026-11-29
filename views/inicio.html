@@ -204,10 +204,15 @@ body {
   if(!adoracionBlock) return;
 
   const IMG = {
+    cuaresma: {
+      image: "/assets/img/header_cuaresma.webp",
+      position: "center 15%",
+      color: "#1d0b2e" /* Morado Oscuro Cuaresmal */
+    },
     semanaSanta: {
       image: "/assets/img/header_semana_santa.webp",
       position: "center 15%",
-      color: "#260b1c" /* Morado Oscuro Penitencial */
+      color: "#260b1c" /* Carmesí Oscuro de Pasión */
     },
     pascua: {
       image: "/assets/img/header_pascua.webp",
@@ -286,6 +291,8 @@ body {
     const year = date.getFullYear();
 
     const easter = normalizeDate(getEasterSunday(year));
+    const ashWednesday = normalizeDate(addDays(easter, -46));
+    const lentEnd = normalizeDate(addDays(easter, -8));
     const palmSunday = normalizeDate(addDays(easter, -7));
     const holySaturday = normalizeDate(addDays(easter, -1));
     const pentecost = normalizeDate(addDays(easter, 49));
@@ -298,6 +305,7 @@ body {
     const christmasEndPrev = getEndOfChristmasSeason(year);
 
     if (inRange(date, christmasStartPrev, christmasEndPrev)) return IMG.navidad;
+    if (inRange(date, ashWednesday, lentEnd)) return IMG.cuaresma;
     if (inRange(date, palmSunday, holySaturday)) return IMG.semanaSanta;
     if (inRange(date, easter, pentecost)) return IMG.pascua;
     
