@@ -214,6 +214,11 @@ body {
       position: "center 15%",
       color: "#260b1c" /* Carmesí Oscuro de Pasión */
     },
+    triduoPascual: {
+      image: "/assets/img/header_triduo_pascual.webp",
+      position: "center 15%",
+      color: "#120d1c" /* Penumbra Solemne del Triduo */
+    },
     pascua: {
       image: "/assets/img/header_pascua.webp",
       position: "center 15%",
@@ -294,6 +299,8 @@ body {
     const ashWednesday = normalizeDate(addDays(easter, -46));
     const lentEnd = normalizeDate(addDays(easter, -8));
     const palmSunday = normalizeDate(addDays(easter, -7));
+    const holyWednesday = normalizeDate(addDays(easter, -4));
+    const holyThursday = normalizeDate(addDays(easter, -3));
     const holySaturday = normalizeDate(addDays(easter, -1));
     const pentecost = normalizeDate(addDays(easter, 49));
 
@@ -306,7 +313,8 @@ body {
 
     if (inRange(date, christmasStartPrev, christmasEndPrev)) return IMG.navidad;
     if (inRange(date, ashWednesday, lentEnd)) return IMG.cuaresma;
-    if (inRange(date, palmSunday, holySaturday)) return IMG.semanaSanta;
+    if (inRange(date, palmSunday, holyWednesday)) return IMG.semanaSanta;
+    if (inRange(date, holyThursday, holySaturday)) return IMG.triduoPascual;
     if (inRange(date, easter, pentecost)) return IMG.pascua;
     
     // Rango de Adviento con cálculo progresivo de los 4 domingos
