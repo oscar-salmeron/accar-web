@@ -1,4 +1,4 @@
-<!-- ===== INICIO BLOQUE: ADORACIÓN (PÓRTICO DEL SAGRARIO) ===== -->
+<!-- ===== INICIO BLOQUE: ADORACIÓN (LÁMPARA DEL SANTÍSIMO) ===== -->
 <section class="accar-adoracion" id="accarAdoracionBlock">
 
   <div class="accar-adoracion-overlay"></div>
@@ -7,31 +7,72 @@
     <span class="accar-ador-crown" aria-hidden="true"></span>
     <span class="accar-ador-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 
-    <div class="accar-ador-live-pill">
-      <span class="accar-ador-live-dot" aria-hidden="true"></span>
-      <span>En Vivo · Adoración Perpetua · Niepokalanów</span>
-    </div>
+    <p class="accar-ador-latin">
+      <span class="accar-ador-cross" aria-hidden="true">✠</span>
+      <span>Adoremus in æternum Sanctissimum Sacramentum</span>
+      <span class="accar-ador-cross" aria-hidden="true">✠</span>
+    </p>
 
-    <div class="accar-ador-flame-stage">
-      <div class="accar-ador-flame-halo">
+    <!-- LÁMPARA DEL SANTÍSIMO CON LLAMA VIVA TRANSPARENTE -->
+    <div class="accar-lamp-stage">
+      <div class="accar-lamp-assembly">
         <div class="accar-llama-wrap">
           <video autoplay muted loop playsinline preload="auto">
             <source src="/media/llama_adoracion_santisimo.mp4" type="video/mp4">
           </video>
         </div>
+
+        <svg class="accar-sanctuary-lamp" viewBox="0 0 88 54" fill="none" aria-hidden="true">
+          <defs>
+            <radialGradient id="accarRubyGlow" cx="50%" cy="22%" r="65%">
+              <stop offset="0%" stop-color="#ffb84d" stop-opacity="0.95"/>
+              <stop offset="42%" stop-color="#d41926" stop-opacity="0.92"/>
+              <stop offset="100%" stop-color="#4d0309" stop-opacity="0.96"/>
+            </radialGradient>
+            <linearGradient id="accarLampGold" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#8a6518"/>
+              <stop offset="28%" stop-color="#f3d77d"/>
+              <stop offset="52%" stop-color="#fff0b5"/>
+              <stop offset="76%" stop-color="#cfa535"/>
+              <stop offset="100%" stop-color="#7a5612"/>
+            </linearGradient>
+            <linearGradient id="accarLampGoldVert" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#f6de8d"/>
+              <stop offset="55%" stop-color="#c4972a"/>
+              <stop offset="100%" stop-color="#6e4d0e"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Vaso votivo de cristal rubí -->
+          <path d="M27 7 H61 L55 29 C54 33 50 35 44 35 C38 35 34 33 33 29 Z" fill="url(#accarRubyGlow)"/>
+          <!-- Reflejo de cristal -->
+          <path d="M33 10 L36.5 27" stroke="#ffd899" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>
+
+          <!-- Corona y borde superior en oro -->
+          <rect x="23" y="4.5" width="42" height="3.2" rx="1.6" fill="url(#accarLampGold)"/>
+          <path d="M25 8.5 H63" stroke="#f6de8d" stroke-opacity="0.65" stroke-width="0.9"/>
+
+          <!-- Filigrana dorada que abraza el vaso -->
+          <path d="M27 18 C27 29 34 36 44 36 C54 36 61 29 61 18" stroke="url(#accarLampGold)" stroke-width="2" fill="none"/>
+          <path d="M32 31 H56" stroke="url(#accarLampGold)" stroke-width="2.2" stroke-linecap="round"/>
+
+          <!-- Pequeña cruz eucarística grabada en el centro -->
+          <path d="M44 13.5 V25.5 M39.5 18.5 H48.5" stroke="#ffe79e" stroke-width="1.4" stroke-linecap="round" opacity="0.92"/>
+
+          <!-- Nudo y pie torneado del candelabro -->
+          <ellipse cx="44" cy="39" rx="5.5" ry="2.8" fill="url(#accarLampGold)"/>
+          <path d="M41.5 41.5 H46.5 L48.5 47.5 H39.5 Z" fill="url(#accarLampGoldVert)"/>
+          <path d="M25 50.5 C31 47 57 47 63 50.5 L65 52.5 H23 Z" fill="url(#accarLampGold)"/>
+        </svg>
       </div>
     </div>
 
     <h2>Adoración al Santísimo</h2>
 
-    <div class="accar-ador-ornament" aria-hidden="true"><span>✠</span></div>
-
     <p class="accar-ador-desc">
       <span class="accar-ador-line-1">Permanece en presencia de Nuestro Señor Jesucristo en el Santísimo Sacramento del altar.</span>
       <span class="accar-ador-line-2">Une tu oración a la adoración perpetua de la Iglesia.</span>
     </p>
-
-    <p class="accar-ador-jaculatoria">« Adoremus in æternum Sanctissimum Sacramentum »</p>
 
     <a href="/ver/adoracion" onclick="event.preventDefault(); loadView('views/adoracion.html');" class="accar-btn-adoracion">
       <span>Entrar a la Adoración</span>
@@ -43,7 +84,7 @@
 </section>
 
 <style>
-/* ===== PÓRTICO DEL SAGRARIO (SANCTA SANCTORUM) ===== */
+/* ===== PÓRTICO DISCRETO DEL SAGRARIO ===== */
 body {
   margin: 0 !important;
   padding: 0 !important;
@@ -56,7 +97,7 @@ body {
 
 .accar-adoracion {
   position: relative;
-  padding: 72px 20px 88px;
+  padding: 36px 20px 62px;
   background-color: transparent;
   background-image: url('/assets/img/header_tiempo_ordinario.webp?v=2');
   background-size: cover;
@@ -91,196 +132,153 @@ body {
   background: linear-gradient(
     to bottom,
     rgba(4, 10, 24, 0) 0%,
-    rgba(4, 10, 24, 0.16) 28%,
-    rgba(4, 10, 24, 0.34) 62%,
-    rgba(3, 8, 20, 0.72) 100%
+    rgba(4, 10, 24, 0.14) 30%,
+    rgba(4, 10, 24, 0.30) 65%,
+    rgba(3, 8, 20, 0.68) 100%
   );
 }
 
-/* Relicario principal en terciopelo carmesí y oro papal */
+/* Placa horizontal proporcionada en terciopelo carmesí translúcido */
 .accar-adoracion-inner {
   position: relative;
   z-index: 2;
-  max-width: 940px;
+  max-width: 840px;
   margin: 0 auto;
-  padding: 40px 44px 44px;
-  border-radius: 26px;
-  border: 1px solid rgba(212, 175, 55, 0.62);
+  padding: 24px 36px 28px;
+  border-radius: 22px;
+  border: 1px solid rgba(212, 175, 55, 0.58);
   color: #f8efd3;
   background:
-    radial-gradient(ellipse at 50% 18%, rgba(212, 175, 55, 0.15) 0%, transparent 56%),
-    radial-gradient(ellipse at 50% 54%, rgba(128, 12, 24, 0.68) 0%, rgba(44, 4, 10, 0.86) 58%, rgba(12, 2, 5, 0.94) 100%),
-    linear-gradient(180deg, rgba(14, 3, 6, 0.86) 0%, rgba(56, 6, 14, 0.88) 54%, rgba(36, 22, 5, 0.92) 100%);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+    radial-gradient(ellipse at 50% 24%, rgba(255, 168, 52, 0.14) 0%, transparent 48%),
+    radial-gradient(ellipse at 50% 55%, rgba(120, 10, 22, 0.72) 0%, rgba(42, 4, 10, 0.86) 62%, rgba(14, 2, 6, 0.92) 100%);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
   box-shadow:
-    0 28px 62px rgba(0, 0, 0, 0.78),
-    0 0 36px rgba(139, 10, 22, 0.28),
-    inset 0 1px 0 rgba(255, 242, 198, 0.26),
-    inset 0 0 46px rgba(110, 8, 18, 0.36);
+    0 24px 52px rgba(0, 0, 0, 0.74),
+    0 0 28px rgba(139, 10, 22, 0.24),
+    inset 0 1px 0 rgba(255, 242, 198, 0.24),
+    inset 0 0 38px rgba(110, 8, 18, 0.34);
   text-align: center;
   overflow: hidden;
-  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.36s ease, box-shadow 0.36s ease;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.34s ease, box-shadow 0.34s ease;
 }
 
-/* Doble filete interior de orfebrería */
 .accar-adoracion-inner::after {
   content: "";
   position: absolute;
-  inset: 9px;
-  border: 1px solid rgba(212, 175, 55, 0.24);
-  border-radius: 18px;
+  inset: 8px;
+  border: 1px solid rgba(212, 175, 55, 0.20);
+  border-radius: 15px;
   pointer-events: none;
-  z-index: 3;
-  transition: border-color 0.36s ease;
+  transition: border-color 0.34s ease;
 }
 
 .accar-adoracion-inner:hover {
-  transform: translateY(-5px);
+  transform: translateY(-4px);
   border-color: #f3d77d;
   box-shadow:
-    0 34px 70px rgba(0, 0, 0, 0.86),
-    0 0 34px rgba(212, 175, 55, 0.24),
-    inset 0 1px 0 rgba(255, 245, 210, 0.34),
-    inset 0 0 54px rgba(132, 10, 22, 0.42);
+    0 30px 60px rgba(0, 0, 0, 0.82),
+    0 0 26px rgba(212, 175, 55, 0.22),
+    inset 0 1px 0 rgba(255, 245, 210, 0.32);
 }
 
 .accar-adoracion-inner:hover::after {
-  border-color: rgba(238, 208, 118, 0.48);
+  border-color: rgba(238, 208, 118, 0.44);
 }
 
-/* Friso luminoso superior */
 .accar-ador-crown {
   position: absolute;
   top: 0;
-  left: 10%;
-  right: 10%;
-  height: 3px;
+  left: 14%;
+  right: 14%;
+  height: 2.5px;
   background: linear-gradient(90deg, transparent 4%, #c9202e 26%, #f6df90 50%, #c9202e 74%, transparent 96%);
-  box-shadow: 0 2px 16px rgba(238, 208, 118, 0.55);
-  z-index: 5;
+  box-shadow: 0 2px 14px rgba(238, 208, 118, 0.48);
   pointer-events: none;
 }
 
-/* Cantoneras cinceladas en oro papal */
 .accar-ador-corners {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 4;
 }
 
 .accar-ador-corners i {
   position: absolute;
-  width: 24px;
-  height: 24px;
-  opacity: 0.82;
+  width: 18px;
+  height: 18px;
+  opacity: 0.78;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M2 16V5a3 3 0 0 1 3-3h11' stroke='%23e8cb72' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M6 11V6h5' stroke='%23d4af37' stroke-width='1' stroke-linecap='round' opacity='0.75'/%3E%3Ccircle cx='5.5' cy='5.5' r='1.4' fill='%23f3d77d'/%3E%3C/svg%3E");
   background-size: contain;
   background-repeat: no-repeat;
 }
 
-.accar-ador-corners i:nth-child(1) { top: 13px; left: 13px; }
-.accar-ador-corners i:nth-child(2) { top: 13px; right: 13px; transform: scaleX(-1); }
-.accar-ador-corners i:nth-child(3) { bottom: 13px; left: 13px; transform: scaleY(-1); }
-.accar-ador-corners i:nth-child(4) { bottom: 13px; right: 13px; transform: scale(-1, -1); }
+.accar-ador-corners i:nth-child(1) { top: 12px; left: 12px; }
+.accar-ador-corners i:nth-child(2) { top: 12px; right: 12px; transform: scaleX(-1); }
+.accar-ador-corners i:nth-child(3) { bottom: 12px; left: 12px; transform: scaleY(-1); }
+.accar-ador-corners i:nth-child(4) { bottom: 12px; right: 12px; transform: scale(-1, -1); }
 
-/* Insignia superior en vivo */
-.accar-ador-live-pill {
-  position: relative;
-  z-index: 5;
+/* Jaculatoria latina superior */
+.accar-ador-latin {
+  margin: 0 auto 10px !important;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 6px 18px;
-  margin-bottom: 22px;
-  border-radius: 999px;
-  border: 1px solid rgba(212, 175, 55, 0.62);
-  background: rgba(24, 3, 7, 0.82);
-  color: #eed076;
-  font-size: 0.69rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.48);
+  font-size: 0.84rem !important;
+  font-style: italic;
+  letter-spacing: 0.06em;
+  color: rgba(242, 214, 128, 0.90) !important;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.78);
 }
 
-.accar-ador-live-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #ff4d4d;
-  box-shadow: 0 0 8px rgba(255, 77, 77, 0.95), 0 0 14px rgba(255, 166, 0, 0.75);
-  animation: accarAdorVotivePulse 1.6s ease-in-out infinite;
+.accar-ador-cross {
+  font-style: normal;
+  font-size: 0.72rem;
+  color: rgba(212, 175, 55, 0.75);
 }
 
-@keyframes accarAdorVotivePulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.45; transform: scale(0.84); }
-}
-
-/* Relicario de custodia para la llama votiva */
-.accar-ador-flame-stage {
-  position: relative;
-  z-index: 5;
+/* Lámpara del Santísimo + Llama transparente (sin z-index que rompa el screen blend) */
+.accar-lamp-stage {
   width: 100%;
-  max-width: 340px;
-  margin: 0 auto 20px;
+  max-width: 300px;
+  margin: 0 auto 8px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.accar-ador-flame-stage::before,
-.accar-ador-flame-stage::after {
+.accar-lamp-stage::before,
+.accar-lamp-stage::after {
   content: "";
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.62));
+  margin-top: 22px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.55));
 }
 
-.accar-ador-flame-stage::after {
-  background: linear-gradient(90deg, rgba(212, 175, 55, 0.62), transparent);
+.accar-lamp-stage::after {
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.55), transparent);
 }
 
-.accar-ador-flame-halo {
-  position: relative;
-  width: 122px;
-  height: 122px;
-  margin: 0 16px;
-  border-radius: 50%;
+.accar-lamp-assembly {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  background: radial-gradient(circle, rgba(168, 48, 12, 0.34) 0%, rgba(36, 4, 8, 0.88) 62%, rgba(10, 1, 3, 0.96) 100%);
-  border: 1.5px solid rgba(212, 175, 55, 0.68);
-  box-shadow:
-    0 14px 30px rgba(0, 0, 0, 0.78),
-    0 0 32px rgba(255, 152, 24, 0.24),
-    inset 0 0 22px rgba(212, 175, 55, 0.20);
-  overflow: hidden;
-}
-
-.accar-ador-flame-halo::before {
-  content: "";
-  position: absolute;
-  inset: 5px;
-  border-radius: 50%;
-  border: 1px dashed rgba(238, 208, 118, 0.42);
-  pointer-events: none;
-  z-index: 2;
+  justify-content: flex-end;
+  margin: 0 18px;
 }
 
 .accar-llama-wrap {
-  width: 74px;
-  height: 98px;
+  width: 48px;
+  height: 58px;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
-  position: relative;
-  z-index: 1;
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(ellipse 66% 78% at 50% 56%, #000 40%, transparent 94%);
+  mask-image: radial-gradient(ellipse 66% 78% at 50% 56%, #000 40%, transparent 94%);
+  pointer-events: none;
 }
 
 .accar-llama-wrap video {
@@ -289,55 +287,34 @@ body {
   object-fit: cover;
   display: block;
   mix-blend-mode: screen;
-  filter: saturate(1.12) contrast(1.06);
+  filter: brightness(1.08) contrast(1.22) saturate(1.14);
 }
 
-/* Título y ornamento eucarístico */
+.accar-sanctuary-lamp {
+  width: 68px;
+  height: 42px;
+  margin-top: -12px;
+  display: block;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 12px rgba(255, 136, 36, 0.28));
+}
+
+/* Título principal */
 .accar-adoracion h2 {
-  position: relative;
-  z-index: 5;
-  margin: 0;
-  font-size: 2.38rem;
+  margin: 2px 0 10px;
+  font-size: 2.02rem;
   font-weight: 700;
-  line-height: 1.16;
+  line-height: 1.15;
   letter-spacing: 0.02em;
   color: #f4da84;
-  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.88), 0 0 22px rgba(212, 175, 55, 0.22);
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.86), 0 0 18px rgba(212, 175, 55, 0.18);
 }
 
-.accar-ador-ornament {
-  position: relative;
-  z-index: 5;
-  width: 100%;
-  max-width: 240px;
-  margin: 13px auto 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.accar-ador-ornament::before,
-.accar-ador-ornament::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.65), transparent);
-}
-
-.accar-ador-ornament span {
-  padding: 0 12px;
-  color: #e8cb72;
-  font-size: 0.86rem;
-}
-
-/* Párrafo con división exacta en dos líneas */
+/* Texto en dos líneas exactas */
 .accar-adoracion p.accar-ador-desc {
-  position: relative;
-  z-index: 5;
-  margin: 0 auto 14px;
-  font-size: 1.08rem;
-  line-height: 1.76;
-  color: #f6eed9;
+  margin: 0 auto 22px;
+  font-size: 1rem;
+  line-height: 1.62;
+  color: #f4ebd2;
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.72);
 }
 
@@ -350,56 +327,42 @@ body {
   white-space: nowrap;
 }
 
-.accar-ador-jaculatoria {
-  position: relative;
-  z-index: 5;
-  margin: 0 auto 30px !important;
-  font-size: 0.92rem !important;
-  font-style: italic;
-  letter-spacing: 0.04em;
-  color: rgba(238, 208, 118, 0.88) !important;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.72);
-}
-
-/* Botón imperial en Oro Papal y Carmesí Real */
+/* Botón imperial estilizado */
 .accar-btn-adoracion {
-  position: relative;
-  z-index: 5;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 11px;
-  padding: 15px 38px;
+  gap: 10px;
+  padding: 12px 32px;
   border-radius: 999px;
-  border: 1.5px solid #eed076;
-  background: linear-gradient(180deg, rgba(212, 175, 55, 0.34) 0%, rgba(132, 92, 16, 0.32) 52%, rgba(74, 14, 16, 0.68) 100%);
+  border: 1px solid #eed076;
+  background: linear-gradient(180deg, rgba(212, 175, 55, 0.32) 0%, rgba(128, 88, 16, 0.30) 54%, rgba(74, 12, 16, 0.66) 100%);
   color: #fff9ec;
   text-decoration: none;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   box-shadow:
-    0 14px 30px rgba(0, 0, 0, 0.62),
-    0 0 18px rgba(212, 175, 55, 0.22),
-    inset 0 1px 0 rgba(255, 245, 212, 0.36);
-  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    0 10px 24px rgba(0, 0, 0, 0.58),
+    0 0 14px rgba(212, 175, 55, 0.20),
+    inset 0 1px 0 rgba(255, 245, 212, 0.34);
+  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .accar-ador-btn-arrow {
   display: inline-block;
-  transition: transform 0.28s ease;
+  transition: transform 0.26s ease;
 }
 
 .accar-btn-adoracion:hover {
-  background: linear-gradient(180deg, rgba(236, 198, 78, 0.48) 0%, rgba(154, 108, 20, 0.44) 55%, rgba(96, 16, 22, 0.76) 100%);
+  background: linear-gradient(180deg, rgba(236, 198, 78, 0.46) 0%, rgba(154, 108, 20, 0.42) 55%, rgba(96, 16, 22, 0.74) 100%);
   color: #ffffff;
   border-color: #fff4cc;
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   box-shadow:
-    0 18px 36px rgba(0, 0, 0, 0.75),
-    0 0 26px rgba(238, 208, 118, 0.38),
-    inset 0 1px 0 rgba(255, 250, 228, 0.50);
+    0 14px 30px rgba(0, 0, 0, 0.70),
+    0 0 22px rgba(238, 208, 118, 0.34);
 }
 
 .accar-btn-adoracion:hover .accar-ador-btn-arrow {
@@ -410,11 +373,11 @@ body {
   .accar-adoracion {
     background-attachment: scroll;
     background-position: center 58%;
-    padding: 58px 20px 70px;
+    padding: 36px 20px 54px;
   }
 
   .accar-adoracion-inner {
-    padding: 36px 28px 38px;
+    padding: 24px 26px 26px;
   }
 
   .accar-ador-line-1 {
@@ -424,41 +387,31 @@ body {
 
 @media (max-width: 640px) {
   .accar-adoracion {
-    padding: 46px 14px 62px;
+    padding: 30px 14px 48px;
   }
 
   .accar-adoracion-inner {
-    padding: 32px 20px 34px;
-    border-radius: 22px;
+    padding: 24px 18px 26px;
+    border-radius: 20px;
   }
 
-  .accar-ador-live-pill {
-    font-size: 0.60rem;
-    padding: 5px 13px;
-    letter-spacing: 0.11em;
-  }
-
-  .accar-ador-flame-halo {
-    width: 108px;
-    height: 108px;
+  .accar-ador-latin {
+    font-size: 0.74rem !important;
+    letter-spacing: 0.03em;
   }
 
   .accar-adoracion h2 {
-    font-size: 1.88rem;
+    font-size: 1.72rem;
   }
 
   .accar-adoracion p.accar-ador-desc {
-    font-size: 0.98rem;
-    line-height: 1.68;
-  }
-
-  .accar-ador-jaculatoria {
-    font-size: 0.84rem !important;
+    font-size: 0.94rem;
+    line-height: 1.62;
   }
 
   .accar-btn-adoracion {
     width: 100%;
-    padding: 14px 22px;
+    padding: 12px 20px;
   }
 }
 </style>
