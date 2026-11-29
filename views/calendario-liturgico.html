@@ -1087,9 +1087,7 @@
   padding: 28px 24px 26px;
   border-radius: 26px;
   border: 1px solid rgba(212, 175, 55, 0.58);
-  background:
-    radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.11) 0%, transparent 55%),
-    linear-gradient(180deg, rgba(8, 20, 44, 0.96) 0%, rgba(3, 8, 20, 0.99) 100%);
+  background: linear-gradient(180deg, rgba(11, 24, 52, 0.97) 0%, rgba(5, 13, 30, 0.98) 42%, rgba(3, 8, 20, 0.99) 100%);
   box-shadow:
     0 28px 58px rgba(0, 0, 0, 0.80),
     inset 0 1px 0 rgba(255, 240, 195, 0.20);
@@ -1187,17 +1185,19 @@
 .accar-insp-art-frame {
   position: relative;
   width: 100%;
-  height: 168px;
-  margin-bottom: 16px;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  margin: 0 auto 16px;
   border-radius: 15px;
   overflow: hidden;
-  border: 1px solid rgba(212, 175, 55, 0.52);
+  border: 1px solid rgba(212, 175, 55, 0.56);
   background: #030816;
   box-shadow: 0 12px 26px rgba(0, 0, 0, 0.65);
 }
 
 .accar-insp-art-frame.is-portrait {
-  height: 228px;
+  width: min(100%, 234px);
+  aspect-ratio: 3 / 4;
 }
 
 .accar-insp-art-frame img {
@@ -1614,9 +1614,18 @@
   .accar-cal-inspector {
     position: relative;
     top: 0;
+    width: 100%;
+    max-width: 520px;
+    margin: 6px auto 0;
+    padding: 30px 28px 28px;
   }
 
-  .accar-paschalis-grid,
+  .accar-paschalis-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
   .accar-seasons-gallery,
   .accar-colors-canon {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1634,6 +1643,11 @@
 
   .accar-cal-main-title {
     font-size: 2.08rem;
+  }
+
+  .accar-cal-inspector,
+  .accar-paschalis-grid {
+    max-width: 410px;
   }
 
   .accar-cal-hero-stats,
