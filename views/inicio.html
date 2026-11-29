@@ -262,8 +262,9 @@ body {
   function getFirstSundayOfAdvent(year){
     const christmas = new Date(year, 11, 25);
     const day = christmas.getDay();
+    const offsetFourthSunday = day === 0 ? 7 : day;
     const fourthSunday = new Date(christmas);
-    fourthSunday.setDate(christmas.getDate() - day);
+    fourthSunday.setDate(christmas.getDate() - offsetFourthSunday);
     const firstSunday = new Date(fourthSunday);
     firstSunday.setDate(fourthSunday.getDate() - 21);
     return normalizeDate(firstSunday);
@@ -272,7 +273,7 @@ body {
   function getEndOfChristmasSeason(year){
     const jan6 = new Date(year, 0, 6);
     const day = jan6.getDay();
-    const daysUntilSunday = (7 - day) % 7;
+    const daysUntilSunday = day === 0 ? 7 : (7 - day);
     return normalizeDate(addDays(jan6, daysUntilSunday));
   }
 
@@ -1824,8 +1825,9 @@ body {
     } catch (_) {}
   }
 
-  // 5. Conexión al Leccionario Diario (/api/evangelizo)
+  // 5. Conexión al Leccionario Diario (/api/evangelizo) sincronizada al reloj local del visitante
   window.__accarNombreSantoHoy = null;
+  window.__accarEsDiaSupremoHoy = false;
 
   function limpiarClaveColor(str) {
     return String(str || 'verde')
@@ -1851,11 +1853,14 @@ body {
 
       if (data.fiestas && data.fiestas.length > 0) {
         const fiesta = data.fiestas[0];
-        const colorNorm = limpiarClaveColor(fiesta.color || 'verde');
+        window.__accarEsDiaSupremoHoy = Boolean(fiesta.esDiaSupremo);
+
+        const colorMostrar = fiesta.esDiaSupremo ? (fiesta.colorTiempo || fiesta.color || 'verde') : (fiesta.color || 'verde');
+        const colorNorm = limpiarClaveColor(colorMostrar);
 
         if (fiesta.ciclo) document.getElementById('lit-ciclo').textContent = fiesta.ciclo;
         if (fiesta.anio) document.getElementById('lit-anio').textContent = fiesta.anio;
-        if (fiesta.color) document.getElementById('lit-color').textContent = fiesta.color.toUpperCase();
+        if (colorMostrar) document.getElementById('lit-color').textContent = colorMostrar.toUpperCase();
 
         const colorElement = document.getElementById('lit-color');
         colorElement.className = `dot-color dot-${colorNorm}`;
@@ -1877,12 +1882,15 @@ body {
           }
         }
 
-        // Respetar el nombre del santo si Firebase ya respondió primero
-        const textoSanto = window.__accarNombreSantoHoy || (fiesta.santo ? fiesta.santo.toUpperCase() : 'FERIA');
+        // En domingos de tiempos fuertes y solemnidades del Señor prevalece el día litúrgico
+        const textoCelebracion = fiesta.esDiaSupremo
+          ? (fiesta.semana || fiesta.tiempo || 'DOMINGO').toUpperCase()
+          : (window.__accarNombreSantoHoy || (fiesta.santo ? fiesta.santo.toUpperCase() : 'FERIA'));
+
         const litSemanaEl = document.getElementById('lit-semana');
         const brevSemanaEl = document.getElementById('brev-semana');
-        if (litSemanaEl) litSemanaEl.textContent = textoSanto;
-        if (brevSemanaEl) brevSemanaEl.textContent = textoSanto;
+        if (litSemanaEl) litSemanaEl.textContent = textoCelebracion;
+        if (brevSemanaEl) brevSemanaEl.textContent = textoCelebracion;
 
         const brevSalterioEl = document.getElementById('brev-salterio');
         const brevTomoEl = document.getElementById('brev-tomo');
@@ -1967,8 +1975,9 @@ function addDaysStr(date, days) {
 function getFirstSundayOfAdventStr(year) {
   const christmas = new Date(year, 11, 25);
   const day = christmas.getDay();
+  const offsetFourthSunday = day === 0 ? 7 : day;
   const fourthSunday = new Date(christmas);
-  fourthSunday.setDate(christmas.getDate() - day);
+  fourthSunday.setDate(christmas.getDate() - offsetFourthSunday);
   const firstSunday = new Date(fourthSunday);
   firstSunday.setDate(fourthSunday.getDate() - 21);
   return normalizeDateStr(firstSunday);
@@ -2030,10 +2039,12 @@ setTimeout(async () => {
       const nodoNombre = document.getElementById('tarjeta-santo-nombre');
       if (nodoNombre) nodoNombre.textContent = nombreCompleto;
 
-      const litSemanaEl = document.getElementById('lit-semana');
-      const brevSemanaEl = document.getElementById('brev-semana');
-      if (litSemanaEl) litSemanaEl.textContent = window.__accarNombreSantoHoy;
-      if (brevSemanaEl) brevSemanaEl.textContent = window.__accarNombreSantoHoy;
+      if (!window.__accarEsDiaSupremoHoy) {
+        const litSemanaEl = document.getElementById('lit-semana');
+        const brevSemanaEl = document.getElementById('brev-semana');
+        if (litSemanaEl) litSemanaEl.textContent = window.__accarNombreSantoHoy;
+        if (brevSemanaEl) brevSemanaEl.textContent = window.__accarNombreSantoHoy;
+      }
 
       // Color litúrgico sincronizado con la dignidad de la celebración
       let colorLiturgico = sinAcentos(data.color || 'blanco').trim();
