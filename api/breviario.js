@@ -19,23 +19,33 @@ export default async function handler(req, res) {
   };
   const horaWeb = mapHoras[horaParam];
 
-  // 1. Obtener la fecha solicitada o usar la de hoy
+  // 1. Obtener la fecha solicitada o usar la medianoche de la zona horaria del visitante
   const fechaParam = req.query.fecha;
   let year, monthNumber, day;
 
-  if (fechaParam) {
-    // Si viene del selector (formato YYYY-MM-DD)
-    const partesFecha = fechaParam.split('-');
+  if (fechaParam && /^\d{4}-\d{2}-\d{2}$/.test(String(fechaParam))) {
+    const partesFecha = String(fechaParam).split('-');
     year = partesFecha[0];
     monthNumber = parseInt(partesFecha[1], 10);
-    day = partesFecha[2]; // Conservamos el formato original con cero inicial (ej. "01")
+    day = partesFecha[2];
   } else {
-    // Si no hay parámetro, calculamos hoy en Bogotá
-    const formatter = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota' });
-    const partesHoy = formatter.format(new Date()).split('-');
+    const tzVisitante =
+      req.query?.tz ||
+      req.headers?.['x-vercel-ip-timezone'] ||
+      (!process.env.VERCEL ? Intl.DateTimeFormat().resolvedOptions().timeZone : '') ||
+      'America/Los_Angeles';
+
+    let fechaHoy = '';
+    try {
+      fechaHoy = new Intl.DateTimeFormat('en-CA', { timeZone: tzVisitante }).format(new Date());
+    } catch (_) {
+      fechaHoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date());
+    }
+
+    const partesHoy = fechaHoy.split('-');
     year = partesHoy[0];
     monthNumber = parseInt(partesHoy[1], 10);
-    day = partesHoy[2]; // Conservamos el formato original con cero inicial
+    day = partesHoy[2];
   }
 
   // 2. Mapear el número del mes a las 3 letras exactas que usa GitHub Pages
