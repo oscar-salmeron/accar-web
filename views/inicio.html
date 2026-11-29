@@ -342,10 +342,12 @@ body {
 
   function applyAdoracionBackground(){
     const season = getLiturgicalSeason(new Date());
-    
-    adoracionBlock.style.backgroundImage = "url('" + season.image + "')";
+    const imgActualizada = season.image + "?v=2";
+    const colorFondo = season.image.indexOf("triduo_pascual") !== -1 ? "#050507" : season.color;
+
+    adoracionBlock.style.backgroundImage = "url('" + imgActualizada + "')";
     adoracionBlock.style.backgroundPosition = season.position;
-    adoracionBlock.style.setProperty('--bg-liturgico', season.color);
+    adoracionBlock.style.setProperty('--bg-liturgico', colorFondo);
     document.body.classList.add('accar-is-home');
   }
 
