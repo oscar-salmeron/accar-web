@@ -1422,9 +1422,17 @@
       if (!heroHeader) return;
 
       const IMG = {
+        cuaresma: {
+          image: "/assets/img/header_cuaresma.webp",
+          position: "center 15%"
+        },
         semanaSanta: {
           image: "/assets/img/header_semana_santa.webp",
-          position: "center 10%"
+          position: "center 15%"
+        },
+        triduoPascual: {
+          image: "/assets/img/header_triduo_pascual.webp",
+          position: "center 15%"
         },
         pascua: {
           image: "/assets/img/header_pascua.webp",
@@ -1475,8 +1483,9 @@
       function getFirstSundayOfAdvent(year){
         const christmas = new Date(year, 11, 25);
         const day = christmas.getDay();
+        const offsetFourthSunday = day === 0 ? 7 : day;
         const fourthSunday = new Date(christmas);
-        fourthSunday.setDate(christmas.getDate() - day);
+        fourthSunday.setDate(christmas.getDate() - offsetFourthSunday);
         const firstSunday = new Date(fourthSunday);
         firstSunday.setDate(fourthSunday.getDate() - 21);
         return normalizeDate(firstSunday);
@@ -1485,7 +1494,7 @@
       function getEndOfChristmasSeason(year){
         const jan6 = new Date(year, 0, 6);
         const day = jan6.getDay();
-        const daysUntilSunday = (7 - day) % 7;
+        const daysUntilSunday = day === 0 ? 7 : (7 - day);
         return normalizeDate(addDays(jan6, daysUntilSunday));
       }
 
@@ -1498,7 +1507,11 @@
         const year = date.getFullYear();
 
         const easter = normalizeDate(getEasterSunday(year));
+        const ashWednesday = normalizeDate(addDays(easter, -46));
+        const lentEnd = normalizeDate(addDays(easter, -8));
         const palmSunday = normalizeDate(addDays(easter, -7));
+        const holyWednesday = normalizeDate(addDays(easter, -4));
+        const holyThursday = normalizeDate(addDays(easter, -3));
         const holySaturday = normalizeDate(addDays(easter, -1));
         const pentecost = normalizeDate(addDays(easter, 49));
 
@@ -1517,11 +1530,27 @@
           };
         }
 
-        if (inRange(date, palmSunday, holySaturday)) {
+        if (inRange(date, ashWednesday, lentEnd)) {
+          return {
+            label: "Tiempo de Cuaresma",
+            image: IMG.cuaresma.image,
+            position: IMG.cuaresma.position
+          };
+        }
+
+        if (inRange(date, palmSunday, holyWednesday)) {
           return {
             label: "Semana Santa",
             image: IMG.semanaSanta.image,
             position: IMG.semanaSanta.position
+          };
+        }
+
+        if (inRange(date, holyThursday, holySaturday)) {
+          return {
+            label: "Sagrado Triduo Pascual",
+            image: IMG.triduoPascual.image,
+            position: IMG.triduoPascual.position
           };
         }
 
@@ -1534,9 +1563,18 @@
         }
 
         if (inRange(date, adventStartCurrent, normalizeDate(addDays(christmasStartCurrent, -1)))) {
+          const msPorDia = 24 * 60 * 60 * 1000;
+          const diasDesdeInicio = Math.floor((date - adventStartCurrent) / msPorDia);
+          const semanaDeAdviento = Math.floor(diasDesdeInicio / 7) + 1;
+
+          let imagenAdviento = "/assets/img/header_adviento.webp";
+          if (semanaDeAdviento === 2) imagenAdviento = "/assets/img/header_adviento_2.webp";
+          if (semanaDeAdviento === 3) imagenAdviento = "/assets/img/header_adviento_3.webp";
+          if (semanaDeAdviento >= 4) imagenAdviento = "/assets/img/header_adviento_4.webp";
+
           return {
             label: "Tiempo de Adviento",
-            image: IMG.adviento.image,
+            image: imagenAdviento,
             position: IMG.adviento.position
           };
         }
