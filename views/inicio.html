@@ -380,9 +380,18 @@ body {
 
     <div class="accar-espiritualidad-grid">
 
-      <!-- TARJETA 1: EVANGELIO Y LECTURAS -->
+      <!-- PANEL 1 DEL TRÍPTICO: EVANGELIO Y LECTURAS -->
       <a href="#" onclick="event.preventDefault(); loadView('views/inicio-lecturas.html');" class="accar-lit-card accar-lit-card--verde" id="tarjeta-evangelio">
-        <img src="/assets/img/icono_evangelio_oro.png" class="accar-lit-icon" alt="Evangelio y Lecturas">
+        <span class="accar-card-crown" aria-hidden="true"></span>
+        <span class="accar-card-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+
+        <span class="accar-card-rubric">✠ Misal Romano ✠</span>
+
+        <div class="accar-medallon-stage">
+          <div class="accar-medallon-halo">
+            <img src="/assets/img/icono_evangelio_oro.png" class="accar-lit-icon" alt="Evangelio y Lecturas">
+          </div>
+        </div>
 
         <div class="accar-lit-meta">
           <span id="lit-ciclo">Ciclo</span>
@@ -392,7 +401,7 @@ body {
 
         <span class="accar-lit-subtitle" id="lit-semana">Cargando celebración...</span>
         <h3>Evangelio y Lecturas</h3>
-        <div class="accar-lit-rule" aria-hidden="true"></div>
+        <div class="accar-lit-ornament" aria-hidden="true"><span>✠</span></div>
 
         <div class="accar-lecturas-lista">
           <div id="item-evangelio" class="accar-lectura-item" style="display: none;">
@@ -413,75 +422,130 @@ body {
           </div>
           <p id="lit-mensaje-fallback" class="accar-lit-fallback">Conectando con el leccionario...</p>
         </div>
+
+        <span class="accar-monumental-cta">
+          <span>Proclamar la Palabra</span>
+          <span class="accar-cta-arrow" aria-hidden="true">→</span>
+        </span>
       </a>
 
-      <!-- TARJETA 2: LITURGIA DE LAS HORAS -->
-      <a href="#" onclick="event.preventDefault(); loadView('views/inicio-breviario.html');" class="accar-lit-card accar-lit-card--rojo" id="tarjeta-breviario">
-        <img src="/assets/img/icono_liturgia_oro.png" class="accar-lit-icon" alt="Liturgia de las Horas">
+      <!-- PANEL 2 DEL TRÍPTICO: LITURGIA DE LAS HORAS -->
+      <a href="#" onclick="event.preventDefault(); loadView('views/inicio-breviario.html');" class="accar-lit-card accar-lit-card--verde" id="tarjeta-breviario">
+        <span class="accar-card-crown" aria-hidden="true"></span>
+        <span class="accar-card-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+
+        <span class="accar-card-rubric">✠ Oficio Divino ✠</span>
+
+        <div class="accar-medallon-stage">
+          <div class="accar-medallon-halo">
+            <img src="/assets/img/icono_liturgia_oro.png" class="accar-lit-icon" alt="Liturgia de las Horas">
+          </div>
+        </div>
 
         <div class="accar-lit-meta">
           <span id="brev-tomo">Tomo IV</span>
           <span id="brev-salterio">Salterio</span>
+          <span class="dot-color dot-verde" id="brev-color">Verde</span>
         </div>
 
         <span class="accar-lit-subtitle" id="brev-semana">Oficio Divino</span>
         <h3>Liturgia de las Horas</h3>
-        <div class="accar-lit-rule" aria-hidden="true"></div>
+        <div class="accar-lit-ornament" aria-hidden="true"><span>✠</span></div>
 
         <div class="accar-brev-body">
-          <p class="accar-brev-desc">
-            Únete al rezo oficial de la Iglesia: Oficio de Lectura, Laudes, Vísperas y Completas.
-          </p>
+          <div class="accar-lectura-item accar-hora-viva-item">
+            <strong><i class="accar-votive-dot" aria-hidden="true"></i>Hora Actual</strong>
+            <span id="brev-hora-actual-home">Oficio del día</span>
+          </div>
+
           <blockquote class="accar-brev-quote">
             «La Liturgia de las Horas es verdaderamente la voz de la Esposa misma que habla al Esposo... es la oración de Cristo, con su Cuerpo, al Padre.» <span>(SC 84)</span>
           </blockquote>
         </div>
+
+        <span class="accar-monumental-cta">
+          <span>Rezar Oficio Divino</span>
+          <span class="accar-cta-arrow" aria-hidden="true">→</span>
+        </span>
       </a>
 
-      <!-- TARJETA 3: SANTO DEL DÍA -->
+      <!-- PANEL 3 DEL TRÍPTICO: CALENDARIO LITÚRGICO -->
+      <a href="/assets/docs/calendario_liturgico_2026.pdf" target="_blank" rel="noopener noreferrer" class="accar-lit-card accar-lit-card--vitral" id="tarjeta-calendario">
+        <span class="accar-card-crown" aria-hidden="true"></span>
+        <span class="accar-card-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+
+        <span class="accar-card-rubric">✠ Tabula Temporum ✠</span>
+
+        <div class="accar-medallon-stage">
+          <div class="accar-medallon-halo">
+            <img src="/assets/img/icono_calendario_oro.png" class="accar-lit-icon" alt="Calendario Litúrgico">
+          </div>
+        </div>
+
+        <div class="accar-lit-meta">
+          <span id="cal-tiempo-badge">Ciclo Litúrgico</span>
+          <span id="cal-anio-badge">Rito Romano</span>
+        </div>
+
+        <span class="accar-lit-subtitle" id="cal-subtitulo">Año Eclesial</span>
+        <h3>Calendario Litúrgico</h3>
+        <div class="accar-lit-ornament" aria-hidden="true"><span>✠</span></div>
+
+        <div class="accar-cal-body">
+          <div class="accar-lecturas-lista accar-cal-lista">
+            <div class="accar-lectura-item">
+              <strong>Tiempo</strong>
+              <span id="cal-semana-detalle">Año de Gracia</span>
+            </div>
+            <div class="accar-lectura-item">
+              <strong>Leccionario</strong>
+              <span id="cal-ciclo-detalle">Dominical y Ferial</span>
+            </div>
+          </div>
+
+          <p class="accar-cal-desc">
+            Tiempos fuertes, colores, solemnidades y fiestas de precepto de la Santa Madre Iglesia.
+          </p>
+        </div>
+
+        <span class="accar-monumental-cta">
+          <span>Abrir Calendario PDF</span>
+          <span class="accar-cta-arrow" aria-hidden="true">↗</span>
+        </span>
+      </a>
+
+      <!-- GRAN RETABLO MAYOR INFERIOR: SANTO DEL DÍA -->
       <a href="#" onclick="event.preventDefault(); if(window.santoDelDiaID) { window.santoID = window.santoDelDiaID; loadView('views/santos/santo.html'); } else { alert('Buscando información del santo...'); }" class="accar-lit-card accar-lit-card--santo accar-lit-card--blanco" id="tarjeta-santo-dia">
+        <span class="accar-card-crown" aria-hidden="true"></span>
+        <span class="accar-card-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+
         <div class="accar-santo-img-wrap">
-          <div class="accar-santo-glow" aria-hidden="true"></div>
-          <img id="tarjeta-santo-img" src="/assets/img/santo_dia_placeholder.png" alt="Santo del Día">
+          <div class="accar-santo-frame">
+            <div class="accar-santo-glow" aria-hidden="true"></div>
+            <img id="tarjeta-santo-img" src="/assets/img/santo_dia_placeholder.png" alt="Santo del Día">
+          </div>
         </div>
 
         <div class="accar-santo-data">
-          <span class="accar-badge-santo">✠ Santo del Día ✠</span>
-          <h3 id="tarjeta-santo-nombre">Buscando Santo...</h3>
+          <div class="accar-santo-top-bar">
+            <span class="accar-badge-santo">✠ Martirologio Romano · Santo del Día ✠</span>
+            <span class="accar-santo-rango-pill" id="tarjeta-santo-rango">Cargando rango...</span>
+          </div>
 
-          <div class="accar-santo-rango-wrap">
-            <span id="tarjeta-santo-rango">Cargando rango...</span>
+          <h3 id="tarjeta-santo-nombre">Buscando Santo...</h3>
+          <p id="tarjeta-santo-patronazgo" class="accar-santo-patronazgo" style="display: none;"></p>
+
+          <div class="accar-santo-rule" aria-hidden="true">
+            <span>✠</span>
           </div>
 
           <p id="tarjeta-santo-texto">Cargando martirologio...</p>
 
-          <span class="accar-santo-cta">
-            <span>Leer biografía</span>
+          <span class="accar-monumental-cta accar-monumental-cta--santo">
+            <span>Leer Biografía y Oración</span>
             <span class="accar-cta-arrow" aria-hidden="true">→</span>
           </span>
         </div>
-      </a>
-
-      <!-- TARJETA 4: CALENDARIO LITÚRGICO -->
-      <a href="/assets/docs/calendario_liturgico_2026.pdf" target="_blank" rel="noopener noreferrer" class="accar-lit-card accar-lit-card--vitral">
-        <img src="/assets/img/icono_calendario_oro.png" class="accar-lit-icon" alt="Calendario Litúrgico">
-
-        <div class="accar-lit-meta">
-          <span>Ciclo Litúrgico</span>
-        </div>
-
-        <span class="accar-lit-subtitle">Año Eclesial</span>
-        <h3>Calendario Litúrgico</h3>
-        <div class="accar-lit-rule" aria-hidden="true"></div>
-
-        <p class="accar-cal-desc">
-          Consulta los tiempos, colores, santos y fiestas de precepto de la Santa Madre Iglesia.
-        </p>
-
-        <span class="accar-card-pill-cta">
-          <span>Abrir Calendario PDF</span>
-          <span class="accar-cta-arrow" aria-hidden="true">↗</span>
-        </span>
       </a>
 
     </div>
@@ -779,33 +843,52 @@ body {
 }
 
 /* =====================================================
-   SECCIÓN 1: VIVIR LA LITURGIA
+   SECCIÓN 1: VIVIR LA LITURGIA (TRÍPTICO Y RETABLO MAYOR)
 ===================================================== */
 .accar-espiritualidad {
   position: relative;
   z-index: 8;
-  padding: 112px 20px 118px;
-  background: linear-gradient(180deg, rgba(3, 8, 20, 0.88) 0%, rgba(6, 15, 34, 0.94) 100%);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  padding: 116px 20px 126px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(16, 36, 72, 0.55) 0%, transparent 62%),
+    linear-gradient(180deg, rgba(3, 8, 20, 0.90) 0%, rgba(5, 13, 30, 0.96) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   text-align: center;
-  border-top: 1px solid rgba(212, 175, 55, 0.22);
-  box-shadow: inset 0 24px 52px rgba(0, 0, 0, 0.55);
+  border-top: 1px solid rgba(212, 175, 55, 0.28);
+  box-shadow: inset 0 28px 58px rgba(0, 0, 0, 0.62);
+}
+
+.accar-espiritualidad .accar-lit-semana-hoy {
+  display: inline-block;
+  margin: 12px auto 0;
+  padding: 5px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  background: rgba(4, 11, 30, 0.72);
+  color: #eae0c8;
+  font-size: 0.90rem;
+  font-style: italic;
+  letter-spacing: 0.04em;
 }
 
 .accar-espiritualidad-inner {
-  max-width: 1080px;
+  max-width: 1180px;
   margin: 0 auto;
 }
 
-.accar-espiritualidad-grid {
+.accar-espiritualidad .accar-espiritualidad-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 28px;
   align-items: stretch;
 }
 
-.accar-lit-card {
+/* ===== ARQUITECTURA MONUMENTAL DE CADA RETABLO ===== */
+.accar-espiritualidad .accar-lit-card {
+  --card-accent-glow: rgba(34, 138, 84, 0.55);
+  --card-crown-grad: linear-gradient(90deg, transparent 4%, #2fb370 32%, #f0d47a 50%, #2fb370 68%, transparent 96%);
+
   position: relative;
   overflow: hidden;
   display: flex;
@@ -813,152 +896,312 @@ body {
   align-items: center;
   justify-content: flex-start;
   text-align: center;
-  padding: 40px 32px 36px;
-  border-radius: 24px;
-  background: linear-gradient(180deg, rgba(7, 17, 38, 0.92) 0%, rgba(3, 8, 20, 0.98) 100%);
-  border: 1px solid rgba(212, 175, 55, 0.46);
+  padding: 36px 26px 32px;
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(212, 175, 55, 0.07) 0%, transparent 55%),
+    linear-gradient(180deg, rgba(8, 19, 42, 0.95) 0%, rgba(4, 10, 24, 0.98) 58%, rgba(2, 6, 16, 0.99) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.54);
   text-decoration: none;
   color: inherit;
   box-shadow:
-    0 22px 46px rgba(0, 0, 0, 0.68),
-    inset 0 1px 0 rgba(255, 238, 186, 0.14),
-    inset 0 0 28px rgba(0, 0, 0, 0.55);
-  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s ease, border-color 0.34s ease;
-  min-height: 360px;
+    0 28px 58px rgba(0, 0, 0, 0.78),
+    0 0 0 1px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 242, 198, 0.22),
+    inset 0 -18px 36px rgba(0, 0, 0, 0.55);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease, border-color 0.38s ease;
+  min-height: 530px;
 }
 
-/* Doble filete interior en oro papal */
-.accar-lit-card::after {
+/* Filete interior de orfebrería papal */
+.accar-espiritualidad .accar-lit-card::after {
   content: "";
   position: absolute;
   inset: 9px;
-  border: 1px solid rgba(212, 175, 55, 0.17);
-  border-radius: 16px;
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-radius: 18px;
   pointer-events: none;
-  transition: border-color 0.34s ease;
+  transition: border-color 0.36s ease;
+  z-index: 4;
+}
+
+/* Friso luminoso superior */
+.accar-card-crown {
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 3px;
+  background: var(--card-crown-grad);
+  box-shadow: 0 2px 14px var(--card-accent-glow);
+  z-index: 6;
+  pointer-events: none;
+}
+
+/* Cantoneras cinceladas en oro papal en las 4 esquinas */
+.accar-card-corners {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
   z-index: 5;
 }
 
+.accar-card-corners i {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  opacity: 0.78;
+  transition: opacity 0.34s ease, transform 0.34s ease;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M2 16V5a3 3 0 0 1 3-3h11' stroke='%23e8cb72' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M6 11V6h5' stroke='%23d4af37' stroke-width='1' stroke-linecap='round' opacity='0.75'/%3E%3Ccircle cx='5.5' cy='5.5' r='1.4' fill='%23f3d77d'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.accar-card-corners i:nth-child(1) { top: 13px; left: 13px; }
+.accar-card-corners i:nth-child(2) { top: 13px; right: 13px; transform: scaleX(-1); }
+.accar-card-corners i:nth-child(3) { bottom: 13px; left: 13px; transform: scaleY(-1); }
+.accar-card-corners i:nth-child(4) { bottom: 13px; right: 13px; transform: scale(-1, -1); }
+
 /* Halos de esmalte litúrgico */
-.accar-lit-card::before {
+.accar-espiritualidad .accar-lit-card::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
-  transition: opacity 0.38s ease;
-  opacity: 0.86;
+  transition: opacity 0.4s ease;
+  opacity: 0.92;
   pointer-events: none;
 }
 
+.accar-lit-card--verde {
+  --card-accent-glow: rgba(34, 154, 92, 0.55);
+  --card-crown-grad: linear-gradient(90deg, transparent 4%, #2fb370 30%, #f0d47a 50%, #2fb370 70%, transparent 96%);
+}
 .accar-lit-card--verde::before {
-  background: radial-gradient(circle at 50% 0%, rgba(18, 74, 44, 0.85) 0%, rgba(10, 42, 25, 0.30) 42%, transparent 70%);
+  background: radial-gradient(ellipse at 50% 0%, rgba(20, 88, 52, 0.88) 0%, rgba(10, 44, 26, 0.34) 46%, transparent 74%);
 }
 
+.accar-lit-card--rojo {
+  --card-accent-glow: rgba(190, 28, 45, 0.58);
+  --card-crown-grad: linear-gradient(90deg, transparent 4%, #dc2626 30%, #f0d47a 50%, #dc2626 70%, transparent 96%);
+}
 .accar-lit-card--rojo::before {
-  background: radial-gradient(circle at 50% 0%, rgba(128, 18, 30, 0.80) 0%, rgba(72, 10, 18, 0.28) 42%, transparent 70%);
+  background: radial-gradient(ellipse at 50% 0%, rgba(138, 18, 32, 0.86) 0%, rgba(74, 10, 18, 0.34) 46%, transparent 74%);
 }
 
+.accar-lit-card--morado,
+.accar-lit-card--violeta {
+  --card-accent-glow: rgba(147, 51, 234, 0.58);
+  --card-crown-grad: linear-gradient(90deg, transparent 4%, #a855f7 30%, #f0d47a 50%, #a855f7 70%, transparent 96%);
+}
 .accar-lit-card--morado::before,
 .accar-lit-card--violeta::before {
-  background: radial-gradient(circle at 50% 0%, rgba(86, 26, 118, 0.84) 0%, rgba(44, 12, 68, 0.30) 42%, transparent 70%);
+  background: radial-gradient(ellipse at 50% 0%, rgba(96, 28, 134, 0.88) 0%, rgba(46, 12, 72, 0.34) 46%, transparent 74%);
 }
 
-.accar-lit-card--rosa::before {
-  background: radial-gradient(circle at 50% 0%, rgba(164, 72, 112, 0.78) 0%, rgba(88, 34, 60, 0.26) 42%, transparent 70%);
+.accar-lit-card--rosa,
+.accar-lit-card--rosado {
+  --card-accent-glow: rgba(219, 84, 143, 0.58);
+  --card-crown-grad: linear-gradient(90deg, transparent 4%, #ec4899 30%, #f0d47a 50%, #ec4899 70%, transparent 96%);
+}
+.accar-lit-card--rosa::before,
+.accar-lit-card--rosado::before {
+  background: radial-gradient(ellipse at 50% 0%, rgba(172, 68, 114, 0.84) 0%, rgba(88, 32, 60, 0.32) 46%, transparent 74%);
 }
 
+.accar-lit-card--blanco,
+.accar-lit-card--dorado,
+.accar-lit-card--blanco-hueso,
+.accar-lit-card--crema {
+  --card-accent-glow: rgba(212, 175, 55, 0.58);
+  --card-crown-grad: linear-gradient(90deg, transparent 4%, #d4af37 26%, #fff4cc 50%, #d4af37 74%, transparent 96%);
+}
 .accar-lit-card--blanco::before,
 .accar-lit-card--dorado::before,
 .accar-lit-card--blanco-hueso::before,
 .accar-lit-card--crema::before {
-  background: radial-gradient(circle at 50% 0%, rgba(196, 152, 42, 0.56) 0%, rgba(110, 82, 18, 0.20) 42%, transparent 70%);
+  background: radial-gradient(ellipse at 50% 0%, rgba(204, 158, 44, 0.62) 0%, rgba(112, 84, 18, 0.24) 46%, transparent 74%);
 }
 
+.accar-lit-card--celeste,
+.accar-lit-card--azul {
+  --card-accent-glow: rgba(59, 130, 246, 0.58);
+  --card-crown-grad: linear-gradient(90deg, transparent 4%, #60a5fa 30%, #fff4cc 50%, #60a5fa 70%, transparent 96%);
+}
 .accar-lit-card--celeste::before,
 .accar-lit-card--azul::before {
-  background: radial-gradient(circle at 65% 0%, rgba(38, 108, 218, 0.76) 0%, rgba(18, 58, 132, 0.28) 46%, transparent 74%);
+  background: radial-gradient(ellipse at 60% 0%, rgba(38, 112, 224, 0.80) 0%, rgba(18, 58, 132, 0.30) 48%, transparent 76%);
 }
 
+.accar-lit-card--negro {
+  --card-accent-glow: rgba(148, 163, 184, 0.38);
+  --card-crown-grad: linear-gradient(90deg, transparent 4%, #94a3b8 30%, #d4af37 50%, #94a3b8 70%, transparent 96%);
+}
 .accar-lit-card--negro::before {
-  background: radial-gradient(circle at 50% 0%, rgba(92, 100, 118, 0.45) 0%, transparent 68%);
+  background: radial-gradient(ellipse at 50% 0%, rgba(78, 86, 104, 0.52) 0%, transparent 70%);
 }
 
 .accar-lit-card--realeza::before {
-  background: radial-gradient(circle at 50% 0%, rgba(112, 14, 52, 0.85) 0%, transparent 70%);
+  background: radial-gradient(ellipse at 50% 0%, rgba(118, 16, 56, 0.88) 0%, transparent 72%);
 }
 
 .accar-lit-card--gloria::before {
-  background: radial-gradient(circle at 50% 0%, rgba(232, 188, 56, 0.65) 0%, transparent 70%);
+  background: radial-gradient(ellipse at 50% 0%, rgba(232, 188, 56, 0.70) 0%, transparent 72%);
 }
 
+.accar-lit-card--vitral {
+  --card-accent-glow: rgba(212, 175, 55, 0.55);
+  --card-crown-grad: linear-gradient(90deg, transparent 4%, #a855f7 24%, #f0d47a 50%, #34d399 76%, transparent 96%);
+}
 .accar-lit-card--vitral::before {
   background: conic-gradient(
-    from 180deg at 50% -10%,
-    rgba(124, 18, 28, 0.62) 0deg,
-    rgba(68, 26, 112, 0.62) 72deg,
-    rgba(212, 175, 55, 0.45) 144deg,
-    rgba(16, 66, 38, 0.62) 216deg,
-    rgba(154, 76, 110, 0.58) 288deg,
-    rgba(124, 18, 28, 0.62) 360deg
+    from 180deg at 50% -8%,
+    rgba(136, 20, 32, 0.68) 0deg,
+    rgba(76, 28, 124, 0.68) 72deg,
+    rgba(212, 175, 55, 0.52) 144deg,
+    rgba(18, 76, 44, 0.68) 216deg,
+    rgba(36, 98, 198, 0.62) 288deg,
+    rgba(136, 20, 32, 0.68) 360deg
   );
-  -webkit-mask-image: radial-gradient(circle at top center, black 12%, transparent 78%);
-  mask-image: radial-gradient(circle at top center, black 12%, transparent 78%);
+  -webkit-mask-image: radial-gradient(circle at top center, black 14%, transparent 78%);
+  mask-image: radial-gradient(circle at top center, black 14%, transparent 78%);
 }
 
-.accar-lit-card:hover {
-  transform: translateY(-7px);
-  border-color: #eed076;
+.accar-espiritualidad .accar-lit-card:hover {
+  transform: translateY(-8px);
+  border-color: #f3d77d;
   box-shadow:
-    0 30px 60px rgba(0, 0, 0, 0.84),
-    0 0 22px rgba(212, 175, 55, 0.22);
+    0 36px 70px rgba(0, 0, 0, 0.88),
+    0 0 28px rgba(212, 175, 55, 0.26),
+    inset 0 1px 0 rgba(255, 245, 210, 0.34);
 }
 
-.accar-lit-card:hover::before {
+.accar-espiritualidad .accar-lit-card:hover::before {
   opacity: 1;
 }
 
-.accar-lit-card:hover::after {
-  border-color: rgba(212, 175, 55, 0.42);
+.accar-espiritualidad .accar-lit-card:hover::after {
+  border-color: rgba(238, 208, 118, 0.48);
 }
 
-.accar-lit-icon {
-  width: 94px;
-  height: 94px;
-  object-fit: contain;
-  margin-bottom: 20px;
+.accar-espiritualidad .accar-lit-card:hover .accar-card-corners i {
+  opacity: 1;
+}
+
+/* ===== RÚBRICA Y MEDALLÓN-RELICARIO DE ALTAR ===== */
+.accar-card-rubric {
   position: relative;
   z-index: 2;
-  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.72));
-  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  display: inline-block;
+  margin-bottom: 14px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(238, 208, 118, 0.86);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
 }
 
-.accar-lit-card:hover .accar-lit-icon {
-  transform: scale(1.06) translateY(-3px);
-}
-
-.accar-lit-meta {
+.accar-medallon-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
   display: flex;
-  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.accar-medallon-stage::before,
+.accar-medallon-stage::after {
+  content: "";
+  flex: 1;
+  max-width: 58px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.52));
+}
+
+.accar-medallon-stage::after {
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.52), transparent);
+}
+
+.accar-medallon-halo {
+  position: relative;
+  width: 116px;
+  height: 116px;
+  margin: 0 12px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle, rgba(212, 175, 55, 0.26) 0%, rgba(12, 24, 52, 0.72) 64%, rgba(3, 8, 22, 0.92) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.58);
+  box-shadow:
+    0 14px 28px rgba(0, 0, 0, 0.72),
+    0 0 22px rgba(212, 175, 55, 0.16),
+    inset 0 0 14px rgba(212, 175, 55, 0.18);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.accar-medallon-halo::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  border: 1px dashed rgba(238, 208, 118, 0.38);
+  pointer-events: none;
+}
+
+.accar-espiritualidad .accar-lit-icon {
+  width: 92px;
+  height: 92px;
+  object-fit: contain;
+  margin: 0;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.78));
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accar-espiritualidad .accar-lit-card:hover .accar-medallon-halo {
+  transform: translateY(-3px) scale(1.04);
+  border-color: #f5da82;
+  box-shadow:
+    0 18px 34px rgba(0, 0, 0, 0.82),
+    0 0 28px rgba(212, 175, 55, 0.32),
+    inset 0 0 18px rgba(212, 175, 55, 0.28);
+}
+
+.accar-espiritualidad .accar-lit-card:hover .accar-lit-icon {
+  transform: scale(1.05);
+}
+
+/* ===== PÍLDORAS METADATOS Y CABECERAS DE TARJETA ===== */
+.accar-espiritualidad .accar-lit-meta {
+  display: flex;
+  gap: 6px;
   justify-content: center;
   flex-wrap: wrap;
-  margin-bottom: 14px;
+  margin-bottom: 13px;
   position: relative;
   z-index: 2;
 }
 
-.accar-lit-meta span {
+.accar-espiritualidad .accar-lit-meta span {
   border: 1px solid rgba(212, 175, 55, 0.48);
-  color: #e8cb72;
-  font-size: 0.68rem;
-  padding: 4px 12px;
+  color: #eed076;
+  font-size: 0.64rem;
+  padding: 4px 10px;
   border-radius: 999px;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.10em;
   font-weight: 700;
-  background: rgba(3, 8, 26, 0.72);
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+  background: rgba(3, 8, 26, 0.80);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.48);
   display: inline-flex;
   align-items: center;
+  white-space: nowrap;
 }
 
 .dot-color::before {
@@ -970,217 +1213,312 @@ body {
   margin-right: 6px;
 }
 
-.dot-verde::before { background: #34d399; box-shadow: 0 0 6px rgba(52, 211, 153, 0.7); }
-.dot-rojo::before { background: #f87171; box-shadow: 0 0 6px rgba(248, 113, 113, 0.7); }
+.dot-verde::before { background: #34d399; box-shadow: 0 0 6px rgba(52, 211, 153, 0.75); }
+.dot-rojo::before { background: #f87171; box-shadow: 0 0 6px rgba(248, 113, 113, 0.75); }
 .dot-morado::before,
-.dot-violeta::before { background: #c084fc; box-shadow: 0 0 6px rgba(192, 132, 252, 0.7); }
-.dot-rosa::before { background: #f472b6; box-shadow: 0 0 6px rgba(244, 114, 182, 0.7); }
+.dot-violeta::before { background: #c084fc; box-shadow: 0 0 6px rgba(192, 132, 252, 0.75); }
+.dot-rosa::before,
+.dot-rosado::before { background: #f472b6; box-shadow: 0 0 6px rgba(244, 114, 182, 0.75); }
 .dot-blanco::before,
-.dot-dorado::before { background: #fff9ec; box-shadow: 0 0 6px rgba(255, 249, 236, 0.85); }
+.dot-dorado::before { background: #fff9ec; box-shadow: 0 0 6px rgba(255, 249, 236, 0.88); }
 .dot-celeste::before,
-.dot-azul::before { background: #60a5fa; box-shadow: 0 0 6px rgba(96, 165, 250, 0.75); }
+.dot-azul::before { background: #60a5fa; box-shadow: 0 0 6px rgba(96, 165, 250, 0.78); }
 .dot-negro::before { background: #9ca3af; }
 
-.accar-lit-subtitle {
+.accar-espiritualidad .accar-lit-subtitle {
   position: relative;
   z-index: 2;
-  margin-bottom: 8px;
-  color: rgba(234, 224, 200, 0.74);
-  font-size: 0.72rem;
+  margin-bottom: 6px;
+  color: rgba(238, 226, 198, 0.80);
+  font-size: 0.70rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.13em;
   line-height: 1.4;
 }
 
-.accar-lit-card h3 {
+.accar-espiritualidad .accar-lit-card h3 {
   position: relative;
   z-index: 2;
   margin: 0;
   color: #fff9ec;
-  font-size: 1.46rem;
+  font-size: 1.62rem;
   font-weight: 700;
-  line-height: 1.28;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.82);
-  transition: color 0.25s ease;
+  line-height: 1.22;
+  letter-spacing: 0.01em;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.88);
+  transition: color 0.26s ease;
 }
 
-.accar-lit-card:hover h3 {
-  color: #eed076;
+.accar-espiritualidad .accar-lit-card:hover h3 {
+  color: #f3d77d;
 }
 
-.accar-lit-rule {
+.accar-lit-ornament {
   position: relative;
   z-index: 2;
-  width: 48px;
-  height: 2px;
-  margin: 12px auto 18px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, transparent, #d4af37, transparent);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 12px 0 16px;
 }
 
-/* Lista de lecturas en Tarjeta 1 */
-.accar-lecturas-lista {
+.accar-lit-ornament::before,
+.accar-lit-ornament::after {
+  content: "";
+  flex: 1;
+  max-width: 68px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.58), transparent);
+}
+
+.accar-lit-ornament span {
+  padding: 0 10px;
+  font-size: 0.76rem;
+  color: #d4af37;
+}
+
+/* ===== PLACAS LITÚRGICAS ESTILO MISAL ===== */
+.accar-espiritualidad .accar-lecturas-lista {
   display: flex;
   flex-direction: column;
   gap: 8px;
   position: relative;
   z-index: 2;
   width: 100%;
-  margin-top: auto;
+  margin-bottom: 20px;
 }
 
-.accar-lectura-item {
-  font-size: 0.88rem;
+.accar-espiritualidad .accar-lectura-item {
+  font-size: 0.86rem;
   color: #fff9ec;
-  background: rgba(3, 8, 22, 0.66);
-  padding: 9px 14px;
+  background: linear-gradient(90deg, rgba(8, 20, 46, 0.82) 0%, rgba(3, 9, 24, 0.78) 100%);
+  padding: 9px 13px;
   border-radius: 10px;
-  border: 1px solid rgba(212, 175, 55, 0.24);
+  border: 1px solid rgba(212, 175, 55, 0.26);
+  border-left: 2.5px solid rgba(212, 175, 55, 0.72);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  transition: background 0.28s ease, border-color 0.28s ease;
+  gap: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.34);
+  transition: background 0.28s ease, border-color 0.28s ease, transform 0.28s ease;
 }
 
-.accar-lit-card:hover .accar-lectura-item {
-  background: rgba(5, 13, 34, 0.82);
-  border-color: rgba(212, 175, 55, 0.44);
+.accar-espiritualidad .accar-lit-card:hover .accar-lectura-item {
+  background: linear-gradient(90deg, rgba(12, 28, 62, 0.90) 0%, rgba(5, 13, 34, 0.88) 100%);
+  border-color: rgba(212, 175, 55, 0.46);
+  border-left-color: #f3d77d;
 }
 
-.accar-lectura-item strong {
+.accar-espiritualidad .accar-lectura-item strong {
   color: #e8cb72;
   font-weight: 700;
-  font-size: 0.68rem;
+  font-size: 0.65rem;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.11em;
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
-.accar-lectura-item span {
+.accar-espiritualidad .accar-lectura-item span {
   text-align: right;
-  color: #f4ebd2;
+  color: #f6eed9;
+  font-style: italic;
+  font-size: 0.88rem;
+}
+
+.accar-votive-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fbbf24;
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.9);
+  animation: accarHomeLivePulse 1.8s ease-in-out infinite;
 }
 
 .accar-lit-fallback {
-  margin: 12px 0 0;
-  font-size: 0.94rem;
+  margin: 10px 0 0;
+  font-size: 0.92rem;
   font-style: italic;
-  color: rgba(234, 224, 200, 0.72);
+  color: rgba(234, 224, 200, 0.74);
 }
 
-/* Cuerpo de Liturgia de las Horas (Tarjeta 2) */
-.accar-brev-body {
+/* ===== CUERPO DE BREVIARIO Y CALENDARIO ===== */
+.accar-brev-body,
+.accar-cal-body {
   position: relative;
   z-index: 2;
+  width: 100%;
   display: flex;
   flex-direction: column;
   flex: 1;
-  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
 }
 
-.accar-brev-desc,
-.accar-cal-desc {
-  position: relative;
-  z-index: 2;
-  margin: 0 0 18px;
-  color: #eae0c8;
-  font-size: 0.96rem;
-  line-height: 1.68;
+.accar-cal-lista {
+  margin-bottom: 0 !important;
 }
 
 .accar-brev-quote {
-  margin: auto 0 0;
-  padding-top: 15px;
-  border-top: 1px solid rgba(212, 175, 55, 0.24);
-  color: rgba(238, 226, 198, 0.76);
-  font-size: 0.86rem;
+  margin: 0;
+  padding: 13px 15px;
+  border-radius: 12px;
+  border: 1px solid rgba(212, 175, 55, 0.24);
+  background: rgba(3, 8, 22, 0.64);
+  color: rgba(242, 232, 208, 0.86);
+  font-size: 0.85rem;
   font-style: italic;
-  line-height: 1.58;
+  line-height: 1.56;
+  text-align: center;
 }
 
 .accar-brev-quote span {
-  color: #e8cb72;
+  display: inline-block;
+  margin-left: 4px;
+  color: #eed076;
   font-style: normal;
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.06em;
 }
 
-/* Pastilla inferior en Calendario (Tarjeta 4) */
-.accar-card-pill-cta {
+.accar-cal-desc {
+  margin: 2px 0 0;
+  color: #eae0c8;
+  font-size: 0.90rem;
+  line-height: 1.58;
+}
+
+/* ===== BOTÓN IMPERIAL UNIFICADO EN LAS 4 TARJETAS ===== */
+.accar-monumental-cta {
   position: relative;
   z-index: 2;
   margin-top: auto;
+  width: 100%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 9px 20px;
+  gap: 9px;
+  padding: 12px 20px;
   border-radius: 999px;
-  border: 1px solid rgba(212, 175, 55, 0.48);
-  background: rgba(3, 8, 38, 0.78);
-  color: #e8cb72;
-  font-size: 0.73rem;
+  border: 1px solid rgba(212, 175, 55, 0.58);
+  background: linear-gradient(180deg, rgba(212, 175, 55, 0.22) 0%, rgba(112, 82, 16, 0.22) 100%);
+  color: #f6e3a1;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 244, 204, 0.24);
   transition: all 0.28s ease;
 }
 
-.accar-lit-card:hover .accar-card-pill-cta {
-  border-color: #eed076;
-  background: rgba(212, 175, 55, 0.20);
-  color: #fff9ec;
+.accar-espiritualidad .accar-lit-card:hover .accar-monumental-cta {
+  border-color: #fff0b8;
+  background: linear-gradient(180deg, rgba(212, 175, 55, 0.38) 0%, rgba(138, 102, 20, 0.34) 100%);
+  color: #ffffff;
+  box-shadow:
+    0 12px 26px rgba(0, 0, 0, 0.65),
+    0 0 16px rgba(212, 175, 55, 0.28);
 }
 
-/* ===== TARJETA ESPECIAL 3: SANTO DEL DÍA ===== */
-.accar-lit-card--santo {
+.accar-cta-arrow {
+  display: inline-block;
+  transition: transform 0.28s ease;
+}
+
+.accar-espiritualidad .accar-lit-card:hover .accar-cta-arrow,
+.accar-btn-home-gold:hover .accar-cta-arrow {
+  transform: translateX(4px);
+}
+
+/* =====================================================
+   GRAN RETABLO MAYOR: SANTO DEL DÍA (ANCHO COMPLETO)
+===================================================== */
+.accar-espiritualidad .accar-lit-card--santo {
+  grid-column: 1 / -1;
+  min-height: 0;
   flex-direction: row;
-  align-items: stretch;
+  align-items: center;
   text-align: left;
-  padding: 0;
-  background: linear-gradient(145deg, #07132a 0%, #030816 100%);
+  padding: 32px 38px;
+  gap: 38px;
+  background:
+    radial-gradient(circle at 18% 50%, rgba(212, 175, 55, 0.12) 0%, transparent 52%),
+    linear-gradient(135deg, rgba(8, 20, 44, 0.96) 0%, rgba(4, 10, 24, 0.99) 62%, rgba(2, 6, 16, 1) 100%);
 }
 
-.accar-santo-img-wrap {
-  width: 44%;
+.accar-espiritualidad .accar-santo-img-wrap {
+  flex: 0 0 286px;
+  width: 286px;
   position: relative;
-  display: flex;
-  align-items: stretch;
-  justify-content: center;
-  border-right: 1px solid rgba(212, 175, 55, 0.28);
-  overflow: hidden;
   z-index: 2;
-  background: #030816;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+}
+
+/* Marco de museo exacto en proporción 3:4 sin recortes */
+.accar-santo-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid rgba(212, 175, 55, 0.68);
+  background: #040916;
+  box-shadow:
+    0 22px 46px rgba(0, 0, 0, 0.85),
+    0 0 24px rgba(212, 175, 55, 0.18);
+}
+
+.accar-santo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 240, 190, 0.28);
+  pointer-events: none;
+  z-index: 3;
 }
 
 .accar-santo-glow {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at bottom center, rgba(212, 175, 55, 0.22) 0%, transparent 70%);
-  z-index: 1;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 68%, rgba(3, 8, 20, 0.45) 100%);
+  z-index: 2;
   pointer-events: none;
 }
 
-.accar-santo-img-wrap img {
+.accar-espiritualidad .accar-santo-img-wrap img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: top center;
+  object-position: center top;
+  display: block;
   position: relative;
-  z-index: 2;
-  transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.accar-lit-card--santo:hover .accar-santo-img-wrap img {
-  transform: scale(1.05);
+.accar-espiritualidad .accar-lit-card--santo:hover .accar-santo-img-wrap img {
+  transform: scale(1.045);
 }
 
-.accar-santo-data {
-  width: 56%;
-  padding: 34px 28px 32px;
+.accar-espiritualidad .accar-santo-data {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  padding: 6px 4px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -1190,85 +1528,175 @@ body {
   z-index: 2;
 }
 
+.accar-santo-top-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
 .accar-badge-santo {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 5px 14px;
-  margin-bottom: 16px;
+  padding: 6px 16px;
   border-radius: 999px;
-  border: 1px solid rgba(212, 175, 55, 0.62);
-  background: rgba(3, 8, 38, 0.84);
+  border: 1px solid rgba(212, 175, 55, 0.68);
+  background: rgba(3, 8, 38, 0.88);
   color: #eed076;
   font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.48);
 }
 
-.accar-santo-data h3 {
-  color: #eed076;
-  margin: 0 0 8px;
-  font-size: 1.48rem;
-  line-height: 1.24;
-  text-align: left;
-  width: 100%;
-}
-
-.accar-lit-card--santo:hover .accar-santo-data h3 {
-  color: #fff9ec;
-}
-
-.accar-santo-rango-wrap {
-  width: 100%;
-  padding-bottom: 10px;
-  margin-bottom: 14px;
-  border-bottom: 1px solid rgba(212, 175, 55, 0.30);
-}
-
-.accar-santo-rango-wrap span {
-  color: rgba(234, 224, 200, 0.76);
-  font-size: 0.70rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.accar-santo-data p {
-  margin: 0 0 20px;
-  color: #efe5cc;
-  font-size: 0.94rem;
-  line-height: 1.66;
-  text-align: left;
-  width: 100%;
-}
-
-.accar-santo-cta {
-  margin-top: auto;
+.accar-santo-rango-pill {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  color: #e8cb72;
-  font-size: 0.73rem;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.38);
+  background: rgba(212, 175, 55, 0.10);
+  color: #f6eed9;
+  font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.13em;
   text-transform: uppercase;
-  transition: color 0.25s ease;
 }
 
-.accar-cta-arrow {
-  display: inline-block;
-  transition: transform 0.26s ease;
+.accar-espiritualidad .accar-santo-data h3 {
+  color: #f3d77d;
+  margin: 0 0 6px;
+  font-size: 2.22rem;
+  line-height: 1.18;
+  text-align: left;
+  width: 100%;
 }
 
-.accar-lit-card:hover .accar-cta-arrow,
-.accar-btn-home-gold:hover .accar-cta-arrow {
-  transform: translateX(4px);
-}
-
-.accar-lit-card--santo:hover .accar-santo-cta {
+.accar-espiritualidad .accar-lit-card--santo:hover .accar-santo-data h3 {
   color: #fff9ec;
+}
+
+.accar-santo-patronazgo {
+  margin: 2px 0 0 !important;
+  color: rgba(238, 208, 118, 0.88) !important;
+  font-size: 0.96rem !important;
+  font-style: italic;
+  line-height: 1.45 !important;
+}
+
+.accar-santo-rule {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 16px;
+}
+
+.accar-santo-rule span {
+  color: #d4af37;
+  font-size: 0.80rem;
+}
+
+.accar-santo-rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.58), transparent);
+}
+
+.accar-espiritualidad .accar-santo-data p {
+  margin: 0 0 24px;
+  color: #f1e7cf;
+  font-size: 1.03rem;
+  line-height: 1.76;
+  text-align: left;
+  width: 100%;
+  max-width: 740px;
+}
+
+.accar-monumental-cta--santo {
+  width: auto;
+  padding: 13px 28px;
+  margin-top: 4px;
+}
+
+/* ===== RESPONSIVE TRÍPTICO Y RETABLO MAYOR ===== */
+@media (max-width: 1060px) {
+  .accar-espiritualidad .accar-espiritualidad-grid {
+    grid-template-columns: 1fr;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .accar-espiritualidad .accar-lit-card {
+    min-height: auto;
+  }
+
+  .accar-espiritualidad .accar-lit-card--santo {
+    flex-direction: column;
+    text-align: center;
+    padding: 34px 26px 32px;
+    gap: 24px;
+  }
+
+  .accar-espiritualidad .accar-santo-img-wrap {
+    flex: none;
+    width: min(100%, 300px);
+    margin: 0 auto;
+  }
+
+  .accar-espiritualidad .accar-santo-data {
+    align-items: center;
+    text-align: center;
+    padding: 0;
+  }
+
+  .accar-santo-top-bar {
+    justify-content: center;
+  }
+
+  .accar-espiritualidad .accar-santo-data h3,
+  .accar-espiritualidad .accar-santo-data p {
+    text-align: center;
+  }
+
+  .accar-santo-rule {
+    justify-content: center;
+    margin: 14px auto 16px;
+  }
+
+  .accar-santo-rule::before {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.58));
+  }
+
+  .accar-monumental-cta--santo {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .accar-espiritualidad .accar-lit-card {
+    padding: 32px 20px 28px;
+  }
+
+  .accar-espiritualidad .accar-santo-img-wrap {
+    width: min(100%, 268px);
+  }
+
+  .accar-espiritualidad .accar-santo-data h3 {
+    font-size: 1.78rem;
+  }
+
+  .accar-espiritualidad .accar-santo-data p {
+    font-size: 0.96rem;
+  }
 }
 
 /* =====================================================
@@ -1861,7 +2289,36 @@ body {
     } catch (_) {}
   }
 
-  // 5. Conexión al Leccionario Diario (/api/evangelizo) sincronizada al reloj local del visitante
+  // 5. Hora Canónica viva según el reloj local del visitante
+  function obtenerHoraCanonicaInicio() {
+    const ahora = new Date();
+    const minTotales = ahora.getHours() * 60 + ahora.getMinutes();
+    if (minTotales < 300) return 'Oficio de Lectura · Vigilia';
+    if (minTotales < 540) return 'Laudes · Mañana';
+    if (minTotales < 720) return 'Tercia · Media mañana';
+    if (minTotales < 900) return 'Sexta · Mediodía';
+    if (minTotales < 1050) return 'Nona · Media tarde';
+    if (minTotales < 1260) return 'Vísperas · Tarde';
+    return 'Completas · Noche';
+  }
+
+  function actualizarHoraCanonicaCard() {
+    const elHora = document.getElementById('brev-hora-actual-home');
+    if (!elHora) {
+      if (window.__accarHomeHoraTimer) {
+        clearInterval(window.__accarHomeHoraTimer);
+        window.__accarHomeHoraTimer = null;
+      }
+      return;
+    }
+    elHora.textContent = obtenerHoraCanonicaInicio();
+  }
+
+  if (window.__accarHomeHoraTimer) clearInterval(window.__accarHomeHoraTimer);
+  actualizarHoraCanonicaCard();
+  window.__accarHomeHoraTimer = setInterval(actualizarHoraCanonicaCard, 30000);
+
+  // 6. Conexión al Leccionario Diario (/api/evangelizo) sincronizada al reloj local del visitante
   window.__accarNombreSantoHoy = null;
   window.__accarEsDiaSupremoHoy = false;
 
@@ -1873,6 +2330,16 @@ body {
       .trim();
   }
 
+  function capitalizarFraseLiturgica(texto) {
+    const limpio = String(texto || '').trim();
+    if (!limpio) return '';
+    const partes = limpio.split(' ');
+    const primero = partes.shift() || '';
+    const resto = partes.join(' ').toLowerCase();
+    const restoCap = resto ? resto.charAt(0).toUpperCase() + resto.slice(1) : '';
+    return `${primero} ${restoCap}`.trim();
+  }
+
   setTimeout(async () => {
     try {
       const today = new Date();
@@ -1880,6 +2347,9 @@ body {
       const month = String(today.getMonth() + 1).padStart(2, '0');
       const day = String(today.getDate()).padStart(2, '0');
       const formattedDate = `${year}-${month}-${day}`;
+
+      const calAnioEl = document.getElementById('cal-anio-badge');
+      if (calAnioEl) calAnioEl.textContent = `AÑO ${year}`;
 
       const response = await fetch(`/api/evangelizo?date=${formattedDate}`);
       if (!response.ok) throw new Error('Error en la conexión con la API');
@@ -1899,23 +2369,43 @@ body {
         if (colorMostrar) document.getElementById('lit-color').textContent = colorMostrar.toUpperCase();
 
         const colorElement = document.getElementById('lit-color');
-        colorElement.className = `dot-color dot-${colorNorm}`;
+        if (colorElement) colorElement.className = `dot-color dot-${colorNorm}`;
 
-        const cardElement = document.getElementById('tarjeta-evangelio');
-        cardElement.className = `accar-lit-card accar-lit-card--${colorNorm}`;
+        const cardEvangelio = document.getElementById('tarjeta-evangelio');
+        if (cardEvangelio) cardEvangelio.className = `accar-lit-card accar-lit-card--${colorNorm}`;
 
-        // Semana litúrgica limpia bajo la fecha principal
-        const textoSemanaObj = fiesta.semana || '';
-        if (textoSemanaObj) {
-          const partes = textoSemanaObj.split(' ');
-          const numRomano = partes.shift() || '';
-          const resto = partes.join(' ').toLowerCase();
-          const restoCapitalizado = resto.charAt(0).toUpperCase() + resto.slice(1);
+        // Sincronizar también el Oficio Divino con el color litúrgico propio del día
+        const cardBreviario = document.getElementById('tarjeta-breviario');
+        if (cardBreviario) cardBreviario.className = `accar-lit-card accar-lit-card--${colorNorm}`;
+
+        const brevColorEl = document.getElementById('brev-color');
+        if (brevColorEl) {
+          brevColorEl.textContent = colorMostrar.toUpperCase();
+          brevColorEl.className = `dot-color dot-${colorNorm}`;
+        }
+
+        // Semana litúrgica limpia bajo la fecha principal y en la tarjeta de Calendario
+        const semanaFormateada = capitalizarFraseLiturgica(fiesta.semana || '');
+        if (semanaFormateada) {
           const semanaEl = document.getElementById('semana-liturgia');
           if (semanaEl) {
-            semanaEl.textContent = `${numRomano} ${restoCapitalizado}`.trim();
-            semanaEl.style.display = 'block';
+            semanaEl.textContent = `✠ ${semanaFormateada} ✠`;
+            semanaEl.style.display = 'inline-block';
           }
+          const calSemanaDet = document.getElementById('cal-semana-detalle');
+          if (calSemanaDet) calSemanaDet.textContent = semanaFormateada;
+        }
+
+        const calTiempoBadge = document.getElementById('cal-tiempo-badge');
+        if (calTiempoBadge && fiesta.tiempo) {
+          calTiempoBadge.textContent = fiesta.tiempo.toUpperCase();
+        }
+
+        const calCicloDet = document.getElementById('cal-ciclo-detalle');
+        if (calCicloDet && (fiesta.ciclo || fiesta.anio)) {
+          const cTxt = String(fiesta.ciclo || '').replace(/^CICLO\s*/i, 'Ciclo ');
+          const aTxt = String(fiesta.anio || '').replace(/^A[ÑN]O\s*/i, 'Año ');
+          calCicloDet.textContent = [cTxt, aTxt].filter(Boolean).join(' · ');
         }
 
         // En domingos de tiempos fuertes y solemnidades del Señor prevalece el día litúrgico
@@ -1930,7 +2420,9 @@ body {
 
         const brevSalterioEl = document.getElementById('brev-salterio');
         const brevTomoEl = document.getElementById('brev-tomo');
-        if (brevSalterioEl && fiesta.salterio) brevSalterioEl.textContent = fiesta.salterio;
+        if (brevSalterioEl && fiesta.salterio) {
+          brevSalterioEl.textContent = String(fiesta.salterio).replace(/SEMANA/i, 'SEM.');
+        }
         if (brevTomoEl && fiesta.tomo) brevTomoEl.textContent = fiesta.tomo;
       }
 
@@ -1996,6 +2488,24 @@ function sinAcentos(str) {
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase();
+}
+
+function limpiarTextoPlano(html) {
+  return String(html || '')
+    .replace(/<br\s*\/?>/gi, ' ')
+    .replace(/<[^>]+>/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function extraerResumenMartirologio(texto) {
+  const limpio = limpiarTextoPlano(texto);
+  if (!limpio) return '';
+  const oraciones = limpio.match(/[^.!?]+[.!?]+/g);
+  if (!oraciones || oraciones.length === 0) return limpio;
+  if (oraciones.length === 1) return oraciones[0].trim();
+  const dosOraciones = `${oraciones[0].trim()} ${oraciones[1].trim()}`;
+  return dosOraciones.length <= 360 ? dosOraciones : oraciones[0].trim();
 }
 
 function normalizeDateStr(date) {
@@ -2075,6 +2585,17 @@ setTimeout(async () => {
       const nodoNombre = document.getElementById('tarjeta-santo-nombre');
       if (nodoNombre) nodoNombre.textContent = nombreCompleto;
 
+      const nodoPatronazgo = document.getElementById('tarjeta-santo-patronazgo');
+      const patronazgoLimpio = limpiarTextoPlano(data.patronazgo);
+      if (nodoPatronazgo) {
+        if (patronazgoLimpio) {
+          nodoPatronazgo.textContent = patronazgoLimpio;
+          nodoPatronazgo.style.display = 'block';
+        } else {
+          nodoPatronazgo.style.display = 'none';
+        }
+      }
+
       if (!window.__accarEsDiaSupremoHoy) {
         const litSemanaEl = document.getElementById('lit-semana');
         const brevSemanaEl = document.getElementById('brev-semana');
@@ -2097,10 +2618,9 @@ setTimeout(async () => {
       const nodoTexto = document.getElementById('tarjeta-santo-texto');
       if (nodoTexto) {
         if (data.biografia) {
-          const primeraOracion = data.biografia.split('.')[0] + '.';
-          nodoTexto.textContent = primeraOracion;
+          nodoTexto.textContent = extraerResumenMartirologio(data.biografia);
         } else {
-          nodoTexto.textContent = data.patronazgo || "Conoce la vida y testimonio espiritual de este santo.";
+          nodoTexto.textContent = patronazgoLimpio || "Conoce la vida, lecciones apologéticas y oración de este santo.";
         }
       }
     }
