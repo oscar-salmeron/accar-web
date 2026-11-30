@@ -3788,9 +3788,16 @@
   }
   document.addEventListener("keydown", onKeyDownFaq);
 
+  if (modal && modal.parentNode !== document.body) {
+    document.body.appendChild(modal);
+  }
+
   window.__accarFaqCleanup = function () {
     document.removeEventListener("keydown", onKeyDownFaq);
     document.body.style.overflow = "";
+    if (modal && modal.parentNode) {
+      modal.remove();
+    }
   };
 
   // Inicialización inteligente: abre directo la categoría elegida si se llega desde Apologética o Mariología
