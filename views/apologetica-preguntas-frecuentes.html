@@ -1,1123 +1,1645 @@
-<!-- =========================================================
-SPA — PREGUNTAS FRECUENTES CATÓLICAS
-VERSIÓN 5 FINAL PREMIUM
-PARTE 1 DE 3
-========================================================= -->
-
-<style>
-  :root{
-    --accar-blue:#142b57;
-    --accar-blue-2:#1d3b73;
-    --accar-gold:#d4af37;
-    --accar-gold-2:#b48816;
-    --accar-cream:#f7f2e8;
-    --accar-cream-2:#eee5d4;
-    --accar-text:#3e3328;
-    --accar-shadow:0 18px 36px rgba(0,0,0,.10);
-    --accar-shadow-strong:0 24px 48px rgba(0,0,0,.14);
-
-    --cat-doctrina:#d4af37;
-    --cat-escritura:#4f7ecb;
-    --cat-autoridad:#7b4bb3;
-    --cat-tradicion:#3f8f6b;
-    --cat-general:#8b6b12;
-  }
-
-  .accar-doctrina-page{
-    background:linear-gradient(180deg,#f7f2e8 0%,#eee5d4 100%);
-    color:var(--accar-text);
-  }
-
-  .accar-doctrina-container{
-    width:min(1200px, calc(100% - 40px));
-    margin:0 auto;
-  }
-
-  /* =========================================================
-  INICIO BLOQUE 1 — HERO DINÁMICO
-  ========================================================= */
-  .accar-doctrina-intro{
-    padding:90px 20px 40px;
-    background:linear-gradient(180deg,#f7f2e8 0%,#ece3d0 100%);
-  }
-
-  .accar-doctrina-intro-card{
-    position:relative;
-    max-width:1160px;
-    margin:0 auto;
-    display:grid;
-    grid-template-columns:460px minmax(0,1fr);
-    background:linear-gradient(180deg, rgba(255,255,255,.98) 0%, rgba(250,248,243,.97) 100%);
-    border:1px solid rgba(212,175,55,.24);
-    border-radius:34px;
-    box-shadow:var(--accar-shadow);
-    overflow:visible;
-    transition:.28s ease;
-    z-index:2;
-  }
-
-  .accar-doctrina-intro-card::before{
-    content:"";
-    position:absolute;
-    inset:-14px -18px -16px -18px;
-    border-radius:40px;
-    background:linear-gradient(180deg, rgba(224,214,189,.96) 0%, rgba(214,203,178,.88) 100%);
-    border:1px solid rgba(191,156,58,.16);
-    box-shadow:0 20px 38px rgba(0,0,0,.08);
-    z-index:-1;
-    transition:.28s ease;
-  }
-
-  .accar-doctrina-intro-card:hover{
-    transform:translateY(-6px);
-    box-shadow:var(--accar-shadow-strong);
-  }
-
-  .accar-doctrina-intro-media{
-    position:relative;
-    min-height:420px;
-    background:#10294c;
-    border-top-left-radius:34px;
-    border-bottom-left-radius:34px;
-    overflow:hidden;
-  }
-
-  .accar-doctrina-intro-media img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    display:block;
-    transition:.35s ease;
-  }
-
-  .accar-doctrina-intro-card:hover .accar-doctrina-intro-media img{
-    transform:scale(1.03);
-  }
-
-  .accar-doctrina-intro-content{
-    padding:56px 52px;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-  }
-
-  .accar-doctrina-chip{
-    display:inline-block;
-    align-self:flex-start;
-    margin-bottom:18px;
-    padding:8px 16px;
-    border-radius:999px;
-    font-weight:700;
-    letter-spacing:.08em;
-    font-size:.76rem;
-    border:1px solid transparent;
-  }
-
-  .accar-doctrina-chip.cat-general{
-    background:rgba(212,175,55,.10);
-    border-color:rgba(212,175,55,.28);
-    color:#9f7d1f;
-  }
-
-  .accar-doctrina-chip.cat-doctrina{
-    background:rgba(212,175,55,.10);
-    border-color:rgba(212,175,55,.28);
-    color:#9f7d1f;
-  }
-
-  .accar-doctrina-chip.cat-escritura{
-    background:rgba(79,126,203,.10);
-    border-color:rgba(79,126,203,.28);
-    color:#355fa4;
-  }
-
-  .accar-doctrina-chip.cat-autoridad{
-    background:rgba(123,75,179,.10);
-    border-color:rgba(123,75,179,.28);
-    color:#6a3ca3;
-  }
-
-  .accar-doctrina-chip.cat-tradicion{
-    background:rgba(63,143,107,.10);
-    border-color:rgba(63,143,107,.28);
-    color:#2f7557;
-  }
-
-  .accar-doctrina-intro-content h2{
-    margin:0 0 16px;
-    font-size:clamp(2rem,4vw,3rem);
-    line-height:1.12;
-    color:var(--accar-blue);
-  }
-
-  .accar-doctrina-intro-lead{
-    margin:0 0 14px;
-    font-size:1.12rem;
-    line-height:1.85;
-    color:#29436d;
-    font-weight:600;
-  }
-
-  .accar-doctrina-intro-content p{
-    margin:0;
-    font-size:1rem;
-    line-height:1.85;
-    color:#4c4031;
-  }
-  /* =========================================================
-  FIN BLOQUE 1 — HERO DINÁMICO
-  ========================================================= */
-
-  /* =========================================================
-  INICIO BLOQUE 2 — CONTENIDO DINÁMICO FAQ
-  ========================================================= */
-  .accar-doctrina-faq{
-    padding:90px 20px 70px;
-    background:linear-gradient(180deg,#f6f1e7 0%,#eee6d7 100%);
-  }
-
-  .accar-doctrina-heading{
-    text-align:center;
-    max-width:840px;
-    margin:0 auto 52px;
-  }
-
-  .accar-doctrina-kicker{
-    display:inline-block;
-    margin-bottom:14px;
-    padding:8px 16px;
-    border-radius:999px;
-    background:rgba(255,255,255,.32);
-    border:1px solid rgba(212,175,55,.24);
-    color:#a78628;
-    font-weight:700;
-    letter-spacing:.08em;
-    font-size:.76rem;
-  }
-
-  .accar-doctrina-heading h2{
-    margin:0 0 14px;
-    color:var(--accar-blue);
-    font-size:clamp(2rem,4vw,3.2rem);
-    line-height:1.12;
-  }
-
-  .accar-doctrina-heading p{
-    margin:0;
-    font-size:1.05rem;
-    line-height:1.8;
-    color:#4a3f31;
-  }
-
-  .accar-doctrina-faq-shell{
-    max-width:1180px;
-    margin:0 auto;
-    position:relative;
-  }
-
-  .accar-doctrina-faq-shell::before{
-    content:"";
-    position:absolute;
-    inset:-14px -18px -16px -18px;
-    border-radius:38px;
-    background:linear-gradient(180deg, rgba(224,214,189,.96) 0%, rgba(214,203,178,.88) 100%);
-    border:1px solid rgba(191,156,58,.16);
-    box-shadow:0 26px 44px rgba(0,0,0,.08);
-  }
-
-  .accar-doctrina-faq-card{
-    position:relative;
-    z-index:1;
-    padding:42px 38px 34px;
-    border-radius:30px;
-    background:linear-gradient(180deg, rgba(255,255,255,.98) 0%, rgba(250,248,243,.97) 100%);
-    border:1px solid rgba(212,175,55,.24);
-    box-shadow:0 22px 42px rgba(0,0,0,.10);
-  }
-
-  .accar-doctrina-faq-head{
-    display:grid;
-    grid-template-columns:110px minmax(0,1fr);
-    gap:24px;
-    align-items:center;
-    margin-bottom:28px;
-  }
-
-  .accar-doctrina-faq-icon{
-    width:86px;
-    height:86px;
-    border-radius:50%;
-    background:linear-gradient(180deg,#183665 0%, #112a50 100%);
-    box-shadow:0 12px 22px rgba(0,0,0,.16);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-  }
-
-  .accar-doctrina-faq-icon img{
-    width:100px;
-    height:100px;
-    object-fit:contain;
-    display:block;
-  }
-
-  .accar-doctrina-faq-copy h3{
-    margin:0 0 10px;
-    color:var(--accar-blue);
-    font-size:clamp(1.8rem,4vw,2.8rem);
-    line-height:1.16;
-  }
-
-  .accar-doctrina-faq-copy p{
-    margin:0;
-    font-size:1.02rem;
-    line-height:1.82;
-    color:#4c4031;
-  }
-
-  .accar-doctrina-accordion{
-    display:grid;
-    gap:18px;
-    margin-top:22px;
-    width:100%;
-  }
-
-  .accar-doctrina-item{
-    position:relative;
-    border-radius:22px;
-    overflow:hidden;
-    background:linear-gradient(180deg, rgba(248,244,236,.98) 0%, rgba(242,236,225,.96) 100%);
-    border:1px solid rgba(212,175,55,.18);
-    box-shadow:0 12px 24px rgba(0,0,0,.06);
-    width:100%;
-  }
-
-  .accar-doctrina-item::before{
-    content:"";
-    position:absolute;
-    top:0;
-    left:0;
-    bottom:0;
-    width:8px;
-    background:var(--cat-general);
-    z-index:2;
-  }
-
-  .accar-doctrina-item.categoria-doctrina::before{ background:var(--cat-doctrina); }
-  .accar-doctrina-item.categoria-escritura::before{ background:var(--cat-escritura); }
-  .accar-doctrina-item.categoria-autoridad::before{ background:var(--cat-autoridad); }
-  .accar-doctrina-item.categoria-tradicion::before{ background:var(--cat-tradicion); }
-
-  .accar-doctrina-question{
-    width:100%;
-    border:none;
-    background:transparent;
-    text-align:left;
-    cursor:pointer;
-    padding:22px 24px 22px 30px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:16px;
-    font:inherit;
-  }
-
-  .accar-doctrina-question-left{
-    display:flex;
-    flex-direction:column;
-    gap:8px;
-    min-width:0;
-    flex:1 1 auto;
-  }
-
-  .accar-doctrina-question-tag{
-    display:inline-block;
-    align-self:flex-start;
-    padding:6px 12px;
-    border-radius:999px;
-    font-weight:700;
-    letter-spacing:.03em;
-    font-size:.78rem;
-    border:1px solid transparent;
-  }
-
-  .categoria-doctrina .accar-doctrina-question-tag{
-    background:rgba(212,175,55,.12);
-    border-color:rgba(212,175,55,.28);
-    color:#9f7d1f;
-  }
-
-  .categoria-escritura .accar-doctrina-question-tag{
-    background:rgba(79,126,203,.12);
-    border-color:rgba(79,126,203,.28);
-    color:#355fa4;
-  }
-
-  .categoria-autoridad .accar-doctrina-question-tag{
-    background:rgba(123,75,179,.12);
-    border-color:rgba(123,75,179,.28);
-    color:#6a3ca3;
-  }
-
-  .categoria-tradicion .accar-doctrina-question-tag{
-    background:rgba(63,143,107,.12);
-    border-color:rgba(63,143,107,.28);
-    color:#2f7557;
-  }
-
-  .accar-doctrina-question-title{
-    color:#1c345f;
-    font-size:1.12rem;
-    line-height:1.55;
-    font-weight:700;
-    word-break:break-word;
-  }
-
-  .accar-doctrina-question-caret{
-    flex:0 0 auto;
-    width:42px;
-    height:42px;
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:1rem;
-    transition:.24s ease;
-  }
-
-  .categoria-doctrina .accar-doctrina-question-caret{
-    background:linear-gradient(180deg,#cfa52d 0%, #b48816 100%);
-    color:#fff8e2;
-  }
-
-  .categoria-escritura .accar-doctrina-question-caret{
-    background:linear-gradient(180deg,#4f7ecb 0%, #355fa4 100%);
-    color:#eef4ff;
-  }
-
-  .categoria-autoridad .accar-doctrina-question-caret{
-    background:linear-gradient(180deg,#7b4bb3 0%, #60338f 100%);
-    color:#f5ecff;
-  }
-
-  .categoria-tradicion .accar-doctrina-question-caret{
-    background:linear-gradient(180deg,#3f8f6b 0%, #2f7557 100%);
-    color:#eefbf5;
-  }
-
-  .accar-doctrina-item.active .accar-doctrina-question-caret{
-    transform:rotate(180deg);
-  }
-
-  .accar-doctrina-answer{
-    max-height:0;
-    overflow:hidden;
-    transition:max-height .34s ease;
-  }
-
-  .accar-doctrina-answer-inner{
-    padding:0 24px 24px 30px;
-  }
-
-  .accar-doctrina-answer-box{
-    padding:22px 22px 18px;
-    border-radius:18px;
-    background:rgba(255,255,255,.74);
-    border:1px solid rgba(212,175,55,0.16);
-    border-left:6px solid var(--cat-general);
-  }
-
-  .categoria-doctrina .accar-doctrina-answer-box{ border-left-color:var(--cat-doctrina); }
-  .categoria-escritura .accar-doctrina-answer-box{ border-left-color:var(--cat-escritura); }
-  .categoria-autoridad .accar-doctrina-answer-box{ border-left-color:var(--cat-autoridad); }
-  .categoria-tradicion .accar-doctrina-answer-box{ border-left-color:var(--cat-tradicion); }
-
-  .accar-doctrina-answer-box p{
-    margin:0 0 14px;
-    font-size:1rem;
-    line-height:1.85;
-    color:#4a3f31;
-  }
-
-  .accar-doctrina-answer-box p:last-child{
-    margin-bottom:0;
-  }
-
-  .accar-doctrina-fuentes{
-    margin-top:14px;
-    padding-top:12px;
-    border-top:1px solid rgba(212,175,55,0.18);
-    display:flex;
-    flex-wrap:wrap;
-    align-items:center;
-    gap:8px;
-    color:#8a6a16;
-    font-size:.92rem;
-    line-height:1.75;
-  }
-
-  .accar-doctrina-fuentes strong{
-    color:#9f7d1f;
-    margin-right:4px;
-  }
-
-  .accar-ref-chip,
-  .accar-ref-span{
-    appearance:none;
-    border:none;
-    padding:8px 12px;
-    border-radius:999px;
-    font:inherit;
-    font-size:.84rem;
-    font-weight:700;
-    line-height:1.2;
-    box-shadow:0 8px 16px rgba(0,0,0,.08);
-  }
-
-  .accar-ref-chip{
-    cursor:pointer;
-    transition:transform .18s ease;
-  }
-
-  .accar-ref-chip:hover{
-    transform:translateY(-2px);
-  }
-
-  .accar-ref-chip.doctrina,.accar-ref-span.doctrina{
-    background:rgba(212,175,55,.14);
-    color:#8b6b12;
-    border:1px solid rgba(212,175,55,.28);
-  }
-
-  .accar-ref-chip.escritura,.accar-ref-span.escritura{
-    background:rgba(79,126,203,.14);
-    color:#355fa4;
-    border:1px solid rgba(79,126,203,.28);
-  }
-
-  .accar-ref-chip.autoridad,.accar-ref-span.autoridad{
-    background:rgba(123,75,179,.14);
-    color:#6a3ca3;
-    border:1px solid rgba(123,75,179,.28);
-  }
-
-  .accar-ref-chip.tradicion,.accar-ref-span.tradicion{
-    background:rgba(63,143,107,.14);
-    color:#2f7557;
-    border:1px solid rgba(63,143,107,.28);
-  }
-
-  .accar-faq-initial-state{
-    text-align:center;
-    padding:22px 10px 10px;
-  }
-
-  .accar-faq-initial-badge{
-    display:inline-block;
-    margin-bottom:16px;
-    padding:8px 16px;
-    border-radius:999px;
-    background:rgba(212,175,55,.10);
-    border:1px solid rgba(212,175,55,.24);
-    color:#9f7d1f;
-    font-weight:700;
-    letter-spacing:.08em;
-    font-size:.76rem;
-  }
-
-  .accar-faq-initial-state h3{
-    margin:0 0 14px;
-    color:var(--accar-blue);
-    font-size:clamp(1.9rem,4vw,2.8rem);
-    line-height:1.14;
-  }
-
-  .accar-faq-initial-state p{
-    margin:0 auto 10px;
-    max-width:760px;
-    color:#4a3f31;
-    font-size:1.02rem;
-    line-height:1.9;
-  }
-
-  /* =========================================================
-  INICIO BLOQUE 3 — CATEGORÍAS
-  ========================================================= */
-  .accar-doctrina-categorias{
-    padding:20px 20px 120px;
-    background:linear-gradient(180deg,#e2dac6 0%,#d4c9b1 100%);
-  }
-
-  .accar-doctrina-grid{
-    display:grid;
-    grid-template-columns:repeat(4,minmax(0,1fr));
-    gap:28px;
-    max-width:1220px;
-    margin:0 auto;
-  }
-
-  .accar-doctrina-topic{
-    position:relative;
-    display:block;
-    color:inherit;
-    text-decoration:none;
-    z-index:2;
-    cursor:pointer;
-  }
-
-  .accar-doctrina-topic::before{
-    content:"";
-    position:absolute;
-    inset:-12px -12px -14px -12px;
-    border-radius:30px;
-    background:linear-gradient(180deg, rgba(224,214,189,.96) 0%, rgba(214,203,178,.88) 100%);
-    border:1px solid rgba(191,156,58,.16);
-    box-shadow:0 18px 30px rgba(0,0,0,.07);
-    z-index:-1;
-    transition:.26s ease;
-  }
-
-  .accar-doctrina-topic-inner{
-    height:100%;
-    padding:28px 22px 24px;
-    border-radius:24px;
-    background:linear-gradient(180deg, rgba(255,255,255,.98) 0%, rgba(250,248,243,.97) 100%);
-    border:1px solid rgba(212,175,55,.20);
-    box-shadow:0 14px 26px rgba(0,0,0,.08);
-    transition:.26s ease;
-    text-align:center;
-  }
-
-  .accar-doctrina-topic:hover .accar-doctrina-topic-inner,
-  .accar-doctrina-topic.is-active .accar-doctrina-topic-inner{
-    transform:translateY(-7px);
-    box-shadow:0 22px 34px rgba(0,0,0,.12);
-  }
-
-  .accar-doctrina-topic:hover::before,
-  .accar-doctrina-topic.is-active::before{
-    transform:translateY(5px);
-  }
-
-  .accar-doctrina-topic-icon{
-    width:86px;
-    height:86px;
-    border-radius:50%;
-    margin:0 auto 16px;
-    background:linear-gradient(180deg,#183665 0%, #112a50 100%);
-    box-shadow:0 12px 22px rgba(0,0,0,.16);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-  }
-
-  .accar-doctrina-topic-icon img{
-    width:100px;
-    height:100px;
-    object-fit:contain;
-    display:block;
-  }
-
-  .accar-doctrina-topic h3{
-    margin:0 0 10px;
-    color:var(--accar-blue);
-    font-size:1.6rem;
-    line-height:1.18;
-  }
-
-  .accar-doctrina-topic p{
-    margin:0;
-    font-size:.98rem;
-    line-height:1.75;
-    color:#4c4031;
-  }
-
-  /* =========================================================
-  INICIO BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
-  ========================================================= */
-  .accar-ref-modal{
-    position:fixed;
-    inset:0;
-    display:none;
-    align-items:center;
-    justify-content:center;
-    padding:24px;
-    z-index:9999;
-  }
-
-  .accar-ref-modal.is-open{ display:flex; }
-
-  .accar-ref-modal-backdrop{
-    position:absolute;
-    inset:0;
-    background:rgba(8,15,28,.58);
-    backdrop-filter:blur(4px);
-  }
-
-  .accar-ref-modal-dialog{
-    position:relative;
-    width:min(760px, 100%);
-    max-height:min(82vh, 900px);
-    overflow:auto;
-    border-radius:28px;
-    background:linear-gradient(180deg, rgba(255,255,255,.98) 0%, rgba(250,248,243,.98) 100%);
-    border:1px solid rgba(212,175,55,.24);
-    box-shadow:0 34px 80px rgba(0,0,0,.24);
-    z-index:1;
-  }
-
-  .accar-ref-modal-dialog::before{
-    content:"";
-    position:absolute;
-    inset:-12px -12px -14px -12px;
-    border-radius:34px;
-    background:linear-gradient(180deg, rgba(224,214,189,.96) 0%, rgba(214,203,178,.88) 100%);
-    border:1px solid rgba(191,156,58,.16);
-    box-shadow:0 20px 38px rgba(0,0,0,.10);
-    z-index:-1;
-  }
-
-  .accar-ref-modal-header{
-    display:flex;
-    align-items:flex-start;
-    justify-content:space-between;
-    gap:16px;
-    padding:24px 24px 14px;
-    border-bottom:1px solid rgba(212,175,55,.16);
-  }
-
-  .accar-ref-modal-kicker{
-    display:inline-block;
-    margin-bottom:10px;
-    padding:7px 12px;
-    border-radius:999px;
-    font-size:.78rem;
-    font-weight:700;
-    letter-spacing:.04em;
-  }
-
-  .accar-ref-modal-kicker.doctrina{
-    background:rgba(212,175,55,.14);
-    color:#8b6b12;
-    border:1px solid rgba(212,175,55,.24);
-  }
-
-  .accar-ref-modal-kicker.escritura{
-    background:rgba(79,126,203,.14);
-    color:#355fa4;
-    border:1px solid rgba(79,126,203,.24);
-  }
-
-  .accar-ref-modal-kicker.autoridad{
-    background:rgba(123,75,179,.14);
-    color:#6a3ca3;
-    border:1px solid rgba(123,75,179,.24);
-  }
-
-  .accar-ref-modal-kicker.tradicion{
-    background:rgba(63,143,107,.14);
-    color:#2f7557;
-    border:1px solid rgba(63,143,107,.24);
-  }
-
-  .accar-ref-modal-title{
-    margin:0 0 6px;
-    color:#17305a;
-    font-size:1.5rem;
-    line-height:1.25;
-  }
-
-  .accar-ref-modal-source{
-    margin:0;
-    font-size:.84rem;
-    line-height:1.5;
-    color:#7a6e56;
-  }
-
-  .accar-ref-modal-close{
-    appearance:none;
-    border:none;
-    cursor:pointer;
-    width:42px;
-    height:42px;
-    border-radius:50%;
-    background:linear-gradient(180deg,#183665 0%, #112a50 100%);
-    color:#f5e3a2;
-    font-size:1.25rem;
-    line-height:1;
-    flex:0 0 auto;
-  }
-
-  .accar-ref-modal-body{ padding:22px 24px 26px; }
-
-  .accar-ref-modal-section{ margin-bottom:16px; }
-  .accar-ref-modal-section:last-child{ margin-bottom:0; }
-
-  .accar-ref-modal-section-title{
-    margin:0 0 8px;
-    font-size:.88rem;
-    font-weight:800;
-    letter-spacing:.04em;
-    text-transform:uppercase;
-    color:#8b6b12;
-  }
-
-  .accar-ref-modal-box{
-    padding:18px 18px 16px;
-    border-radius:18px;
-    background:rgba(255,255,255,.72);
-    border:1px solid rgba(212,175,55,.16);
-  }
-
-  .accar-ref-modal-text{
-    margin:0;
-    color:#4a3f31;
-    font-size:1rem;
-    line-height:1.86;
-    white-space:pre-line;
-  }
-
-  .accar-ref-verse-list{
-    display:grid;
-    gap:14px;
-  }
-
-  .accar-ref-verse{
-    display:grid;
-    grid-template-columns:54px minmax(0,1fr);
-    gap:12px;
-    align-items:flex-start;
-    padding:12px 12px 10px;
-    border-radius:14px;
-    background:rgba(247,242,232,.86);
-    border:1px solid rgba(212,175,55,.18);
-  }
-
-  .accar-ref-verse-num{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    min-height:38px;
-    border-radius:999px;
-    background:linear-gradient(180deg,#183665 0%, #112a50 100%);
-    color:#f7e29d;
-    font-size:.88rem;
-    font-weight:800;
-    line-height:1;
-    padding:0 10px;
-  }
-
-  .accar-ref-verse-text{
-    color:#4a3f31;
-    font-size:1rem;
-    line-height:1.86;
-  }
-
-  @media(max-width:1100px){
-    .accar-doctrina-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
-    .accar-doctrina-intro-card{ grid-template-columns:1fr; }
-    .accar-doctrina-intro-media{
-      min-height:300px;
-      border-top-right-radius:34px;
-      border-bottom-left-radius:0;
-    }
-  }
-
-  @media(max-width:900px){
-    .accar-doctrina-intro{ padding:80px 20px 30px; }
-    .accar-doctrina-intro-content,
-    .accar-doctrina-faq-card{ padding:30px 22px 28px; }
-
-    .accar-doctrina-intro-content{ text-align:center; }
-    .accar-doctrina-chip{ align-self:center; }
-
-    .accar-doctrina-grid{ grid-template-columns:1fr; }
-
-    .accar-doctrina-faq-head{
-      grid-template-columns:1fr;
-      text-align:center;
-      gap:18px;
-    }
-
-    .accar-doctrina-faq-icon,
-    .accar-doctrina-topic-icon{
-      margin-left:auto;
-      margin-right:auto;
-    }
-
-    .accar-doctrina-question{
-      padding:18px 18px 18px 24px;
-    }
-
-    .accar-doctrina-answer-inner{
-      padding:0 18px 18px 24px;
-    }
-
-    .accar-doctrina-question-title{ font-size:1.02rem; }
-    .accar-doctrina-item::before{ width:6px; }
-
-    .accar-ref-modal{ padding:14px; }
-    .accar-ref-modal-header,
-    .accar-ref-modal-body{
-      padding-left:18px;
-      padding-right:18px;
-    }
-
-    .accar-ref-modal-title{ font-size:1.24rem; }
-
-    .accar-ref-verse{
-      grid-template-columns:1fr;
-    }
-
-    .accar-ref-verse-num{
-      justify-self:start;
-      min-height:34px;
-    }
-  }
-</style>
-
-<div id="preguntas-frecuentes"></div>
-<div class="accar-doctrina-page" id="accarFaqSpa">
-
-  <!-- =========================================================
-  INICIO BLOQUE 1 — HERO DINÁMICO
-  ========================================================= -->
-  <section class="accar-doctrina-intro" id="doctrina-intro">
-    <div class="accar-doctrina-container">
-      <div class="accar-doctrina-intro-card">
-
-        <div class="accar-doctrina-intro-media">
+<!-- ===== ACCAR | CÓDICE APOLOGÉTICO DE PREGUNTAS FRECUENTES (60 RESPUESTAS) ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+<section id="accar-faq-root" class="accar-faq-page">
+
+  <div class="accar-faq-inner">
+
+    <!-- MIGAS DE PAN -->
+    <nav class="accar-faq-breadcrumb" aria-label="Ruta de navegación">
+      <a href="/" onclick="event.preventDefault(); loadView('views/inicio.html');">Inicio</a>
+      <span aria-hidden="true">›</span>
+      <a href="/ver/apologetica" onclick="event.preventDefault(); loadView('views/apologetica.html');">Apologética Católica</a>
+      <span aria-hidden="true">›</span>
+      <strong>Preguntas Frecuentes</strong>
+    </nav>
+
+    <!-- =========================================================
+         BLOQUE 1 — RETABLO DINÁMICO DE CATEGORÍA
+    ========================================================== -->
+    <header class="accar-faq-hero" id="accarFaqHeroCard" data-cat="general">
+      <span class="accar-faq-crown" aria-hidden="true"></span>
+      <span class="accar-faq-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+
+      <div class="accar-faq-hero-media">
+        <div class="accar-faq-media-frame">
           <img
             id="accarHeroImage"
             src="/assets/img/hero_doctrina_catolica.webp"
+            onerror="this.onerror=null; this.src='/assets/img/apologetica_intro_padres.webp?v=2';"
             alt="Estudio católico apologético">
         </div>
+      </div>
 
-        <div class="accar-doctrina-intro-content">
-          <span class="accar-doctrina-chip cat-general" id="accarHeroChip">PREGUNTAS FRECUENTES</span>
-          <h2 id="accarHeroTitle">Estudio católico organizado por categorías</h2>
-          <p class="accar-doctrina-intro-lead" id="accarHeroLead">
-            Seleccione una categoría de estudio para explorar respuestas católicas claras, firmes y bien fundamentadas.
-          </p>
-          <p id="accarHeroText">
-            Este espacio reúne preguntas frecuentes organizadas por áreas doctrinales para facilitar una lectura apologética,
-            sólida y progresiva dentro de un solo sistema SPA.
+      <div class="accar-faq-hero-copy">
+        <span class="accar-faq-chip cat-general" id="accarHeroChip">✠ Códice Apologético · 60 Respuestas ✠</span>
+        <h1 id="accarHeroTitle">Estudio católico organizado por categorías</h1>
+        <div class="accar-faq-rule" aria-hidden="true"><span>✠</span></div>
+        <p class="accar-faq-hero-lead" id="accarHeroLead">
+          Seleccione una categoría o utilice el buscador para explorar respuestas católicas claras, firmes y fundamentadas.
+        </p>
+        <p class="accar-faq-hero-text" id="accarHeroText">
+          Cada respuesta incluye acceso directo en ventana emergente a los textos de la Sagrada Escritura, el Catecismo de la Iglesia Católica, los Concilios Ecuménicos y los Padres de la Iglesia.
+        </p>
+        <div class="accar-faq-rv-banner">
+          <strong>✠ Nota Metodológica Bíblica:</strong> En el diálogo apologético citamos deliberadamente la versión <em>Reina-Valera</em> para demostrar la doctrina católica desde la propia Biblia empleada por nuestros interlocutores protestantes, custodiando siempre la Iglesia el canon íntegro de 73 libros.
+        </div>
+      </div>
+    </header>
+
+    <!-- =========================================================
+         BLOQUE 2 — LAS 4 CÁTEDRAS INTERNAS (ACCESO INMEDIATO ARRIBA)
+    ========================================================== -->
+    <section class="accar-faq-topics-sec" aria-label="Categorías del Códice Apologético">
+      <div class="accar-faq-topics-grid">
+
+        <button type="button" class="accar-faq-topic-card" data-category="doctrina">
+          <span class="accar-faq-crown" aria-hidden="true"></span>
+          <span class="accar-faq-topic-count">15 Respuestas</span>
+          <div class="accar-faq-topic-medallon">
+            <img src="/assets/icons/icono_objeciones.png?v=3" alt="Doctrina Católica">
+          </div>
+          <h3>Doctrina</h3>
+          <p>Iglesia, salvación, fe y obras, sacramentos, purgatorio y Santa María.</p>
+        </button>
+
+        <button type="button" class="accar-faq-topic-card" data-category="escritura">
+          <span class="accar-faq-crown" aria-hidden="true"></span>
+          <span class="accar-faq-topic-count">15 Respuestas</span>
+          <div class="accar-faq-topic-medallon">
+            <img src="/assets/icons/icono_faq.png?v=3" alt="Sagrada Escritura">
+          </div>
+          <h3>Sagrada Escritura</h3>
+          <p>Canon de 73 libros, deuterocanónicos, inspiración y refutación de <em>sola Scriptura</em>.</p>
+        </button>
+
+        <button type="button" class="accar-faq-topic-card" data-category="autoridad">
+          <span class="accar-faq-crown" aria-hidden="true"></span>
+          <span class="accar-faq-topic-count">15 Respuestas</span>
+          <div class="accar-faq-topic-medallon">
+            <img src="/assets/icons/icono_papado.png?v=3" alt="Autoridad de la Iglesia">
+          </div>
+          <h3>Autoridad</h3>
+          <p>Magisterio vivo, sucesión apostólica, Primado de Pedro, infalibilidad y concilios.</p>
+        </button>
+
+        <button type="button" class="accar-faq-topic-card" data-category="tradicion">
+          <span class="accar-faq-crown" aria-hidden="true"></span>
+          <span class="accar-faq-topic-count">15 Respuestas</span>
+          <div class="accar-faq-topic-medallon">
+            <img src="/assets/icons/icono_herejias.png?v=3" alt="Tradición Apostólica">
+          </div>
+          <h3>Tradición</h3>
+          <p>Depósito de la fe, Padres de la Iglesia, liturgia, intercesión de santos e imágenes.</p>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BLOQUE 3 — CÓDICE INTERACTIVO + BUSCADOR + TAMAÑO DE FUENTE
+    ========================================================== -->
+    <section class="accar-faq-codex-wrap" id="doctrina-preguntas">
+
+      <div class="accar-faq-codex-card" id="accarFaqCodexCard">
+        <span class="accar-faq-crown" aria-hidden="true"></span>
+        <span class="accar-faq-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+
+        <!-- BARRA SUPERIOR DE HERRAMIENTAS DE LECTURA -->
+        <div class="accar-faq-toolbar">
+          <div class="accar-faq-tabs-pills" role="tablist" aria-label="Filtro rápido de vista">
+            <button type="button" class="accar-faq-pill-tab" data-view="intro">Introducción</button>
+            <button type="button" class="accar-faq-pill-tab" data-view="doctrina">Doctrina</button>
+            <button type="button" class="accar-faq-pill-tab" data-view="escritura">Escritura</button>
+            <button type="button" class="accar-faq-pill-tab" data-view="autoridad">Autoridad</button>
+            <button type="button" class="accar-faq-pill-tab" data-view="tradicion">Tradición</button>
+            <button type="button" class="accar-faq-pill-tab" data-view="todas">Las 60</button>
+          </div>
+
+          <div class="accar-faq-reader-tools">
+            <button type="button" class="accar-faq-tool-btn" id="accarFaqThemeBtn" title="Alternar entre Modo Códice Nocturno y Modo Pergamino Claro">
+              <span id="accarFaqThemeLbl">Modo Pergamino</span>
+            </button>
+
+            <div class="accar-faq-size-group" role="group" aria-label="Ampliar o reducir tamaño de fuente">
+              <button type="button" class="accar-faq-size-btn" data-scale="0.94" title="Letra compacta">A-</button>
+              <button type="button" class="accar-faq-size-btn active" data-scale="1" title="Letra estándar">A</button>
+              <button type="button" class="accar-faq-size-btn" data-scale="1.13" title="Ampliar letra">A+</button>
+              <button type="button" class="accar-faq-size-btn" data-scale="1.26" title="Letra extra grande">A++</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- BUSCADOR INSTANTÁNEO EN LAS 60 PREGUNTAS -->
+        <div class="accar-faq-search-row">
+          <div class="accar-faq-search-box">
+            <span class="accar-faq-search-ico" aria-hidden="true">⌕</span>
+            <input
+              type="search"
+              id="accarFaqSearchInput"
+              placeholder="Buscar en las 60 preguntas y citas (ej. purgatorio, sola Scriptura, Pedro, Eucaristía, canon, imágenes)..."
+              autocomplete="off"
+              aria-label="Buscar pregunta apologética">
+            <button type="button" id="accarFaqSearchClear" class="accar-faq-search-clear" style="display:none;" aria-label="Limpiar búsqueda">✕</button>
+          </div>
+
+          <button type="button" class="accar-faq-expand-btn" id="accarFaqExpandAllBtn" style="display:none;">
+            Desplegar todas
+          </button>
+        </div>
+
+        <!-- CABECERA DINÁMICA DEL LISTADO -->
+        <div class="accar-faq-section-banner" id="accarFaqHeading">
+          <span class="accar-faq-sec-kicker" id="accarFaqHeadingKicker">INTRODUCCIÓN</span>
+          <h2 id="accarFaqHeadingTitle">Fundamentos para entender la plenitud de la vida cristiana</h2>
+          <p id="accarFaqHeadingText">
+            Antes de entrar a cada categoría, conviene aclarar una verdad central: el Bautismo válido incorpora realmente a Cristo, pero está ordenado a la plenitud de la fe, de la comunión y de la vida sacramental en la Iglesia fundada por Él.
           </p>
         </div>
 
+        <!-- CUERPO DINÁMICO ESCALABLE -->
+        <div class="accar-faq-codex-body" id="accarDynamicFaqContent"></div>
+
       </div>
+
+    </section>
+
+    <!-- NAVEGACIÓN INFERIOR DE RETORNO -->
+    <div class="accar-faq-bottom-nav">
+      <a href="/ver/apologetica" onclick="event.preventDefault(); loadView('views/apologetica.html');" class="accar-faq-back-btn">
+        <span aria-hidden="true">←</span>
+        <span>Volver a Cátedra de Apologética</span>
+      </a>
     </div>
-  </section>
-  <!-- =========================================================
-  FIN BLOQUE 1 — HERO DINÁMICO
-  ========================================================= -->
 
-  <!-- =========================================================
-  INICIO BLOQUE 2 — CONTENIDO DINÁMICO FAQ
-  ========================================================= -->
-  <section class="accar-doctrina-faq" id="doctrina-preguntas">
-    <div class="accar-doctrina-container">
+  </div>
 
-      <div class="accar-doctrina-heading" id="accarFaqHeading">
-        <span class="accar-doctrina-kicker" id="accarFaqHeadingKicker">INTRODUCCIÓN</span>
-        <h2 id="accarFaqHeadingTitle">Fundamentos para entender la plenitud de la vida cristiana</h2>
-        <p id="accarFaqHeadingText">
-          Antes de entrar a cada categoría, conviene aclarar una verdad central: el Bautismo válido incorpora realmente a Cristo,
-          pero está ordenado a la plenitud de la fe, de la comunión y de la vida sacramental en la Iglesia fundada por Él.
-        </p>
-      </div>
-
-      <div class="accar-doctrina-faq-shell">
-        <div class="accar-doctrina-faq-card" id="accarDynamicFaqContent">
-          <!-- se llena por JS -->
-        </div>
-      </div>
-
-    </div>
-  </section>
-  <!-- =========================================================
-  FIN BLOQUE 2 — CONTENIDO DINÁMICO FAQ
-  ========================================================= -->
-
-  <!-- =========================================================
-  INICIO BLOQUE 3 — CATEGORÍAS
-  ========================================================= -->
-  <section class="accar-doctrina-categorias" id="doctrina-categorias">
-    <div class="accar-doctrina-container">
-
-      <div class="accar-doctrina-heading">
-        <span class="accar-doctrina-kicker">ÁREAS DE ESTUDIO</span>
-        <h2>Categorías internas</h2>
-        <p>
-          Todo el contenido vive dentro del mismo SPA. Al seleccionar una categoría, cambia el hero,
-          cambia el título del bloque y cambia el acordeón apologético correspondiente.
-        </p>
-      </div>
-
-      <div class="accar-doctrina-grid">
-
-        <a href="#doctrina-preguntas" class="accar-doctrina-topic" data-category="doctrina">
-          <div class="accar-doctrina-topic-inner">
-            <div class="accar-doctrina-topic-icon">
-              <img src="/assets/icons/icono_objeciones.png" alt="Doctrina">
-            </div>
-            <h3>Doctrina</h3>
-            <p>Dogma, salvación, sacramentos, María y verdades fundamentales de la fe.</p>
-          </div>
-        </a>
-
-        <a href="#doctrina-preguntas" class="accar-doctrina-topic" data-category="escritura">
-          <div class="accar-doctrina-topic-inner">
-            <div class="accar-doctrina-topic-icon">
-              <img src="/assets/icons/icono_sacramentos.png" alt="Sagrada Escritura">
-            </div>
-            <h3>Sagrada Escritura</h3>
-            <p>Canon, interpretación, inspiración, deuterocanónicos y rechazo de sola Scriptura.</p>
-          </div>
-        </a>
-
-        <a href="#doctrina-preguntas" class="accar-doctrina-topic" data-category="autoridad">
-          <div class="accar-doctrina-topic-inner">
-            <div class="accar-doctrina-topic-icon">
-              <img src="/assets/icons/icono_papado.png" alt="Autoridad de la Iglesia">
-            </div>
-            <h3>Autoridad de la Iglesia</h3>
-            <p>Magisterio, Papa, sucesión apostólica, concilios e infalibilidad.</p>
-          </div>
-        </a>
-
-        <a href="#doctrina-preguntas" class="accar-doctrina-topic" data-category="tradicion">
-          <div class="accar-doctrina-topic-inner">
-            <div class="accar-doctrina-topic-icon">
-              <img src="/assets/icons/icono_faq.png" alt="Tradición Apostólica">
-            </div>
-            <h3>Tradición Apostólica</h3>
-            <p>Depósito de la fe, Padres de la Iglesia, liturgia, santos e imágenes.</p>
-          </div>
-        </a>
-
-      </div>
-    </div>
-  </section>
-  <!-- =========================================================
-  FIN BLOQUE 3 — CATEGORÍAS
-  ========================================================= -->
-
-</div>
+</section>
 
 <!-- =========================================================
-INICIO BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
+     MODAL MONUMENTAL DE REFERENCIAS (ESCRITURA, CEC, CONCILIOS, PADRES)
 ========================================================= -->
 <div class="accar-ref-modal" id="accarRefModal" aria-hidden="true">
   <div class="accar-ref-modal-backdrop" id="accarRefModalBackdrop"></div>
-  <div class="accar-ref-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="accarRefModalTitle">
+  <div class="accar-ref-modal-dialog" id="accarRefModalDialog" role="dialog" aria-modal="true" aria-labelledby="accarRefModalTitle">
+    <span class="accar-faq-crown" aria-hidden="true"></span>
+
     <div class="accar-ref-modal-header">
       <div>
         <span class="accar-ref-modal-kicker doctrina" id="accarRefModalKicker">Referencia</span>
         <h3 class="accar-ref-modal-title" id="accarRefModalTitle">Cita</h3>
         <p class="accar-ref-modal-source" id="accarRefModalSource"></p>
       </div>
-      <button class="accar-ref-modal-close" type="button" id="accarRefModalClose" aria-label="Cerrar">×</button>
+      <button class="accar-ref-modal-close" type="button" id="accarRefModalClose" aria-label="Cerrar ventana">✕</button>
     </div>
+
     <div class="accar-ref-modal-body">
+      <div class="accar-ref-rv-note" id="accarRefRvNote" style="display:none;">
+        <strong>✠ Uso Apologético de Reina-Valera:</strong> Se presenta el texto de la versión protestante <em>Reina-Valera</em> para demostrar ante nuestros hermanos separados que aun en su propia traducción resplandece la doctrina católica.
+      </div>
+
       <div class="accar-ref-modal-section" id="accarRefLiteralSection" style="display:none;">
-        <div class="accar-ref-modal-section-title">Texto</div>
+        <div class="accar-ref-modal-section-title">Texto de la Fuente</div>
         <div class="accar-ref-modal-box">
           <div class="accar-ref-modal-text" id="accarRefModalLiteral"></div>
         </div>
       </div>
 
       <div class="accar-ref-modal-section" id="accarRefReflectionSection" style="display:none;">
-        <div class="accar-ref-modal-section-title">Reflexión</div>
-        <div class="accar-ref-modal-box">
+        <div class="accar-ref-modal-section-title">Síntesis Apologética</div>
+        <div class="accar-ref-modal-box accar-ref-modal-box--reflection">
           <p class="accar-ref-modal-text" id="accarRefModalReflection"></p>
         </div>
       </div>
     </div>
   </div>
 </div>
-<!-- =========================================================
-FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
-========================================================= -->
+
+<style>
+/* =====================================================================
+   ESTILOS ENCAPSULADOS EN #accar-faq-root Y #accarRefModal
+   Soporta Modo Códice Nocturno, Modo Pergamino y Escala de Fuente
+===================================================================== */
+#accar-faq-root,
+#accar-faq-root *,
+#accarRefModal,
+#accarRefModal * {
+  box-sizing: border-box;
+}
+
+#accar-faq-root {
+  --faq-scale: 1;
+  --cat-doctrina: #e8cb72;
+  --cat-escritura: #60a5fa;
+  --cat-autoridad: #c084fc;
+  --cat-tradicion: #34d399;
+
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 44px 20px 120px;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #f8efd3;
+  border-top: 1px solid rgba(212, 175, 55, 0.26);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(18, 44, 92, 0.50) 0%, rgba(5, 13, 30, 0.96) 44%, #020612 100%);
+  overflow-x: clip;
+}
+
+#accar-faq-root a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.accar-faq-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* ===== MIGAS DE PAN ===== */
+.accar-faq-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 16px;
+  margin-bottom: 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  background: rgba(3, 9, 26, 0.80);
+  font-size: 0.78rem;
+  color: rgba(248, 239, 211, 0.75);
+}
+
+.accar-faq-breadcrumb a {
+  color: #eed076;
+  font-weight: 700;
+}
+
+.accar-faq-breadcrumb a:hover {
+  color: #fff9ec;
+}
+
+.accar-faq-breadcrumb strong {
+  color: #fff9ec;
+}
+
+/* ===== ORFEBRERÍA PAPAL ===== */
+.accar-faq-crown {
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 3px;
+  background: var(--crown-grad, linear-gradient(90deg, transparent 4%, #d4af37 28%, #fff4c2 50%, #d4af37 72%, transparent 96%));
+  box-shadow: 0 2px 14px rgba(212, 175, 55, 0.42);
+  pointer-events: none;
+  z-index: 6;
+}
+
+.accar-faq-corners {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.accar-faq-corners i {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  opacity: 0.78;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M2 16V5a3 3 0 0 1 3-3h11' stroke='%23e8cb72' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M6 11V6h5' stroke='%23d4af37' stroke-width='1' stroke-linecap='round' opacity='0.75'/%3E%3Ccircle cx='5.5' cy='5.5' r='1.4' fill='%23f3d77d'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.accar-faq-corners i:nth-child(1) { top: 12px; left: 12px; }
+.accar-faq-corners i:nth-child(2) { top: 12px; right: 12px; transform: scaleX(-1); }
+.accar-faq-corners i:nth-child(3) { bottom: 12px; left: 12px; transform: scaleY(-1); }
+.accar-faq-corners i:nth-child(4) { bottom: 12px; right: 12px; transform: scale(-1, -1); }
+
+/* =========================================================
+   BLOQUE 1 — RETABLO HERO DINÁMICO
+========================================================= */
+.accar-faq-hero {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 420px minmax(0, 1fr);
+  gap: 36px;
+  align-items: center;
+  padding: 34px 38px;
+  margin-bottom: 30px;
+  border-radius: 28px;
+  border: 1px solid rgba(212, 175, 55, 0.56);
+  background:
+    radial-gradient(circle at 18% 50%, rgba(212, 175, 55, 0.11) 0%, transparent 54%),
+    linear-gradient(135deg, rgba(8, 20, 46, 0.96) 0%, rgba(4, 10, 24, 0.99) 64%, #020612 100%);
+  box-shadow:
+    0 28px 60px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(255, 242, 198, 0.20);
+}
+
+.accar-faq-hero::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(212, 175, 55, 0.18);
+  border-radius: 20px;
+  pointer-events: none;
+}
+
+.accar-faq-hero[data-cat="escritura"] { --crown-grad: linear-gradient(90deg, transparent 4%, #60a5fa 28%, #fff4c2 50%, #60a5fa 72%, transparent 96%); }
+.accar-faq-hero[data-cat="autoridad"] { --crown-grad: linear-gradient(90deg, transparent 4%, #c084fc 28%, #fff4c2 50%, #c084fc 72%, transparent 96%); }
+.accar-faq-hero[data-cat="tradicion"] { --crown-grad: linear-gradient(90deg, transparent 4%, #34d399 28%, #fff4c2 50%, #34d399 72%, transparent 96%); }
+
+.accar-faq-hero-media,
+.accar-faq-hero-copy {
+  position: relative;
+  z-index: 3;
+}
+
+.accar-faq-media-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid rgba(212, 175, 55, 0.66);
+  background: #040a1a;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.82);
+}
+
+.accar-faq-media-frame::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 240, 190, 0.24);
+  pointer-events: none;
+}
+
+.accar-faq-media-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.48s ease;
+}
+
+.accar-faq-hero:hover .accar-faq-media-frame img {
+  transform: scale(1.03);
+}
+
+.accar-faq-chip {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 5px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.58);
+  background: rgba(3, 8, 34, 0.88);
+  color: #eed076;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.accar-faq-chip.cat-escritura { border-color: rgba(96, 165, 250, 0.62); color: #93c5fd; }
+.accar-faq-chip.cat-autoridad { border-color: rgba(192, 132, 252, 0.62); color: #d8b4fe; }
+.accar-faq-chip.cat-tradicion { border-color: rgba(52, 211, 153, 0.62); color: #6ee7b7; }
+
+.accar-faq-hero-copy h1 {
+  margin: 0;
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-size: 2.55rem;
+  font-weight: 700;
+  line-height: 1.12;
+  color: #fff9ec;
+}
+
+.accar-faq-rule {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 340px;
+  margin: 12px 0 14px;
+}
+
+.accar-faq-rule span {
+  color: #d4af37;
+  font-size: 0.80rem;
+}
+
+.accar-faq-rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.58), transparent);
+}
+
+.accar-faq-hero-lead {
+  margin: 0 0 10px;
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-size: 1.22rem;
+  font-weight: 600;
+  line-height: 1.52;
+  color: #f4da84;
+}
+
+.accar-faq-hero-text {
+  margin: 0 0 16px;
+  font-size: 0.95rem;
+  line-height: 1.68;
+  color: #e8dec4;
+}
+
+.accar-faq-rv-banner {
+  padding: 11px 15px;
+  border-radius: 12px;
+  border: 1px solid rgba(212, 175, 55, 0.30);
+  border-left: 3px solid #d4af37;
+  background: rgba(3, 9, 26, 0.72);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: #efe4c8;
+}
+
+.accar-faq-rv-banner strong {
+  color: #eed076;
+}
+
+/* =========================================================
+   BLOQUE 2 — LAS 4 CÁTEDRAS SELECTORAS CON MEDALLONES
+========================================================= */
+.accar-faq-topics-sec {
+  margin-bottom: 32px;
+}
+
+.accar-faq-topics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.accar-faq-topic-card {
+  appearance: none;
+  position: relative;
+  overflow: hidden;
+  padding: 22px 18px 20px;
+  border-radius: 22px;
+  border: 1px solid rgba(212, 175, 55, 0.44);
+  background: linear-gradient(180deg, rgba(8, 20, 44, 0.94) 0%, rgba(3, 8, 20, 0.99) 100%);
+  color: #f8efd3;
+  font-family: inherit;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.65);
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.accar-faq-topic-card[data-category="doctrina"] { --crown-grad: linear-gradient(90deg, transparent, #e8cb72, transparent); }
+.accar-faq-topic-card[data-category="escritura"] { --crown-grad: linear-gradient(90deg, transparent, #60a5fa, transparent); }
+.accar-faq-topic-card[data-category="autoridad"] { --crown-grad: linear-gradient(90deg, transparent, #c084fc, transparent); }
+.accar-faq-topic-card[data-category="tradicion"] { --crown-grad: linear-gradient(90deg, transparent, #34d399, transparent); }
+
+.accar-faq-topic-card:hover,
+.accar-faq-topic-card.is-active {
+  transform: translateY(-5px);
+  border-color: #f3d77d;
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.80),
+    0 0 22px rgba(212, 175, 55, 0.24);
+}
+
+.accar-faq-topic-card.is-active {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.20) 0%, transparent 62%),
+    linear-gradient(180deg, rgba(12, 28, 60, 0.96) 0%, rgba(4, 10, 24, 1) 100%);
+}
+
+.accar-faq-topic-count {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.38);
+  background: rgba(3, 8, 26, 0.80);
+  color: #eed076;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.accar-faq-topic-medallon {
+  width: 88px;
+  height: 88px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.accar-faq-topic-medallon img {
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.80));
+  transition: transform 0.3s ease;
+}
+
+.accar-faq-topic-card:hover .accar-faq-topic-medallon img {
+  transform: scale(1.06);
+}
+
+.accar-faq-topic-card h3 {
+  margin: 0 0 6px;
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-size: 1.46rem;
+  font-weight: 700;
+  color: #fff9ec;
+}
+
+.accar-faq-topic-card p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.52;
+  color: rgba(238, 226, 198, 0.84);
+}
+
+/* =========================================================
+   BLOQUE 3 — CÓDICE PRINCIPAL (MODO NOCTURNO Y MODO PERGAMINO)
+========================================================= */
+.accar-faq-codex-card {
+  position: relative;
+  overflow: hidden;
+  padding: 32px 36px 40px;
+  border-radius: 28px;
+  border: 1px solid rgba(212, 175, 55, 0.54);
+  background: linear-gradient(180deg, rgba(8, 19, 42, 0.96) 0%, rgba(3, 8, 20, 0.99) 100%);
+  box-shadow:
+    0 28px 60px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(255, 240, 195, 0.16);
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.accar-faq-codex-card::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(212, 175, 55, 0.16);
+  border-radius: 20px;
+  pointer-events: none;
+}
+
+/* MODO PERGAMINO CLARO */
+.accar-faq-codex-card.theme-light {
+  background: linear-gradient(180deg, #faf4e6 0%, #f1e6ce 100%);
+  border-color: rgba(180, 138, 44, 0.65);
+  color: #241c12;
+}
+
+.accar-faq-codex-card.theme-light::after {
+  border-color: rgba(156, 118, 38, 0.24);
+}
+
+/* Barra superior de herramientas */
+.accar-faq-toolbar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.24);
+}
+
+.accar-faq-codex-card.theme-light .accar-faq-toolbar {
+  border-bottom-color: rgba(140, 104, 34, 0.24);
+}
+
+.accar-faq-tabs-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.accar-faq-pill-tab {
+  appearance: none;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.36);
+  background: rgba(3, 9, 26, 0.78);
+  color: #e8dcc2;
+  font-family: inherit;
+  font-size: 0.70rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.accar-faq-codex-card.theme-light .accar-faq-pill-tab {
+  background: rgba(255, 252, 244, 0.90);
+  border-color: rgba(140, 104, 34, 0.36);
+  color: #3b2e1e;
+}
+
+.accar-faq-pill-tab:hover {
+  border-color: #eed076;
+}
+
+.accar-faq-pill-tab.active {
+  background: linear-gradient(180deg, #e0bd52 0%, #b3891c 100%);
+  border-color: #fff3c4;
+  color: #081226 !important;
+}
+
+.accar-faq-reader-tools {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.accar-faq-tool-btn,
+.accar-faq-size-btn {
+  appearance: none;
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  background: rgba(4, 11, 28, 0.80);
+  color: #f4ebd2;
+  font-family: inherit;
+  font-size: 0.73rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.accar-faq-codex-card.theme-light .accar-faq-tool-btn,
+.accar-faq-codex-card.theme-light .accar-faq-size-btn {
+  background: rgba(255, 252, 244, 0.92);
+  border-color: rgba(140, 104, 34, 0.36);
+  color: #2b2115;
+}
+
+.accar-faq-tool-btn:hover,
+.accar-faq-size-btn:hover {
+  border-color: #eed076;
+}
+
+.accar-faq-size-group {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.accar-faq-size-btn.active {
+  background: #d4af37;
+  border-color: #fff3c4;
+  color: #081226 !important;
+}
+
+/* Buscador instantáneo */
+.accar-faq-search-row {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.accar-faq-search-box {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.accar-faq-search-ico {
+  position: absolute;
+  left: 15px;
+  color: #eed076;
+  font-size: 1.12rem;
+  pointer-events: none;
+}
+
+.accar-faq-codex-card.theme-light .accar-faq-search-ico {
+  color: #8b6914;
+}
+
+#accarFaqSearchInput {
+  width: 100%;
+  padding: 13px 42px 13px 42px;
+  border-radius: 14px;
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  background: rgba(3, 8, 22, 0.85);
+  color: #fff9ec;
+  font-family: inherit;
+  font-size: 0.94rem;
+  outline: none;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.accar-faq-codex-card.theme-light #accarFaqSearchInput {
+  background: #ffffff;
+  border-color: rgba(140, 104, 34, 0.38);
+  color: #241c12;
+}
+
+#accarFaqSearchInput::placeholder {
+  color: rgba(234, 224, 200, 0.56);
+}
+
+.accar-faq-codex-card.theme-light #accarFaqSearchInput::placeholder {
+  color: #857661;
+}
+
+#accarFaqSearchInput:focus {
+  border-color: #f3d77d;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
+}
+
+.accar-faq-search-clear {
+  appearance: none;
+  position: absolute;
+  right: 12px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.40);
+  background: rgba(212, 175, 55, 0.16);
+  color: #eed076;
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+
+.accar-faq-expand-btn {
+  appearance: none;
+  padding: 12px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(212, 175, 55, 0.44);
+  background: rgba(4, 12, 32, 0.86);
+  color: #eed076;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.accar-faq-codex-card.theme-light .accar-faq-expand-btn {
+  background: rgba(255, 252, 244, 0.94);
+  color: #7c5b10;
+}
+
+.accar-faq-expand-btn:hover {
+  border-color: #fff3c4;
+}
+
+/* Cabecera dinámica del bloque activo */
+.accar-faq-section-banner {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  max-width: 820px;
+  margin: 0 auto 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+}
+
+.accar-faq-codex-card.theme-light .accar-faq-section-banner {
+  border-bottom-color: rgba(140, 104, 34, 0.22);
+}
+
+.accar-faq-sec-kicker {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  background: rgba(212, 175, 55, 0.12);
+  color: #eed076;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.accar-faq-codex-card.theme-light .accar-faq-sec-kicker {
+  color: #8b6914;
+  border-color: rgba(140, 104, 34, 0.36);
+}
+
+.accar-faq-section-banner h2 {
+  margin: 0 0 8px;
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-size: 2.15rem;
+  font-weight: 700;
+  line-height: 1.16;
+  color: #fff9ec;
+}
+
+.accar-faq-codex-card.theme-light .accar-faq-section-banner h2 {
+  color: #142b57;
+}
+
+.accar-faq-section-banner p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.68;
+  color: rgba(238, 226, 198, 0.86);
+}
+
+.accar-faq-codex-card.theme-light .accar-faq-section-banner p {
+  color: #4a3f31;
+}
+
+/* ===== CUERPO ESCALABLE CON A- / A / A+ / A++ ===== */
+.accar-faq-codex-body {
+  position: relative;
+  z-index: 3;
+  font-size: calc(18.5px * var(--faq-scale));
+}
+
+/* Estado inicial (Introducción Bautismal) */
+.accar-faq-intro-panel {
+  padding: 28px 30px;
+  border-radius: 22px;
+  border: 1px solid rgba(212, 175, 55, 0.34);
+  background: rgba(4, 11, 28, 0.72);
+  text-align: center;
+}
+
+.accar-faq-codex-card.theme-light .accar-faq-intro-panel {
+  background: rgba(255, 253, 248, 0.94);
+  border-color: rgba(150, 114, 38, 0.30);
+}
+
+.accar-faq-intro-panel h3 {
+  margin: 0 0 14px;
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-size: 1.65em;
+  line-height: 1.22;
+  color: #f4da84;
+}
+
+.accar-faq-codex-card.theme-light .accar-faq-intro-panel h3 {
+  color: #142b57;
+}
+
+.accar-faq-intro-panel p {
+  margin: 0 auto 18px;
+  max-width: 820px;
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-size: 1.08em;
+  line-height: 1.78;
+  color: #f3ead5;
+}
+
+.accar-faq-codex-card.theme-light .accar-faq-intro-panel p {
+  color: #3b3022;
+}
+
+.accar-faq-intro-panel .accar-doctrina-fuentes {
+  justify-content: center;
+}
+
+.accar-faq-intro-jump {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(212, 175, 55, 0.22);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* Acordeón elástico por CSS Grid (se adapta solo al cambiar tamaño de letra) */
+.accar-doctrina-accordion {
+  display: grid;
+  gap: 14px;
+  width: 100%;
+}
+
+.accar-doctrina-item {
+  --item-accent: #e8cb72;
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 55, 0.26);
+  border-left: 4.5px solid var(--item-accent);
+  background: rgba(4, 11, 28, 0.78);
+  transition: border-color 0.24s ease, background 0.24s ease, box-shadow 0.24s ease;
+}
+
+.accar-doctrina-item.categoria-doctrina { --item-accent: var(--cat-doctrina); }
+.accar-doctrina-item.categoria-escritura { --item-accent: var(--cat-escritura); }
+.accar-doctrina-item.categoria-autoridad { --item-accent: var(--cat-autoridad); }
+.accar-doctrina-item.categoria-tradicion { --item-accent: var(--cat-tradicion); }
+
+.accar-faq-codex-card.theme-light .accar-doctrina-item {
+  background: rgba(255, 252, 246, 0.95);
+  border-color: rgba(160, 122, 42, 0.28);
+  border-left: 4.5px solid var(--item-accent);
+}
+
+.accar-doctrina-item:hover,
+.accar-doctrina-item.active {
+  border-color: rgba(238, 208, 118, 0.56);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.accar-doctrina-question {
+  appearance: none;
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font: inherit;
+  color: inherit;
+}
+
+.accar-doctrina-question-left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.accar-doctrina-question-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.accar-doctrina-question-num {
+  font-size: 0.68em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(238, 208, 118, 0.78);
+}
+
+.accar-faq-codex-card.theme-light .accar-doctrina-question-num {
+  color: #8b6914;
+}
+
+.accar-doctrina-question-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.64em;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  border: 1px solid rgba(212, 175, 55, 0.36);
+  background: rgba(212, 175, 55, 0.12);
+  color: var(--item-accent);
+}
+
+.accar-faq-codex-card.theme-light .categoria-doctrina .accar-doctrina-question-tag { color: #8b6914; }
+.accar-faq-codex-card.theme-light .categoria-escritura .accar-doctrina-question-tag { color: #1d4ed8; border-color: rgba(37, 99, 235, 0.30); background: rgba(37, 99, 235, 0.08); }
+.accar-faq-codex-card.theme-light .categoria-autoridad .accar-doctrina-question-tag { color: #6d28d9; border-color: rgba(109, 40, 217, 0.30); background: rgba(109, 40, 217, 0.08); }
+.accar-faq-codex-card.theme-light .categoria-tradicion .accar-doctrina-question-tag { color: #047857; border-color: rgba(4, 120, 87, 0.30); background: rgba(4, 120, 87, 0.08); }
+
+.accar-doctrina-question-title {
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-size: 1.20em;
+  font-weight: 700;
+  line-height: 1.38;
+  color: #fff9ec;
+}
+
+.accar-faq-codex-card.theme-light .accar-doctrina-question-title {
+  color: #142b57;
+}
+
+.accar-doctrina-question-caret {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.48);
+  background: rgba(212, 175, 55, 0.14);
+  color: #eed076;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  transition: transform 0.28s ease, background 0.28s ease;
+}
+
+.accar-faq-codex-card.theme-light .accar-doctrina-question-caret {
+  background: #142b57;
+  color: #f5df96;
+}
+
+.accar-doctrina-item.active .accar-doctrina-question-caret {
+  transform: rotate(180deg);
+  background: #d4af37;
+  color: #071126;
+}
+
+.accar-doctrina-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accar-doctrina-item.active .accar-doctrina-answer {
+  grid-template-rows: 1fr;
+}
+
+.accar-doctrina-answer-overflow {
+  overflow: hidden;
+}
+
+.accar-doctrina-answer-inner {
+  padding: 0 22px 22px;
+}
+
+.accar-doctrina-answer-box {
+  padding: 20px 22px 18px;
+  border-radius: 14px;
+  border: 1px solid rgba(212, 175, 55, 0.20);
+  background: rgba(2, 6, 18, 0.64);
+}
+
+.accar-faq-codex-card.theme-light .accar-doctrina-answer-box {
+  background: #ffffff;
+  border-color: rgba(160, 122, 42, 0.24);
+}
+
+.accar-doctrina-answer-box p {
+  margin: 0 0 14px;
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-size: 1.08em;
+  line-height: 1.78;
+  color: #f3ead5;
+}
+
+.accar-faq-codex-card.theme-light .accar-doctrina-answer-box p {
+  color: #2f261b;
+}
+
+.accar-doctrina-answer-box p:last-of-type {
+  margin-bottom: 0;
+}
+
+/* Chips interactivos de fuentes */
+.accar-doctrina-fuentes {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(212, 175, 55, 0.20);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.accar-doctrina-fuentes strong {
+  font-size: 0.74em;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: #eed076;
+  margin-right: 4px;
+}
+
+.accar-faq-codex-card.theme-light .accar-doctrina-fuentes strong {
+  color: #8b6914;
+}
+
+.accar-ref-chip {
+  appearance: none;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.48);
+  background: rgba(12, 28, 60, 0.85);
+  color: #f6e7b8;
+  font-family: Georgia, serif;
+  font-size: 0.76em;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.accar-ref-chip::after {
+  content: "↗";
+  font-size: 0.85em;
+  opacity: 0.8;
+}
+
+.accar-ref-chip.escritura { border-color: rgba(96, 165, 250, 0.52); color: #bfdbfe; }
+.accar-ref-chip.autoridad { border-color: rgba(192, 132, 252, 0.52); color: #e9d5ff; }
+.accar-ref-chip.tradicion { border-color: rgba(52, 211, 153, 0.52); color: #a7f3d0; }
+
+.accar-faq-codex-card.theme-light .accar-ref-chip {
+  background: #f8f3e6;
+  color: #7c5b10;
+  border-color: rgba(160, 122, 42, 0.42);
+}
+.accar-faq-codex-card.theme-light .accar-ref-chip.escritura { background: #eff6ff; color: #1e40af; border-color: rgba(59, 130, 246, 0.38); }
+.accar-faq-codex-card.theme-light .accar-ref-chip.autoridad { background: #faf5ff; color: #6b21a8; border-color: rgba(147, 51, 234, 0.38); }
+.accar-faq-codex-card.theme-light .accar-ref-chip.tradicion { background: #ecfdf5; color: #065f46; border-color: rgba(16, 185, 129, 0.38); }
+
+.accar-ref-chip:hover {
+  transform: translateY(-2px);
+  border-color: #fff3c4;
+  background: rgba(212, 175, 55, 0.28);
+  color: #ffffff;
+}
+
+.accar-faq-codex-card.theme-light .accar-ref-chip:hover {
+  background: #142b57;
+  color: #fff9ec;
+}
+
+.accar-faq-empty {
+  padding: 36px 20px;
+  text-align: center;
+  color: #eed076;
+  font-style: italic;
+}
+
+.accar-faq-bottom-nav {
+  margin-top: 34px;
+  text-align: center;
+}
+
+.accar-faq-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 28px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.54);
+  background: rgba(4, 12, 32, 0.88);
+  color: #eed076;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: all 0.25s ease;
+}
+
+.accar-faq-back-btn:hover {
+  transform: translateY(-2px);
+  border-color: #fff3c4;
+  background: rgba(212, 175, 55, 0.24);
+  color: #fff9ec;
+}
+
+/* =========================================================
+   MODAL MONUMENTAL DE REFERENCIAS ( OBEDECE ESCALA Y TEMA )
+========================================================= */
+.accar-ref-modal {
+  --modal-scale: 1;
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000500;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.accar-ref-modal.is-open {
+  display: flex;
+}
+
+.accar-ref-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 6, 16, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.accar-ref-modal-dialog {
+  position: relative;
+  z-index: 2;
+  width: min(780px, 100%);
+  max-height: min(85vh, 900px);
+  overflow-y: auto;
+  border-radius: 24px;
+  border: 1.5px solid rgba(212, 175, 55, 0.65);
+  background: linear-gradient(180deg, #091a3a 0%, #040b1c 100%);
+  color: #f8efd3;
+  box-shadow: 0 34px 80px rgba(0, 0, 0, 0.90), 0 0 32px rgba(212, 175, 55, 0.18);
+  font-size: calc(18px * var(--modal-scale));
+}
+
+.accar-ref-modal.theme-light .accar-ref-modal-dialog {
+  background: linear-gradient(180deg, #faf4e6 0%, #f2e7cf 100%);
+  color: #241c12;
+  border-color: rgba(168, 126, 36, 0.72);
+}
+
+.accar-ref-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 26px 28px 16px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.24);
+}
+
+.accar-ref-modal-kicker {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  border: 1px solid rgba(212, 175, 55, 0.48);
+  background: rgba(212, 175, 55, 0.14);
+  color: #eed076;
+}
+
+.accar-ref-modal-kicker.escritura { border-color: rgba(96, 165, 250, 0.56); color: #93c5fd; }
+.accar-ref-modal-kicker.autoridad { border-color: rgba(192, 132, 252, 0.56); color: #d8b4fe; }
+.accar-ref-modal-kicker.tradicion { border-color: rgba(52, 211, 153, 0.56); color: #6ee7b7; }
+
+.accar-ref-modal.theme-light .accar-ref-modal-kicker { color: #7c5b10; background: rgba(212, 175, 55, 0.18); }
+
+.accar-ref-modal-title {
+  margin: 0 0 4px;
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-size: 1.65em;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff9ec;
+}
+
+.accar-ref-modal.theme-light .accar-ref-modal-title {
+  color: #142b57;
+}
+
+.accar-ref-modal-source {
+  margin: 0;
+  font-size: 0.78em;
+  font-style: italic;
+  color: #eed076;
+}
+
+.accar-ref-modal.theme-light .accar-ref-modal-source {
+  color: #7c5b10;
+}
+
+.accar-ref-modal-close {
+  appearance: none;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.52);
+  background: rgba(3, 8, 24, 0.85);
+  color: #eed076;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.accar-ref-modal-close:hover {
+  background: #d4af37;
+  color: #061024;
+}
+
+.accar-ref-modal-body {
+  padding: 22px 28px 28px;
+}
+
+.accar-ref-rv-note {
+  margin-bottom: 16px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(96, 165, 250, 0.36);
+  border-left: 3px solid #60a5fa;
+  background: rgba(12, 32, 68, 0.55);
+  font-size: 0.78em;
+  line-height: 1.55;
+  color: #dbeafe;
+}
+
+.accar-ref-modal.theme-light .accar-ref-rv-note {
+  background: #eff6ff;
+  color: #1e3a8a;
+}
+
+.accar-ref-modal-section {
+  margin-bottom: 18px;
+}
+
+.accar-ref-modal-section:last-child {
+  margin-bottom: 0;
+}
+
+.accar-ref-modal-section-title {
+  margin: 0 0 8px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #eed076;
+}
+
+.accar-ref-modal.theme-light .accar-ref-modal-section-title {
+  color: #8b6914;
+}
+
+.accar-ref-modal-box {
+  padding: 18px 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(212, 175, 55, 0.24);
+  background: rgba(3, 8, 22, 0.72);
+}
+
+.accar-ref-modal-box--reflection {
+  border-left: 3.5px solid #d4af37;
+}
+
+.accar-ref-modal.theme-light .accar-ref-modal-box {
+  background: #ffffff;
+  border-color: rgba(160, 122, 42, 0.28);
+}
+
+.accar-ref-modal-text {
+  margin: 0;
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-size: 1.08em;
+  line-height: 1.78;
+  color: #f6eed9;
+}
+
+.accar-ref-modal.theme-light .accar-ref-modal-text {
+  color: #2c2318;
+}
+
+.accar-ref-verse-list {
+  display: grid;
+  gap: 12px;
+}
+
+.accar-ref-verse {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(212, 175, 55, 0.20);
+  background: rgba(8, 20, 44, 0.62);
+}
+
+.accar-ref-modal.theme-light .accar-ref-verse {
+  background: #faf5e8;
+  border-color: rgba(160, 122, 42, 0.24);
+}
+
+.accar-ref-verse-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  background: rgba(212, 175, 55, 0.18);
+  color: #f5df96;
+  font-family: Georgia, serif;
+  font-size: 0.78em;
+  font-weight: 700;
+}
+
+.accar-ref-modal.theme-light .accar-ref-verse-num {
+  background: #142b57;
+  color: #f5df96;
+}
+
+.accar-ref-verse-text {
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-size: 1.04em;
+  line-height: 1.74;
+  color: #fff9ec;
+}
+
+.accar-ref-modal.theme-light .accar-ref-verse-text {
+  color: #2b2217;
+}
+
+/* =========================================================
+   RESPONSIVE (IPAD Y MÓVIL)
+========================================================= */
+@media (max-width: 1040px) {
+  .accar-faq-hero {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 30px 26px;
+    text-align: center;
+  }
+
+  .accar-faq-media-frame {
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .accar-faq-rule {
+    justify-content: center;
+    margin: 12px auto 14px;
+  }
+
+  .accar-faq-rule::before {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.58));
+  }
+
+  .accar-faq-rv-banner {
+    text-align: left;
+  }
+
+  .accar-faq-topics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  #accar-faq-root {
+    padding: 30px 12px 100px;
+  }
+
+  .accar-faq-hero {
+    padding: 26px 18px;
+  }
+
+  .accar-faq-hero-copy h1 {
+    font-size: 2rem;
+  }
+
+  .accar-faq-topics-grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .accar-faq-codex-card {
+    padding: 24px 16px 30px;
+    border-radius: 22px;
+  }
+
+  .accar-faq-search-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .accar-doctrina-question {
+    padding: 16px 15px;
+  }
+
+  .accar-doctrina-answer-inner {
+    padding: 0 15px 16px;
+  }
+
+  .accar-ref-modal {
+    padding: 12px;
+  }
+
+  .accar-ref-modal-header,
+  .accar-ref-modal-body {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .accar-ref-verse {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .accar-ref-verse-num {
+    justify-self: start;
+    padding: 0 12px;
+  }
+}
+</style>
 
 <script>
 (function () {
-  if (window.__ACCAR_FAQ_SPA_V5_READY__) return;
-  window.__ACCAR_FAQ_SPA_V5_READY__ = true;
+  // Limpieza segura de eventos globales previos al recargar vista en SPA
+  if (typeof window.__accarFaqCleanup === "function") {
+    window.__accarFaqCleanup();
+  }
+
+  const root = document.getElementById("accar-faq-root");
+  if (!root) return;
 
   const heroData = {
     general: {
-      chip: "PREGUNTAS FRECUENTES",
+      chip: "✠ Códice Apologético · 60 Respuestas ✠",
       chipClass: "cat-general",
       title: "Estudio católico organizado por categorías",
-      lead: "Seleccione una categoría de estudio para explorar respuestas católicas claras, firmes y bien fundamentadas.",
-      text: "Este espacio reúne preguntas frecuentes organizadas por áreas doctrinales para facilitar una lectura apologética, sólida y progresiva dentro de un solo sistema SPA.",
+      lead: "Seleccione una categoría de estudio o escriba en el buscador para explorar respuestas católicas claras, firmes y fundamentadas.",
+      text: "Este códice reúne sesenta preguntas frecuentes organizadas en cuatro cátedras doctrinales, con acceso directo a la Escritura, el Catecismo, los Concilios y los Padres de la Iglesia.",
       image: "/assets/img/hero_doctrina_catolica.webp",
       alt: "Estudio católico apologético"
     },
     doctrina: {
-      chip: "DOCTRINA",
+      chip: "✠ Cátedra I · Doctrina Católica ✠",
       chipClass: "cat-doctrina",
-      title: "Doctrina católica",
+      title: "Doctrina Católica",
       lead: "Aquí no caben respuestas tibias: la doctrina católica afirma con claridad lo que Cristo reveló y la Iglesia custodió.",
       text: "Esta sección responde objeciones sobre Iglesia, salvación, sacramentos, purgatorio, María y las verdades fundamentales que muchos atacan sin conocer.",
       image: "/assets/img/hero_doctrina_catolica.webp",
-      alt: "Hero doctrina católica"
+      alt: "Doctrina católica"
     },
     escritura: {
-      chip: "SAGRADA ESCRITURA",
+      chip: "✠ Cátedra II · Sagrada Escritura ✠",
       chipClass: "cat-escritura",
       title: "Sagrada Escritura",
       lead: "La Biblia no destruye a la Iglesia; la confirma. La Escritura bien leída dentro de la Iglesia no avala el caos doctrinal.",
-      text: "Aquí se desmontan errores sobre canon, interpretación privada, deuterocanónicos, inspiración y la falsedad de sola Scriptura.",
+      text: "Aquí se desmontan errores sobre canon, interpretación privada, deuterocanónicos, inspiración y la falsedad histórica y bíblica de sola Scriptura.",
       image: "/assets/img/hero_sagrada_escritura.webp",
-      alt: "Hero sagrada escritura"
+      alt: "Sagrada Escritura"
     },
     autoridad: {
-      chip: "AUTORIDAD DE LA IGLESIA",
+      chip: "✠ Cátedra III · Autoridad de la Iglesia ✠",
       chipClass: "cat-autoridad",
       title: "Autoridad de la Iglesia",
       lead: "Cristo no dejó una anarquía doctrinal. Dejó apóstoles, sucesores, Magisterio y una cabeza visible.",
-      text: "Esta sección responde con firmeza sobre Papa, sucesión apostólica, infalibilidad, concilios y autoridad doctrinal visible.",
+      text: "Esta sección responde con firmeza sobre el Romano Pontífice, la sucesión apostólica, la infalibilidad, los concilios y la autoridad doctrinal visible.",
       image: "/assets/img/hero_autoridad_iglesia.webp",
-      alt: "Hero autoridad de la Iglesia"
+      alt: "Autoridad de la Iglesia"
     },
     tradicion: {
-      chip: "TRADICIÓN APOSTÓLICA",
+      chip: "✠ Cátedra IV · Tradición Apostólica ✠",
       chipClass: "cat-tradicion",
       title: "Tradición Apostólica",
       lead: "La fe cristiana se transmitió viva antes de estar reunida en un solo volumen. Negar la Tradición es negar la historia misma del cristianismo.",
-      text: "Aquí se responde sobre depósito de la fe, Padres de la Iglesia, liturgia, santos, imágenes y transmisión apostólica.",
+      text: "Aquí se responde sobre el depósito de la fe, los Padres de la Iglesia, la sagrada liturgia, la intercesión de los santos y la veneración legítima de las imágenes.",
       image: "/assets/img/hero_tradicion_apostolica.webp",
-      alt: "Hero tradición apostólica"
+      alt: "Tradición Apostólica"
     }
   };
 
   const faqSectionData = {
-    general: {
-      kicker: "INTRODUCCIÓN",
+    intro: {
+      kicker: "INTRODUCCIÓN DOCTRINAL",
       title: "Fundamentos para entender la plenitud de la vida cristiana",
-      text: "Antes de entrar a cada categoría, conviene aclarar una verdad central: el Bautismo válido incorpora realmente a Cristo, pero está ordenado a la plenitud de la fe, de la comunión y de la vida sacramental en la Iglesia fundada por Él."
+      text: "Antes de recorrer las cuatro cátedras, conviene asentar una verdad central sobre el Bautismo y la plenitud eclesial querida por Nuestro Señor Jesucristo."
     },
     doctrina: {
-      kicker: "DOCTRINA",
+      kicker: "DOCTRINA · 15 RESPUESTAS",
       title: "15 respuestas doctrinales fundamentales",
-      text: "Verdades católicas explicadas con claridad, con lenguaje apologético firme y doctrinalmente fiel al magisterio."
+      text: "Verdades católicas explicadas con claridad, lenguaje apologético firme y plena fidelidad al Magisterio."
     },
     escritura: {
-      kicker: "SAGRADA ESCRITURA",
+      kicker: "SAGRADA ESCRITURA · 15 RESPUESTAS",
       title: "15 respuestas bíblicas fundamentales",
-      text: "La Biblia leída en la Iglesia destruye la interpretación arbitraria y confirma la fe católica."
+      text: "La Biblia leída en el seno de la Iglesia deshace la interpretación arbitraria y confirma la fe católica."
     },
     autoridad: {
-      kicker: "AUTORIDAD DE LA IGLESIA",
+      kicker: "AUTORIDAD DE LA IGLESIA · 15 RESPUESTAS",
       title: "15 respuestas sobre autoridad visible",
-      text: "Cristo dejó una Iglesia con autoridad doctrinal real, no una colección de opiniones privadas."
+      text: "Cristo instituyó una Iglesia con autoridad doctrinal real, no una colección de opiniones privadas."
     },
     tradicion: {
-      kicker: "TRADICIÓN APOSTÓLICA",
+      kicker: "TRADICIÓN APOSTÓLICA · 15 RESPUESTAS",
       title: "15 respuestas sobre la Tradición viva",
-      text: "La Tradición apostólica no compite con la Escritura: la acompaña, la explica y la preserva."
+      text: "La Tradición Apostólica no compite con la Escritura: la acompaña, la explica y la custodia íntegra."
+    },
+    todas: {
+      kicker: "CÓDICE ÍNTEGRO · 60 RESPUESTAS",
+      title: "Las 60 respuestas apologéticas reunidas",
+      text: "Consulta corrida de las cuatro cátedras completas: Doctrina, Sagrada Escritura, Autoridad de la Iglesia y Tradición Apostólica."
     }
   };
 
@@ -1334,6 +1856,7 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
         ]
       }
     ],
+
     escritura: [
       {
         category: "escritura",
@@ -1937,7 +2460,7 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
           { type: "tradicion", ref: "ireneo-ah3-3-2", label: "San Ireneo, Adv. Haer. III, 3, 2" }
         ]
       }
-    ],
+    ]
   };
 
   const refData = {
@@ -1951,7 +2474,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       ],
       reflection: "Cristo no habló de una comunidad invisible nacida de interpretaciones privadas, sino de una Iglesia concreta que Él mismo edifica. La iniciativa es de Cristo, la Iglesia está en singular y la promesa de indefectibilidad destruye la idea de una Iglesia verdadera desaparecida por siglos."
     },
-
     "ef2-19-20": {
       label: "Sagrada Escritura",
       category: "escritura",
@@ -1963,7 +2485,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       ],
       reflection: "San Pablo describe una Iglesia visible, estructurada y edificada sobre fundamento apostólico."
     },
-
     "cec811-816": {
       label: "Catecismo",
       category: "doctrina",
@@ -1972,7 +2493,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "La Iglesia es una, santa, católica y apostólica.",
       reflection: "Las cuatro notas son criterios objetivos para reconocer la Iglesia fundada por Cristo."
     },
-
     "cec811-870": {
       label: "Catecismo",
       category: "doctrina",
@@ -1981,7 +2501,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "Las notas de la Iglesia: una, santa, católica y apostólica.",
       reflection: "El Catecismo desarrolla estas notas como rasgos esenciales y permanentes."
     },
-
     "ef4-4-6": {
       label: "Sagrada Escritura",
       category: "escritura",
@@ -1994,7 +2513,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       ],
       reflection: "San Pablo afirma una sola fe, un solo bautismo y un solo cuerpo."
     },
-
     "jn14-6": {
       label: "Sagrada Escritura",
       category: "escritura",
@@ -2005,7 +2523,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       ],
       reflection: "Toda salvación pasa por Cristo y según el orden querido por Él."
     },
-
     "cec846-848": {
       label: "Catecismo",
       category: "doctrina",
@@ -2014,7 +2531,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "Cristo es el único mediador y la Iglesia es necesaria para la salvación en el designio de Dios.",
       reflection: "No hay salvación independiente de Cristo ni ajena al vínculo con su Cuerpo."
     },
-
     "ef2-8-10": {
       label: "Sagrada Escritura",
       category: "escritura",
@@ -2027,7 +2543,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       ],
       reflection: "El mismo Pablo que afirma la gratuidad de la salvación afirma también que fuimos creados para buenas obras."
     },
-
     "stg2-17-26": {
       label: "Sagrada Escritura",
       category: "escritura",
@@ -2039,7 +2554,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       ],
       reflection: "Santiago enseña que una fe muerta no salva."
     },
-
     "cec1987-2005-1815": {
       label: "Catecismo",
       category: "doctrina",
@@ -2048,7 +2562,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "La gracia justifica y la fe debe obrar por la caridad.",
       reflection: "La Iglesia enseña transformación real por la gracia."
     },
-
     "cec161-1814-1816": {
       label: "Catecismo",
       category: "doctrina",
@@ -2057,7 +2570,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "La fe es un don de Dios, pero debe ser viva, operante y perseverante.",
       reflection: "La fe auténtica produce obediencia, perseverancia y fidelidad."
     },
-
     "cec1854-1864": {
       label: "Catecismo",
       category: "doctrina",
@@ -2066,7 +2578,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "Sobre el pecado mortal y venial.",
       reflection: "La Iglesia distingue entre pecados que hieren y pecados que matan la vida de gracia."
     },
-
     "1jn5-16-17": {
       label: "Sagrada Escritura",
       category: "escritura",
@@ -2078,7 +2589,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       ],
       reflection: "San Juan distingue entre pecado que no es de muerte y pecado de muerte."
     },
-
     "cec1030-1032": {
       label: "Catecismo",
       category: "doctrina",
@@ -2087,7 +2597,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "Sobre la purificación final de los elegidos.",
       reflection: "El purgatorio no compite con la sangre de Cristo; manifiesta su eficacia purificadora."
     },
-
     "1cor3-13-15": {
       label: "Sagrada Escritura",
       category: "escritura",
@@ -2100,20 +2609,18 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       ],
       reflection: "San Pablo muestra una purificación vinculada a quien será salvo."
     },
-
     "2mac12-44-46": {
       label: "Sagrada Escritura",
       category: "escritura",
       title: "2 Mac 12:44-46",
-      source: "Texto bíblico — Biblia deuterocanónica",
+      source: "Texto bíblico — Canon Católico Deuterocanónico",
       verses: [
         { n: "44", t: "Porque si no esperara que los que habían caído habían de resucitar, habría sido superfluo y necio orar por los muertos." },
         { n: "45", t: "Pero consideraba que a los que habían muerto piadosamente les estaba reservada una magnífica recompensa." },
         { n: "46", t: "Por eso mandó hacer este sacrificio expiatorio en favor de los muertos, para que quedaran liberados del pecado." }
       ],
-      reflection: "Aquí aparece con claridad la oración por los difuntos."
+      reflection: "Aquí aparece con claridad en el Antiguo Testamento la oración y expiación por los fieles difuntos."
     },
-
     "cec1023-1029-1033-1037": {
       label: "Catecismo",
       category: "doctrina",
@@ -2122,7 +2629,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "Sobre el cielo y el infierno.",
       reflection: "La Iglesia habla del cielo y del infierno con seriedad sobrenatural."
     },
-
     "mt25-31-46": {
       label: "Sagrada Escritura",
       category: "escritura",
@@ -2133,7 +2639,16 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       ],
       reflection: "Cristo habla con claridad del castigo eterno y de la vida eterna."
     },
-
+    "mt28-19": {
+      label: "Sagrada Escritura",
+      category: "escritura",
+      title: "Mt 28:19",
+      source: "Texto bíblico — Biblia protestante Reina-Valera",
+      verses: [
+        { n: "19", t: "Por tanto, id, y haced discípulos a todas las naciones, bautizándolos en el nombre del Padre, y del Hijo, y del Espíritu Santo;" }
+      ],
+      reflection: "El mandato bautismal trinitario de Cristo instituye el sacramento regenerador mediante el cual se entra realmente a formar parte de sus discípulos."
+    },
     "cec1213-1284": {
       label: "Catecismo",
       category: "doctrina",
@@ -2142,7 +2657,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "Sobre el sacramento del Bautismo.",
       reflection: "El Bautismo es nuevo nacimiento, remisión de pecados e incorporación real a Cristo y a su Iglesia."
     },
-
     "jn20-21-23": {
       label: "Sagrada Escritura",
       category: "escritura",
@@ -2155,7 +2669,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       ],
       reflection: "Cristo resucitado otorga a sus apóstoles potestad real respecto al perdón de los pecados."
     },
-
     "mt16-19": {
       label: "Sagrada Escritura",
       category: "escritura",
@@ -2166,7 +2679,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       ],
       reflection: "El poder de atar y desatar expresa verdadera autoridad dada por Cristo."
     },
-
     "cec1422-1498": {
       label: "Catecismo",
       category: "doctrina",
@@ -2175,7 +2687,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "Sobre el sacramento de la Penitencia y la Reconciliación.",
       reflection: "La confesión sacramental es medicina divina para el pecador."
     },
-
     "mt26-26-28": {
       label: "Sagrada Escritura",
       category: "escritura",
@@ -2188,7 +2699,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       ],
       reflection: "El lenguaje de Cristo es directo y solemne."
     },
-
     "jn6-51-58": {
       label: "Sagrada Escritura",
       category: "escritura",
@@ -2206,7 +2716,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       ],
       reflection: "Cristo insiste en una enseñanza de realismo fuerte, no en una metáfora ligera."
     },
-
     "cec1373-1377": {
       label: "Catecismo",
       category: "doctrina",
@@ -2215,7 +2724,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "Cristo está verdadera, real y sustancialmente presente en la Eucaristía.",
       reflection: "La Iglesia afirma presencia real, verdadera y sustancial."
     },
-
     "1cor10-16": {
       label: "Sagrada Escritura",
       category: "escritura",
@@ -2226,7 +2734,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       ],
       reflection: "San Pablo habla de participación real, no de recuerdo psicológico."
     },
-
     "cec495-509": {
       label: "Catecismo",
       category: "doctrina",
@@ -2235,7 +2742,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "María es verdaderamente Madre de Dios porque dio a luz según la carne al Hijo eterno hecho hombre.",
       reflection: "El título Madre de Dios protege la verdad sobre Cristo."
     },
-
     "lc1-43": {
       label: "Sagrada Escritura",
       category: "escritura",
@@ -2246,7 +2752,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       ],
       reflection: "Isabel reconoce una maternidad singular en María."
     },
-
     "cec971": {
       label: "Catecismo",
       category: "doctrina",
@@ -2255,7 +2760,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "La devoción a la Santísima Virgen es intrínseca al culto cristiano, pero difiere esencialmente de la adoración que se da al Verbo encarnado.",
       reflection: "La Iglesia distingue con precisión entre veneración y adoración."
     },
-
     "lc1-48-49": {
       label: "Sagrada Escritura",
       category: "escritura",
@@ -2267,7 +2771,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       ],
       reflection: "La misma Escritura anuncia que todas las generaciones llamarán bienaventurada a María."
     },
-
     "cec101-108": {
       label: "Catecismo",
       category: "doctrina",
@@ -2276,7 +2779,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "Sobre la Sagrada Escritura como Palabra de Dios inspirada.",
       reflection: "La Escritura no puede ser usada como arma individual contra la Iglesia que la custodia."
     },
-
     "2tim3-16": {
       label: "Sagrada Escritura",
       category: "escritura",
@@ -2287,7 +2789,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       ],
       reflection: "Este texto afirma inspiración y utilidad, no sola Scriptura."
     },
-
     "cec105-107": {
       label: "Catecismo",
       category: "doctrina",
@@ -2296,7 +2797,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "Dios es el autor de la Sagrada Escritura.",
       reflection: "La inspiración garantiza el origen divino del texto."
     },
-
     "2pe1-20-21": {
       label: "Sagrada Escritura",
       category: "escritura",
@@ -2308,7 +2808,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       ],
       reflection: "Pedro une inspiración divina y rechazo de la autosuficiencia interpretativa."
     },
-
     "hch8-30-31": {
       label: "Sagrada Escritura",
       category: "escritura",
@@ -2320,7 +2819,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       ],
       reflection: "La Escritura exige guía auténtica y no avala el aislamiento interpretativo."
     },
-
     "cec100-111-114": {
       label: "Catecismo",
       category: "autoridad",
@@ -2329,7 +2827,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "La Escritura debe ser leída e interpretada con el mismo Espíritu con que fue escrita, atendiendo al contenido y unidad de toda la Escritura, a la Tradición viva de toda la Iglesia y a la analogía de la fe.",
       reflection: "La Iglesia ofrece criterios objetivos para una interpretación auténtica de la Escritura."
     },
-
     "cec120": {
       label: "Catecismo",
       category: "doctrina",
@@ -2338,7 +2835,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "La Tradición apostólica hizo discernir a la Iglesia qué escritos constituyen la lista de los Libros Santos.",
       reflection: "El canon bíblico presupone el discernimiento de la Iglesia."
     },
-
     "trento-sesion-iv": {
       label: "Concilio",
       category: "autoridad",
@@ -2347,7 +2843,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "El santo Concilio recibe y venera con igual piedad y reverencia todos los libros tanto del Antiguo como del Nuevo Testamento, puesto que un solo Dios es autor de ambos.",
       reflection: "Trento define con claridad el canon recibido por la Iglesia y reafirma los deuterocanónicos."
     },
-
     "2tes2-15": {
       label: "Sagrada Escritura",
       category: "escritura",
@@ -2358,7 +2853,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       ],
       reflection: "San Pablo manda conservar enseñanza oral y escrita."
     },
-
     "cec80-82-85-87": {
       label: "Catecismo",
       category: "autoridad",
@@ -2367,7 +2861,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "La Tradición y la Sagrada Escritura constituyen un solo depósito sagrado de la Palabra de Dios; el Magisterio tiene la misión de interpretarlo auténticamente.",
       reflection: "Aquí queda demolida la idea de sola Scriptura como principio católico."
     },
-
     "cec80-82": {
       label: "Catecismo",
       category: "tradicion",
@@ -2376,7 +2869,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "La Tradición y la Sagrada Escritura están íntimamente unidas y compenetradas, brotando de una misma fuente divina.",
       reflection: "La Iglesia no opone Escritura y Tradición, sino que reconoce su unidad profunda."
     },
-
     "cec121-129": {
       label: "Catecismo",
       category: "doctrina",
@@ -2385,7 +2877,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "Sobre la unidad entre Antiguo y Nuevo Testamento.",
       reflection: "La Iglesia reconoce una sola economía salvífica."
     },
-
     "lc24-27": {
       label: "Sagrada Escritura",
       category: "escritura",
@@ -2396,7 +2887,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       ],
       reflection: "Cristo enseña a leer todas las Escrituras a la luz de Él."
     },
-
     "cec109-119": {
       label: "Catecismo",
       category: "doctrina",
@@ -2405,7 +2895,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "Criterios para interpretar la Escritura.",
       reflection: "La lectura simplista suele fabricar contradicciones ficticias."
     },
-
     "cec105-108-111-114": {
       label: "Catecismo",
       category: "doctrina",
@@ -2414,7 +2903,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "Sobre inspiración y criterios de interpretación.",
       reflection: "Una cosa es que Dios inspire el texto; otra, que el lector tenga autoridad para entenderlo como quiera."
     },
-
     "cec131-141": {
       label: "Catecismo",
       category: "doctrina",
@@ -2423,7 +2911,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "La Iglesia exhorta a una lectura frecuente de la divina Escritura.",
       reflection: "La Iglesia proclama, medita y enseña la Escritura."
     },
-
     "cec103-106-108-134-141": {
       label: "Catecismo",
       category: "doctrina",
@@ -2432,7 +2919,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "Sobre la presencia de la Escritura en la liturgia y en la vida de la Iglesia.",
       reflection: "La liturgia católica está llena de Escritura de forma constitutiva."
     },
-
     "sc7": {
       label: "Concilio / Liturgia",
       category: "autoridad",
@@ -2441,7 +2927,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "Cristo está presente en su palabra, pues cuando se lee en la Iglesia la Sagrada Escritura, es Él quien habla.",
       reflection: "La Escritura ocupa un lugar constitutivo en la liturgia de la Iglesia."
     },
-
     "lc10-16": {
       label: "Sagrada Escritura",
       category: "escritura",
@@ -2452,7 +2937,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       ],
       reflection: "Cristo vincula la escucha de sus enviados con la escucha de Él mismo."
     },
-
     "1tim3-15": {
       label: "Sagrada Escritura",
       category: "escritura",
@@ -2463,7 +2947,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       ],
       reflection: "La Iglesia es llamada columna y baluarte de la verdad."
     },
-
     "cec85-87": {
       label: "Catecismo",
       category: "autoridad",
@@ -2472,7 +2955,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "El oficio de interpretar auténticamente la Palabra de Dios ha sido encomendado solo al Magisterio vivo de la Iglesia.",
       reflection: "Cristo quiso una autoridad viva que custodiara fielmente la Palabra."
     },
-
     "mt28-19-20": {
       label: "Sagrada Escritura",
       category: "escritura",
@@ -2484,7 +2966,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       ],
       reflection: "Cristo mandó enseñar con autoridad, bautizar y conservar todo lo mandado."
     },
-
     "hch1-20-26": {
       label: "Sagrada Escritura",
       category: "escritura",
@@ -2497,7 +2978,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       ],
       reflection: "Aquí se ve continuidad y reemplazo legítimo del oficio apostólico."
     },
-
     "2tim2-2": {
       label: "Sagrada Escritura",
       category: "escritura",
@@ -2508,7 +2988,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       ],
       reflection: "San Pablo muestra transmisión viva, ministerial y continua de la enseñanza apostólica."
     },
-
     "cec77-861-862": {
       label: "Catecismo",
       category: "autoridad",
@@ -2517,7 +2996,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "Los apóstoles dejaron como sucesores a los obispos.",
       reflection: "La misión apostólica continuó por sucesión real."
     },
-
     "cec857-862": {
       label: "Catecismo",
       category: "autoridad",
@@ -2526,7 +3004,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "Sobre el carácter apostólico de la Iglesia.",
       reflection: "La apostolicidad se expresa en fidelidad doctrinal, sucesión ministerial y continuidad visible."
     },
-
     "clemente-corintios-44": {
       label: "Tradición / Padre de la Iglesia",
       category: "tradicion",
@@ -2535,7 +3012,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "Los apóstoles establecieron obispos y diáconos y dispusieron que, cuando ellos murieran, otros hombres probados sucedieran en su ministerio.",
       reflection: "San Clemente da un testimonio muy temprano de la sucesión ministerial."
     },
-
     "mt16-18-19": {
       label: "Sagrada Escritura",
       category: "escritura",
@@ -2547,7 +3023,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       ],
       reflection: "Aquí hay misión singular, llaves, autoridad y promesa de estabilidad."
     },
-
     "lc22-31-32": {
       label: "Sagrada Escritura",
       category: "escritura",
@@ -2559,7 +3034,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       ],
       reflection: "Jesús encarga a Pedro una función concreta de fortalecimiento y unidad."
     },
-
     "cec880-882": {
       label: "Catecismo",
       category: "autoridad",
@@ -2568,7 +3042,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "El Papa, sucesor de San Pedro, es principio y fundamento visible de unidad.",
       reflection: "La unidad visible es consecuencia del primado dado por Cristo a Pedro."
     },
-
     "ireneo-ah3-3-2": {
       label: "Tradición / Padre de la Iglesia",
       category: "tradicion",
@@ -2577,7 +3050,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "Con esta Iglesia, por razón de su origen más excelente, debe necesariamente concordar toda Iglesia.",
       reflection: "Ireneo apela a la sucesión y a la Iglesia de Roma contra los herejes."
     },
-
     "jn16-13": {
       label: "Sagrada Escritura",
       category: "escritura",
@@ -2588,7 +3060,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       ],
       reflection: "Cristo promete al Espíritu de verdad para guiar a su Iglesia."
     },
-
     "cec889-891": {
       label: "Catecismo",
       category: "autoridad",
@@ -2597,7 +3068,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "La Iglesia goza de una asistencia divina para conservar la fe sin error en determinadas condiciones.",
       reflection: "La infalibilidad es protección divina del depósito de la fe."
     },
-
     "pastor-aeternus-4": {
       label: "Concilio",
       category: "autoridad",
@@ -2606,7 +3076,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "Cuando el Romano Pontífice habla ex cathedra... goza de aquella infalibilidad de que el divino Redentor quiso que gozara su Iglesia.",
       reflection: "Vaticano I delimita con precisión el ejercicio de la infalibilidad papal."
     },
-
     "cec888-896": {
       label: "Catecismo",
       category: "autoridad",
@@ -2615,7 +3084,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "Sobre la autoridad de los obispos.",
       reflection: "Los obispos son sucesores de los apóstoles con verdadera misión."
     },
-
     "ignacio-tralianos-3": {
       label: "Tradición / Padre de la Iglesia",
       category: "tradicion",
@@ -2624,7 +3092,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "Todos respeten a los diáconos, al obispo como a Jesucristo y al presbiterio como al senado de Dios y colegio de los apóstoles.",
       reflection: "Ignacio muestra una estructura jerárquica visible en la Iglesia antigua."
     },
-
     "cec88-90": {
       label: "Catecismo",
       category: "autoridad",
@@ -2633,7 +3100,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "Sobre el desarrollo y la formulación dogmática.",
       reflection: "El dogma define con precisión lo que pertenece al depósito revelado."
     },
-
     "dv8": {
       label: "Concilio / Magisterio",
       category: "autoridad",
@@ -2642,7 +3108,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "La Tradición apostólica progresa en la Iglesia con la asistencia del Espíritu Santo.",
       reflection: "El desarrollo auténtico profundiza lo recibido; no lo sustituye."
     },
-
     "hch15": {
       label: "Sagrada Escritura",
       category: "escritura",
@@ -2651,7 +3116,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "Pareció bien al Espíritu Santo, y a nosotros...",
       reflection: "Hechos 15 muestra a la Iglesia resolviendo una crisis doctrinal mediante autoridad apostólica reunida."
     },
-
     "cec884": {
       label: "Catecismo",
       category: "autoridad",
@@ -2660,7 +3124,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "El colegio episcopal ejerce su autoridad en unión con el Romano Pontífice.",
       reflection: "La autoridad conciliar se ejerce en comunión con el Papa."
     },
-
     "nicea1-325": {
       label: "Concilio",
       category: "autoridad",
@@ -2669,7 +3132,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "Nicea I definió solemnemente la fe de la Iglesia frente al arrianismo.",
       reflection: "La autoridad conciliar fue decisiva para custodiar la verdad cristológica."
     },
-
     "cec2089": {
       label: "Catecismo",
       category: "autoridad",
@@ -2678,7 +3140,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "La incredulidad, la herejía, la apostasía y el cisma son faltas contra la fe y la unidad de la Iglesia.",
       reflection: "Rechazar la autoridad querida por Cristo no es un asunto menor."
     },
-
     "cec172-175": {
       label: "Catecismo",
       category: "autoridad",
@@ -2687,7 +3148,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "La fe exige obediencia y asentimiento a la verdad revelada.",
       reflection: "Donde no hay verdad vinculante, no hay verdadera unidad."
     },
-
     "cec75-79": {
       label: "Catecismo",
       category: "tradicion",
@@ -2696,7 +3156,14 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "Sobre la transmisión de la Revelación divina.",
       reflection: "La revelación se transmitió primero como predicación viva apostólica."
     },
-
+    "cec77-79": {
+      label: "Catecismo",
+      category: "tradicion",
+      title: "CEC 77-79",
+      source: "Catecismo de la Iglesia Católica",
+      literal: "Para que este Evangelio se conservara siempre vivo y entero en la Iglesia, los apóstoles nombraron como sucesores a los obispos, dejándoles su cargo en el magisterio. Esta transmisión viva, llevada a cabo en el Espíritu Santo, es llamada la Tradición.",
+      reflection: "La Tradición apostólica garantiza la continuidad verificable entre la predicación de los Apóstoles y la fe profesada hoy por la Iglesia."
+    },
     "cec83": {
       label: "Catecismo",
       category: "tradicion",
@@ -2705,7 +3172,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "Debe distinguirse la Tradición apostólica de las tradiciones teológicas, disciplinarias, litúrgicas o devocionales nacidas en el transcurso del tiempo.",
       reflection: "La Iglesia misma distingue niveles y evita confusiones."
     },
-
     "1cor11-2": {
       label: "Sagrada Escritura",
       category: "escritura",
@@ -2716,7 +3182,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       ],
       reflection: "La lógica apostólica es recepción fiel, no invención personal."
     },
-
     "mc7-8-13": {
       label: "Sagrada Escritura",
       category: "escritura",
@@ -2728,7 +3193,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       ],
       reflection: "Cristo condena tradiciones humanas corruptas, no la Tradición apostólica auténtica."
     },
-
     "cec76-79": {
       label: "Catecismo",
       category: "tradicion",
@@ -2737,7 +3201,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "La transmisión del Evangelio según el mandato del Señor.",
       reflection: "La fe fue transmitida por predicación, ejemplo, instituciones y escritos inspirados."
     },
-
     "cec76-83": {
       label: "Catecismo",
       category: "tradicion",
@@ -2746,7 +3209,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "Sobre Escritura, Tradición y tradiciones.",
       reflection: "La Iglesia puede conservar fielmente lo recibido aunque no esté exhaustivamente formulado en un solo versículo."
     },
-
     "ignacio-esmirna-8": {
       label: "Tradición / Padre de la Iglesia",
       category: "tradicion",
@@ -2755,7 +3217,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "Donde quiera que aparezca el obispo, allí esté la multitud; así como donde quiera que esté Jesucristo, allí está la Iglesia Católica.",
       reflection: "San Ignacio vincula obispo, Iglesia y catolicidad de forma visible y concreta."
     },
-
     "ireneo-ah3-3-1": {
       label: "Tradición / Padre de la Iglesia",
       category: "tradicion",
@@ -2764,7 +3225,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "La tradición de los apóstoles, manifestada en el mundo entero, puede ser reconocida en toda Iglesia por quienes quieran ver la verdad.",
       reflection: "Ireneo remite a la tradición visible conservada en las Iglesias apostólicas."
     },
-
     "cec1124": {
       label: "Catecismo",
       category: "tradicion",
@@ -2773,7 +3233,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "La fe de la Iglesia es anterior a la fe del fiel, que es invitado a adherirse a ella.",
       reflection: "La liturgia expresa la fe de la Iglesia universal."
     },
-
     "sc10": {
       label: "Concilio / Liturgia",
       category: "autoridad",
@@ -2782,7 +3241,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "La liturgia es la cumbre a la cual tiende la acción de la Iglesia y, al mismo tiempo, la fuente de donde mana toda su fuerza.",
       reflection: "La liturgia es centro vital de la Iglesia."
     },
-
     "cec94": {
       label: "Catecismo",
       category: "tradicion",
@@ -2791,7 +3249,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "Gracias a la asistencia del Espíritu Santo, la inteligencia de las realidades y de las palabras del depósito de la fe puede crecer en la vida de la Iglesia.",
       reflection: "Aquí está la lógica del desarrollo doctrinal auténtico."
     },
-
     "lc20-38": {
       label: "Sagrada Escritura",
       category: "escritura",
@@ -2802,7 +3259,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       ],
       reflection: "La muerte no rompe la comunión en Cristo."
     },
-
     "ap5-8": {
       label: "Sagrada Escritura",
       category: "escritura",
@@ -2813,7 +3269,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       ],
       reflection: "El cielo no aparece desconectado de la Iglesia peregrina."
     },
-
     "cec956-957-2683": {
       label: "Catecismo",
       category: "tradicion",
@@ -2822,7 +3277,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "Los santos no cesan de interceder por nosotros.",
       reflection: "La intercesión de los santos participa de la única mediación de Cristo."
     },
-
     "cec2131-2132": {
       label: "Catecismo",
       category: "tradicion",
@@ -2831,7 +3285,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "El honor tributado a una imagen pertenece a quien en ella está representado.",
       reflection: "La Iglesia distingue con precisión entre veneración e idolatría."
     },
-
     "nicea2-imagenes": {
       label: "Concilio",
       category: "autoridad",
@@ -2840,7 +3293,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "La veneración de las imágenes se dirige al prototipo.",
       reflection: "Nicea II afirma la honra relativa a la imagen sin convertirla en adoración."
     },
-
     "hch16-15-33": {
       label: "Sagrada Escritura",
       category: "escritura",
@@ -2852,7 +3304,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       ],
       reflection: "El bautismo de casas enteras muestra una lógica eclesial y familiar de incorporación."
     },
-
     "cec1250-1252": {
       label: "Catecismo",
       category: "tradicion",
@@ -2861,7 +3312,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "La práctica de bautizar niños es tradición inmemorial de la Iglesia.",
       reflection: "La Iglesia bautiza niños porque entiende el Bautismo como gracia real y nuevo nacimiento."
     },
-
     "cec1213": {
       label: "Catecismo",
       category: "doctrina",
@@ -2870,7 +3320,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "El santo Bautismo es el fundamento de toda la vida cristiana, el pórtico de la vida en el Espíritu y la puerta que abre el acceso a los otros sacramentos.",
       reflection: "El Bautismo es fundamento, pórtico y puerta; por eso está ordenado a una plenitud mayor."
     },
-
     "cec1241": {
       label: "Catecismo",
       category: "doctrina",
@@ -2879,7 +3328,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "La unción con el santo crisma significa el don del Espíritu Santo al recién bautizado. Ha llegado a ser cristiano, es decir, 'ungido' por el Espíritu Santo, incorporado a Cristo.",
       reflection: "La Iglesia enseña expresamente que la unción bautismal marca al recién bautizado como cristiano."
     },
-
     "ur3": {
       label: "Concilio",
       category: "autoridad",
@@ -2888,7 +3336,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "El Bautismo constituye el vínculo sacramental de unidad existente entre todos los que por él han sido regenerados. Sin embargo, el Bautismo por sí mismo es solo un comienzo, un principio y un punto de partida, porque todo él se ordena a la adquisición de la plenitud de la vida en Cristo.",
       reflection: "Este texto afirma que el Bautismo verdadero une realmente a Cristo, pero que por sí mismo no agota la plenitud."
     },
-
     "lg14": {
       label: "Concilio",
       category: "autoridad",
@@ -2897,7 +3344,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "No podrían salvarse quienes, sabiendo que la Iglesia católica fue fundada por Dios por medio de Jesucristo como necesaria, sin embargo no quisieran entrar o perseverar en ella.",
       reflection: "Este texto enseña la seriedad del vínculo con la Iglesia querida por Cristo."
     },
-
     "jn3-5": {
       label: "Sagrada Escritura",
       category: "escritura",
@@ -2908,7 +3354,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       ],
       reflection: "Cristo habla del nuevo nacimiento de agua y Espíritu con lenguaje sacramental fuerte."
     },
-
     "efeso-theotokos": {
       label: "Concilio",
       category: "autoridad",
@@ -2917,7 +3362,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "Si alguno no confiesa que el Emmanuel es verdaderamente Dios, y que por eso la santa Virgen es Madre de Dios, sea anatema.",
       reflection: "Éfeso protege la unidad de la Persona de Cristo al afirmar a María como Theotokos."
     },
-
     "lg66-67": {
       label: "Concilio",
       category: "autoridad",
@@ -2926,7 +3370,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "María es justamente honrada por la Iglesia con un culto especial, que difiere esencialmente de la adoración tributada al Verbo encarnado.",
       reflection: "La Iglesia honra a María sin confundir esa veneración con adoración."
     },
-
     "hipona-393": {
       label: "Concilio local",
       category: "autoridad",
@@ -2935,7 +3378,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "Lista antigua de libros canónicos reconocidos en la vida de la Iglesia.",
       reflection: "Hipona es uno de los testimonios históricos más citados en la recepción eclesial del canon."
     },
-
     "cartago-397": {
       label: "Concilio local",
       category: "autoridad",
@@ -2944,7 +3386,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "Canon de las Escrituras leído en la Iglesia, incluyendo los libros deuterocanónicos.",
       reflection: "Cartago refuerza el testimonio histórico del canon largo recibido en la Iglesia."
     },
-
     "dv10": {
       label: "Concilio / Magisterio",
       category: "autoridad",
@@ -2953,7 +3394,6 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       literal: "El oficio de interpretar auténticamente la palabra de Dios, escrita o transmitida, ha sido encomendado únicamente al Magisterio vivo de la Iglesia.",
       reflection: "La Iglesia sirve la Palabra y la interpreta auténticamente por mandato de Cristo."
     },
-
     "ignacio-efesios-20": {
       label: "Tradición / Padre de la Iglesia",
       category: "tradicion",
@@ -2965,7 +3405,7 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
   };
 
   function escapeHtml(text) {
-    return String(text)
+    return String(text || "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
@@ -2973,27 +3413,314 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
       .replace(/'/g, "&#039;");
   }
 
+  function normalizarBusqueda(str) {
+    return String(str || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .trim();
+  }
+
+  function obtenerTodasLasPreguntas() {
+    return [].concat(
+      faqData.doctrina || [],
+      faqData.escritura || [],
+      faqData.autoridad || [],
+      faqData.tradicion || []
+    );
+  }
+
   function renderSources(sources) {
     if (!sources || !sources.length) return "";
     return `
       <div class="accar-doctrina-fuentes">
-        <strong>Fuentes:</strong>
-        ${sources.map(function(source){
-          if (source.ref && refData[source.ref]) {
-            return `<button class="accar-ref-chip ${source.type}" type="button" data-ref="${escapeHtml(source.ref)}">${escapeHtml(source.label)}</button>`;
-          }
-          return `<span class="accar-ref-span ${source.type}">${escapeHtml(source.label)}</span>`;
+        <strong>Fuentes verificables:</strong>
+        ${sources.map(function (s) {
+          return `<button class="accar-ref-chip ${escapeHtml(s.type)}" type="button" data-ref="${escapeHtml(s.ref)}">${escapeHtml(s.label)}</button>`;
         }).join("")}
       </div>
     `;
   }
 
+  function renderAccordionList(items, abrirPrimera) {
+    if (!items.length) {
+      return `<div class="accar-faq-empty">No se encontraron preguntas que coincidan con la búsqueda. Prueba con otro término (ej. Eucaristía, Pedro, canon, purgatorio).</div>`;
+    }
+    return `
+      <div class="accar-doctrina-accordion">
+        ${items.map(function (item, idx) {
+          const abierto = abrirPrimera && idx === 0;
+          return `
+            <article class="accar-doctrina-item categoria-${escapeHtml(item.category)} ${abierto ? "active" : ""}">
+              <button class="accar-doctrina-question" type="button" aria-expanded="${abierto ? "true" : "false"}">
+                <span class="accar-doctrina-question-left">
+                  <span class="accar-doctrina-question-meta">
+                    <span class="accar-doctrina-question-num">#${idx + 1}</span>
+                    <span class="accar-doctrina-question-tag">${escapeHtml(item.tag)}</span>
+                  </span>
+                  <span class="accar-doctrina-question-title">${escapeHtml(item.title)}</span>
+                </span>
+                <span class="accar-doctrina-question-caret" aria-hidden="true">▾</span>
+              </button>
+              <div class="accar-doctrina-answer">
+                <div class="accar-doctrina-answer-overflow">
+                  <div class="accar-doctrina-answer-inner">
+                    <div class="accar-doctrina-answer-box">
+                      ${item.paragraphs.map(function (p) { return `<p>${escapeHtml(p)}</p>`; }).join("")}
+                      ${renderSources(item.sources)}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  function renderIntroView() {
+    return `
+      <div class="accar-faq-intro-panel">
+        <h3>¿Por qué el Bautismo válido no equivale todavía a la plenitud de la vida cristiana?</h3>
+        <p>
+          Por el Bautismo válido, la persona renace como hijo de Dios, es incorporada a Cristo
+          y recibe la unción que la marca como cristiano. Pero el Bautismo, por sí solo, está
+          ordenado a una plenitud mayor: la profesión íntegra de la fe, la vida sacramental completa,
+          la comunión eclesial plena y la participación total en el sistema de salvación querido por Cristo.
+          Esa plenitud permanece en la Iglesia fundada por Cristo y subsiste en la Iglesia cristiana católica.
+        </p>
+        ${renderSources([
+          { type: "doctrina", ref: "cec1213", label: "CEC 1213" },
+          { type: "doctrina", ref: "cec1241", label: "CEC 1241" },
+          { type: "autoridad", ref: "ur3", label: "Unitatis Redintegratio 3" }
+        ])}
+        <div class="accar-faq-intro-jump">
+          <button type="button" class="accar-faq-pill-tab" data-jump="doctrina">Entrar a Doctrina (15) →</button>
+          <button type="button" class="accar-faq-pill-tab" data-jump="escritura">Entrar a Escritura (15) →</button>
+          <button type="button" class="accar-faq-pill-tab" data-jump="autoridad">Entrar a Autoridad (15) →</button>
+          <button type="button" class="accar-faq-pill-tab" data-jump="tradicion">Entrar a Tradición (15) →</button>
+        </div>
+      </div>
+    `;
+  }
+
+  // Referencias del DOM
+  const heroCard = document.getElementById("accarFaqHeroCard");
+  const heroChip = document.getElementById("accarHeroChip");
+  const heroTitle = document.getElementById("accarHeroTitle");
+  const heroLead = document.getElementById("accarHeroLead");
+  const heroText = document.getElementById("accarHeroText");
+  const heroImg = document.getElementById("accarHeroImage");
+
+  const headingKicker = document.getElementById("accarFaqHeadingKicker");
+  const headingTitle = document.getElementById("accarFaqHeadingTitle");
+  const headingText = document.getElementById("accarFaqHeadingText");
+  const codexCard = document.getElementById("accarFaqCodexCard");
+  const dynamicWrap = document.getElementById("accarDynamicFaqContent");
+
+  const searchInput = document.getElementById("accarFaqSearchInput");
+  const searchClear = document.getElementById("accarFaqSearchClear");
+  const expandAllBtn = document.getElementById("accarFaqExpandAllBtn");
+  const themeBtn = document.getElementById("accarFaqThemeBtn");
+  const themeLbl = document.getElementById("accarFaqThemeLbl");
+
+  const topicCards = Array.from(root.querySelectorAll(".accar-faq-topic-card"));
+  const pillTabs = Array.from(root.querySelectorAll(".accar-faq-pill-tab[data-view]"));
+  const sizeBtns = Array.from(root.querySelectorAll(".accar-faq-size-btn"));
+
+  const modal = document.getElementById("accarRefModal");
+  const modalBackdrop = document.getElementById("accarRefModalBackdrop");
+  const modalClose = document.getElementById("accarRefModalClose");
+  const modalKicker = document.getElementById("accarRefModalKicker");
+  const modalTitle = document.getElementById("accarRefModalTitle");
+  const modalSource = document.getElementById("accarRefModalSource");
+  const modalRvNote = document.getElementById("accarRefRvNote");
+  const modalLiteralSec = document.getElementById("accarRefLiteralSection");
+  const modalLiteral = document.getElementById("accarRefModalLiteral");
+  const modalRefSec = document.getElementById("accarRefReflectionSection");
+  const modalRef = document.getElementById("accarRefModalReflection");
+
+  let vistaActual = "intro";
+  let todoDesplegado = false;
+
+  function actualizarHero(catKey) {
+    const h = heroData[catKey] || heroData.general;
+    if (heroCard) heroCard.setAttribute("data-cat", heroData[catKey] ? catKey : "general");
+    if (heroChip) {
+      heroChip.textContent = h.chip;
+      heroChip.className = "accar-faq-chip " + h.chipClass;
+    }
+    if (heroTitle) heroTitle.textContent = h.title;
+    if (heroLead) heroLead.textContent = h.lead;
+    if (heroText) heroText.textContent = h.text;
+    if (heroImg) {
+      heroImg.src = h.image;
+      heroImg.alt = h.alt;
+    }
+  }
+
+  function renderizarVista(viewKey, terminoBusqueda) {
+    const q = normalizarBusqueda(terminoBusqueda);
+    todoDesplegado = false;
+    if (expandAllBtn) expandAllBtn.textContent = "Desplegar todas";
+
+    topicCards.forEach(function (c) {
+      c.classList.toggle("is-active", !q && c.dataset.category === viewKey);
+    });
+    pillTabs.forEach(function (t) {
+      t.classList.toggle("active", !q && t.dataset.view === viewKey);
+    });
+
+    if (q) {
+      actualizarHero("general");
+      const resultados = obtenerTodasLasPreguntas().filter(function (item) {
+        const bolsa = normalizarBusqueda(
+          item.title + " " + item.tag + " " + item.paragraphs.join(" ") + " " +
+          (item.sources || []).map(function (s) { return s.label; }).join(" ")
+        );
+        return bolsa.includes(q);
+      });
+
+      if (headingKicker) headingKicker.textContent = `BÚSQUEDA EN EL CÓDICE · ${resultados.length} RESULTADO${resultados.length === 1 ? "" : "S"}`;
+      if (headingTitle) headingTitle.textContent = `Resultados para «${terminoBusqueda.trim()}»`;
+      if (headingText) headingText.textContent = "Coincidencias halladas en las sesenta respuestas y fuentes verificables.";
+      if (expandAllBtn) expandAllBtn.style.display = resultados.length > 1 ? "inline-block" : "none";
+      dynamicWrap.innerHTML = renderAccordionList(resultados, true);
+      return;
+    }
+
+    vistaActual = viewKey || "intro";
+    const metaSec = faqSectionData[vistaActual] || faqSectionData.intro;
+    actualizarHero(faqData[vistaActual] ? vistaActual : "general");
+
+    if (headingKicker) headingKicker.textContent = metaSec.kicker;
+    if (headingTitle) headingTitle.textContent = metaSec.title;
+    if (headingText) headingText.textContent = metaSec.text;
+
+    if (vistaActual === "intro") {
+      if (expandAllBtn) expandAllBtn.style.display = "none";
+      dynamicWrap.innerHTML = renderIntroView();
+      return;
+    }
+
+    const lista = vistaActual === "todas"
+      ? obtenerTodasLasPreguntas()
+      : (faqData[vistaActual] || []);
+
+    if (expandAllBtn) expandAllBtn.style.display = lista.length > 1 ? "inline-block" : "none";
+    dynamicWrap.innerHTML = renderAccordionList(lista, true);
+  }
+
+  // Selección desde tarjetas superiores y píldoras
+  topicCards.forEach(function (card) {
+    card.addEventListener("click", function () {
+      if (searchInput) searchInput.value = "";
+      if (searchClear) searchClear.style.display = "none";
+      renderizarVista(card.dataset.category, "");
+      document.getElementById("doctrina-preguntas")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+  pillTabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      if (searchInput) searchInput.value = "";
+      if (searchClear) searchClear.style.display = "none";
+      renderizarVista(tab.dataset.view, "");
+    });
+  });
+
+  // Buscador en tiempo real
+  if (searchInput) {
+    searchInput.addEventListener("input", function () {
+      const val = searchInput.value || "";
+      if (searchClear) searchClear.style.display = val ? "inline-block" : "none";
+      renderizarVista(vistaActual, val);
+    });
+  }
+
+  if (searchClear) {
+    searchClear.addEventListener("click", function () {
+      if (searchInput) searchInput.value = "";
+      searchClear.style.display = "none";
+      renderizarVista(vistaActual, "");
+    });
+  }
+
+  // Botón Desplegar / Contraer todas
+  if (expandAllBtn) {
+    expandAllBtn.addEventListener("click", function () {
+      const items = Array.from(dynamicWrap.querySelectorAll(".accar-doctrina-item"));
+      todoDesplegado = !todoDesplegado;
+      items.forEach(function (it) {
+        it.classList.toggle("active", todoDesplegado);
+        const btn = it.querySelector(".accar-doctrina-question");
+        if (btn) btn.setAttribute("aria-expanded", todoDesplegado ? "true" : "false");
+      });
+      expandAllBtn.textContent = todoDesplegado ? "Contraer todas" : "Desplegar todas";
+    });
+  }
+
+  // Modo Códice Nocturno / Modo Pergamino Claro
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      const esClaro = codexCard.classList.toggle("theme-light");
+      if (modal) modal.classList.toggle("theme-light", esClaro);
+      if (themeLbl) themeLbl.textContent = esClaro ? "Modo Códice" : "Modo Pergamino";
+    });
+  }
+
+  // Ampliación de fuente (escala tanto el Códice como el Modal de citas)
+  sizeBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const sc = btn.dataset.scale || "1";
+      root.style.setProperty("--faq-scale", sc);
+      if (modal) modal.style.setProperty("--modal-scale", sc);
+      sizeBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+    });
+  });
+
+  // Delegación para acordeón, botones de salto y chips de fuentes
+  dynamicWrap.addEventListener("click", function (e) {
+    const jumpBtn = e.target.closest("[data-jump]");
+    if (jumpBtn) {
+      e.preventDefault();
+      renderizarVista(jumpBtn.dataset.jump, "");
+      document.getElementById("doctrina-preguntas")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
+    const chip = e.target.closest(".accar-ref-chip");
+    if (chip) {
+      e.preventDefault();
+      abrirModalReferencia(chip.dataset.ref);
+      return;
+    }
+
+    const qBtn = e.target.closest(".accar-doctrina-question");
+    if (qBtn) {
+      const item = qBtn.closest(".accar-doctrina-item");
+      if (!item) return;
+      const activo = item.classList.contains("active");
+
+      if (!todoDesplegado) {
+        dynamicWrap.querySelectorAll(".accar-doctrina-item").forEach(function (otro) {
+          otro.classList.remove("active");
+          otro.querySelector(".accar-doctrina-question")?.setAttribute("aria-expanded", "false");
+        });
+      }
+
+      item.classList.toggle("active", !activo);
+      qBtn.setAttribute("aria-expanded", !activo ? "true" : "false");
+    }
+  });
+
+  // Funciones del Modal de Fuentes
   function formatLiteralHtml(data) {
-    if (!data) return "";
     if (Array.isArray(data.verses) && data.verses.length) {
       return `
         <div class="accar-ref-verse-list">
-          ${data.verses.map(function(v){
+          ${data.verses.map(function (v) {
             return `
               <div class="accar-ref-verse">
                 <div class="accar-ref-verse-num">${escapeHtml(v.n)}</div>
@@ -3010,305 +3737,74 @@ FIN BLOQUE 4 — MODAL PREMIUM DE REFERENCIAS
     return "";
   }
 
-  function renderAccordionItems(items) {
-    return items.map(function(item, index){
-      return `
-        <div class="accar-doctrina-item categoria-${item.category} ${index === 0 ? "active" : ""}">
-          <button class="accar-doctrina-question" type="button" aria-expanded="${index === 0 ? "true" : "false"}">
-            <span class="accar-doctrina-question-left">
-              <span class="accar-doctrina-question-tag">${escapeHtml(item.tag)}</span>
-              <span class="accar-doctrina-question-title">${escapeHtml(item.title)}</span>
-            </span>
-            <span class="accar-doctrina-question-caret">⌄</span>
-          </button>
-          <div class="accar-doctrina-answer">
-            <div class="accar-doctrina-answer-inner">
-              <div class="accar-doctrina-answer-box">
-                ${item.paragraphs.map(function(p){ return `<p>${escapeHtml(p)}</p>`; }).join("")}
-                ${renderSources(item.sources)}
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
-    }).join("");
-  }
+  function abrirModalReferencia(refKey) {
+    const data = refData[refKey];
+    if (!data || !modal) return;
 
-  function renderInitialState() {
-    return `
-      <div class="accar-faq-initial-state">
-        <span class="accar-faq-initial-badge">INTRODUCCIÓN DOCTRINAL</span>
-        <h3>¿Por qué el Bautismo válido no equivale todavía a la plenitud de la vida cristiana?</h3>
-        <p>
-          Por el Bautismo válido, la persona renace como hijo de Dios, es incorporada a Cristo
-          y recibe la unción que la marca como cristiano. Pero el Bautismo, por sí solo, está
-          ordenado a una plenitud mayor: la profesión íntegra de la fe, la vida sacramental completa,
-          la comunión eclesial plena y la participación total en el sistema de salvación querido por Cristo.
-          Esa plenitud permanece en la Iglesia fundada por Cristo y subsiste en la Iglesia cristiana católica.
-        </p>
-        ${renderSources([
-          { type: "doctrina", ref: "cec1213", label: "CEC 1213" },
-          { type: "doctrina", ref: "cec1241", label: "CEC 1241" },
-          { type: "autoridad", ref: "ur3", label: "Unitatis Redintegratio 3" }
-        ])}
-      </div>
-    `;
-  }
+    modalTitle.textContent = data.title || "";
+    modalKicker.textContent = data.label || "Referencia";
+    modalKicker.className = "accar-ref-modal-kicker " + (data.category || "doctrina");
+    modalSource.textContent = data.source || "";
 
-  function renderCategoryBlock(category) {
-    const items = faqData[category] || [];
-    const iconMap = {
-      doctrina: "/assets/icons/icono_objeciones.png",
-      escritura: "/assets/icons/icono_sacramentos.png",
-      autoridad: "/assets/icons/icono_papado.png",
-      tradicion: "/assets/icons/icono_faq.png"
-    };
-    const titleMap = {
-      doctrina: "Doctrina católica",
-      escritura: "Sagrada Escritura",
-      autoridad: "Autoridad de la Iglesia",
-      tradicion: "Tradición Apostólica"
-    };
-    const descMap = {
-      doctrina: "Quince respuestas firmes para defender la fe católica frente a errores sobre Iglesia, salvación, sacramentos, purgatorio y María.",
-      escritura: "Quince respuestas para desmontar el caos interpretativo, defender el canon católico y mostrar la falsedad de sola Scriptura.",
-      autoridad: "Quince respuestas para afirmar sin rodeos el Magisterio, la sucesión apostólica, el primado de Pedro y la autoridad visible de la Iglesia.",
-      tradicion: "Quince respuestas para mostrar que la Tradición Apostólica no es invento tardío, sino transmisión viva de la fe desde los apóstoles."
-    };
+    const esReinaValera = /reina-valera/i.test(data.source || "");
+    if (modalRvNote) modalRvNote.style.display = esReinaValera ? "block" : "none";
 
-    return `
-      <div class="accar-doctrina-faq-head">
-        <div class="accar-doctrina-faq-icon">
-          <img src="${iconMap[category]}" alt="${escapeHtml(titleMap[category])}">
-        </div>
-        <div class="accar-doctrina-faq-copy">
-          <h3>${escapeHtml(titleMap[category])}</h3>
-          <p>${escapeHtml(descMap[category])}</p>
-        </div>
-      </div>
-      <div class="accar-doctrina-accordion">
-        ${renderAccordionItems(items)}
-      </div>
-    `;
-  }
-
-  function setHero(category) {
-    const hero = heroData[category] || heroData.general;
-    const chip = document.getElementById("accarHeroChip");
-    const title = document.getElementById("accarHeroTitle");
-    const lead = document.getElementById("accarHeroLead");
-    const text = document.getElementById("accarHeroText");
-    const image = document.getElementById("accarHeroImage");
-
-    if (!chip || !title || !lead || !text || !image) return;
-
-    chip.textContent = hero.chip;
-    chip.className = "accar-doctrina-chip " + hero.chipClass;
-    title.textContent = hero.title;
-    lead.textContent = hero.lead;
-    text.textContent = hero.text;
-    image.src = hero.image;
-    image.alt = hero.alt;
-  }
-
-  function setHeading(category) {
-    const data = faqSectionData[category] || faqSectionData.general;
-    const kicker = document.getElementById("accarFaqHeadingKicker");
-    const title = document.getElementById("accarFaqHeadingTitle");
-    const text = document.getElementById("accarFaqHeadingText");
-
-    if (!kicker || !title || !text) return;
-
-    kicker.textContent = data.kicker;
-    title.textContent = data.title;
-    text.textContent = data.text;
-  }
-
-  function updateActiveCards(category) {
-    document.querySelectorAll(".accar-doctrina-topic").forEach(function(card){
-      if (card.dataset.category === category) {
-        card.classList.add("is-active");
-      } else {
-        card.classList.remove("is-active");
-      }
-    });
-  }
-
-  function initAccordion() {
-    const container = document.querySelector(".accar-doctrina-accordion");
-    if (!container) return;
-
-    container.querySelectorAll(".accar-doctrina-item").forEach(function(item) {
-      const answer = item.querySelector(".accar-doctrina-answer");
-      const button = item.querySelector(".accar-doctrina-question");
-      if (!answer || !button) return;
-      const isActive = item.classList.contains("active");
-      answer.style.maxHeight = isActive ? answer.scrollHeight + "px" : "0px";
-      button.setAttribute("aria-expanded", isActive ? "true" : "false");
-    });
-
-    if (container.dataset.accordionReady === "true") return;
-    container.dataset.accordionReady = "true";
-
-    container.addEventListener("click", function (e) {
-      const button = e.target.closest(".accar-doctrina-question");
-      if (!button) return;
-
-      const item = button.closest(".accar-doctrina-item");
-      const answer = item ? item.querySelector(".accar-doctrina-answer") : null;
-      if (!item || !answer) return;
-
-      const isActive = item.classList.contains("active");
-
-      container.querySelectorAll(".accar-doctrina-item").forEach(function(other) {
-        other.classList.remove("active");
-        const otherAnswer = other.querySelector(".accar-doctrina-answer");
-        const otherButton = other.querySelector(".accar-doctrina-question");
-        if (otherAnswer) otherAnswer.style.maxHeight = "0px";
-        if (otherButton) otherButton.setAttribute("aria-expanded", "false");
-      });
-
-      if (!isActive) {
-        item.classList.add("active");
-        answer.style.maxHeight = answer.scrollHeight + "px";
-        button.setAttribute("aria-expanded", "true");
-      }
-    });
-  }
-
-  function renderDynamicContent(category) {
-    const wrap = document.getElementById("accarDynamicFaqContent");
-    if (!wrap) return;
-
-    setHero(category || "general");
-    setHeading(category || "general");
-    updateActiveCards(category || "");
-
-    if (!category) {
-      wrap.innerHTML = renderInitialState();
-      return;
+    const litHtml = formatLiteralHtml(data);
+    if (litHtml) {
+      modalLiteral.innerHTML = litHtml;
+      modalLiteralSec.style.display = "block";
+    } else {
+      modalLiteral.innerHTML = "";
+      modalLiteralSec.style.display = "none";
     }
 
-    wrap.innerHTML = renderCategoryBlock(category);
-    initAccordion();
-  }
-
-  function initCategoryNavigation() {
-    const page = document.getElementById("accarFaqSpa");
-    if (!page || page.dataset.categoryNavReady === "true") return;
-    page.dataset.categoryNavReady = "true";
-
-    const cards = page.querySelectorAll(".accar-doctrina-topic");
-    if (!cards.length) return;
-
-    cards.forEach(function(card){
-      card.addEventListener("click", function(e){
-        e.preventDefault();
-        const category = card.dataset.category || "";
-        renderDynamicContent(category);
-
-        const target = document.getElementById("doctrina-preguntas");
-        if (target) {
-          target.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-      });
-    });
-  }
-
-  function initReferenceModal() {
-    const page = document.getElementById("accarFaqSpa");
-    const modal = document.getElementById("accarRefModal");
-    const title = document.getElementById("accarRefModalTitle");
-    const kicker = document.getElementById("accarRefModalKicker");
-    const source = document.getElementById("accarRefModalSource");
-    const literal = document.getElementById("accarRefModalLiteral");
-    const reflection = document.getElementById("accarRefModalReflection");
-    const literalSection = document.getElementById("accarRefLiteralSection");
-    const reflectionSection = document.getElementById("accarRefReflectionSection");
-    const closeBtn = document.getElementById("accarRefModalClose");
-    const backdrop = document.getElementById("accarRefModalBackdrop");
-
-    if (!page || !modal || !title || !kicker || !source || !literal || !reflection || !literalSection || !reflectionSection || !closeBtn || !backdrop) return;
-    if (page.dataset.refModalReady === "true") return;
-    page.dataset.refModalReady = "true";
-
-    function openModal(refKey) {
-      const data = refData[refKey];
-      if (!data) return;
-
-      title.textContent = data.title || "";
-      kicker.textContent = data.label || "Referencia";
-      kicker.className = "accar-ref-modal-kicker " + (data.category || "doctrina");
-      source.textContent = data.source || "";
-
-      const formattedLiteral = formatLiteralHtml(data);
-
-      if (formattedLiteral && formattedLiteral.trim() !== "") {
-        literal.innerHTML = formattedLiteral;
-        literalSection.style.display = "block";
-      } else {
-        literal.innerHTML = "";
-        literalSection.style.display = "none";
-      }
-
-      if (data.reflection && data.reflection.trim() !== "") {
-        reflection.textContent = data.reflection;
-        reflectionSection.style.display = "block";
-      } else {
-        reflection.textContent = "";
-        reflectionSection.style.display = "none";
-      }
-
-      modal.classList.add("is-open");
-      modal.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
+    if (data.reflection && data.reflection.trim()) {
+      modalRef.textContent = data.reflection;
+      modalRefSec.style.display = "block";
+    } else {
+      modalRef.textContent = "";
+      modalRefSec.style.display = "none";
     }
 
-    function closeModal() {
-      modal.classList.remove("is-open");
-      modal.setAttribute("aria-hidden", "true");
-      document.body.style.overflow = "";
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  function cerrarModalReferencia() {
+    if (!modal) return;
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  if (modalClose) modalClose.addEventListener("click", cerrarModalReferencia);
+  if (modalBackdrop) modalBackdrop.addEventListener("click", cerrarModalReferencia);
+
+  function onKeyDownFaq(e) {
+    if (e.key === "Escape" && modal && modal.classList.contains("is-open")) {
+      cerrarModalReferencia();
     }
-
-    document.addEventListener("click", function(e) {
-      const chip = e.target.closest(".accar-ref-chip");
-      if (chip) {
-        e.preventDefault();
-        openModal(chip.dataset.ref);
-        return;
-      }
-
-      if (e.target === closeBtn || closeBtn.contains(e.target)) {
-        e.preventDefault();
-        closeModal();
-        return;
-      }
-
-      if (e.target === backdrop) {
-        e.preventDefault();
-        closeModal();
-      }
-    });
-
-    document.addEventListener("keydown", function(e) {
-      if (e.key === "Escape" && modal.classList.contains("is-open")) {
-        closeModal();
-      }
-    });
   }
+  document.addEventListener("keydown", onKeyDownFaq);
 
-  function initFaqSpa() {
-    renderDynamicContent(null);
-    initCategoryNavigation();
-    initReferenceModal();
-  }
+  window.__accarFaqCleanup = function () {
+    document.removeEventListener("keydown", onKeyDownFaq);
+    document.body.style.overflow = "";
+  };
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function () {
-      setTimeout(initFaqSpa, 40);
-    });
+  // Inicialización inteligente: abre directo la categoría elegida si se llega desde Apologética o Mariología
+  const catDestino = window.__accarFaqTargetCategory || "";
+  window.__accarFaqTargetCategory = "";
+
+  if (catDestino && faqData[catDestino]) {
+    renderizarVista(catDestino, "");
+    setTimeout(function () {
+      document.getElementById("doctrina-preguntas")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 140);
   } else {
-    setTimeout(initFaqSpa, 40);
+    renderizarVista("intro", "");
   }
 })();
 </script>
+<!-- ===== FIN CÓDICE APOLOGÉTICO DE PREGUNTAS FRECUENTES ===== -->
