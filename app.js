@@ -523,7 +523,7 @@ let vistaActualPath = 'views/inicio.html';
 const VISTA_A_SLUG = {
   'views/inicio.html': '',
   'views/apologetica.html': 'apologetica',
-  'views/preguntas-frecuentes.html': 'preguntas-frecuentes',
+  'views/apologetica-preguntas-frecuentes.html': 'preguntas-frecuentes',
   'views/formacion.html': 'formacion',
   'views/doctrina.html': 'doctrina',
   'views/sagrada-escritura.html': 'sagrada-escritura',
@@ -779,7 +779,8 @@ window.compartirPaginaActual = async function(btn) {
 
 window.loadView = async function(url, pushHistory = true) {
   try {
-      const fetchUrl = url.startsWith('/') ? url : `/${url}`;
+      const normalizedUrl = url.replace(/\/?views\/preguntas-frecuentes\.html$/, 'views/apologetica-preguntas-frecuentes.html');
+      const fetchUrl = normalizedUrl.startsWith('/') ? normalizedUrl : `/${normalizedUrl}`;
       const cleanPath = fetchUrl.replace(/^\/+/, '');
       vistaActualPath = cleanPath;
 
