@@ -1,5 +1,5 @@
 import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, collection, getDocs, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, getDocs, doc, getDoc, setDoc, deleteDoc, increment } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const SPA_CONTAINER = document.getElementById('spa-content');
 
@@ -544,7 +544,8 @@ const VISTA_A_SLUG = {
   'views/multimedia/peliculas.html': 'peliculas',
   'views/actualidad.html': 'actualidad',
   'views/contacto.html': 'contacto',
-  'views/construccion.html': 'construccion'
+  'views/construccion.html': 'construccion',
+  'views/admin-estadisticas.html': 'admin-estadisticas'
 };
 
 const TITULOS_SECCION = {
@@ -569,7 +570,8 @@ const TITULOS_SECCION = {
   'adoracion': 'Adoración al Santísimo Sacramento | ACCAR',
   'peliculas': 'Películas Católicas | ACCAR',
   'actualidad': 'Actualidad de la Iglesia | ACCAR',
-  'contacto': 'Contacto | ACCAR'
+  'contacto': 'Contacto | ACCAR',
+  'admin-estadisticas': 'Observatorio Estadístico Privado | ACCAR'
 };
 
 const SLUG_A_VISTA = Object.fromEntries(
@@ -674,6 +676,8 @@ function inicializarBotonCompartirUniversal() {
 function actualizarVisibilidadBotonCompartir(cleanPath) {
   const btn = document.getElementById('accar-share-fab');
   if (!btn) return;
+  const esVistaPrivada = cleanPath.includes('admin-estadisticas.html');
+  btn.style.display = esVistaPrivada ? 'none' : '';
   const tieneBarraMovilPropia = cleanPath.includes('inicio-lecturas.html') || cleanPath.includes('inicio-breviario.html');
   btn.classList.toggle('accar-share-hide-mobile', tieneBarraMovilPropia);
 }
@@ -829,7 +833,10 @@ window.loadView = async function(url, pushHistory = true) {
       }
 
       actualizarVisibilidadBotonCompartir(cleanPath);
-      precalentarVistaCompartir(cleanPath);
+      if (!cleanPath.includes('admin-estadisticas.html')) {
+        precalentarVistaCompartir(cleanPath);
+        setTimeout(() => registrarEventoAnaliticaAccar(cleanPath, false), 700);
+      }
 
       if (cleanPath.includes('inicio.html')) {
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -840,6 +847,337 @@ window.loadView = async function(url, pushHistory = true) {
   } catch (error) {
       console.error("Error al cargar la vista: ", error);
   }
+};
+
+// ==========================================
+// 9. MOTOR SILENCIOSO DE ANALÍTICA GEOGRÁFICA (SOLO ADMIN)
+// ==========================================
+const ZONA_HORARIA_RESPALDO = {
+  'America/Los_Angeles': ['US', 'Costa Oeste (Pacífico)'],
+  'America/Denver': ['US', 'Región Montañosa'],
+  'America/Chicago': ['US', 'Centro (EE. UU.)'],
+  'America/New_York': ['US', 'Costa Este (EE. UU.)'],
+  'America/Phoenix': ['US', 'Arizona'],
+  'America/Mexico_City': ['MX', 'Centro de México'],
+  'America/Monterrey': ['MX', 'Noreste de México'],
+  'America/Tijuana': ['MX', 'Baja California'],
+  'America/Cancun': ['MX', 'Quintana Roo'],
+  'America/Bogota': ['CO', 'Colombia'],
+  'America/Lima': ['PE', 'Perú'],
+  'America/Santiago': ['CL', 'Chile'],
+  'America/Argentina/Buenos_Aires': ['AR', 'Buenos Aires'],
+  'America/Buenos_Aires': ['AR', 'Buenos Aires'],
+  'America/Managua': ['NI', 'Nicaragua'],
+  'America/Guatemala': ['GT', 'Guatemala'],
+  'America/El_Salvador': ['SV', 'El Salvador'],
+  'America/Tegucigalpa': ['HN', 'Honduras'],
+  'America/Costa_Rica': ['CR', 'Costa Rica'],
+  'America/Panama': ['PA', 'Panamá'],
+  'America/Santo_Domingo': ['DO', 'República Dominicana'],
+  'America/Puerto_Rico': ['PR', 'Puerto Rico'],
+  'America/Havana': ['CU', 'Cuba'],
+  'America/Caracas': ['VE', 'Venezuela'],
+  'America/Guayaquil': ['EC', 'Ecuador'],
+  'America/La_Paz': ['BO', 'Bolivia'],
+  'America/Asuncion': ['PY', 'Paraguay'],
+  'America/Montevideo': ['UY', 'Uruguay'],
+  'America/Sao_Paulo': ['BR', 'Brasil'],
+  'Europe/Madrid': ['ES', 'España Peninsular'],
+  'Atlantic/Canary': ['ES', 'Islas Canarias'],
+  'Europe/Rome': ['IT', 'Italia / Vaticano'],
+  'Europe/Warsaw': ['PL', 'Polonia'],
+  'Europe/Paris': ['FR', 'Francia'],
+  'Europe/Berlin': ['DE', 'Alemania'],
+  'Europe/London': ['GB', 'Reino Unido']
+};
+
+const TRADUCTOR_PAIS_ES = (typeof Intl !== 'undefined' && Intl.DisplayNames)
+  ? new Intl.DisplayNames(['es'], { type: 'region' })
+  : null;
+
+function obtenerNombrePaisEspanol(codigo, respaldo) {
+  const cc = String(codigo || '').toUpperCase().trim();
+  if (!cc || cc === 'XX') return respaldo || 'País no identificado';
+  if (cc === 'US') return 'Estados Unidos';
+  if (cc === 'VA') return 'Ciudad del Vaticano';
+  try {
+    const traducido = TRADUCTOR_PAIS_ES ? TRADUCTOR_PAIS_ES.of(cc) : '';
+    if (traducido && traducido.toUpperCase() !== cc) return traducido;
+  } catch (_) {}
+  return respaldo || cc;
+}
+
+function claveSeguraFirestore(texto) {
+  const limpio = String(texto || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_+|_+$/g, '')
+    .slice(0, 64);
+  return limpio || 'general';
+}
+
+function clasificarSeccionAccar(cleanPath) {
+  const p = String(cleanPath || '').toLowerCase();
+  if (p.includes('inicio-lecturas')) return 'lecturas_dia';
+  if (p.includes('inicio-breviario')) return 'liturgia_horas';
+  if (p.includes('calendario-liturgico')) return 'calendario_liturgico';
+  if (p.includes('inicio.html')) return 'inicio';
+  if (p.includes('preguntas-frecuentes')) return 'preguntas_frecuentes';
+  if (p.includes('apologetica-liturgica')) return 'apologetica_liturgica';
+  if (p.includes('apologetica.html')) return 'apologetica';
+  if (p.includes('adoracion.html')) return 'adoracion';
+  if (p.includes('mariologia')) return 'mariologia';
+  if (p.includes('biblioteca')) return 'biblioteca';
+  if (p.includes('santo')) return 'santoral';
+  if (p.includes('canon') || p.includes('libro.html')) return 'canon_biblico';
+  if (p.includes('personaje')) return 'personajes_biblicos';
+  if (p.includes('sacramentos')) return 'sacramentos';
+  if (p.includes('doctrina')) return 'doctrina';
+  if (p.includes('sagrada-escritura')) return 'sagrada_escritura';
+  if (p.includes('formacion')) return 'formacion';
+  if (p.includes('historia') || p.includes('papas') || p.includes('concilios') || p.includes('padres')) return 'historia_iglesia';
+  if (p.includes('peliculas') || p.includes('multimedia')) return 'multimedia';
+  if (p.includes('actualidad')) return 'actualidad';
+  if (p.includes('contacto')) return 'contacto';
+  return 'otras_salas';
+}
+
+function detectarDispositivoAccar() {
+  const ua = navigator.userAgent || '';
+  const esIPad = /iPad/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  if (esIPad || /Tablet|PlayBook|Silk/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua))) {
+    return 'tablet';
+  }
+  if (/Mobi|Android|iPhone|iPod/i.test(ua) || window.innerWidth <= 680) {
+    return 'movil';
+  }
+  return 'escritorio';
+}
+
+async function consultarJsonConLimite(url, ms = 3400) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), ms);
+  try {
+    const r = await fetch(url, { signal: ctrl.signal, credentials: 'omit' });
+    if (!r.ok) return null;
+    return await r.json();
+  } catch (_) {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function obtenerGeografiaVisitante() {
+  try {
+    const guardado = sessionStorage.getItem('accar_geo_session_v1');
+    if (guardado) {
+      const parsed = JSON.parse(guardado);
+      if (parsed && parsed.countryCode) return parsed;
+    }
+  } catch (_) {}
+
+  let geo = null;
+
+  const d1 = await consultarJsonConLimite('https://ipwho.is/?lang=es');
+  if (d1 && d1.success !== false && d1.country_code) {
+    geo = {
+      countryCode: String(d1.country_code).toUpperCase(),
+      countryName: obtenerNombrePaisEspanol(d1.country_code, d1.country),
+      region: String(d1.region || '').trim() || 'Región general',
+      city: String(d1.city || '').trim()
+    };
+  }
+
+  if (!geo) {
+    const d2 = await consultarJsonConLimite('https://ipapi.co/json/');
+    if (d2 && d2.country_code) {
+      geo = {
+        countryCode: String(d2.country_code).toUpperCase(),
+        countryName: obtenerNombrePaisEspanol(d2.country_code, d2.country_name),
+        region: String(d2.region || '').trim() || 'Región general',
+        city: String(d2.city || '').trim()
+      };
+    }
+  }
+
+  if (!geo) {
+    const d3 = await consultarJsonConLimite('https://freeipapi.com/api/json');
+    if (d3 && d3.countryCode) {
+      geo = {
+        countryCode: String(d3.countryCode).toUpperCase(),
+        countryName: obtenerNombrePaisEspanol(d3.countryCode, d3.countryName),
+        region: String(d3.regionName || '').trim() || 'Región general',
+        city: String(d3.cityName || '').trim()
+      };
+    }
+  }
+
+  if (!geo) {
+    let tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (_) {}
+    const par = ZONA_HORARIA_RESPALDO[tz];
+    if (par) {
+      geo = {
+        countryCode: par[0],
+        countryName: obtenerNombrePaisEspanol(par[0], par[0]),
+        region: par[1],
+        city: ''
+      };
+    } else {
+      geo = {
+        countryCode: 'XX',
+        countryName: 'País no identificado',
+        region: 'Región general',
+        city: ''
+      };
+    }
+  }
+
+  try {
+    sessionStorage.setItem('accar_geo_session_v1', JSON.stringify(geo));
+  } catch (_) {}
+  return geo;
+}
+
+async function registrarEventoAnaliticaAccar(cleanPath, forzarPrueba = false) {
+  try {
+    if (!forzarPrueba) {
+      if (cleanPath.includes('admin-estadisticas.html')) return false;
+      if (localStorage.getItem('accar_excluir_admin') === '1') return false;
+      const ua = navigator.userAgent || '';
+      if (navigator.webdriver || /bot|crawl|spider|slurp|facebookexternalhit|whatsapp|headless/i.test(ua)) {
+        return false;
+      }
+    }
+
+    const hoyISO = obtenerFechaLocalApp();
+    const ahoraISO = new Date().toISOString();
+    const seccion = clasificarSeccionAccar(cleanPath || 'views/inicio.html');
+    const dispositivo = detectarDispositivoAccar();
+
+    const esNuevoVisitanteGlobal = forzarPrueba ? true : !localStorage.getItem('accar_vid_v1');
+    const esNuevoVisitanteHoy = forzarPrueba ? true : (localStorage.getItem('accar_vday_v1') !== hoyISO);
+    const esNuevaSesion = forzarPrueba ? true : !sessionStorage.getItem('accar_sid_v1');
+
+    if (!forzarPrueba) {
+      try {
+        if (esNuevoVisitanteGlobal) localStorage.setItem('accar_vid_v1', hoyISO);
+        if (esNuevoVisitanteHoy) localStorage.setItem('accar_vday_v1', hoyISO);
+        if (esNuevaSesion) sessionStorage.setItem('accar_sid_v1', '1');
+      } catch (_) {}
+    }
+
+    const geo = await obtenerGeografiaVisitante();
+    const cc = geo.countryCode || 'XX';
+    const nombrePais = geo.countryName || 'País no identificado';
+    const nombreRegion = geo.region || 'Región general';
+    const nombreCiudad = geo.city || '';
+    const regKey = claveSeguraFirestore(nombreRegion);
+    const cityKey = nombreCiudad ? claveSeguraFirestore(nombreCiudad) : '';
+
+    // 1. Resumen global
+    const payloadGlobal = {
+      paginasVistas: increment(1),
+      actualizadoEn: ahoraISO,
+      secciones: { [seccion]: increment(1) }
+    };
+    if (esNuevoVisitanteGlobal) payloadGlobal.visitantes = increment(1);
+    if (esNuevaSesion) {
+      payloadGlobal.sesiones = increment(1);
+      payloadGlobal.dispositivos = { [dispositivo]: increment(1) };
+      payloadGlobal.ultimaVisita = {
+        fecha: ahoraISO,
+        codigo: cc,
+        pais: nombrePais,
+        region: nombreRegion,
+        ciudad: nombreCiudad,
+        dispositivo,
+        seccion
+      };
+    }
+
+    // 2. Documento por país con desglose interno de regiones y ciudades
+    const regionObj = {
+      nombre: nombreRegion,
+      paginasVistas: increment(1)
+    };
+    if (esNuevaSesion) {
+      regionObj.sesiones = increment(1);
+      regionObj.ultimaVisita = ahoraISO;
+      if (cityKey) {
+        regionObj.ciudades = {
+          [cityKey]: { nombre: nombreCiudad, sesiones: increment(1) }
+        };
+      }
+    }
+    if (esNuevoVisitanteGlobal) regionObj.visitantes = increment(1);
+
+    const payloadPais = {
+      codigo: cc,
+      nombre: nombrePais,
+      paginasVistas: increment(1),
+      ultimaVisita: ahoraISO,
+      regiones: { [regKey]: regionObj }
+    };
+    if (esNuevaSesion) payloadPais.sesiones = increment(1);
+    if (esNuevoVisitanteGlobal) payloadPais.visitantes = increment(1);
+
+    // 3. Documento diario para filtros por Hoy, 7 días y 30 días
+    const payloadDia = {
+      fecha: hoyISO,
+      paginasVistas: increment(1),
+      secciones: { [seccion]: increment(1) },
+      paises: {
+        [cc]: {
+          codigo: cc,
+          nombre: nombrePais,
+          paginasVistas: increment(1),
+          ...(esNuevaSesion ? { sesiones: increment(1) } : {}),
+          ...(esNuevoVisitanteHoy ? { visitantes: increment(1) } : {})
+        }
+      },
+      regiones: {
+        [`${cc}__${regKey}`]: {
+          codigo: cc,
+          pais: nombrePais,
+          region: nombreRegion,
+          paginasVistas: increment(1),
+          ...(esNuevaSesion ? { sesiones: increment(1) } : {}),
+          ...(esNuevoVisitanteHoy ? { visitantes: increment(1) } : {})
+        }
+      }
+    };
+    if (esNuevaSesion) {
+      payloadDia.sesiones = increment(1);
+      payloadDia.dispositivos = { [dispositivo]: increment(1) };
+    }
+    if (esNuevoVisitanteHoy) payloadDia.visitantes = increment(1);
+
+    await Promise.all([
+      setDoc(doc(db, 'accar_estadisticas', 'resumen_global'), payloadGlobal, { merge: true }),
+      setDoc(doc(db, 'accar_estadisticas_paises', cc), payloadPais, { merge: true }),
+      setDoc(doc(db, 'accar_estadisticas_dias', hoyISO), payloadDia, { merge: true })
+    ]);
+
+    return true;
+  } catch (err) {
+    console.warn('Aviso estadístico ACCAR:', err?.code || err?.message || err);
+    return false;
+  }
+}
+
+window.__accarStatsApi = {
+  db,
+  collection,
+  getDocs,
+  doc,
+  getDoc,
+  setDoc,
+  deleteDoc,
+  enviarVisitaPrueba: () => registrarEventoAnaliticaAccar('views/inicio.html', true)
 };
 
 function cargarVistaDesdeURL() {
@@ -891,6 +1229,21 @@ document.addEventListener("DOMContentLoaded", async () => {
   ]);
   inicializarBotonCompartirUniversal();
   cargarVistaDesdeURL();
+
+  // Atajo secreto solo para el Administrador: 5 toques seguidos sobre la línea de copyright del pie de página
+  let toquesAdmin = 0;
+  let timerToquesAdmin = null;
+  document.getElementById('siteFooter')?.addEventListener('click', (e) => {
+    if (!e.target.closest('.footer-legal-copy')) return;
+    toquesAdmin++;
+    clearTimeout(timerToquesAdmin);
+    if (toquesAdmin >= 5) {
+      toquesAdmin = 0;
+      window.loadView('views/admin-estadisticas.html');
+      return;
+    }
+    timerToquesAdmin = setTimeout(() => { toquesAdmin = 0; }, 1800);
+  });
 
   // Cambio automático del encabezado y portada a las 12:00 de la medianoche local de cada país
   setInterval(async () => {
