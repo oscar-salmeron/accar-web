@@ -575,6 +575,766 @@ body {
 <!-- ===== FIN BLOQUE: ADORACIÓN ===== -->
 
 
+<!-- ===== INICIO BLOQUE: BOLETÍN PONTIFICIO DE ÚLTIMA HORA ===== -->
+<section class="accar-boletin-urgente" id="accarBoletinUrgente" aria-label="Comunicado urgente de la Santa Sede">
+  <div class="accar-boletin-inner">
+    <div class="accar-boletin-plaque" role="button" tabindex="0" onclick="window.abrirModalBoletinAccar();" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.abrirModalBoletinAccar();}">
+      <span class="accar-bol-crown" aria-hidden="true"></span>
+      <span class="accar-bol-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+
+      <div class="accar-bol-badge-col">
+        <span class="accar-bol-live-pill">
+          <span class="accar-bol-live-dot" aria-hidden="true"></span>
+          <span>✠ Última Hora · Santa Sede</span>
+        </span>
+        <span class="accar-bol-doc-ref">Documento «Gravis Vulneris»</span>
+      </div>
+
+      <div class="accar-bol-copy-col">
+        <h3 class="accar-bol-headline">
+          El Papa León XIV confirma que la Fraternidad San Pío X incurrió en un nuevo acto cismático
+        </h3>
+        <p class="accar-bol-subline">
+          Declaración aprobada el 25 de noviembre de 2026 tras las ordenaciones episcopales realizadas el 1 de julio en Écône sin mandato pontificio.
+        </p>
+      </div>
+
+      <div class="accar-bol-cta-col">
+        <span class="accar-bol-cta-btn">
+          <span>Leer comunicado</span>
+          <span class="accar-bol-arrow" aria-hidden="true">→</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISOR MONUMENTAL EMERGENTE: GRAVIS VULNERIS -->
+<div class="accar-bol-modal" id="accarBoletinModal" aria-hidden="true">
+  <div class="accar-bol-modal-backdrop" id="accarBoletinBackdrop"></div>
+
+  <div class="accar-bol-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="accarBoletinModalTitle">
+    <span class="accar-bol-crown" aria-hidden="true"></span>
+
+    <header class="accar-bol-modal-header">
+      <div class="accar-bol-modal-head-copy">
+        <div class="accar-bol-modal-pills">
+          <span class="accar-bol-kicker-crimson">✠ Comunicado de la Santa Sede</span>
+          <span class="accar-bol-kicker-gold">Diciembre 2026</span>
+        </div>
+        <h2 class="accar-bol-modal-title" id="accarBoletinModalTitle">
+          Documento «Gravis Vulneris» sobre la situación canónica de la Fraternidad San Pío X
+        </h2>
+        <p class="accar-bol-modal-meta">
+          Aprobado por Su Santidad el Papa León XIV el 25 de noviembre de 2026 · Publicado a inicios de diciembre de 2026
+        </p>
+      </div>
+
+      <button type="button" class="accar-bol-modal-close" id="accarBoletinClose" aria-label="Cerrar comunicado">✕</button>
+    </header>
+
+    <div class="accar-bol-modal-toolbar">
+      <span class="accar-bol-toolbar-note">✠ Expediente Doctrinal y Canónico ACCAR</span>
+      <div class="accar-bol-reader-btns">
+        <button type="button" class="accar-bol-tool-btn" id="accarBoletinThemeBtn">Modo Pergamino</button>
+        <button type="button" class="accar-bol-tool-btn active" data-bscale="1">A</button>
+        <button type="button" class="accar-bol-tool-btn" data-bscale="1.14">A+</button>
+      </div>
+    </div>
+
+    <div class="accar-bol-modal-body">
+
+      <div class="accar-bol-section">
+        <div class="accar-bol-sec-label">I. Determinación Oficial de la Sede Apostólica</div>
+        <div class="accar-bol-box">
+          <p>
+            Mediante el documento <strong><em>Gravis Vulneris</em></strong> («De la grave herida»), aprobado por el <strong>Papa León XIV</strong> el 25 de noviembre de 2026 y hecho público a inicios de diciembre, la Santa Sede ha confirmado oficialmente que la <strong>Fraternidad Sacerdotal San Pío X (FSSPX)</strong> incurrió en un <strong>nuevo acto cismático</strong>.
+          </p>
+          <p>
+            La declaración pontificia responde de modo directo a la <strong>ordenación episcopal realizada el 1 de julio de 2026 en Écône (Suiza) sin mandato pontificio</strong>, acto que quebranta objetivamente el vínculo de comunión jerárquica con el Romano Pontífice y con el Colegio Episcopal.
+          </p>
+        </div>
+      </div>
+
+      <div class="accar-bol-section">
+        <div class="accar-bol-sec-label">II. Fundamento en el Derecho Canónico y el Magisterio</div>
+        <div class="accar-bol-box">
+          <p>
+            <strong>Código de Derecho Canónico (can. 751):</strong> Define el cisma como «el rechazo de la sujeción al Sumo Pontífice o de la comunión con los miembros de la Iglesia a él sometidos».
+          </p>
+          <p>
+            <strong>Mandato Apostólico (can. 1013 y can. 1387 CIC):</strong> Ningún obispo puede conferir la consagración episcopal a nadie sin que conste previamente el mandato pontificio. Tanto el obispo consagrante como quienes reciben de él la ordenación sin dicho mandato incurren <em>latae sententiae</em> (de modo automático por la comisión misma del delito) en excomunión reservada a la Sede Apostólica.
+          </p>
+          <p>
+            <strong>Catecismo de la Iglesia Católica (CEC 882 y 2089; <em>Lumen Gentium</em> 22):</strong> El Romano Pontífice, como sucesor de San Pedro, «es el principio y fundamento perpetuo y visible de unidad, tanto de los obispos como de la muchedumbre de los fieles», y el orden de los obispos no tiene autoridad sino unido con el Romano Pontífice como cabeza suya.
+          </p>
+        </div>
+      </div>
+
+      <div class="accar-bol-section">
+        <div class="accar-bol-sec-label">III. Síntesis Apologética ACCAR · Ubi Petrus, ibi Ecclesia</div>
+        <div class="accar-bol-box accar-bol-box--apologetica">
+          <p>
+            Desde la apologética católica la regla de la fe es inequívoca: <strong>nadie puede custodiar ni defender la Tradición Apostólica rompiendo la obediencia visible a la Cátedra de San Pedro</strong>. Pretender transmitir válidamente la misión episcopal contra la voluntad expresa del Vicario de Cristo contradice la constitución divina misma de la Iglesia (Mt 16, 18-19; Jn 21, 15-17).
+          </p>
+          <p>
+            Así como San Ignacio de Antioquía y San Ireneo de Lyon enseñaron frente a toda ruptura antigua que toda Iglesia debe concordar necesariamente con la Iglesia de Roma, el fiel católico rechaza tanto el relativismo doctrinal como cualquier intento de separar la Tradición viva del Magisterio vivo, orando al mismo tiempo por el arrepentimiento y el retorno de quienes se han apartado a la plena unidad de la única grey de Cristo.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <footer class="accar-bol-modal-footer">
+      <button type="button" class="accar-bol-foot-btn accar-bol-foot-btn--gold" id="accarBoletinGoActualidad">
+        <span>Ver expediente en Sala de Actualidad</span>
+        <span aria-hidden="true">→</span>
+      </button>
+      <button type="button" class="accar-bol-foot-btn" id="accarBoletinFootClose">
+        Cerrar ventana
+      </button>
+    </footer>
+  </div>
+</div>
+
+<style>
+.accar-boletin-urgente,
+.accar-boletin-urgente *,
+.accar-bol-modal,
+.accar-bol-modal * {
+  box-sizing: border-box;
+}
+
+.accar-boletin-urgente {
+  position: relative;
+  z-index: 9;
+  padding: 26px 20px;
+  font-family: Georgia, "Times New Roman", serif;
+  background: linear-gradient(180deg, rgba(4, 10, 24, 0.90) 0%, rgba(3, 8, 20, 0.96) 100%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(212, 175, 55, 0.24);
+}
+
+.accar-boletin-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.accar-boletin-plaque {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  padding: 20px 28px;
+  border-radius: 20px;
+  border: 1px solid rgba(212, 175, 55, 0.60);
+  background:
+    radial-gradient(ellipse at 14% 50%, rgba(153, 20, 36, 0.52) 0%, transparent 55%),
+    linear-gradient(105deg, rgba(56, 8, 18, 0.92) 0%, rgba(8, 20, 44, 0.96) 48%, rgba(4, 10, 24, 0.99) 100%);
+  box-shadow:
+    0 20px 44px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 242, 198, 0.22);
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.accar-boletin-plaque::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 14px;
+  border: 1px solid rgba(212, 175, 55, 0.18);
+  pointer-events: none;
+}
+
+.accar-boletin-plaque:hover {
+  transform: translateY(-3px);
+  border-color: #f3d77d;
+  box-shadow:
+    0 26px 54px rgba(0, 0, 0, 0.84),
+    0 0 24px rgba(212, 175, 55, 0.22);
+}
+
+.accar-bol-crown {
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 4%, #b91c1c 26%, #fff1ba 50%, #b91c1c 74%, transparent 96%);
+  box-shadow: 0 2px 14px rgba(212, 175, 55, 0.45);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.accar-bol-corners {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.accar-bol-corners i {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  opacity: 0.78;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M2 16V5a3 3 0 0 1 3-3h11' stroke='%23e8cb72' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M6 11V6h5' stroke='%23d4af37' stroke-width='1' stroke-linecap='round' opacity='0.75'/%3E%3Ccircle cx='5.5' cy='5.5' r='1.4' fill='%23f3d77d'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.accar-bol-corners i:nth-child(1) { top: 10px; left: 10px; }
+.accar-bol-corners i:nth-child(2) { top: 10px; right: 10px; transform: scaleX(-1); }
+.accar-bol-corners i:nth-child(3) { bottom: 10px; left: 10px; transform: scaleY(-1); }
+.accar-bol-corners i:nth-child(4) { bottom: 10px; right: 10px; transform: scale(-1, -1); }
+
+.accar-bol-badge-col {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  padding-right: 22px;
+  border-right: 1px solid rgba(212, 175, 55, 0.28);
+}
+
+.accar-bol-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #a61424 0%, #6e0b16 100%);
+  border: 1px solid rgba(248, 214, 130, 0.65);
+  color: #fff9ec;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 0 16px rgba(185, 28, 28, 0.42);
+}
+
+.accar-bol-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fde68a;
+  box-shadow: 0 0 8px #fde68a;
+  animation: accarBolPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes accarBolPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.82); }
+}
+
+.accar-bol-doc-ref {
+  font-size: 0.75rem;
+  font-style: italic;
+  font-weight: 700;
+  color: #eed076;
+  white-space: nowrap;
+}
+
+.accar-bol-copy-col {
+  position: relative;
+  z-index: 3;
+  min-width: 0;
+  text-align: left;
+}
+
+.accar-bol-headline {
+  margin: 0 0 5px;
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #fff9ec;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+}
+
+.accar-bol-subline {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #e8dec4;
+}
+
+.accar-bol-cta-col {
+  position: relative;
+  z-index: 3;
+}
+
+.accar-bol-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  border: 1px solid #eed076;
+  background: linear-gradient(180deg, rgba(212, 175, 55, 0.32) 0%, rgba(128, 92, 18, 0.30) 100%);
+  color: #fff9ec;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.50);
+  transition: all 0.25s ease;
+}
+
+.accar-boletin-plaque:hover .accar-bol-cta-btn {
+  background: linear-gradient(180deg, rgba(232, 194, 72, 0.46) 0%, rgba(148, 108, 20, 0.42) 100%);
+  border-color: #fff4cc;
+  color: #ffffff;
+}
+
+.accar-bol-arrow {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.accar-boletin-plaque:hover .accar-bol-arrow {
+  transform: translateX(4px);
+}
+
+/* Destacado especial dentro de la lista inferior de Actualidad en Inicio */
+.accar-feed-item--urgente {
+  background: linear-gradient(90deg, rgba(128, 18, 34, 0.34) 0%, rgba(212, 175, 55, 0.08) 100%);
+  border-left: 3px solid #eed076 !important;
+  border-radius: 0 10px 10px 0;
+}
+
+/* ===== VISOR MONUMENTAL EMERGENTE ===== */
+.accar-bol-modal {
+  --bol-scale: 1;
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1000600;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.accar-bol-modal.is-open {
+  display: flex;
+}
+
+.accar-bol-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(2, 6, 16, 0.84);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.accar-bol-modal-dialog {
+  position: relative;
+  z-index: 2;
+  width: min(840px, 100%);
+  max-height: min(88vh, 920px);
+  overflow-y: auto;
+  border-radius: 24px;
+  border: 1.5px solid rgba(212, 175, 55, 0.68);
+  background: linear-gradient(180deg, #091a3a 0%, #040b1c 100%);
+  color: #f8efd3;
+  box-shadow: 0 36px 84px rgba(0, 0, 0, 0.92), 0 0 32px rgba(212, 175, 55, 0.20);
+  font-size: calc(17.5px * var(--bol-scale));
+}
+
+.accar-bol-modal.theme-light .accar-bol-modal-dialog {
+  background: linear-gradient(180deg, #faf4e6 0%, #f1e5cc 100%);
+  color: #241c12;
+  border-color: rgba(168, 126, 36, 0.72);
+}
+
+.accar-bol-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 28px 30px 18px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.24);
+}
+
+.accar-bol-modal-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.accar-bol-kicker-crimson,
+.accar-bol-kicker-gold {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.accar-bol-kicker-crimson {
+  background: rgba(153, 20, 36, 0.85);
+  border: 1px solid rgba(248, 214, 130, 0.58);
+  color: #fff9ec;
+}
+
+.accar-bol-kicker-gold {
+  background: rgba(212, 175, 55, 0.15);
+  border: 1px solid rgba(212, 175, 55, 0.48);
+  color: #eed076;
+}
+
+.accar-bol-modal.theme-light .accar-bol-kicker-gold {
+  color: #7c5b10;
+}
+
+.accar-bol-modal-title {
+  margin: 0 0 8px;
+  font-size: 1.52em;
+  font-weight: 700;
+  line-height: 1.24;
+  color: #fff9ec;
+}
+
+.accar-bol-modal.theme-light .accar-bol-modal-title {
+  color: #142b57;
+}
+
+.accar-bol-modal-meta {
+  margin: 0;
+  font-size: 0.78em;
+  font-style: italic;
+  color: #eed076;
+}
+
+.accar-bol-modal.theme-light .accar-bol-modal-meta {
+  color: #7c5b10;
+}
+
+.accar-bol-modal-close {
+  appearance: none;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  background: rgba(3, 8, 24, 0.88);
+  color: #eed076;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.accar-bol-modal-close:hover {
+  background: #d4af37;
+  color: #071126;
+}
+
+.accar-bol-modal-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 11px 30px;
+  background: rgba(3, 8, 22, 0.52);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+}
+
+.accar-bol-modal.theme-light .accar-bol-modal-toolbar {
+  background: rgba(212, 175, 55, 0.10);
+}
+
+.accar-bol-toolbar-note {
+  font-size: 0.70rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #eed076;
+}
+
+.accar-bol-modal.theme-light .accar-bol-toolbar-note {
+  color: #7c5b10;
+}
+
+.accar-bol-reader-btns {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.accar-bol-tool-btn {
+  appearance: none;
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  background: rgba(4, 12, 30, 0.82);
+  color: #f4ebd2;
+  font-family: inherit;
+  font-size: 0.70rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.accar-bol-modal.theme-light .accar-bol-tool-btn {
+  background: #ffffff;
+  color: #2b2115;
+}
+
+.accar-bol-tool-btn.active {
+  background: #d4af37;
+  color: #071126;
+}
+
+.accar-bol-modal-body {
+  padding: 24px 30px 22px;
+}
+
+.accar-bol-section {
+  margin-bottom: 18px;
+}
+
+.accar-bol-section:last-child {
+  margin-bottom: 0;
+}
+
+.accar-bol-sec-label {
+  margin: 0 0 8px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #eed076;
+}
+
+.accar-bol-modal.theme-light .accar-bol-sec-label {
+  color: #8b6914;
+}
+
+.accar-bol-box {
+  padding: 18px 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(212, 175, 55, 0.24);
+  background: rgba(3, 8, 22, 0.72);
+}
+
+.accar-bol-box--apologetica {
+  border-left: 3.5px solid #d4af37;
+}
+
+.accar-bol-modal.theme-light .accar-bol-box {
+  background: #ffffff;
+  border-color: rgba(160, 122, 42, 0.28);
+}
+
+.accar-bol-box p {
+  margin: 0 0 12px;
+  font-size: 1em;
+  line-height: 1.74;
+  color: #f6eed9;
+}
+
+.accar-bol-box p:last-child {
+  margin-bottom: 0;
+}
+
+.accar-bol-modal.theme-light .accar-bol-box p {
+  color: #2c2318;
+}
+
+.accar-bol-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 30px 26px;
+  border-top: 1px solid rgba(212, 175, 55, 0.20);
+}
+
+.accar-bol-foot-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.46);
+  background: rgba(4, 12, 32, 0.88);
+  color: #eed076;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.24s ease;
+}
+
+.accar-bol-foot-btn--gold {
+  border-color: #eed076;
+  background: linear-gradient(180deg, rgba(212, 175, 55, 0.34) 0%, rgba(128, 92, 18, 0.32) 100%);
+  color: #fff9ec;
+}
+
+.accar-bol-foot-btn:hover {
+  border-color: #fff3c4;
+  background: rgba(212, 175, 55, 0.28);
+  color: #ffffff;
+}
+
+@media (max-width: 980px) {
+  .accar-boletin-plaque {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 22px 22px;
+    text-align: center;
+  }
+
+  .accar-bol-badge-col {
+    align-items: center;
+    padding-right: 0;
+    padding-bottom: 12px;
+    border-right: none;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+  }
+
+  .accar-bol-copy-col {
+    text-align: center;
+  }
+
+  .accar-bol-cta-col,
+  .accar-bol-cta-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .accar-boletin-urgente {
+    padding: 20px 14px;
+  }
+
+  .accar-bol-headline {
+    font-size: 1.06rem;
+  }
+
+  .accar-bol-modal {
+    padding: 12px;
+  }
+
+  .accar-bol-modal-header,
+  .accar-bol-modal-toolbar,
+  .accar-bol-modal-body,
+  .accar-bol-modal-footer {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .accar-bol-foot-btn {
+    width: 100%;
+  }
+}
+</style>
+
+<script>
+(function () {
+  // Interruptor rápido: cambia a false cuando quieras ocultar la franja de portada
+  const MOSTRAR_BOLETIN_URGENTE = true;
+
+  if (typeof window.__accarBoletinCleanup === "function") {
+    window.__accarBoletinCleanup();
+  }
+
+  const seccion = document.getElementById("accarBoletinUrgente");
+  const modal = document.getElementById("accarBoletinModal");
+
+  if (seccion && !MOSTRAR_BOLETIN_URGENTE) {
+    seccion.style.display = "none";
+  }
+
+  if (!modal) return;
+
+  // Mover el visor al nivel raíz para abrir siempre sobre el encabezado y el botón de compartir
+  document.querySelectorAll("body > #accarBoletinModal").forEach(function (prev) {
+    if (prev !== modal) prev.remove();
+  });
+  if (modal.parentNode !== document.body) {
+    document.body.appendChild(modal);
+  }
+
+  const btnClose = modal.querySelector("#accarBoletinClose");
+  const btnFootClose = modal.querySelector("#accarBoletinFootClose");
+  const backdrop = modal.querySelector("#accarBoletinBackdrop");
+  const btnGoActualidad = modal.querySelector("#accarBoletinGoActualidad");
+  const btnTheme = modal.querySelector("#accarBoletinThemeBtn");
+  const scaleBtns = Array.from(modal.querySelectorAll("[data-bscale]"));
+
+  window.abrirModalBoletinAccar = function () {
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  };
+
+  function cerrarModalBoletin() {
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  btnClose?.addEventListener("click", cerrarModalBoletin);
+  btnFootClose?.addEventListener("click", cerrarModalBoletin);
+  backdrop?.addEventListener("click", cerrarModalBoletin);
+
+  btnGoActualidad?.addEventListener("click", function () {
+    cerrarModalBoletin();
+    window.__accarActualidadTarget = "bloque-boletin-pontificio";
+    if (typeof window.loadView === "function") {
+      window.loadView("views/actualidad.html");
+    }
+  });
+
+  btnTheme?.addEventListener("click", function () {
+    const claro = modal.classList.toggle("theme-light");
+    btnTheme.textContent = claro ? "Modo Códice" : "Modo Pergamino";
+  });
+
+  scaleBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      modal.style.setProperty("--bol-scale", b.getAttribute("data-bscale") || "1");
+      scaleBtns.forEach(function (x) { x.classList.toggle("active", x === b); });
+    });
+  });
+
+  function onKeyBol(e) {
+    if (e.key === "Escape" && modal.classList.contains("is-open")) {
+      cerrarModalBoletin();
+    }
+  }
+  document.addEventListener("keydown", onKeyBol);
+
+  window.__accarBoletinCleanup = function () {
+    document.removeEventListener("keydown", onKeyBol);
+    document.body.style.overflow = "";
+    if (modal && modal.parentNode) {
+      modal.remove();
+    }
+  };
+})();
+</script>
+<!-- ===== FIN BLOQUE: BOLETÍN PONTIFICIO DE ÚLTIMA HORA ===== -->
+
+
 <!-- ===== INICIO BLOQUE: ESPIRITUALIDAD DIARIA ===== -->
 <section class="accar-espiritualidad" id="espiritualidad">
 
