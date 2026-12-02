@@ -11,22 +11,39 @@
     width: 100%;
     margin: 0 !important;
     overflow: hidden;
+    -webkit-clip-path: inset(0);
+    clip-path: inset(0);
     padding: 82px 0 92px;
     color: #f8efd3;
     font-family: Georgia, "Times New Roman", serif;
     border: none;
     background-color: #040916;
+  }
+
+  /* Lienzo fijo recortado dentro del pie de página para efecto de ventana estática */
+  .footer-global-bg-fixed {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100lvh;
+    z-index: 0;
+    pointer-events: none;
+    background-color: #040916;
     background-image: url("/assets/img/footer_bg_iglesia.webp?v=2");
     background-position: center 62%;
     background-size: cover;
     background-repeat: no-repeat;
-    background-attachment: scroll;
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
   }
 
   /* Fundido superior sin línea de corte y apertura lateral para lucir el óleo vaticano */
   .footer-global-overlay {
     position: absolute;
     inset: 0;
+    z-index: 1;
     pointer-events: none;
     background: linear-gradient(
       180deg,
