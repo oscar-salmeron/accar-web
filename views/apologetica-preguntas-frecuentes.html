@@ -3411,6 +3411,508 @@
     }
   };
 
+  const heroDataEn = {
+    general: {
+      chip: "✠ Apologetics Codex · 60 Answers ✠",
+      chipClass: "cat-general",
+      title: "Catholic Study Organized by Categories",
+      lead: "Select a category of study or type in the search bar to explore clear, firm, and well-grounded Catholic answers.",
+      text: "This codex gathers sixty frequently asked questions across four doctrinal chairs, with direct pop-up access to Sacred Scripture, the Catechism, the Ecumenical Councils, and the Church Fathers.",
+      image: "/assets/img/hero_doctrina_catolica.webp",
+      alt: "Catholic apologetics study"
+    },
+    doctrina: {
+      chip: "✠ Chair I · Catholic Doctrine ✠",
+      chipClass: "cat-doctrina",
+      title: "Catholic Doctrine",
+      lead: "There is no room here for lukewarm answers: Catholic doctrine proclaims with clarity what Christ revealed and the Church has guarded.",
+      text: "This section answers objections concerning the Church, salvation, the sacraments, Purgatory, the Blessed Virgin Mary, and fundamental truths often attacked without being understood.",
+      image: "/assets/img/hero_doctrina_catolica.webp",
+      alt: "Catholic doctrine"
+    },
+    escritura: {
+      chip: "✠ Chair II · Sacred Scripture ✠",
+      chipClass: "cat-escritura",
+      title: "Sacred Scripture",
+      lead: "The Bible does not undermine the Church; it confirms her. Sacred Scripture rightly read within the Church never endorses doctrinal chaos.",
+      text: "Here we refute errors regarding the biblical canon, private interpretation, the deuterocanonical books, divine inspiration, and the historical and biblical fallacy of sola Scriptura.",
+      image: "/assets/img/hero_sagrada_escritura.webp",
+      alt: "Sacred Scripture"
+    },
+    autoridad: {
+      chip: "✠ Chair III · Authority of the Church ✠",
+      chipClass: "cat-autoridad",
+      title: "Authority of the Church",
+      lead: "Christ did not leave behind doctrinal anarchy. He left Apostles, successors, a living Magisterium, and a visible head.",
+      text: "This section answers with firmness regarding the Roman Pontiff, apostolic succession, papal infallibility, ecumenical councils, and visible doctrinal authority.",
+      image: "/assets/img/hero_autoridad_iglesia.webp",
+      alt: "Authority of the Church"
+    },
+    tradicion: {
+      chip: "✠ Chair IV · Apostolic Tradition ✠",
+      chipClass: "cat-tradicion",
+      title: "Apostolic Tradition",
+      lead: "The Christian faith was handed on alive before being bound into a single volume. To deny Tradition is to deny the very history of Christianity.",
+      text: "Here we address the Deposit of Faith, the Fathers of the Church, the sacred liturgy, the intercession of the saints, and the legitimate veneration of sacred images.",
+      image: "/assets/img/hero_tradicion_apostolica.webp",
+      alt: "Apostolic Tradition"
+    }
+  };
+
+  const faqSectionDataEn = {
+    intro: {
+      kicker: "DOCTRINAL INTRODUCTION",
+      title: "Foundations for Understanding the Fullness of Christian Life",
+      text: "Before entering the four chairs, it is essential to establish a central truth concerning Baptism and the ecclesial fullness willed by Our Lord Jesus Christ."
+    },
+    doctrina: {
+      kicker: "DOCTRINE · 15 ANSWERS",
+      title: "15 Fundamental Doctrinal Answers",
+      text: "Catholic truths explained with clarity, firm apologetic rigor, and full fidelity to the Magisterium."
+    },
+    escritura: {
+      kicker: "SACRED SCRIPTURE · 15 ANSWERS",
+      title: "15 Fundamental Biblical Answers",
+      text: "The Bible read within the heart of the Church dispels arbitrary interpretation and confirms the Catholic faith."
+    },
+    autoridad: {
+      kicker: "AUTHORITY OF THE CHURCH · 15 ANSWERS",
+      title: "15 Answers on Visible Authority",
+      text: "Christ instituted a Church endowed with real doctrinal authority, not a collection of private opinions."
+    },
+    tradicion: {
+      kicker: "APOSTOLIC TRADITION · 15 ANSWERS",
+      title: "15 Answers on Living Tradition",
+      text: "Apostolic Tradition does not compete with Scripture: it accompanies, explains, and guards it whole and entire."
+    },
+    todas: {
+      kicker: "COMPLETE CODEX · 60 ANSWERS",
+      title: "All 60 Apologetics Answers Gathered Together",
+      text: "Continuous consultation of all four chairs: Catholic Doctrine, Sacred Scripture, Authority of the Church, and Apostolic Tradition."
+    }
+  };
+
+  const faqDataEn = {
+    doctrina: [
+      {
+        category: "doctrina",
+        tag: "Doctrine",
+        title: "Why does a valid Baptism not yet equal the fullness of the Christian life?",
+        paragraphs: [
+          "A valid Baptism truly makes a person a child of God, genuinely incorporates him into Christ, and confers the right to bear the name of Christian. The Church never denies this; to deny it would be to deny the efficacy of the sacrament itself.",
+          "Yet Baptism itself is ordered toward a greater fullness. It was not given to leave man halted in an incomplete communion, but to lead him to the integral profession of the faith, the full sacramental life, complete ecclesial communion, and perseverance within the Church founded by Christ.",
+          "Therefore, when someone receives a valid Baptism outside the visible fullness of the Catholic Christian Church, he truly receives a Christian Baptism—yet that does not mean he already possesses the fullness of Christian life willed by Christ. Valid Baptism is a real beginning, but by itself it does not exhaust all ecclesial, doctrinal, and sacramental fullness.",
+          "Stated plainly: valid Baptism is not a self-sufficient finish line. It is a doorway. And that doorway is ordered toward the fullness of truth, communion, and sacramental life that Christ willed for His Church."
+        ],
+        sources: [
+          { type: "doctrina", ref: "cec1213", label: "CCC 1213" },
+          { type: "doctrina", ref: "cec1241", label: "CCC 1241" },
+          { type: "autoridad", ref: "ur3", label: "Unitatis Redintegratio 3" }
+        ]
+      },
+      {
+        category: "doctrina",
+        tag: "Doctrine",
+        title: "What is the Catholic Christian Church and why does she affirm she is the Church founded by Christ?",
+        paragraphs: [
+          "The Catholic Christian Church is not a denomination born from private Bible reading, but the visible Church founded by Christ Himself. Our Lord did not leave behind anarchical Christianity or a loose collection of autonomous believers, but one Church built upon the apostolic foundation, endowed with authority, sacraments, and real unity.",
+          "When someone reduces the Church to a purely invisible reality, he is actually denying the concrete language of the New Testament. Christ founded a historical, recognizable, and enduring Church; and the Catholic Church preserves apostolic succession, sacramental fullness, and unbroken doctrinal continuity."
+        ],
+        sources: [
+          { type: "escritura", ref: "mt16-18", label: "Matt 16:18" },
+          { type: "escritura", ref: "ef2-19-20", label: "Eph 2:19-20" },
+          { type: "doctrina", ref: "cec811-816", label: "CCC 811-816" }
+        ]
+      },
+      {
+        category: "doctrina",
+        tag: "Doctrine",
+        title: "What does it mean that the Church is one, holy, catholic, and apostolic?",
+        paragraphs: [
+          "These are not poetic ornaments; they are objective marks. The Church is one because she professes one faith under one Head, Christ; holy because the means of sanctification operate within her; catholic because she is sent to all nations with the fullness of truth; and apostolic because she stands upon the foundation of the Apostles and their legitimate successors.",
+          "A community doctrinally fractured, born centuries later without apostolic succession or sacramental unity, cannot seriously claim the fullness of these four marks."
+        ],
+        sources: [
+          { type: "doctrina", ref: "cec811-870", label: "CCC 811-870" },
+          { type: "escritura", ref: "ef4-4-6", label: "Eph 4:4-6" },
+          { type: "tradicion", ref: "ignacio-esmirna-8", label: "St. Ignatius, Smyrnaeans 8" }
+        ]
+      },
+      {
+        category: "doctrina",
+        tag: "Doctrine",
+        title: "What does “Extra Ecclesiam nulla salus” mean?",
+        paragraphs: [
+          "It means that all salvation comes from Christ the Head through His Body, which is the Church. It does not mean absurd caricatures, as though God were bound by a mere external roster, but rather that no one is saved apart from Christ or outside the grace He communicates through His Church.",
+          "Whoever pits Christ against the Church understands neither Christ nor the Church. To sever salvation from the Church is to distort God’s own saving plan."
+        ],
+        sources: [
+          { type: "doctrina", ref: "cec846-848", label: "CCC 846-848" },
+          { type: "escritura", ref: "jn14-6", label: "John 14:6" },
+          { type: "autoridad", ref: "lg14", label: "Lumen Gentium 14" }
+        ]
+      },
+      {
+        category: "doctrina",
+        tag: "Doctrine",
+        title: "What is the relationship between God’s grace and good works in salvation?",
+        paragraphs: [
+          "Grace is the absolute beginning of salvation; no one is saved by autonomous human merit. Yet authentic grace does not leave man unchanged: it transforms him inwardly, justifies him, and moves him to obey. Pitting grace against good works as rivals is therefore a false dilemma.",
+          "Living faith brings forth obedience, charity, and perseverance. Good works do not replace grace; they are the living fruit of grace truly at work in the soul."
+        ],
+        sources: [
+          { type: "escritura", ref: "ef2-8-10", label: "Eph 2:8-10" },
+          { type: "escritura", ref: "stg2-17-26", label: "Jas 2:17, 26" },
+          { type: "doctrina", ref: "cec1987-2005-1815", label: "CCC 1987-2005, 1815" }
+        ]
+      },
+      {
+        category: "doctrina",
+        tag: "Doctrine",
+        title: "Is man saved by faith alone?",
+        paragraphs: [
+          "No, if “faith alone” means a faith isolated from obedience, the sacraments, and charity. Saint James demolishes that notion explicitly when he teaches that faith without works is dead.",
+          "Faith is indispensable, yet not an empty, merely mental, or purely emotional faith. Saving faith is living, obedient, working through charity, and persevering."
+        ],
+        sources: [
+          { type: "escritura", ref: "stg2-17-26", label: "Jas 2:17, 26" },
+          { type: "escritura", ref: "ef2-8-10", label: "Eph 2:8-10" },
+          { type: "doctrina", ref: "cec161-1814-1816", label: "CCC 161, 1814-1816" }
+        ]
+      },
+      {
+        category: "doctrina",
+        tag: "Doctrine",
+        title: "What is mortal sin and how does it affect salvation?",
+        paragraphs: [
+          "Mortal sin is a grave rupture of friendship with God committed with grave matter, full knowledge, and deliberate consent. It destroys charity in the soul and places man in real danger of eternal loss.",
+          "The false presumption that “once I accepted Christ, how I live no longer jeopardizes salvation” flatly contradicts apostolic teaching. Unrepented grave sin destroys sanctifying grace."
+        ],
+        sources: [
+          { type: "doctrina", ref: "cec1854-1864", label: "CCC 1854-1864" },
+          { type: "escritura", ref: "1jn5-16-17", label: "1 John 5:16-17" }
+        ]
+      },
+      {
+        category: "doctrina",
+        tag: "Doctrine",
+        title: "What does the Church teach about Purgatory?",
+        paragraphs: [
+          "The Church teaches that those who die in God’s grace and friendship, yet still imperfectly purified, undergo a final purification before entering the joy of heaven. Purgatory is neither a second chance nor a denial of the Cross, but the application of God’s holiness to a redeemed soul not yet wholly cleansed.",
+          "Denying Purgatory usually stems from a shallow view of divine holiness: nothing unclean can enter the beatific vision of God."
+        ],
+        sources: [
+          { type: "doctrina", ref: "cec1030-1032", label: "CCC 1030-1032" },
+          { type: "escritura", ref: "1cor3-13-15", label: "1 Cor 3:13-15" },
+          { type: "escritura", ref: "2mac12-44-46", label: "2 Macc 12:44-46" }
+        ]
+      },
+      {
+        category: "doctrina",
+        tag: "Doctrine",
+        title: "What does the Church teach about Heaven and Hell?",
+        paragraphs: [
+          "Heaven is eternal, blessed communion with God; Hell is eternal self-exclusion from God through unrepented mortal sin. The Church never trifles with these truths: they are ultimate realities, not empty metaphors.",
+          "Watering down Hell inevitably empties sin, the Cross, and divine judgment of their gravity."
+        ],
+        sources: [
+          { type: "doctrina", ref: "cec1023-1029-1033-1037", label: "CCC 1023-1029; 1033-1037" },
+          { type: "escritura", ref: "mt25-31-46", label: "Matt 25:31-46" }
+        ]
+      },
+      {
+        category: "doctrina",
+        tag: "Doctrine",
+        title: "What does the Church teach about Baptism?",
+        paragraphs: [
+          "Baptism is no mere outward symbol. It is supernatural rebirth by water and the Spirit, remission of sins, real incorporation into Christ, and true entrance into the Church. Reducing it to a human testimony contradicts the words of Christ and His Apostles.",
+          "Baptism actually accomplishes what it signifies; it does not merely illustrate it."
+        ],
+        sources: [
+          { type: "escritura", ref: "jn3-5", label: "John 3:5" },
+          { type: "escritura", ref: "mt28-19", label: "Matt 28:19" },
+          { type: "doctrina", ref: "cec1213-1284", label: "CCC 1213-1284" }
+        ]
+      },
+      {
+        category: "doctrina",
+        tag: "Doctrine",
+        title: "What does the Church teach about Confession and the forgiveness of sins?",
+        paragraphs: [
+          "The Church teaches that the risen Christ bestowed upon His Apostles real authority to forgive and retain sins in His name. Sacramental Confession is no late medieval invention, but the direct fulfillment of Christ’s mandate and the power of binding and loosing.",
+          "Those who say “I confess directly to God alone” forget that Christ Himself willed concrete ecclesial mediation for post-baptismal forgiveness."
+        ],
+        sources: [
+          { type: "escritura", ref: "jn20-21-23", label: "John 20:21-23" },
+          { type: "escritura", ref: "mt16-19", label: "Matt 16:19" },
+          { type: "doctrina", ref: "cec1422-1498", label: "CCC 1422-1498" }
+        ]
+      },
+      {
+        category: "doctrina",
+        tag: "Doctrine",
+        title: "What does the Church teach about the Eucharist?",
+        paragraphs: [
+          "The Eucharist is the sacrament of the true Body and Blood of the Lord, the sacramental representation of His one Sacrifice, and supernatural nourishment for the soul. It is neither liturgical theater nor a mere subjective memorial.",
+          "The Church proclaims this truth because Christ spoke with unmistakable sacramental realism, not symbolic sentimentality."
+        ],
+        sources: [
+          { type: "escritura", ref: "mt26-26-28", label: "Matt 26:26-28" },
+          { type: "escritura", ref: "jn6-51-58", label: "John 6:51-58" },
+          { type: "doctrina", ref: "cec1373-1377", label: "CCC 1373-1377" }
+        ]
+      },
+      {
+        category: "doctrina",
+        tag: "Doctrine",
+        title: "Why does the Church affirm that Christ is truly present in the Eucharist?",
+        paragraphs: [
+          "Because Christ declared, “This is my body,” not “This vaguely symbolizes my body.” And in John 6, when many listeners were scandalized and walked away, He intensified His teaching rather than softening it into a metaphor.",
+          "Faith in the Real Presence does not arise from Catholic imagination; it comes from taking the Lord’s words seriously."
+        ],
+        sources: [
+          { type: "escritura", ref: "jn6-51-58", label: "John 6:51-58" },
+          { type: "escritura", ref: "1cor10-16", label: "1 Cor 10:16" },
+          { type: "tradicion", ref: "ignacio-efesios-20", label: "St. Ignatius, Ephesians 20" }
+        ]
+      },
+      {
+        category: "doctrina",
+        tag: "Doctrine",
+        title: "What does the Church teach about Mary as Mother of God?",
+        paragraphs: [
+          "The Church calls Mary Mother of God (Theotokos) because He whom she conceived and bore according to the flesh is truly God made man. Denying this title ultimately divides the one Divine Person of Christ.",
+          "The Church never claims Mary originated the eternal Godhead, but confesses that she is truly the Mother of the incarnate Divine Word."
+        ],
+        sources: [
+          { type: "doctrina", ref: "cec495-509", label: "CCC 495, 509" },
+          { type: "escritura", ref: "lc1-43", label: "Luke 1:43" },
+          { type: "autoridad", ref: "efeso-theotokos", label: "Council of Ephesus" }
+        ]
+      },
+      {
+        category: "doctrina",
+        tag: "Doctrine",
+        title: "Why does the Church honor the Virgin Mary without adoring her?",
+        paragraphs: [
+          "Because adoration (latria) belongs to God alone. Mary receives singular veneration (hyperdulia) on account of her unique mission in salvation history. Confusing veneration with adoration is a common objection, yet theologically false.",
+          "Honoring Mary never detracts from Christ’s glory; rather, it magnifies Him, since every grace in Mary flows entirely from her Divine Son."
+        ],
+        sources: [
+          { type: "doctrina", ref: "cec971", label: "CCC 971" },
+          { type: "escritura", ref: "lc1-48-49", label: "Luke 1:48-49" },
+          { type: "autoridad", ref: "lg66-67", label: "Lumen Gentium 66-67" }
+        ]
+      }
+    ],
+
+    escritura: [
+      {
+        category: "escritura",
+        tag: "Scripture",
+        title: "What is Sacred Scripture?",
+        paragraphs: [
+          "Sacred Scripture is the speech of God put down in writing under the breath of the Holy Spirit. It is not a mere religious anthology on par with ordinary spiritual literature, but inspired Word entrusted to the Church to be reverently proclaimed and faithfully interpreted.",
+          "Whoever attempts to wield the Bible against the Church forgets that Scripture itself was discerned, guarded, and handed down precisely within the Catholic Church."
+        ],
+        sources: [
+          { type: "doctrina", ref: "cec101-108", label: "CCC 101-108" },
+          { type: "escritura", ref: "2tim3-16", label: "2 Tim 3:16" }
+        ]
+      },
+      {
+        category: "escritura",
+        tag: "Scripture",
+        title: "Why is the Bible the inspired Word of God?",
+        paragraphs: [
+          "Because God is its primary Author, who chose and employed true human authors so that they consigned to writing all and only what He willed to reveal for our salvation. Inspiration does not turn human writers into robots, yet it guarantees the divine origin and inerrancy of saving truth.",
+          "Consequently, Scripture can never be treated as mere human opinion or subjected to the private whim of each reader."
+        ],
+        sources: [
+          { type: "doctrina", ref: "cec105-107", label: "CCC 105-107" },
+          { type: "escritura", ref: "2pe1-20-21", label: "2 Pet 1:20-21" }
+        ]
+      },
+      {
+        category: "escritura",
+        tag: "Scripture",
+        title: "Who holds the authority to interpret Sacred Scripture authentically?",
+        paragraphs: [
+          "Authentic interpretation belongs to the living Magisterium of the Church—not because the Church stands above the Word of God, but because Christ entrusted her with its faithful custody and exposition. Elevating private judgment to supreme rule breeds endless division.",
+          "History since the sixteenth century amply demonstrates the doctrinal fragmentation produced by interpretive self-sufficiency."
+        ],
+        sources: [
+          { type: "escritura", ref: "2pe1-20-21", label: "2 Pet 1:20-21" },
+          { type: "escritura", ref: "hch8-30-31", label: "Acts 8:30-31" },
+          { type: "autoridad", ref: "cec100-111-114", label: "CCC 100, 111-114" }
+        ]
+      },
+      {
+        category: "escritura",
+        tag: "Scripture",
+        title: "Why does the Catholic Bible have 73 books while the Protestant Bible has 66?",
+        paragraphs: [
+          "Because the Catholic Church preserves intact the ancient canon received and read in early Christendom, including the seven deuterocanonical books. The Protestant removal of those books occurred over a millennium later and cannot honestly be presented as the original Christian canon.",
+          "The decisive historical fact is unmistakable: the Church existed before the abridged canon, and it was the Catholic Church that discerned the list of Sacred Books."
+        ],
+        sources: [
+          { type: "doctrina", ref: "cec120", label: "CCC 120" },
+          { type: "autoridad", ref: "hipona-393", label: "Hippo 393" },
+          { type: "autoridad", ref: "cartago-397", label: "Carthage 397" },
+          { type: "autoridad", ref: "trento-sesion-iv", label: "Trent, Session IV" }
+        ]
+      },
+      {
+        category: "escritura",
+        tag: "Scripture",
+        title: "What are the deuterocanonical books and why does the Church accept them?",
+        paragraphs: [
+          "They are seven Old Testament books (along with parts of Esther and Daniel) handed down in the Greek Septuagint used by the Apostles and the early Church. The Church accepts them because they were discerned within the received apostolic canon—not because she “added them” later.",
+          "Rejecting them forces critics to claim that the very Church trustworthy enough to identify the 27 books of the New Testament somehow erred regarding the Old Testament."
+        ],
+        sources: [
+          { type: "doctrina", ref: "cec120", label: "CCC 120" },
+          { type: "autoridad", ref: "cartago-397", label: "Carthage 397" },
+          { type: "autoridad", ref: "trento-sesion-iv", label: "Trent, Session IV" }
+        ]
+      },
+      {
+        category: "escritura",
+        tag: "Scripture",
+        title: "Why does the Catholic Church reject the doctrine of sola Scriptura?",
+        paragraphs: [
+          "Because sola Scriptura is nowhere taught in the Bible; it is a sixteenth-century human theory. Scripture itself commands believers to hold fast to traditions taught both orally and by letter, and calls the Church—not private reading—the pillar and ground of the truth.",
+          "Moreover, the Bible contains no inspired table of contents: whoever appeals to “the Bible alone” relies on a canon he cannot establish by the Bible alone."
+        ],
+        sources: [
+          { type: "escritura", ref: "2tes2-15", label: "2 Thess 2:15" },
+          { type: "escritura", ref: "1tim3-15", label: "1 Tim 3:15" },
+          { type: "autoridad", ref: "cec80-82-85-87", label: "CCC 80-82, 85-87" }
+        ]
+      },
+      {
+        category: "escritura",
+        tag: "Scripture",
+        title: "What does it mean that Scripture must be read within Tradition and the Magisterium?",
+        paragraphs: [
+          "It means the Bible cannot be torn from the living apostolic faith out of which it was written. Scripture was born within the Church, proclaimed in her liturgy, and handed down under legitimate apostolic pastors.",
+          "Detaching the Bible from its ecclesial home inevitably yields arbitrary, sectarian, and mutually contradictory interpretations."
+        ],
+        sources: [
+          { type: "autoridad", ref: "cec100-111-114", label: "CCC 100, 111-114" },
+          { type: "tradicion", ref: "cec80-82", label: "CCC 80-82" },
+          { type: "autoridad", ref: "dv10", label: "Dei Verbum 10" }
+        ]
+      },
+      {
+        category: "escritura",
+        tag: "Scripture",
+        title: "How was the canon of the New Testament formed?",
+        paragraphs: [
+          "The New Testament did not fall from heaven leather-bound. Guided by the Holy Spirit, the Church gradually discerned which writings were genuinely apostolic and divinely inspired, separating them from spurious texts in synods and councils of the fourth century.",
+          "Anyone who accepts the 27 books of the New Testament is already accepting—whether he admits it or not—an authoritative judgment of the Catholic Church."
+        ],
+        sources: [
+          { type: "doctrina", ref: "cec120", label: "CCC 120" },
+          { type: "autoridad", ref: "hipona-393", label: "Hippo 393" },
+          { type: "autoridad", ref: "cartago-397", label: "Carthage 397" }
+        ]
+      },
+      {
+        category: "escritura",
+        tag: "Scripture",
+        title: "Why does the Church revere both the Old and the New Testament?",
+        paragraphs: [
+          "Because both belong to God’s single saving plan. The Old Testament prepares, announces, and prefigures in types; the New Testament fulfills and manifests fully in Christ.",
+          "Severing the two impoverishes divine revelation and mutilates salvation history."
+        ],
+        sources: [
+          { type: "doctrina", ref: "cec121-129", label: "CCC 121-129" },
+          { type: "escritura", ref: "lc24-27", label: "Luke 24:27" }
+        ]
+      },
+      {
+        category: "escritura",
+        tag: "Scripture",
+        title: "What does it mean that no prophecy of Scripture is of private interpretation?",
+        paragraphs: [
+          "It means no individual has the right to set himself up as the ultimate judge of divine revelation. Private judgment absolutized is not Christian liberty; it is the seed of doctrinal disorder.",
+          "Scripture must be read in the same Holy Spirit by whom it was written and within the living faith of the universal Church."
+        ],
+        sources: [
+          { type: "escritura", ref: "2pe1-20-21", label: "2 Pet 1:20-21" },
+          { type: "autoridad", ref: "cec100-111-114", label: "CCC 100, 111-114" }
+        ]
+      },
+      {
+        category: "escritura",
+        tag: "Scripture",
+        title: "Why do apparent contradictions seem to appear in the Bible?",
+        paragraphs: [
+          "Because many read isolated verses while ignoring literary genre, historical context, original languages, and the unity of the whole Scripture. Almost always the contradiction lies not in the sacred text, but in superficial reading.",
+          "Textual difficulty never justifies doubting divine inspiration or the deep harmony of God’s Word."
+        ],
+        sources: [
+          { type: "doctrina", ref: "cec109-119", label: "CCC 109-119" }
+        ]
+      },
+      {
+        category: "escritura",
+        tag: "Scripture",
+        title: "What is the difference between biblical inspiration and personal interpretation?",
+        paragraphs: [
+          "Inspiration belongs to the divine origin of the sacred text itself; personal interpretation is merely the reader’s fallible opinion. Confusing the two is a grave error: what God inspired is infallible, whereas what an isolated reader thinks it means is not.",
+          "Subjective impression can never replace authoritative ecclesial interpretation."
+        ],
+        sources: [
+          { type: "doctrina", ref: "cec105-108-111-114", label: "CCC 105-108; 111-114" }
+        ]
+      },
+      {
+        category: "escritura",
+        tag: "Scripture",
+        title: "Why do Catholics read the Bible and not rely solely on the Catechism?",
+        paragraphs: [
+          "Because Sacred Scripture is the inspired Word of God, proclaimed daily in the Mass, prayed in the Liturgy of the Hours, and meditated upon in Catholic life. The Catechism never replaces the Bible; it synthesizes and expounds biblical and patristic doctrine faithfully.",
+          "Claiming that Catholics ignore the Bible is merely repeating a worn-out falsehood."
+        ],
+        sources: [
+          { type: "doctrina", ref: "cec131-141", label: "CCC 131-141" }
+        ]
+      },
+      {
+        category: "escritura",
+        tag: "Scripture",
+        title: "How are Scripture, the liturgy, and the life of the Church connected?",
+        paragraphs: [
+          "Scripture was never given for isolated academic dissection alone. It is proclaimed in the sacred liturgy, fulfilled in the sacraments, and lived within the Body of Christ.",
+          "Every Catholic Mass is saturated from beginning to end with biblical prayers, psalms, and readings."
+        ],
+        sources: [
+          { type: "doctrina", ref: "cec103-106-108-134-141", label: "CCC 103; 106-108; 134-141" },
+          { type: "autoridad", ref: "sc7", label: "Sacrosanctum Concilium 7" }
+        ]
+      },
+      {
+        category: "escritura",
+        tag: "Scripture",
+        title: "Why does the Church consider unguided private interpretation dangerous?",
+        paragraphs: [
+          "Because it shatters doctrinal unity, turning every individual reader into his own miniature pope. The historical outcome is undeniable: thousands of competing denominations accusing one another of error while waving the very same Bible.",
+          "What is marketed as spiritual freedom ends up as doctrinal fragmentation."
+        ],
+        sources: [
+          { type: "escritura", ref: "1tim3-15", label: "1 Tim 3:15" },
+          { type: "autoridad", ref: "cec85-87", label: "CCC 85-87" }
+        ]
+      }
+    ],
+
+    autoridad: [],
+    tradicion: []
+  };
+  /* === ACCAR_FAQ_PARTE_3_ANCHOR === */
+
   function escapeHtml(text) {
     return String(text || "")
       .replace(/&/g, "&amp;")
