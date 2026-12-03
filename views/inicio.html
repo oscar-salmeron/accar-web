@@ -610,7 +610,7 @@ body {
 </section>
 
 <!-- VISOR MONUMENTAL EMERGENTE: GRAVIS VULNERIS -->
-<div class="accar-bol-modal" id="accarBoletinModal" aria-hidden="true">
+<div class="accar-bol-modal" id="accarBoletinModal" hidden aria-hidden="true">
   <div class="accar-bol-modal-backdrop" id="accarBoletinBackdrop"></div>
 
   <div class="accar-bol-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="accarBoletinModalTitle">
@@ -1278,6 +1278,10 @@ body {
     width: 100%;
   }
 }
+
+.accar-bol-modal[hidden] {
+  display: none !important;
+}
 </style>
 
 <script>
@@ -1289,6 +1293,10 @@ body {
     window.__accarBoletinCleanup();
   }
 
+  document.querySelectorAll("body > #accarBoletinModal").forEach(function (prev) {
+    prev.remove();
+  });
+
   const seccion = document.getElementById("accarBoletinUrgente");
   const modal = document.getElementById("accarBoletinModal");
 
@@ -1297,17 +1305,7 @@ body {
   }
 
   if (!modal) return;
-
-  // Mover el visor al nivel raíz para abrir siempre sobre el encabezado y el botón de compartir
-  document.querySelectorAll("body > #accarBoletinModal").forEach(function (prev) {
-    if (prev !== modal) prev.remove();
-  });
-  if (modal.parentNode !== document.body) {
-    document.body.appendChild(modal);
-  }
-  if (typeof window.applyAccarTranslations === "function") {
-    window.applyAccarTranslations(modal);
-  }
+  modal.hidden = true;
 
   const btnClose = modal.querySelector("#accarBoletinClose");
   const btnFootClose = modal.querySelector("#accarBoletinFootClose");
@@ -1327,7 +1325,14 @@ body {
   syncThemeBtnText();
 
   window.abrirModalBoletinAccar = function () {
+    if (modal.parentNode !== document.body) {
+      document.body.appendChild(modal);
+    }
+    if (typeof window.applyAccarTranslations === "function") {
+      window.applyAccarTranslations(modal);
+    }
     syncThemeBtnText();
+    modal.hidden = false;
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
@@ -1336,7 +1341,13 @@ body {
   function cerrarModalBoletin() {
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
+    modal.hidden = true;
     document.body.style.overflow = "";
+    if (seccion && seccion.isConnected) {
+      seccion.after(modal);
+    } else if (modal.parentNode) {
+      modal.remove();
+    }
   }
 
   btnClose?.addEventListener("click", cerrarModalBoletin);
@@ -1371,7 +1382,22 @@ body {
   document.addEventListener("keydown", onKeyBol);
   window.addEventListener("accar:langchange", syncThemeBtnText);
 
+  const spaHost = document.getElementById("spa-content");
+  let spaObserver = null;
+  if (spaHost && typeof MutationObserver !== "undefined") {
+    spaObserver = new MutationObserver(function () {
+      if (seccion && !seccion.isConnected && typeof window.__accarBoletinCleanup === "function") {
+        window.__accarBoletinCleanup();
+      }
+    });
+    spaObserver.observe(spaHost, { childList: true });
+  }
+
   window.__accarBoletinCleanup = function () {
+    if (spaObserver) {
+      spaObserver.disconnect();
+      spaObserver = null;
+    }
     document.removeEventListener("keydown", onKeyBol);
     window.removeEventListener("accar:langchange", syncThemeBtnText);
     document.body.style.overflow = "";
