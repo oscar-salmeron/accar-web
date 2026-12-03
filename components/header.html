@@ -52,7 +52,7 @@
 <div id="accarGlobalHeader">
 
   <!-- ===== INICIO TICKER SUPERIOR ===== -->
-  <div class="accar-top-ticker" id="accarTopTicker" aria-label="Mensajes litúrgicos y apologéticos">
+  <div class="accar-top-ticker" id="accarTopTicker" aria-label="Mensajes litúrgicos y apologéticos" data-aria-es="Mensajes litúrgicos y apologéticos" data-aria-en="Liturgical and apologetics messages">
     <div class="accar-top-ticker-track" id="accarTopTickerTrack">
       <span>✠ Fides et Ratio al servicio de la verdad</span>
       <span>✠ Sagrada Escritura, Tradición y Magisterio</span>
@@ -70,8 +70,18 @@
     <div class="accar-hero-inner">
       <div class="accar-top-brand">
         <div class="accar-top-brand-text">
-          <span class="line-1">Apologética Católica Cristiana</span>
-          <span class="line-2">Apostólica Romana</span>
+          <span class="line-1" data-es="Apologética Católica Cristiana" data-en="Christian Catholic Apologetics">Apologética Católica Cristiana</span>
+          <span class="line-2" data-es="Apostólica Romana" data-en="Roman Apostolic">Apostólica Romana</span>
+        </div>
+
+        <!-- CONMUTADOR BILINGÜE PAPAL (ESCRITORIO E IPAD HORIZONTAL) -->
+        <div class="accar-lang-switcher accar-lang-switcher--desktop" role="group" aria-label="Selector de idioma" data-aria-es="Selector de idioma" data-aria-en="Language selector">
+          <svg class="accar-lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5"></circle>
+            <path d="M2.5 12h19M12 2.5c2.8 2.7 4.3 6 4.3 9.5s-1.5 6.8-4.3 9.5c-2.8-2.7-4.3-6-4.3-9.5S9.2 5.2 12 2.5z"></path>
+          </svg>
+          <button type="button" class="accar-lang-btn active" data-set-lang="es" onclick="window.setAccarLang('es')" title="Español" aria-pressed="true">ES</button>
+          <button type="button" class="accar-lang-btn" data-set-lang="en" onclick="window.setAccarLang('en')" title="English" aria-pressed="false">EN</button>
         </div>
 
         <button
@@ -79,6 +89,8 @@
           class="accar-mobile-menu-toggle"
           id="accarMobileMenuToggle"
           aria-label="Abrir menú de navegación"
+          data-aria-es="Abrir menú de navegación"
+          data-aria-en="Open navigation menu"
           aria-expanded="false"
           aria-controls="accarMobileNavPanel"
         >
@@ -95,15 +107,27 @@
       <div class="accar-hero-card">
 
         <div class="accar-hero-logo-left">
-          <a href="/" onclick="event.preventDefault(); loadView('views/inicio.html');" class="accar-hero-logo-link" aria-label="Ir al inicio de Apologética Católica">
+          <a href="/" onclick="event.preventDefault(); loadView('views/inicio.html');" class="accar-hero-logo-link" aria-label="Ir al inicio de Apologética Católica" data-aria-es="Ir al inicio de Apologética Católica" data-aria-en="Go to Catholic Apologetics Home">
             <img src="/assets/img/logo-accar.png" alt="Logo ACCAR" class="accar-hero-logo">
           </a>
         </div>
 
         <div class="accar-hero-copy">
-          <div class="accar-hero-kicker" id="accarHeroKicker">Tiempo litúrgico actual</div>
+          <div class="accar-hero-kicker-row">
+            <div class="accar-hero-kicker" id="accarHeroKicker">Tiempo litúrgico actual</div>
 
-          <p class="accar-hero-description">
+            <!-- CONMUTADOR BILINGÜE VISIBLE EN HERO MÓVIL -->
+            <div class="accar-lang-switcher accar-lang-switcher--mobile-hero" role="group" aria-label="Selector de idioma" data-aria-es="Selector de idioma" data-aria-en="Language selector">
+              <svg class="accar-lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="9.5"></circle>
+                <path d="M2.5 12h19M12 2.5c2.8 2.7 4.3 6 4.3 9.5s-1.5 6.8-4.3 9.5c-2.8-2.7-4.3-6-4.3-9.5S9.2 5.2 12 2.5z"></path>
+              </svg>
+              <button type="button" class="accar-lang-btn active" data-set-lang="es" onclick="window.setAccarLang('es')" aria-pressed="true">ES</button>
+              <button type="button" class="accar-lang-btn" data-set-lang="en" onclick="window.setAccarLang('en')" aria-pressed="false">EN</button>
+            </div>
+          </div>
+
+          <p class="accar-hero-description" data-es="Defensa y formación en la fe católica en fidelidad a la Escritura, la Tradición y el Magisterio." data-en="Defense and formation in the Catholic faith in fidelity to Sacred Scripture, Tradition, and the Magisterium.">
             Defensa y formación en la fe católica en fidelidad a la Escritura, la Tradición y el Magisterio.
           </p>
 
@@ -119,46 +143,46 @@
         </div>
 
         <!-- BARRA DE NAVEGACIÓN INTEGRADA (ESCRITORIO / IPAD) -->
-        <nav class="accar-hero-nav" aria-label="Navegación principal">
+        <nav class="accar-hero-nav" aria-label="Navegación principal" data-aria-es="Navegación principal" data-aria-en="Main navigation">
 
-          <a href="#" data-nav-section="inicio" onclick="event.preventDefault(); loadView('views/inicio.html');" class="accar-nav-btn active">Inicio</a>
+          <a href="#" data-nav-section="inicio" onclick="event.preventDefault(); loadView('views/inicio.html');" class="accar-nav-btn active" data-es="Inicio" data-en="Home">Inicio</a>
 
           <!-- APOLOGÉTICA -->
           <div class="accar-nav-dropdown">
             <a href="#" data-nav-section="apologetica" onclick="event.preventDefault(); loadView('views/apologetica.html');" class="accar-nav-btn accar-nav-btn-dropdown">
-              Apologética <span class="accar-nav-caret">▾</span>
+              <span data-es="Apologética" data-en="Apologetics">Apologética</span> <span class="accar-nav-caret">▾</span>
             </a>
             <div class="accar-dropdown-menu">
-              <a href="#" data-nav-parent="apologetica" onclick="event.preventDefault(); window.__accarApologeticaTarget='apologetica-intro'; loadView('views/apologetica.html');">Introducción</a>
-              <a href="#" data-nav-parent="apologetica" onclick="event.preventDefault(); window.__accarApologeticaTarget='apologetica-defensa'; loadView('views/apologetica.html');">Defensa de la fe</a>
-              <a href="#" data-nav-parent="apologetica" onclick="event.preventDefault(); window.__accarFaqTargetCategory=''; loadView('views/apologetica-preguntas-frecuentes.html');">Preguntas frecuentes</a>
+              <a href="#" data-nav-parent="apologetica" onclick="event.preventDefault(); window.__accarApologeticaTarget='apologetica-intro'; loadView('views/apologetica.html');" data-es="Introducción" data-en="Introduction">Introducción</a>
+              <a href="#" data-nav-parent="apologetica" onclick="event.preventDefault(); window.__accarApologeticaTarget='apologetica-defensa'; loadView('views/apologetica.html');" data-es="Defensa de la fe" data-en="Defense of the Faith">Defensa de la fe</a>
+              <a href="#" data-nav-parent="apologetica" onclick="event.preventDefault(); window.__accarFaqTargetCategory=''; loadView('views/apologetica-preguntas-frecuentes.html');" data-es="Preguntas frecuentes" data-en="Frequently Asked Questions">Preguntas frecuentes</a>
             </div>
           </div>
 
           <!-- FORMACIÓN -->
           <div class="accar-nav-dropdown">
             <a href="#" data-nav-section="formacion" onclick="event.preventDefault(); loadView('views/formacion.html');" class="accar-nav-btn accar-nav-btn-dropdown">
-              Formación <span class="accar-nav-caret">▾</span>
+              <span data-es="Formación" data-en="Formation">Formación</span> <span class="accar-nav-caret">▾</span>
             </a>
             <div class="accar-dropdown-menu">
-              <a href="#" data-nav-parent="formacion" onclick="event.preventDefault(); loadView('views/doctrina.html');">Doctrina</a>
-              <a href="#" data-nav-parent="formacion" onclick="event.preventDefault(); loadView('views/sagrada-escritura.html');">Sagrada Escritura</a>
-              <a href="#" data-nav-parent="formacion" onclick="event.preventDefault(); loadView('views/sacramentos.html');">Sacramentos</a>
-              <a href="#" data-nav-parent="formacion" onclick="event.preventDefault(); loadView('views/biblioteca.html');">Biblioteca</a>
-              <a href="#" data-nav-parent="formacion" onclick="event.preventDefault(); loadView('views/formacion-apologetica-liturgica.html');">Apologética Litúrgica</a>
-              <a href="#" data-nav-parent="formacion" onclick="event.preventDefault(); loadView('views/santos/inicio-santos.html');">Santoral</a>
+              <a href="#" data-nav-parent="formacion" onclick="event.preventDefault(); loadView('views/doctrina.html');" data-es="Doctrina" data-en="Doctrine">Doctrina</a>
+              <a href="#" data-nav-parent="formacion" onclick="event.preventDefault(); loadView('views/sagrada-escritura.html');" data-es="Sagrada Escritura" data-en="Sacred Scripture">Sagrada Escritura</a>
+              <a href="#" data-nav-parent="formacion" onclick="event.preventDefault(); loadView('views/sacramentos.html');" data-es="Sacramentos" data-en="Sacraments">Sacramentos</a>
+              <a href="#" data-nav-parent="formacion" onclick="event.preventDefault(); loadView('views/biblioteca.html');" data-es="Biblioteca" data-en="Library">Biblioteca</a>
+              <a href="#" data-nav-parent="formacion" onclick="event.preventDefault(); loadView('views/formacion-apologetica-liturgica.html');" data-es="Apologética Litúrgica" data-en="Liturgical Apologetics">Apologética Litúrgica</a>
+              <a href="#" data-nav-parent="formacion" onclick="event.preventDefault(); loadView('views/santos/inicio-santos.html');" data-es="Santoral" data-en="Lives of the Saints">Santoral</a>
             </div>
           </div>
 
           <!-- HISTORIA -->
           <div class="accar-nav-dropdown">
             <a href="#" data-nav-section="historia" onclick="event.preventDefault(); loadView('views/historia.html');" class="accar-nav-btn accar-nav-btn-dropdown">
-              Historia <span class="accar-nav-caret">▾</span>
+              <span data-es="Historia" data-en="History">Historia</span> <span class="accar-nav-caret">▾</span>
             </a>
             <div class="accar-dropdown-menu">
-              <a href="#" data-nav-parent="historia" onclick="event.preventDefault(); loadView('views/historia-lista-de-papas.html');">Papas</a>
-              <a href="#" data-nav-parent="historia" onclick="event.preventDefault(); loadView('views/historia-lista-de-concilios.html');">Concilios</a>
-              <a href="#" data-nav-parent="historia" onclick="event.preventDefault(); loadView('views/historia-lista-de-padres.html');">Padres de la Iglesia</a>
+              <a href="#" data-nav-parent="historia" onclick="event.preventDefault(); loadView('views/historia-lista-de-papas.html');" data-es="Papas" data-en="The Popes">Papas</a>
+              <a href="#" data-nav-parent="historia" onclick="event.preventDefault(); loadView('views/historia-lista-de-concilios.html');" data-es="Concilios" data-en="Ecumenical Councils">Concilios</a>
+              <a href="#" data-nav-parent="historia" onclick="event.preventDefault(); loadView('views/historia-lista-de-padres.html');" data-es="Padres de la Iglesia" data-en="Church Fathers">Padres de la Iglesia</a>
             </div>
           </div>
 
@@ -179,23 +203,23 @@
                 </linearGradient>
               </defs>
             </svg>
-            <span>Adoración</span>
+            <span data-es="Adoración" data-en="Adoration">Adoración</span>
           </a>
 
           <!-- MULTIMEDIA -->
           <div class="accar-nav-dropdown">
             <a href="#" data-nav-section="multimedia" onclick="event.preventDefault(); loadView('views/multimedia/peliculas.html');" class="accar-nav-btn accar-nav-btn-dropdown">
-              Multimedia <span class="accar-nav-caret">▾</span>
+              <span data-es="Multimedia" data-en="Multimedia">Multimedia</span> <span class="accar-nav-caret">▾</span>
             </a>
             <div class="accar-dropdown-menu">
-              <a href="#" data-nav-parent="multimedia" onclick="event.preventDefault(); loadView('views/multimedia/peliculas.html');">Películas</a>
-              <a href="#" data-nav-parent="multimedia" onclick="event.preventDefault(); loadView('views/construccion.html');">Audio</a>
-              <a href="#" data-nav-parent="multimedia" onclick="event.preventDefault(); loadView('views/construccion.html');">Podcast</a>
+              <a href="#" data-nav-parent="multimedia" onclick="event.preventDefault(); loadView('views/multimedia/peliculas.html');" data-es="Películas" data-en="Catholic Films">Películas</a>
+              <a href="#" data-nav-parent="multimedia" onclick="event.preventDefault(); loadView('views/construccion.html');" data-es="Audio" data-en="Audio">Audio</a>
+              <a href="#" data-nav-parent="multimedia" onclick="event.preventDefault(); loadView('views/construccion.html');" data-es="Podcast" data-en="Podcast">Podcast</a>
             </div>
           </div>
 
-          <a href="#" data-nav-section="actualidad" onclick="event.preventDefault(); loadView('views/actualidad.html');" class="accar-nav-btn">Actualidad</a>
-          <a href="#" data-nav-section="contacto" onclick="event.preventDefault(); loadView('views/contacto.html');" class="accar-nav-btn">Contacto</a>
+          <a href="#" data-nav-section="actualidad" onclick="event.preventDefault(); loadView('views/actualidad.html');" class="accar-nav-btn" data-es="Actualidad" data-en="Church News">Actualidad</a>
+          <a href="#" data-nav-section="contacto" onclick="event.preventDefault(); loadView('views/contacto.html');" class="accar-nav-btn" data-es="Contacto" data-en="Contact">Contacto</a>
 
         </nav>
 
@@ -208,53 +232,59 @@
         <div class="accar-mobile-nav-card">
 
           <div class="accar-mobile-nav-head">
-            <span class="accar-mobile-nav-title">✠ Navegación ACCAR</span>
-            <button type="button" class="accar-mobile-close-btn" onclick="document.getElementById('accarMobileMenuToggle').click();" aria-label="Cerrar menú">✕</button>
+            <span class="accar-mobile-nav-title" data-es="✠ Navegación ACCAR" data-en="✠ ACCAR Navigation">✠ Navegación ACCAR</span>
+            <div class="accar-mobile-head-actions">
+              <div class="accar-lang-switcher accar-lang-switcher--drawer" role="group" aria-label="Selector de idioma" data-aria-es="Selector de idioma" data-aria-en="Language selector">
+                <button type="button" class="accar-lang-btn active" data-set-lang="es" onclick="window.setAccarLang('es')" aria-pressed="true">ES</button>
+                <button type="button" class="accar-lang-btn" data-set-lang="en" onclick="window.setAccarLang('en')" aria-pressed="false">EN</button>
+              </div>
+              <button type="button" class="accar-mobile-close-btn" onclick="document.getElementById('accarMobileMenuToggle').click();" aria-label="Cerrar menú" data-aria-es="Cerrar menú" data-aria-en="Close menu">✕</button>
+            </div>
           </div>
 
           <div class="accar-mobile-nav-list">
 
-            <a href="#" data-nav-section="inicio" onclick="event.preventDefault(); loadView('views/inicio.html');" class="accar-mobile-nav-btn active">Inicio</a>
+            <a href="#" data-nav-section="inicio" onclick="event.preventDefault(); loadView('views/inicio.html');" class="accar-mobile-nav-btn active" data-es="Inicio" data-en="Home">Inicio</a>
 
             <!-- APOLOGÉTICA -->
             <div class="accar-mobile-dropdown">
               <button type="button" data-nav-section="apologetica" class="accar-mobile-dropdown-toggle">
-                <span>Apologética</span> <span class="accar-mobile-caret">▾</span>
+                <span data-es="Apologética" data-en="Apologetics">Apologética</span> <span class="accar-mobile-caret">▾</span>
               </button>
               <div class="accar-mobile-dropdown-menu">
-                <a href="#" data-nav-parent="apologetica" onclick="event.preventDefault(); loadView('views/apologetica.html');" class="accar-mobile-sub-main">Ir a Apologética →</a>
-                <a href="#" data-nav-parent="apologetica" onclick="event.preventDefault(); window.__accarApologeticaTarget='apologetica-intro'; loadView('views/apologetica.html');">Introducción</a>
-                <a href="#" data-nav-parent="apologetica" onclick="event.preventDefault(); window.__accarApologeticaTarget='apologetica-defensa'; loadView('views/apologetica.html');">Defensa de la fe</a>
-                <a href="#" data-nav-parent="apologetica" onclick="event.preventDefault(); window.__accarFaqTargetCategory=''; loadView('views/apologetica-preguntas-frecuentes.html');">Preguntas frecuentes</a>
+                <a href="#" data-nav-parent="apologetica" onclick="event.preventDefault(); loadView('views/apologetica.html');" class="accar-mobile-sub-main" data-es="Ir a Apologética →" data-en="Go to Apologetics →">Ir a Apologética →</a>
+                <a href="#" data-nav-parent="apologetica" onclick="event.preventDefault(); window.__accarApologeticaTarget='apologetica-intro'; loadView('views/apologetica.html');" data-es="Introducción" data-en="Introduction">Introducción</a>
+                <a href="#" data-nav-parent="apologetica" onclick="event.preventDefault(); window.__accarApologeticaTarget='apologetica-defensa'; loadView('views/apologetica.html');" data-es="Defensa de la fe" data-en="Defense of the Faith">Defensa de la fe</a>
+                <a href="#" data-nav-parent="apologetica" onclick="event.preventDefault(); window.__accarFaqTargetCategory=''; loadView('views/apologetica-preguntas-frecuentes.html');" data-es="Preguntas frecuentes" data-en="Frequently Asked Questions">Preguntas frecuentes</a>
               </div>
             </div>
 
             <!-- FORMACIÓN -->
             <div class="accar-mobile-dropdown">
               <button type="button" data-nav-section="formacion" class="accar-mobile-dropdown-toggle">
-                <span>Formación</span> <span class="accar-mobile-caret">▾</span>
+                <span data-es="Formación" data-en="Formation">Formación</span> <span class="accar-mobile-caret">▾</span>
               </button>
               <div class="accar-mobile-dropdown-menu">
-                <a href="#" data-nav-parent="formacion" onclick="event.preventDefault(); loadView('views/formacion.html');" class="accar-mobile-sub-main">Ir a Formación →</a>
-                <a href="#" data-nav-parent="formacion" onclick="event.preventDefault(); loadView('views/doctrina.html');">Doctrina</a>
-                <a href="#" data-nav-parent="formacion" onclick="event.preventDefault(); loadView('views/sagrada-escritura.html');">Sagrada Escritura</a>
-                <a href="#" data-nav-parent="formacion" onclick="event.preventDefault(); loadView('views/sacramentos.html');">Sacramentos</a>
-                <a href="#" data-nav-parent="formacion" onclick="event.preventDefault(); loadView('views/biblioteca.html');">Biblioteca</a>
-                <a href="#" data-nav-parent="formacion" onclick="event.preventDefault(); loadView('views/formacion-apologetica-liturgica.html');">Apologética Litúrgica</a>
-                <a href="#" data-nav-parent="formacion" onclick="event.preventDefault(); loadView('views/santos/inicio-santos.html');">Santoral</a>
+                <a href="#" data-nav-parent="formacion" onclick="event.preventDefault(); loadView('views/formacion.html');" class="accar-mobile-sub-main" data-es="Ir a Formación →" data-en="Go to Formation →">Ir a Formación →</a>
+                <a href="#" data-nav-parent="formacion" onclick="event.preventDefault(); loadView('views/doctrina.html');" data-es="Doctrina" data-en="Doctrine">Doctrina</a>
+                <a href="#" data-nav-parent="formacion" onclick="event.preventDefault(); loadView('views/sagrada-escritura.html');" data-es="Sagrada Escritura" data-en="Sacred Scripture">Sagrada Escritura</a>
+                <a href="#" data-nav-parent="formacion" onclick="event.preventDefault(); loadView('views/sacramentos.html');" data-es="Sacramentos" data-en="Sacraments">Sacramentos</a>
+                <a href="#" data-nav-parent="formacion" onclick="event.preventDefault(); loadView('views/biblioteca.html');" data-es="Biblioteca" data-en="Library">Biblioteca</a>
+                <a href="#" data-nav-parent="formacion" onclick="event.preventDefault(); loadView('views/formacion-apologetica-liturgica.html');" data-es="Apologética Litúrgica" data-en="Liturgical Apologetics">Apologética Litúrgica</a>
+                <a href="#" data-nav-parent="formacion" onclick="event.preventDefault(); loadView('views/santos/inicio-santos.html');" data-es="Santoral" data-en="Lives of the Saints">Santoral</a>
               </div>
             </div>
 
             <!-- HISTORIA -->
             <div class="accar-mobile-dropdown">
               <button type="button" data-nav-section="historia" class="accar-mobile-dropdown-toggle">
-                <span>Historia</span> <span class="accar-mobile-caret">▾</span>
+                <span data-es="Historia" data-en="History">Historia</span> <span class="accar-mobile-caret">▾</span>
               </button>
               <div class="accar-mobile-dropdown-menu">
-                <a href="#" data-nav-parent="historia" onclick="event.preventDefault(); loadView('views/historia.html');" class="accar-mobile-sub-main">Ir a Historia →</a>
-                <a href="#" data-nav-parent="historia" onclick="event.preventDefault(); loadView('views/historia-lista-de-papas.html');">Papas</a>
-                <a href="#" data-nav-parent="historia" onclick="event.preventDefault(); loadView('views/historia-lista-de-concilios.html');">Concilios</a>
-                <a href="#" data-nav-parent="historia" onclick="event.preventDefault(); loadView('views/historia-lista-de-padres.html');">Padres de la Iglesia</a>
+                <a href="#" data-nav-parent="historia" onclick="event.preventDefault(); loadView('views/historia.html');" class="accar-mobile-sub-main" data-es="Ir a Historia →" data-en="Go to History →">Ir a Historia →</a>
+                <a href="#" data-nav-parent="historia" onclick="event.preventDefault(); loadView('views/historia-lista-de-papas.html');" data-es="Papas" data-en="The Popes">Papas</a>
+                <a href="#" data-nav-parent="historia" onclick="event.preventDefault(); loadView('views/historia-lista-de-concilios.html');" data-es="Concilios" data-en="Ecumenical Councils">Concilios</a>
+                <a href="#" data-nav-parent="historia" onclick="event.preventDefault(); loadView('views/historia-lista-de-padres.html');" data-es="Padres de la Iglesia" data-en="Church Fathers">Padres de la Iglesia</a>
               </div>
             </div>
 
@@ -275,24 +305,24 @@
                   </linearGradient>
                 </defs>
               </svg>
-              <span>Adoración</span>
+              <span data-es="Adoración" data-en="Adoration">Adoración</span>
             </a>
 
             <!-- MULTIMEDIA -->
             <div class="accar-mobile-dropdown">
               <button type="button" data-nav-section="multimedia" class="accar-mobile-dropdown-toggle">
-                <span>Multimedia</span> <span class="accar-mobile-caret">▾</span>
+                <span data-es="Multimedia" data-en="Multimedia">Multimedia</span> <span class="accar-mobile-caret">▾</span>
               </button>
               <div class="accar-mobile-dropdown-menu">
-                <a href="#" data-nav-parent="multimedia" onclick="event.preventDefault(); loadView('views/multimedia/peliculas.html');" class="accar-mobile-sub-main">Ir a Multimedia →</a>
-                <a href="#" data-nav-parent="multimedia" onclick="event.preventDefault(); loadView('views/multimedia/peliculas.html');">Películas</a>
-                <a href="#" data-nav-parent="multimedia" onclick="event.preventDefault(); loadView('views/construccion.html');">Audio</a>
-                <a href="#" data-nav-parent="multimedia" onclick="event.preventDefault(); loadView('views/construccion.html');">Podcast</a>
+                <a href="#" data-nav-parent="multimedia" onclick="event.preventDefault(); loadView('views/multimedia/peliculas.html');" class="accar-mobile-sub-main" data-es="Ir a Multimedia →" data-en="Go to Multimedia →">Ir a Multimedia →</a>
+                <a href="#" data-nav-parent="multimedia" onclick="event.preventDefault(); loadView('views/multimedia/peliculas.html');" data-es="Películas" data-en="Catholic Films">Películas</a>
+                <a href="#" data-nav-parent="multimedia" onclick="event.preventDefault(); loadView('views/construccion.html');" data-es="Audio" data-en="Audio">Audio</a>
+                <a href="#" data-nav-parent="multimedia" onclick="event.preventDefault(); loadView('views/construccion.html');" data-es="Podcast" data-en="Podcast">Podcast</a>
               </div>
             </div>
 
-            <a href="#" data-nav-section="actualidad" onclick="event.preventDefault(); loadView('views/actualidad.html');" class="accar-mobile-nav-btn">Actualidad</a>
-            <a href="#" data-nav-section="contacto" onclick="event.preventDefault(); loadView('views/contacto.html');" class="accar-mobile-nav-btn">Contacto</a>
+            <a href="#" data-nav-section="actualidad" onclick="event.preventDefault(); loadView('views/actualidad.html');" class="accar-mobile-nav-btn" data-es="Actualidad" data-en="Church News">Actualidad</a>
+            <a href="#" data-nav-section="contacto" onclick="event.preventDefault(); loadView('views/contacto.html');" class="accar-mobile-nav-btn" data-es="Contacto" data-en="Contact">Contacto</a>
 
           </div>
         </div>
@@ -431,7 +461,7 @@
       flex-direction:column;
     }
 
-    /* ===== BANDA SUPERIOR (TÍTULO INSTITUCIONAL) ===== */
+    /* ===== BANDA SUPERIOR (TÍTULO INSTITUCIONAL + SELECTOR ES | EN) ===== */
     .accar-top-brand{
       display:flex;
       align-items:center;
@@ -439,9 +469,101 @@
       position:relative;
       gap:20px;
       margin:0 auto;
-      max-width:1200px;
-      width:95%;
+      max-width:1080px;
+      width:100%;
       padding-top:4px;
+    }
+
+    .accar-lang-switcher{
+      display:inline-flex;
+      align-items:center;
+      gap:2px;
+      padding:3px;
+      border-radius:999px;
+      border:1px solid rgba(212,175,55,.65);
+      background:rgba(3,8,38,.86);
+      box-shadow:0 6px 16px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,240,195,.16);
+      backdrop-filter:blur(6px);
+      -webkit-backdrop-filter:blur(6px);
+    }
+
+    .accar-lang-switcher--desktop{
+      position:absolute;
+      right:0;
+      top:50%;
+      transform:translateY(-50%);
+      z-index:10;
+    }
+
+    .accar-lang-switcher--mobile-hero{
+      display:none;
+    }
+
+    .accar-lang-globe{
+      width:14px;
+      height:14px;
+      margin:0 4px 0 6px;
+      color:#e8cb72;
+      flex-shrink:0;
+    }
+
+    .accar-lang-btn{
+      appearance:none;
+      border:none;
+      background:transparent;
+      color:#efe4c6;
+      padding:5px 10px;
+      border-radius:999px;
+      font-family:inherit;
+      font-size:.72rem;
+      font-weight:700;
+      letter-spacing:.10em;
+      line-height:1;
+      cursor:pointer;
+      transition:all .22s ease;
+    }
+
+    .accar-lang-btn:hover{
+      color:#fff9ec;
+      background:rgba(212,175,55,.16);
+    }
+
+    .accar-lang-btn.active{
+      background:linear-gradient(180deg, #e6c45a 0%, #b5891c 100%);
+      color:#061024 !important;
+      box-shadow:0 2px 8px rgba(0,0,0,.45);
+    }
+
+    .accar-hero-kicker-row{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+
+    .accar-mobile-head-actions{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    @media (max-width:980px){
+      .accar-lang-switcher--desktop{
+        display:none !important;
+      }
+
+      .accar-hero-kicker-row{
+        margin:0 0 12px;
+      }
+
+      .accar-hero-kicker-row .accar-hero-kicker{
+        margin:0 !important;
+      }
+
+      .accar-lang-switcher--mobile-hero{
+        display:inline-flex;
+      }
     }
 
     .accar-top-brand-text{
@@ -1496,7 +1618,12 @@
         return target >= start && target <= end;
       }
 
-      function getLiturgicalSeason(today){
+      function getHeaderLang(){
+        return (typeof window.getAccarLang === "function" && window.getAccarLang() === "en") ? "en" : "es";
+      }
+
+      function getLiturgicalSeason(today, lang){
+        const esEn = lang === "en";
         const date = normalizeDate(today);
         const year = date.getFullYear();
 
@@ -1518,7 +1645,7 @@
 
         if (inRange(date, christmasStartPrev, christmasEndPrev)) {
           return {
-            label: "Tiempo de Navidad",
+            label: esEn ? "Christmas Season" : "Tiempo de Navidad",
             image: IMG.navidad.image,
             position: IMG.navidad.position
           };
@@ -1526,7 +1653,7 @@
 
         if (inRange(date, ashWednesday, lentEnd)) {
           return {
-            label: "Tiempo de Cuaresma",
+            label: esEn ? "Season of Lent" : "Tiempo de Cuaresma",
             image: IMG.cuaresma.image,
             position: IMG.cuaresma.position
           };
@@ -1534,7 +1661,7 @@
 
         if (inRange(date, palmSunday, holyWednesday)) {
           return {
-            label: "Semana Santa",
+            label: esEn ? "Holy Week" : "Semana Santa",
             image: IMG.semanaSanta.image,
             position: IMG.semanaSanta.position
           };
@@ -1542,7 +1669,7 @@
 
         if (inRange(date, holyThursday, holySaturday)) {
           return {
-            label: "Sagrado Triduo Pascual",
+            label: esEn ? "Sacred Paschal Triduum" : "Sagrado Triduo Pascual",
             image: IMG.triduoPascual.image,
             position: IMG.triduoPascual.position
           };
@@ -1550,7 +1677,7 @@
 
         if (inRange(date, easter, pentecost)) {
           return {
-            label: "Tiempo Pascual",
+            label: esEn ? "Easter Season" : "Tiempo Pascual",
             image: IMG.pascua.image,
             position: IMG.pascua.position
           };
@@ -1567,7 +1694,7 @@
           if (semanaDeAdviento >= 4) imagenAdviento = "/assets/img/header_adviento_4.webp";
 
           return {
-            label: "Tiempo de Adviento",
+            label: esEn ? "Season of Advent" : "Tiempo de Adviento",
             image: imagenAdviento,
             position: IMG.adviento.position
           };
@@ -1575,14 +1702,14 @@
 
         if (inRange(date, christmasStartCurrent, christmasEndCurrent)) {
           return {
-            label: "Tiempo de Navidad",
+            label: esEn ? "Christmas Season" : "Tiempo de Navidad",
             image: IMG.navidad.image,
             position: IMG.navidad.position
           };
         }
 
         return {
-          label: "Tiempo Ordinario",
+          label: esEn ? "Ordinary Time" : "Tiempo Ordinario",
           image: IMG.tiempoOrdinario.image,
           position: IMG.tiempoOrdinario.position
         };
@@ -1614,13 +1741,24 @@
       };
 
       const ANTIFONAS_O = {
-        17: "✠ O Sapientia · Ven, Sabiduría salida de la boca del Altísimo",
-        18: "✠ O Adonai · Ven, Señor y Guía de la casa de Israel",
-        19: "✠ O Radix Jesse · Ven, Renuevo de la raíz de Jesé",
-        20: "✠ O Clavis David · Ven, Llave de David y Cetro de Israel",
-        21: "✠ O Oriens · Ven, Sol que nace de lo alto, resplandor de Luz eterna",
-        22: "✠ O Rex Gentium · Ven, Rey de las naciones y Deseado de los pueblos",
-        23: "✠ O Emmanuel · Ven, Emmanuel, Rey y Legislador nuestro"
+        es: {
+          17: "✠ O Sapientia · Ven, Sabiduría salida de la boca del Altísimo",
+          18: "✠ O Adonai · Ven, Señor y Guía de la casa de Israel",
+          19: "✠ O Radix Jesse · Ven, Renuevo de la raíz de Jesé",
+          20: "✠ O Clavis David · Ven, Llave de David y Cetro de Israel",
+          21: "✠ O Oriens · Ven, Sol que nace de lo alto, resplandor de Luz eterna",
+          22: "✠ O Rex Gentium · Ven, Rey de las naciones y Deseado de los pueblos",
+          23: "✠ O Emmanuel · Ven, Emmanuel, Rey y Legislador nuestro"
+        },
+        en: {
+          17: "✠ O Sapientia · Come, Wisdom from the mouth of the Most High",
+          18: "✠ O Adonai · Come, Lord and Leader of the house of Israel",
+          19: "✠ O Radix Jesse · Come, Root of Jesse",
+          20: "✠ O Clavis David · Come, Key of David and Scepter of Israel",
+          21: "✠ O Oriens · Come, Dayspring from on high, splendor of eternal Light",
+          22: "✠ O Rex Gentium · Come, King of the nations and Desired of the peoples",
+          23: "✠ O Emmanuel · Come, Emmanuel, our King and Lawgiver"
+        }
       };
 
       function toRomanHeader(n){
@@ -1636,7 +1774,8 @@
         return out;
       }
 
-      function obtenerContextoTicker(today){
+      function obtenerContextoTicker(today, lang){
+        const esEn = lang === "en";
         const d = normalizeDate(today);
         const y = d.getFullYear();
         const easter = normalizeDate(getEasterSunday(y));
@@ -1652,23 +1791,38 @@
 
         const litYear = d >= advent1 ? y + 1 : y;
         const mod3 = litYear % 3;
-        const ciclo = mod3 === 1 ? "Ciclo A" : (mod3 === 2 ? "Ciclo B" : "Ciclo C");
-        const anioFerial = litYear % 2 === 1 ? "Año I" : "Año II";
+        const letraCiclo = mod3 === 1 ? "A" : (mod3 === 2 ? "B" : "C");
+        const ciclo = esEn ? `Cycle ${letraCiclo}` : `Ciclo ${letraCiclo}`;
+        const anioFerial = litYear % 2 === 1 ? (esEn ? "Year I" : "Año I") : (esEn ? "Year II" : "Año II");
         const etiquetaCiclo = `${ciclo} · ${anioFerial}`;
+
+        const fraseFides = esEn
+          ? "✠ Fides et Ratio at the service of truth"
+          : "✠ Fides et Ratio al servicio de la verdad";
+        const fraseDeposito = esEn
+          ? "✠ Sacred Scripture, Tradition, and Magisterium"
+          : "✠ Sagrada Escritura, Tradición y Magisterio";
 
         if (d >= advent1 && d < christmas) {
           const sem = Math.floor((d - advent1) / 86400000 / 7) + 1;
           const esGaudete = d.getDay() === 0 && sem === 3;
-          const antOficina = (d.getMonth() === 11 && ANTIFONAS_O[d.getDate()])
-            ? ANTIFONAS_O[d.getDate()]
-            : "✠ Veni, Domine Iesu · Ven, Señor Jesús, Luz de las naciones";
+          const diccO = esEn ? ANTIFONAS_O.en : ANTIFONAS_O.es;
+          const antOficina = (d.getMonth() === 11 && diccO[d.getDate()])
+            ? diccO[d.getDate()]
+            : (esEn
+              ? "✠ Veni, Domine Iesu · Come, Lord Jesus, Light of the nations"
+              : "✠ Veni, Domine Iesu · Ven, Señor Jesús, Luz de las naciones");
           return {
             fondo: esGaudete ? ESTILOS_TICKER.rosado : ESTILOS_TICKER.morado,
             frases: [
-              `✠ Tiempo de Adviento · ${toRomanHeader(sem)} Semana · ${etiquetaCiclo}`,
+              esEn
+                ? `✠ Season of Advent · Week ${toRomanHeader(sem)} · ${etiquetaCiclo}`
+                : `✠ Tiempo de Adviento · ${toRomanHeader(sem)} Semana · ${etiquetaCiclo}`,
               antOficina,
-              "✠ Parate viam Domini · Preparad el camino del Señor",
-              "✠ Fides et Ratio al servicio de la verdad"
+              esEn
+                ? "✠ Parate viam Domini · Prepare the way of the Lord"
+                : "✠ Parate viam Domini · Preparad el camino del Señor",
+              fraseFides
             ]
           };
         }
@@ -1679,10 +1833,14 @@
           return {
             fondo: esLaetare ? ESTILOS_TICKER.rosado : ESTILOS_TICKER.morado,
             frases: [
-              `✠ Tiempo de Cuaresma · ${etiquetaCiclo}`,
-              "✠ Convertimini et credite Evangelio · Conviértanse y crean en el Evangelio",
-              "✠ Oración, ayuno y limosna en camino hacia la Pascua",
-              "✠ Sagrada Escritura, Tradición y Magisterio"
+              esEn ? `✠ Season of Lent · ${etiquetaCiclo}` : `✠ Tiempo de Cuaresma · ${etiquetaCiclo}`,
+              esEn
+                ? "✠ Convertimini et credite Evangelio · Repent and believe in the Gospel"
+                : "✠ Convertimini et credite Evangelio · Conviértanse y crean en el Evangelio",
+              esEn
+                ? "✠ Prayer, fasting, and almsgiving on the way to Easter"
+                : "✠ Oración, ayuno y limosna en camino hacia la Pascua",
+              fraseDeposito
             ]
           };
         }
@@ -1691,10 +1849,12 @@
           return {
             fondo: ESTILOS_TICKER.carmesi,
             frases: [
-              `✠ Semana Santa · ${etiquetaCiclo}`,
-              "✠ Hosanna Filio David · Bendito el que viene en el nombre del Señor",
+              esEn ? `✠ Holy Week · ${etiquetaCiclo}` : `✠ Semana Santa · ${etiquetaCiclo}`,
+              esEn
+                ? "✠ Hosanna Filio David · Blessed is He who comes in the name of the Lord"
+                : "✠ Hosanna Filio David · Bendito el que viene en el nombre del Señor",
               "✠ Christus factus est pro nobis obediens usque ad mortem",
-              "✠ Fides et Ratio al servicio de la verdad"
+              fraseFides
             ]
           };
         }
@@ -1703,10 +1863,16 @@
           return {
             fondo: ESTILOS_TICKER.negro,
             frases: [
-              "✠ Sagrado Triduo Pascual · Silencio y Adoración",
-              "✠ Adoramus te, Christe, et benedicimus tibi · Por tu Santa Cruz redimiste al mundo",
-              "✠ In nocte Paschali · Vela la Iglesia junto al Sepulcro del Señor",
-              "✠ Sagrada Escritura, Tradición y Magisterio"
+              esEn
+                ? "✠ Sacred Paschal Triduum · Silence and Adoration"
+                : "✠ Sagrado Triduo Pascual · Silencio y Adoración",
+              esEn
+                ? "✠ Adoramus te, Christe, et benedicimus tibi · By Your Holy Cross You have redeemed the world"
+                : "✠ Adoramus te, Christe, et benedicimus tibi · Por tu Santa Cruz redimiste al mundo",
+              esEn
+                ? "✠ In nocte Paschali · The Church keeps watch beside the Lord's Tomb"
+                : "✠ In nocte Paschali · Vela la Iglesia junto al Sepulcro del Señor",
+              fraseDeposito
             ]
           };
         }
@@ -1715,10 +1881,12 @@
           return {
             fondo: ESTILOS_TICKER.oro,
             frases: [
-              `✠ Tiempo Pascual · ${etiquetaCiclo}`,
+              esEn ? `✠ Easter Season · ${etiquetaCiclo}` : `✠ Tiempo Pascual · ${etiquetaCiclo}`,
               "✠ Christus resurrexit, vere resurrexit, Alleluia!",
-              "✠ Lumen Christi · Cristo, Luz del mundo, vence las tinieblas",
-              "✠ Fides et Ratio al servicio de la verdad"
+              esEn
+                ? "✠ Lumen Christi · Christ, Light of the world, conquers the darkness"
+                : "✠ Lumen Christi · Cristo, Luz del mundo, vence las tinieblas",
+              fraseFides
             ]
           };
         }
@@ -1728,10 +1896,14 @@
           return {
             fondo: ESTILOS_TICKER.oro,
             frases: [
-              `✠ Tiempo de Navidad · ${etiquetaCiclo}`,
-              "✠ Et Verbum caro factum est · Y el Verbo se hizo carne entre nosotros",
-              "✠ Gloria in excelsis Deo · Paz en la tierra a los hombres",
-              "✠ Sagrada Escritura, Tradición y Magisterio"
+              esEn ? `✠ Christmas Season · ${etiquetaCiclo}` : `✠ Tiempo de Navidad · ${etiquetaCiclo}`,
+              esEn
+                ? "✠ Et Verbum caro factum est · And the Word became flesh among us"
+                : "✠ Et Verbum caro factum est · Y el Verbo se hizo carne entre nosotros",
+              esEn
+                ? "✠ Gloria in excelsis Deo · Peace on earth to men of goodwill"
+                : "✠ Gloria in excelsis Deo · Paz en la tierra a los hombres",
+              fraseDeposito
             ]
           };
         }
@@ -1739,17 +1911,20 @@
         return {
           fondo: ESTILOS_TICKER.verde,
           frases: [
-            `✠ Tiempo Ordinario · ${etiquetaCiclo}`,
-            "✠ Christus heri et hodie · Jesucristo es el mismo ayer, hoy y por los siglos",
-            "✠ Sagrada Escritura, Tradición y Magisterio",
-            "✠ Fides et Ratio al servicio de la verdad"
+            esEn ? `✠ Ordinary Time · ${etiquetaCiclo}` : `✠ Tiempo Ordinario · ${etiquetaCiclo}`,
+            esEn
+              ? "✠ Christus heri et hodie · Jesus Christ is the same yesterday, today, and forever"
+              : "✠ Christus heri et hodie · Jesucristo es el mismo ayer, hoy y por los siglos",
+            fraseDeposito,
+            fraseFides
           ]
         };
       }
 
       function applyLiturgicalHeader(){
         const now = new Date();
-        const season = getLiturgicalSeason(now);
+        const lang = getHeaderLang();
+        const season = getLiturgicalSeason(now, lang);
         const imgActualizada = season.image + "?v=2";
         heroHeader.style.backgroundImage = "url('" + imgActualizada + "')";
         heroHeader.style.backgroundPosition = season.position;
@@ -1761,7 +1936,7 @@
           heroKicker.textContent = season.label;
         }
 
-        const tickerCfg = obtenerContextoTicker(now);
+        const tickerCfg = obtenerContextoTicker(now, lang);
         if (topTicker && tickerCfg.fondo) {
           topTicker.style.setProperty("--accar-ticker-bg", tickerCfg.fondo);
         }
@@ -1772,6 +1947,14 @@
           }).join("");
         }
       }
+
+      if (window.__accarHeaderLangListener) {
+        window.removeEventListener("accar:langchange", window.__accarHeaderLangListener);
+      }
+      window.__accarHeaderLangListener = function(){
+        applyLiturgicalHeader();
+      };
+      window.addEventListener("accar:langchange", window.__accarHeaderLangListener);
 
       /* ===== SINCRONIZACIÓN AUTOMÁTICA DE PESTAÑA ACTIVA ===== */
       let manualSectionOverride = null;
