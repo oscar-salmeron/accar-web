@@ -5253,6 +5253,26 @@
     }
   };
 
+  function esInglesFaq() {
+    return typeof window.getAccarLang === "function" && window.getAccarLang() === "en";
+  }
+
+  function obtenerHeroDict() {
+    return esInglesFaq() ? heroDataEn : heroData;
+  }
+
+  function obtenerSectionDict() {
+    return esInglesFaq() ? faqSectionDataEn : faqSectionData;
+  }
+
+  function obtenerFaqDict() {
+    return esInglesFaq() ? faqDataEn : faqData;
+  }
+
+  function obtenerRefDict() {
+    return esInglesFaq() ? refDataEn : refData;
+  }
+
   function escapeHtml(text) {
     return String(text || "")
       .replace(/&/g, "&amp;")
@@ -5271,19 +5291,26 @@
   }
 
   function obtenerTodasLasPreguntas() {
-    return [].concat(
-      faqData.doctrina || [],
-      faqData.escritura || [],
-      faqData.autoridad || [],
-      faqData.tradicion || []
-    );
+    const dicc = obtenerFaqDict();
+    const espejo = esInglesFaq() ? faqData : faqDataEn;
+    const cats = ["doctrina", "escritura", "autoridad", "tradicion"];
+    const salida = [];
+    cats.forEach(function (cat) {
+      const arr = dicc[cat] || [];
+      const arrEsp = espejo[cat] || [];
+      arr.forEach(function (item, idx) {
+        salida.push({ item: item, mirror: arrEsp[idx] || null });
+      });
+    });
+    return salida;
   }
 
   function renderSources(sources) {
     if (!sources || !sources.length) return "";
+    const lbl = esInglesFaq() ? "Verifiable Sources:" : "Fuentes verificables:";
     return `
       <div class="accar-doctrina-fuentes">
-        <strong>Fuentes verificables:</strong>
+        <strong>${lbl}</strong>
         ${sources.map(function (s) {
           return `<button class="accar-ref-chip ${escapeHtml(s.type)}" type="button" data-ref="${escapeHtml(s.ref)}">${escapeHtml(s.label)}</button>`;
         }).join("")}
@@ -5293,7 +5320,10 @@
 
   function renderAccordionList(items, abrirPrimera) {
     if (!items.length) {
-      return `<div class="accar-faq-empty">No se encontraron preguntas que coincidan con la búsqueda. Prueba con otro término (ej. Eucaristía, Pedro, canon, purgatorio).</div>`;
+      const msgVacio = esInglesFaq()
+        ? "No questions matched your search. Try another term (e.g. Eucharist, Peter, canon, Purgatory)."
+        : "No se encontraron preguntas que coincidan con la búsqueda. Prueba con otro término (ej. Eucaristía, Pedro, canon, purgatorio).";
+      return `<div class="accar-faq-empty">${msgVacio}</div>`;
     }
     return `
       <div class="accar-doctrina-accordion">
@@ -5329,6 +5359,32 @@
   }
 
   function renderIntroView() {
+    if (esInglesFaq()) {
+      return `
+        <div class="accar-faq-intro-panel">
+          <h3>Why does a valid Baptism not yet equal the fullness of the Christian life?</h3>
+          <p>
+            Through a valid Baptism, a person is reborn as a child of God, truly incorporated into Christ,
+            and receives the anointing that marks him as a Christian. Yet Baptism, by itself, is ordered
+            toward a greater fullness: the integral profession of the faith, the complete sacramental life,
+            full ecclesial communion, and total participation in the saving economy willed by Christ.
+            That fullness abides in the Church founded by Christ and subsists in the Catholic Christian Church.
+          </p>
+          ${renderSources([
+            { type: "doctrina", ref: "cec1213", label: "CCC 1213" },
+            { type: "doctrina", ref: "cec1241", label: "CCC 1241" },
+            { type: "autoridad", ref: "ur3", label: "Unitatis Redintegratio 3" }
+          ])}
+          <div class="accar-faq-intro-jump">
+            <button type="button" class="accar-faq-pill-tab" data-jump="doctrina">Enter Doctrine (15) →</button>
+            <button type="button" class="accar-faq-pill-tab" data-jump="escritura">Enter Scripture (15) →</button>
+            <button type="button" class="accar-faq-pill-tab" data-jump="autoridad">Enter Authority (15) →</button>
+            <button type="button" class="accar-faq-pill-tab" data-jump="tradicion">Enter Tradition (15) →</button>
+          </div>
+        </div>
+      `;
+    }
+
     return `
       <div class="accar-faq-intro-panel">
         <h3>¿Por qué el Bautismo válido no equivale todavía a la plenitud de la vida cristiana?</h3>
@@ -5353,6 +5409,11 @@
       </div>
     `;
   }
+
+  // Limpiar cualquier modal suelto previo en document.body
+  document.querySelectorAll("body > #accarRefModal").forEach(function (prev) {
+    prev.remove();
+  });
 
   // Referencias del DOM
   const heroCard = document.getElementById("accarFaqHeroCard");
@@ -5379,23 +5440,43 @@
   const sizeBtns = Array.from(root.querySelectorAll(".accar-faq-size-btn"));
 
   const modal = document.getElementById("accarRefModal");
-  const modalBackdrop = document.getElementById("accarRefModalBackdrop");
-  const modalClose = document.getElementById("accarRefModalClose");
-  const modalKicker = document.getElementById("accarRefModalKicker");
-  const modalTitle = document.getElementById("accarRefModalTitle");
-  const modalSource = document.getElementById("accarRefModalSource");
-  const modalRvNote = document.getElementById("accarRefRvNote");
-  const modalLiteralSec = document.getElementById("accarRefLiteralSection");
-  const modalLiteral = document.getElementById("accarRefModalLiteral");
-  const modalRefSec = document.getElementById("accarRefReflectionSection");
-  const modalRef = document.getElementById("accarRefModalReflection");
+  if (modal) modal.hidden = true;
+  const modalBackdrop = modal?.querySelector("#accarRefModalBackdrop");
+  const modalClose = modal?.querySelector("#accarRefModalClose");
+  const modalKicker = modal?.querySelector("#accarRefModalKicker");
+  const modalTitle = modal?.querySelector("#accarRefModalTitle");
+  const modalSource = modal?.querySelector("#accarRefModalSource");
+  const modalRvNote = modal?.querySelector("#accarRefRvNote");
+  const modalLiteralSec = modal?.querySelector("#accarRefLiteralSection");
+  const modalLiteral = modal?.querySelector("#accarRefModalLiteral");
+  const modalRefSec = modal?.querySelector("#accarRefReflectionSection");
+  const modalRef = modal?.querySelector("#accarRefModalReflection");
 
   let vistaActual = "intro";
   let todoDesplegado = false;
+  let refActivaModal = null;
+
+  function actualizarTextoExpandir() {
+    if (!expandAllBtn) return;
+    if (todoDesplegado) {
+      expandAllBtn.textContent = esInglesFaq() ? "Collapse all" : "Contraer todas";
+    } else {
+      expandAllBtn.textContent = esInglesFaq() ? "Expand all" : "Desplegar todas";
+    }
+  }
+
+  function actualizarTextoTemaFaq() {
+    if (!themeLbl || !codexCard) return;
+    const esClaro = codexCard.classList.contains("theme-light");
+    themeLbl.textContent = esClaro
+      ? (esInglesFaq() ? "Codex Mode" : "Modo Códice")
+      : (esInglesFaq() ? "Parchment Mode" : "Modo Pergamino");
+  }
 
   function actualizarHero(catKey) {
-    const h = heroData[catKey] || heroData.general;
-    if (heroCard) heroCard.setAttribute("data-cat", heroData[catKey] ? catKey : "general");
+    const diccHero = obtenerHeroDict();
+    const h = diccHero[catKey] || diccHero.general;
+    if (heroCard) heroCard.setAttribute("data-cat", diccHero[catKey] ? catKey : "general");
     if (heroChip) {
       heroChip.textContent = h.chip;
       heroChip.className = "accar-faq-chip " + h.chipClass;
@@ -5409,10 +5490,14 @@
     }
   }
 
-  function renderizarVista(viewKey, terminoBusqueda) {
+  function renderizarVista(viewKey, terminoBusqueda, preservarEstado) {
     const q = normalizarBusqueda(terminoBusqueda);
-    todoDesplegado = false;
-    if (expandAllBtn) expandAllBtn.textContent = "Desplegar todas";
+    const en = esInglesFaq();
+    if (!preservarEstado) {
+      todoDesplegado = false;
+    }
+    actualizarTextoExpandir();
+    actualizarTextoTemaFaq();
 
     topicCards.forEach(function (c) {
       c.classList.toggle("is-active", !q && c.dataset.category === viewKey);
@@ -5423,25 +5508,45 @@
 
     if (q) {
       actualizarHero("general");
-      const resultados = obtenerTodasLasPreguntas().filter(function (item) {
-        const bolsa = normalizarBusqueda(
-          item.title + " " + item.tag + " " + item.paragraphs.join(" ") + " " +
-          (item.sources || []).map(function (s) { return s.label; }).join(" ")
-        );
-        return bolsa.includes(q);
-      });
+      const resultados = obtenerTodasLasPreguntas()
+        .filter(function (par) {
+          const item = par.item;
+          const m = par.mirror;
+          const textoItem = item.title + " " + item.tag + " " + item.paragraphs.join(" ") + " " +
+            (item.sources || []).map(function (s) { return s.label; }).join(" ");
+          const textoMirror = m
+            ? (m.title + " " + m.tag + " " + m.paragraphs.join(" ") + " " +
+              (m.sources || []).map(function (s) { return s.label; }).join(" "))
+            : "";
+          return normalizarBusqueda(textoItem + " " + textoMirror).includes(q);
+        })
+        .map(function (par) { return par.item; });
 
-      if (headingKicker) headingKicker.textContent = `BÚSQUEDA EN EL CÓDICE · ${resultados.length} RESULTADO${resultados.length === 1 ? "" : "S"}`;
-      if (headingTitle) headingTitle.textContent = `Resultados para «${terminoBusqueda.trim()}»`;
-      if (headingText) headingText.textContent = "Coincidencias halladas en las sesenta respuestas y fuentes verificables.";
+      if (headingKicker) {
+        headingKicker.textContent = en
+          ? `CODEX SEARCH · ${resultados.length} RESULT${resultados.length === 1 ? "" : "S"}`
+          : `BÚSQUEDA EN EL CÓDICE · ${resultados.length} RESULTADO${resultados.length === 1 ? "" : "S"}`;
+      }
+      if (headingTitle) {
+        headingTitle.textContent = en
+          ? `Results for “${terminoBusqueda.trim()}”`
+          : `Resultados para «${terminoBusqueda.trim()}»`;
+      }
+      if (headingText) {
+        headingText.textContent = en
+          ? "Matches found across all sixty answers and verifiable sources."
+          : "Coincidencias halladas en las sesenta respuestas y fuentes verificables.";
+      }
       if (expandAllBtn) expandAllBtn.style.display = resultados.length > 1 ? "inline-block" : "none";
       dynamicWrap.innerHTML = renderAccordionList(resultados, true);
       return;
     }
 
     vistaActual = viewKey || "intro";
-    const metaSec = faqSectionData[vistaActual] || faqSectionData.intro;
-    actualizarHero(faqData[vistaActual] ? vistaActual : "general");
+    const diccSec = obtenerSectionDict();
+    const diccFaq = obtenerFaqDict();
+    const metaSec = diccSec[vistaActual] || diccSec.intro;
+    actualizarHero(diccFaq[vistaActual] ? vistaActual : "general");
 
     if (headingKicker) headingKicker.textContent = metaSec.kicker;
     if (headingTitle) headingTitle.textContent = metaSec.title;
@@ -5454,8 +5559,8 @@
     }
 
     const lista = vistaActual === "todas"
-      ? obtenerTodasLasPreguntas()
-      : (faqData[vistaActual] || []);
+      ? obtenerTodasLasPreguntas().map(function (par) { return par.item; })
+      : (diccFaq[vistaActual] || []);
 
     if (expandAllBtn) expandAllBtn.style.display = lista.length > 1 ? "inline-block" : "none";
     dynamicWrap.innerHTML = renderAccordionList(lista, true);
@@ -5506,7 +5611,7 @@
         const btn = it.querySelector(".accar-doctrina-question");
         if (btn) btn.setAttribute("aria-expanded", todoDesplegado ? "true" : "false");
       });
-      expandAllBtn.textContent = todoDesplegado ? "Contraer todas" : "Desplegar todas";
+      actualizarTextoExpandir();
     });
   }
 
@@ -5515,7 +5620,7 @@
     themeBtn.addEventListener("click", function () {
       const esClaro = codexCard.classList.toggle("theme-light");
       if (modal) modal.classList.toggle("theme-light", esClaro);
-      if (themeLbl) themeLbl.textContent = esClaro ? "Modo Códice" : "Modo Pergamino";
+      actualizarTextoTemaFaq();
     });
   }
 
@@ -5587,16 +5692,25 @@
   }
 
   function abrirModalReferencia(refKey) {
-    const data = refData[refKey];
+    const diccRef = obtenerRefDict();
+    const data = diccRef[refKey] || refData[refKey];
     if (!data || !modal) return;
 
+    refActivaModal = refKey;
+    if (modal.parentNode !== document.body) {
+      document.body.appendChild(modal);
+    }
+    if (typeof window.applyAccarTranslations === "function") {
+      window.applyAccarTranslations(modal);
+    }
+
     modalTitle.textContent = data.title || "";
-    modalKicker.textContent = data.label || "Referencia";
+    modalKicker.textContent = data.label || (esInglesFaq() ? "Reference" : "Referencia");
     modalKicker.className = "accar-ref-modal-kicker " + (data.category || "doctrina");
     modalSource.textContent = data.source || "";
 
-    const esReinaValera = /reina-valera/i.test(data.source || "");
-    if (modalRvNote) modalRvNote.style.display = esReinaValera ? "block" : "none";
+    const esBibliaProtestante = /reina-valera|king james|\bkjv\b/i.test(data.source || "");
+    if (modalRvNote) modalRvNote.style.display = esBibliaProtestante ? "block" : "none";
 
     const litHtml = formatLiteralHtml(data);
     if (litHtml) {
@@ -5615,6 +5729,7 @@
       modalRefSec.style.display = "none";
     }
 
+    modal.hidden = false;
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
@@ -5622,9 +5737,16 @@
 
   function cerrarModalReferencia() {
     if (!modal) return;
+    refActivaModal = null;
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
+    modal.hidden = true;
     document.body.style.overflow = "";
+    if (root && root.isConnected) {
+      root.after(modal);
+    } else if (modal.parentNode) {
+      modal.remove();
+    }
   }
 
   if (modalClose) modalClose.addEventListener("click", cerrarModalReferencia);
@@ -5637,12 +5759,58 @@
   }
   document.addEventListener("keydown", onKeyDownFaq);
 
-  if (modal && modal.parentNode !== document.body) {
-    document.body.appendChild(modal);
+  function sincronizarIdiomaFaq() {
+    if (!document.body.contains(root)) {
+      if (typeof window.__accarFaqCleanup === "function") {
+        window.__accarFaqCleanup();
+      }
+      return;
+    }
+
+    const indicesAbiertos = [];
+    Array.from(dynamicWrap.querySelectorAll(".accar-doctrina-item")).forEach(function (el, idx) {
+      if (el.classList.contains("active")) indicesAbiertos.push(idx);
+    });
+
+    const estabaTodoDesplegado = todoDesplegado;
+    renderizarVista(vistaActual, searchInput ? searchInput.value : "", true);
+    todoDesplegado = estabaTodoDesplegado;
+    actualizarTextoExpandir();
+
+    const nuevosItems = Array.from(dynamicWrap.querySelectorAll(".accar-doctrina-item"));
+    if (nuevosItems.length) {
+      nuevosItems.forEach(function (el, idx) {
+        const debeAbrir = indicesAbiertos.includes(idx);
+        el.classList.toggle("active", debeAbrir);
+        el.querySelector(".accar-doctrina-question")?.setAttribute("aria-expanded", debeAbrir ? "true" : "false");
+      });
+    }
+
+    if (refActivaModal && modal && modal.classList.contains("is-open")) {
+      abrirModalReferencia(refActivaModal);
+    }
+  }
+
+  window.addEventListener("accar:langchange", sincronizarIdiomaFaq);
+
+  const spaHost = document.getElementById("spa-content");
+  let spaObserver = null;
+  if (spaHost && typeof MutationObserver !== "undefined") {
+    spaObserver = new MutationObserver(function () {
+      if (root && !root.isConnected && typeof window.__accarFaqCleanup === "function") {
+        window.__accarFaqCleanup();
+      }
+    });
+    spaObserver.observe(spaHost, { childList: true });
   }
 
   window.__accarFaqCleanup = function () {
+    if (spaObserver) {
+      spaObserver.disconnect();
+      spaObserver = null;
+    }
     document.removeEventListener("keydown", onKeyDownFaq);
+    window.removeEventListener("accar:langchange", sincronizarIdiomaFaq);
     document.body.style.overflow = "";
     if (modal && modal.parentNode) {
       modal.remove();
