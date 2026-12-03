@@ -1,4 +1,4 @@
-<!-- ===== ACCAR | SALA LITÚRGICA: EVANGELIO Y LECTURAS ===== -->
+<!-- ===== ACCAR | SALA LITÚRGICA: EVANGELIO Y LECTURAS (BILINGÜE ES | EN) ===== -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
@@ -8,12 +8,12 @@
   <div class="accar-sala-inner">
 
     <!-- MIGAS DE PAN DISCRETAS -->
-    <nav class="accar-sala-breadcrumb" aria-label="Ruta de navegación">
-      <a href="#" onclick="event.preventDefault(); loadView('views/inicio.html');">Inicio</a>
+    <nav class="accar-sala-breadcrumb" aria-label="Ruta de navegación" data-aria-es="Ruta de navegación" data-aria-en="Breadcrumb navigation">
+      <a href="#" onclick="event.preventDefault(); loadView('views/inicio.html');" data-es="Inicio" data-en="Home">Inicio</a>
       <span aria-hidden="true">›</span>
-      <span>Vivir la Liturgia</span>
+      <span data-es="Vivir la Liturgia" data-en="Living the Liturgy">Vivir la Liturgia</span>
       <span aria-hidden="true">›</span>
-      <strong>Lecturas del Día</strong>
+      <strong data-es="Lecturas del Día" data-en="Daily Readings">Lecturas del Día</strong>
     </nav>
 
     <div class="accar-sala-grid">
@@ -25,89 +25,89 @@
 
         <!-- CAJA 1: FECHA Y CALENDARIO -->
         <div class="accar-sala-box">
-          <h2 class="accar-box-title">Lecturas de hoy</h2>
+          <h2 class="accar-box-title" data-es="Lecturas de hoy" data-en="Today’s Readings">Lecturas de hoy</h2>
           <div class="accar-box-rule" aria-hidden="true"></div>
 
-          <label for="lecturas-date-picker" class="accar-date-label">Seleccionar fecha</label>
+          <label for="lecturas-date-picker" class="accar-date-label" data-es="Seleccionar fecha" data-en="Select date">Seleccionar fecha</label>
           <input type="date" id="lecturas-date-picker" class="accar-date-input">
 
-          <div class="accar-date-badge" id="lecturas-fecha-actual">Cargando fecha...</div>
+          <div class="accar-date-badge" id="lecturas-fecha-actual" data-es="Cargando fecha..." data-en="Loading date...">Cargando fecha...</div>
         </div>
 
         <!-- CAJA 2: CELEBRAMOS (3 CASILLAS SIMÉTRICAS EN 2 LÍNEAS) -->
         <div class="accar-sala-box">
-          <h2 class="accar-box-title">Celebramos</h2>
+          <h2 class="accar-box-title" data-es="Celebramos" data-en="Today We Celebrate">Celebramos</h2>
           <div class="accar-box-rule" aria-hidden="true"></div>
 
-          <div class="accar-meta-grid" aria-label="Datos litúrgicos del día">
+          <div class="accar-meta-grid" aria-label="Datos litúrgicos del día" data-aria-es="Datos litúrgicos del día" data-aria-en="Liturgical data of the day">
             <div class="accar-meta-cell">
-              <span class="accar-meta-k">Ciclo</span>
+              <span class="accar-meta-k" data-es="Ciclo" data-en="Cycle">Ciclo</span>
               <span class="accar-meta-v" id="badge-ciclo">—</span>
             </div>
             <div class="accar-meta-cell">
-              <span class="accar-meta-k">Año</span>
+              <span class="accar-meta-k" data-es="Año" data-en="Year">Año</span>
               <span class="accar-meta-v" id="badge-anio">—</span>
             </div>
             <div class="accar-meta-cell">
-              <span class="accar-meta-k">Color</span>
+              <span class="accar-meta-k" data-es="Color" data-en="Color">Color</span>
               <span class="accar-meta-v accar-tiempo-dot" id="lecturas-color-badge">Verde</span>
             </div>
           </div>
 
-          <p class="accar-celebramos-tipo">Leccionario de la Santa Misa</p>
-          <p id="fiesta-semana-texto" class="accar-celebramos-semana">Cargando tiempo litúrgico...</p>
+          <p class="accar-celebramos-tipo" data-es="Leccionario de la Santa Misa" data-en="Lectionary for Mass">Leccionario de la Santa Misa</p>
+          <p id="fiesta-semana-texto" class="accar-celebramos-semana" data-es="Cargando tiempo litúrgico..." data-en="Loading liturgical season...">Cargando tiempo litúrgico...</p>
           <a href="#" id="fiesta-santo-link" class="accar-celebramos-santo" style="display: none;"></a>
         </div>
 
         <!-- CAJA 3: ¿QUÉ QUIERES LEER? -->
         <div class="accar-sala-box accar-box-menu-desktop">
-          <h2 class="accar-box-title">¿Qué quieres leer?</h2>
+          <h2 class="accar-box-title" data-es="¿Qué quieres leer?" data-en="What would you like to read?">¿Qué quieres leer?</h2>
           <div class="accar-box-rule" aria-hidden="true"></div>
 
           <!-- CONMUTADOR DE UN SOLO CLIC: LECTURAS ⇄ OFICIO DIVINO -->
-          <div class="accar-modo-switch" role="navigation" aria-label="Alternar entre Lecturas y Oficio Divino">
-            <button type="button" class="accar-modo-tab activa" aria-current="page">
+          <div class="accar-modo-switch" role="navigation" aria-label="Alternar entre Lecturas y Oficio Divino" data-aria-es="Alternar entre Lecturas y Oficio Divino" data-aria-en="Switch between Mass Readings and Divine Office">
+            <button type="button" class="accar-modo-tab activa" aria-current="page" data-es="Lecturas" data-en="Readings">
               Lecturas
             </button>
-            <button type="button" class="accar-modo-tab" onclick="window.irALiturgiaHorasDesdeLecturas()">
+            <button type="button" class="accar-modo-tab" onclick="window.irALiturgiaHorasDesdeLecturas()" data-es="Oficio Divino" data-en="Divine Office">
               Oficio Divino
             </button>
           </div>
 
-          <nav class="accar-lecturas-menu" id="lecturas-menu" aria-label="Lecturas de la Misa">
+          <nav class="accar-lecturas-menu" id="lecturas-menu" aria-label="Lecturas de la Misa" data-aria-es="Lecturas de la Misa" data-aria-en="Readings of the Mass">
             <button type="button" class="accar-menu-btn active" data-target="evangelio">
-              <span class="accar-btn-nombre">Evangelio</span>
+              <span class="accar-btn-nombre" data-es="Evangelio" data-en="Gospel">Evangelio</span>
               <span class="accar-btn-cita" id="cita-btn-evangelio"></span>
             </button>
 
             <button type="button" class="accar-menu-btn" data-target="primera">
-              <span class="accar-btn-nombre">Primera lectura</span>
+              <span class="accar-btn-nombre" data-es="Primera lectura" data-en="First Reading">Primera lectura</span>
               <span class="accar-btn-cita" id="cita-btn-primera"></span>
             </button>
 
             <button type="button" class="accar-menu-btn" data-target="salmo">
-              <span class="accar-btn-nombre">Salmo responsorial</span>
+              <span class="accar-btn-nombre" data-es="Salmo responsorial" data-en="Responsorial Psalm">Salmo responsorial</span>
               <span class="accar-btn-cita" id="cita-btn-salmo"></span>
             </button>
 
             <button type="button" class="accar-menu-btn" data-target="segunda" id="btn-segunda" style="display: none;">
-              <span class="accar-btn-nombre">Segunda lectura</span>
+              <span class="accar-btn-nombre" data-es="Segunda lectura" data-en="Second Reading">Segunda lectura</span>
               <span class="accar-btn-cita" id="cita-btn-segunda"></span>
             </button>
 
             <button type="button" class="accar-menu-btn" data-target="reflexion" id="btn-reflexion" style="display: none;">
-              <span class="accar-btn-nombre">Reflexión</span>
+              <span class="accar-btn-nombre" data-es="Reflexión" data-en="Reflection">Reflexión</span>
               <span class="accar-btn-cita" id="cita-btn-reflexion"></span>
             </button>
           </nav>
         </div>
 
         <!-- CONMUTADOR VISIBLE EN MÓVIL ARRIBA DEL PLIEGO -->
-        <div class="accar-modo-switch accar-modo-switch-mobile" role="navigation" aria-label="Alternar entre Lecturas y Oficio Divino">
-          <button type="button" class="accar-modo-tab activa" aria-current="page">
+        <div class="accar-modo-switch accar-modo-switch-mobile" role="navigation" aria-label="Alternar entre Lecturas y Oficio Divino" data-aria-es="Alternar entre Lecturas y Oficio Divino" data-aria-en="Switch between Mass Readings and Divine Office">
+          <button type="button" class="accar-modo-tab activa" aria-current="page" data-es="Lecturas" data-en="Readings">
             Lecturas
           </button>
-          <button type="button" class="accar-modo-tab" onclick="window.irALiturgiaHorasDesdeLecturas()">
+          <button type="button" class="accar-modo-tab" onclick="window.irALiturgiaHorasDesdeLecturas()" data-es="Oficio Divino" data-en="Divine Office">
             Oficio Divino
           </button>
         </div>
@@ -121,15 +121,15 @@
 
         <!-- BARRA SUPERIOR DE LECTURA -->
         <div class="accar-pliego-toolbar" id="lecturas-text-controls" style="display: none;">
-          <button type="button" class="accar-tool-btn accar-tool-theme" id="btn-theme-toggle" title="Alternar entre modo pergamino y modo oscuro">
+          <button type="button" class="accar-tool-btn accar-tool-theme" id="btn-theme-toggle" title="Alternar entre modo pergamino y modo oscuro" data-title-es="Alternar entre modo pergamino y modo oscuro" data-title-en="Toggle between parchment mode and dark mode">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
             </svg>
             <span id="label-theme-toggle">Modo Oscuro</span>
           </button>
 
-          <div class="accar-tool-sizes" role="group" aria-label="Tamaño de letra">
-            <span class="accar-tool-label">Tamaño</span>
+          <div class="accar-tool-sizes" role="group" aria-label="Tamaño de letra" data-aria-es="Tamaño de letra" data-aria-en="Font size">
+            <span class="accar-tool-label" data-es="Tamaño" data-en="Size">Tamaño</span>
             <button type="button" class="accar-tool-btn btn-size" data-size-key="sm" data-size="18.5px">A-</button>
             <button type="button" class="accar-tool-btn btn-size active" data-size-key="md" data-size="21px">A</button>
             <button type="button" class="accar-tool-btn btn-size" data-size-key="lg" data-size="24px">A+</button>
@@ -140,7 +140,7 @@
           <header class="accar-pliego-header">
             <span class="accar-pliego-kicker" id="reading-label">✠ Evangelio de hoy</span>
             <h1 class="accar-pliego-title" id="reading-title">Evangelio</h1>
-            <p class="accar-pliego-ref" id="reading-ref">Conectando con el Leccionario...</p>
+            <p class="accar-pliego-ref" id="reading-ref" data-es="Conectando con el Leccionario..." data-en="Connecting to the Lectionary...">Conectando con el Leccionario...</p>
 
             <div class="accar-pliego-actions">
               <button type="button" class="accar-btn-share-pliego" id="btn-share-lectura" onclick="window.shareLecturaACCAR(this)">
@@ -151,7 +151,7 @@
                   <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
                   <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
                 </svg>
-                <span>Compartir lectura</span>
+                <span data-es="Compartir lectura" data-en="Share reading">Compartir lectura</span>
               </button>
             </div>
           </header>
@@ -161,7 +161,7 @@
             <div id="reading-text" class="accar-pliego-texto"></div>
           </div>
 
-          <button type="button" id="btn-back-top" class="accar-btn-subir" style="display: none;">
+          <button type="button" id="btn-back-top" class="accar-btn-subir" style="display: none;" data-es="↑ Volver arriba" data-en="↑ Back to top">
             ↑ Volver arriba
           </button>
         </div>
@@ -175,14 +175,14 @@
   <!-- BARRA INFERIOR MÓVIL -->
   <div class="accar-sala-mobile-bar">
     <button type="button" class="accar-mobile-share-strip" onclick="window.shareLecturaACCAR(this)">
-      <span>✠ Lleva esta Palabra a más almas · Compartir</span>
+      <span data-es="✠ Lleva esta Palabra a más almas · Compartir" data-en="✠ Share this Word with more souls · Share">✠ Lleva esta Palabra a más almas · Compartir</span>
     </button>
     <div class="accar-mobile-pills-scroll" id="lecturas-menu-mobile">
-      <button type="button" class="accar-menu-btn active" data-target="evangelio">Evangelio</button>
-      <button type="button" class="accar-menu-btn" data-target="primera">1ª Lectura</button>
-      <button type="button" class="accar-menu-btn" data-target="salmo">Salmo</button>
-      <button type="button" class="accar-menu-btn" data-target="segunda" id="btn-segunda-mobile" style="display: none;">2ª Lectura</button>
-      <button type="button" class="accar-menu-btn" data-target="reflexion" id="btn-reflexion-mobile" style="display: none;">Reflexión</button>
+      <button type="button" class="accar-menu-btn active" data-target="evangelio" data-es="Evangelio" data-en="Gospel">Evangelio</button>
+      <button type="button" class="accar-menu-btn" data-target="primera" data-es="1ª Lectura" data-en="1st Reading">1ª Lectura</button>
+      <button type="button" class="accar-menu-btn" data-target="salmo" data-es="Salmo" data-en="Psalm">Salmo</button>
+      <button type="button" class="accar-menu-btn" data-target="segunda" id="btn-segunda-mobile" style="display: none;" data-es="2ª Lectura" data-en="2nd Reading">2ª Lectura</button>
+      <button type="button" class="accar-menu-btn" data-target="reflexion" id="btn-reflexion-mobile" style="display: none;" data-es="Reflexión" data-en="Reflection">Reflexión</button>
     </div>
   </div>
 
@@ -1140,6 +1140,11 @@ const fbApp = getApps().some(a => a.name === appName)
   : initializeApp(firebaseConfig, appName);
 const db = getFirestore(fbApp);
 
+function esEn() {
+  if (typeof window.getAccarLang === 'function') return window.getAccarLang() === 'en';
+  return (document.documentElement.lang || '').toLowerCase().startsWith('en');
+}
+
 const root = document.getElementById('accar-lecturas-root');
 const mainContentArea = document.getElementById('main-content-area');
 const spinner = document.getElementById('reading-spinner');
@@ -1163,6 +1168,24 @@ const btnBackTop = document.getElementById('btn-back-top');
 const opcionesFecha = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
 const MAPA_TAMANOS = { sm: '18.5px', md: '21px', lg: '24px' };
 
+const COLORES_TRAD = {
+  verde:   { es: 'Verde', en: 'Green' },
+  morado:  { es: 'Morado', en: 'Violet' },
+  blanco:  { es: 'Blanco', en: 'White' },
+  rojo:    { es: 'Rojo', en: 'Red' },
+  rosado:  { es: 'Rosado', en: 'Rose' },
+  celeste: { es: 'Celeste', en: 'Marian Blue' },
+  negro:   { es: 'Negro', en: 'Black' }
+};
+
+const TITULOS_LECTURA = {
+  evangelio: { es: 'Evangelio', en: 'Gospel', kickerEs: '✠ EVANGELIO DE HOY', kickerEn: '✠ TODAY’S GOSPEL' },
+  primera:   { es: 'Primera Lectura', en: 'First Reading', kickerEs: '✠ PRIMERA LECTURA DE HOY', kickerEn: '✠ TODAY’S FIRST READING' },
+  salmo:     { es: 'Salmo Responsorial', en: 'Responsorial Psalm', kickerEs: '✠ SALMO RESPONSORIAL DE HOY', kickerEn: '✠ TODAY’S RESPONSORIAL PSALM' },
+  segunda:   { es: 'Segunda Lectura', en: 'Second Reading', kickerEs: '✠ SEGUNDA LECTURA DE HOY', kickerEn: '✠ TODAY’S SECOND READING' },
+  reflexion: { es: 'Reflexión', en: 'Reflection', kickerEs: '✠ REFLEXIÓN DE HOY', kickerEn: '✠ TODAY’S REFLECTION' }
+};
+
 function sinAcentos(str) {
   return String(str || '')
     .normalize('NFD')
@@ -1174,6 +1197,44 @@ function sinAcentos(str) {
 function capitalizarPalabra(str) {
   const limpio = String(str || '').toLowerCase().trim();
   return limpio ? limpio.charAt(0).toUpperCase() + limpio.slice(1) : '';
+}
+
+function traducirSemanaLiturgica(raw) {
+  const txt = String(raw || '').trim();
+  if (!txt) return esEn() ? 'Liturgical Season' : 'Tiempo Litúrgico';
+  if (!esEn()) return txt;
+
+  const exactos = {
+    'Tiempo Litúrgico': 'Liturgical Season',
+    'Tiempo Ordinario': 'Ordinary Time',
+    'Tiempo de Adviento': 'Season of Advent',
+    'Adviento': 'Advent',
+    'Tiempo de Navidad': 'Christmas Time',
+    'Navidad': 'Christmas Time',
+    'Octava de Navidad': 'Octave of Christmas',
+    'Tiempo de Cuaresma': 'Season of Lent',
+    'Cuaresma': 'Lent',
+    'Semana Santa': 'Holy Week',
+    'Sagrado Triduo Pascual': 'Sacred Paschal Triduum',
+    'Triduo Pascual': 'Paschal Triduum',
+    'Octava de Pascua': 'Octave of Easter',
+    'Tiempo Pascual': 'Easter Time',
+    'Tiempo de Pascua': 'Easter Time'
+  };
+  if (exactos[txt]) return exactos[txt];
+
+  return txt
+    .replace(/^([IVXLCDM]+|\d+ª?)\s+Semana\s+del\s+Tiempo\s+Ordinario$/i, (_, n) => `Week ${n.replace('ª', '')} in Ordinary Time`)
+    .replace(/^([IVXLCDM]+|\d+ª?)\s+Semana\s+de\s+Adviento$/i, (_, n) => `Week ${n.replace('ª', '')} of Advent`)
+    .replace(/^([IVXLCDM]+|\d+ª?)\s+Semana\s+de\s+Cuaresma$/i, (_, n) => `Week ${n.replace('ª', '')} of Lent`)
+    .replace(/^([IVXLCDM]+|\d+ª?)\s+Semana\s+de\s+Pascua$/i, (_, n) => `Week ${n.replace('ª', '')} of Easter`)
+    .replace(/del Tiempo Ordinario/gi, 'in Ordinary Time')
+    .replace(/de Adviento/gi, 'of Advent')
+    .replace(/de Cuaresma/gi, 'of Lent')
+    .replace(/de Pascua/gi, 'of Easter')
+    .replace(/de Navidad/gi, 'of Christmas')
+    .replace(/\bSemana\b/gi, 'Week')
+    .replace(/\bDomingo\b/gi, 'Sunday');
 }
 
 function formatearCitaBiblica(raw) {
@@ -1204,7 +1265,7 @@ function extraerBloquesCrudos(rawText) {
     .filter(Boolean);
 }
 
-// Reconstrucción editorial y gramatical de lecturas en prosa
+// Reconstrucción editorial y gramatical de lecturas en prosa (ES | EN)
 function formatearProsaLectura(rawText, tipoClave) {
   let bloques = extraerBloquesCrudos(rawText).map(b =>
     limpiarEspaciosPuntuacion(b.replace(/<br\s*\/?>/gi, ' '))
@@ -1212,14 +1273,13 @@ function formatearProsaLectura(rawText, tipoClave) {
 
   if (bloques.length === 0) return '';
 
-  // Retirar fórmula final cruda si viniera en el texto para no duplicarla
+  // Retirar fórmulas finales crudas en español o inglés para no duplicarlas
   bloques[bloques.length - 1] = bloques[bloques.length - 1]
-    .replace(/\s*(Palabra de Dios\.?|Palabra del Señor\.?)(\s*(R\/?\.?\s*)?(Te alabamos,?\s*Señor\.?|Gloria a ti,?\s*Señor Jesús\.?))?\s*$/i, '')
+    .replace(/\s*(Palabra de Dios\.?|Palabra del Señor\.?|The word of the Lord\.?|The Gospel of the Lord\.?)(\s*(R\/?\.?\s*)?(Te alabamos,?\s*Señor\.?|Gloria a ti,?\s*Señor Jesús\.?|Thanks be to God\.?|Praise to you,?\s*Lord Jesus Christ\.?))?\s*$/i, '')
     .trim();
   bloques = bloques.filter(Boolean);
   if (bloques.length === 0) return '';
 
-  // 1. Unir versículos cortados a mitad de oración (ej. termina en ":" o "," o el siguiente inicia en minúscula)
   const oraciones = [];
   for (let i = 0; i < bloques.length; i++) {
     const actual = bloques[i];
@@ -1238,13 +1298,15 @@ function formatearProsaLectura(rawText, tipoClave) {
     }
   }
 
-  // 2. Separar incipit litúrgico si existiera
   let incipitHtml = '';
-  if (oraciones.length > 1 && /^(Lectura\s+de|Comienzo\s+de| Conclusión\s+de)/i.test(oraciones[0]) && oraciones[0].length < 130) {
+  if (
+    oraciones.length > 1 &&
+    /^(Lectura\s+de|Comienzo\s+de|\s*Conclusión\s+de|A\s+reading\s+from|Beginning\s+of|Conclusion\s+of)/i.test(oraciones[0]) &&
+    oraciones[0].length < 140
+  ) {
     incipitHtml = `<p class="accar-incipit">${oraciones.shift()}</p>`;
   }
 
-  // 3. Agrupar versículos breves en párrafos equilibrados de Misal (~280 caracteres)
   const parrafos = [];
   for (let i = 0; i < oraciones.length; i++) {
     const frag = oraciones[i];
@@ -1263,7 +1325,6 @@ function formatearProsaLectura(rawText, tipoClave) {
     }
   }
 
-  // 4. Aplicar Letra Capitular Roja al primer párrafo de la lectura
   const htmlParrafos = parrafos.map((p, idx) => {
     let contenido = p.replace(/(R\/\.|R\.)/g, '<span class="accar-rubrica-roja">$1</span>');
     if (idx === 0 && !/^</.test(contenido)) {
@@ -1275,20 +1336,29 @@ function formatearProsaLectura(rawText, tipoClave) {
     return `<p>${contenido}</p>`;
   }).join('');
 
-  // 5. Aclamación litúrgica correspondiente al cierre
+  const textoPareceIngles = esEn() && /\b(the|and|lord|jesus|god|unto|said|disciples)\b/i.test(parrafos.join(' '));
+
   let aclamacionHtml = '';
   if (tipoClave === 'primera' || tipoClave === 'segunda') {
-    aclamacionHtml = `
-      <div class="accar-aclamacion-final">
-        <p class="accar-aclamacion-v">Palabra de Dios.</p>
-        <p class="accar-aclamacion-r"><span class="accar-rubrica-roja">R/.</span> Te alabamos, Señor.</p>
-      </div>`;
+    aclamacionHtml = textoPareceIngles
+      ? `<div class="accar-aclamacion-final">
+          <p class="accar-aclamacion-v">The word of the Lord.</p>
+          <p class="accar-aclamacion-r"><span class="accar-rubrica-roja">R/.</span> Thanks be to God.</p>
+        </div>`
+      : `<div class="accar-aclamacion-final">
+          <p class="accar-aclamacion-v">Palabra de Dios.</p>
+          <p class="accar-aclamacion-r"><span class="accar-rubrica-roja">R/.</span> Te alabamos, Señor.</p>
+        </div>`;
   } else if (tipoClave === 'evangelio') {
-    aclamacionHtml = `
-      <div class="accar-aclamacion-final">
-        <p class="accar-aclamacion-v">Palabra del Señor.</p>
-        <p class="accar-aclamacion-r"><span class="accar-rubrica-roja">R/.</span> Gloria a ti, Señor Jesús.</p>
-      </div>`;
+    aclamacionHtml = textoPareceIngles
+      ? `<div class="accar-aclamacion-final">
+          <p class="accar-aclamacion-v">The Gospel of the Lord.</p>
+          <p class="accar-aclamacion-r"><span class="accar-rubrica-roja">R/.</span> Praise to you, Lord Jesus Christ.</p>
+        </div>`
+      : `<div class="accar-aclamacion-final">
+          <p class="accar-aclamacion-v">Palabra del Señor.</p>
+          <p class="accar-aclamacion-r"><span class="accar-rubrica-roja">R/.</span> Gloria a ti, Señor Jesús.</p>
+        </div>`;
   }
 
   return incipitHtml + htmlParrafos + aclamacionHtml;
@@ -1312,7 +1382,6 @@ function formatearSalmoLecturas(rawText, rawAntifona) {
 
     const sinTags = limpio.replace(/<[^>]+>/g, '').trim();
 
-    // Si el primer bloque ya traía la antífona, extraerla sin duplicar
     if (idx === 0 && /^(?:R\/\.?|R\.|℟\.?)\s+/i.test(sinTags)) {
       if (!antifonaPrincipal) {
         antifonaPrincipal = limpio.replace(/^(?:R\/\.?|R\.|℟\.?)\s*/i, '').trim();
@@ -1320,15 +1389,13 @@ function formatearSalmoLecturas(rawText, rawAntifona) {
       return;
     }
 
-    // Respuesta intercalada breve en línea independiente
     if (/^(?:R\/\.?|R\.|℟\.?)\s+/i.test(sinTags) && !/<br/i.test(limpio) && sinTags.length < 130) {
       const cuerpoResp = limpio.replace(/^(?:R\/\.?|R\.|℟\.?)\s*/i, '');
       piezasHtml.push(`<p class="accar-salmo-respuesta-intermedia"><span class="accar-rubrica-roja">R/.</span> ${cuerpoResp}</p>`);
       return;
     }
 
-    // Estrofa poética con indicación litúrgica R/. al cierre
-    limpio = limpio.replace(/(R\/\.|R\.)/g, '<span class="accar-rubrica-roja">R/.</span>');
+    limpio = limpio.replace(/(R\/\.|R\.)/g, '<span class="accar-rubrica-roja">$1</span>');
     if (!/accar-rubrica-roja/.test(limpio)) {
       limpio += ' <span class="accar-rubrica-roja accar-r-final">R/.</span>';
     }
@@ -1336,9 +1403,10 @@ function formatearSalmoLecturas(rawText, rawAntifona) {
   });
 
   if (antifonaPrincipal) {
+    const lblAnt = esEn() ? 'Responsorial Antiphon' : 'Antífona responsorial';
     piezasHtml.unshift(`
       <div class="accar-salmo-antifona">
-        <span class="accar-antifona-label">Antífona responsorial</span>
+        <span class="accar-antifona-label">${lblAnt}</span>
         <p class="accar-antifona-frase"><span class="accar-rubrica-roja">R/.</span> ${antifonaPrincipal}</p>
       </div>
     `);
@@ -1377,9 +1445,9 @@ async function obtenerSantoPorFecha(fechaISO) {
     if (!snap.exists()) return null;
 
     const data = snap.data();
-    const nombreCompleto = data.nombre_completo || '';
-    const nombreCorto = nombreCompleto.split(',')[0].trim();
-    return { id: idSanto, nombre: nombreCorto || nombreCompleto };
+    const nombreEs = (data.nombre_completo || '').split(',')[0].trim() || data.nombre_completo || '';
+    const nombreEn = (data.nombre_en || '').split(',')[0].trim() || nombreEs;
+    return { id: idSanto, nombreEs, nombreEn };
   } catch (_) {
     return null;
   }
@@ -1393,7 +1461,6 @@ function obtenerFechaLocalDispositivo() {
   return `${anio}-${mes}-${dia}`;
 }
 
-// Estado compartido entre Lecturas y Oficio Divino (sincronizado a la medianoche local del visitante)
 const estadoGuardado = window.__accarSalaLiturgica || {};
 let hoyLocal = obtenerFechaLocalDispositivo();
 let currentDate = (estadoGuardado.keepDateOnce && estadoGuardado.fecha) ? estadoGuardado.fecha : hoyLocal;
@@ -1416,6 +1483,7 @@ window.__accarLecturasMidnightTimer = setInterval(() => {
     }
   }
 }, 30000);
+
 let currentSizeKey = MAPA_TAMANOS[estadoGuardado.sizeKey] ? estadoGuardado.sizeKey : 'md';
 let isLightMode = typeof estadoGuardado.isLightMode === 'boolean' ? estadoGuardado.isLightMode : true;
 
@@ -1432,18 +1500,18 @@ function aplicarPreferenciasLectura() {
     b.classList.toggle('active', b.getAttribute('data-size-key') === currentSizeKey);
   });
 
+  const en = esEn();
   if (isLightMode) {
     mainContentArea.classList.add('theme-light');
-    if (labelThemeToggle) labelThemeToggle.textContent = 'Modo Oscuro';
+    if (labelThemeToggle) labelThemeToggle.textContent = en ? 'Dark Mode' : 'Modo Oscuro';
   } else {
     mainContentArea.classList.remove('theme-light');
-    if (labelThemeToggle) labelThemeToggle.textContent = 'Modo Pergamino';
+    if (labelThemeToggle) labelThemeToggle.textContent = en ? 'Parchment Mode' : 'Modo Pergamino';
   }
 }
 
 aplicarPreferenciasLectura();
 
-// Puente de un solo clic hacia Oficio Divino
 window.irALiturgiaHorasDesdeLecturas = function() {
   window.__accarSalaLiturgica = {
     fecha: currentDate,
@@ -1455,7 +1523,8 @@ window.irALiturgiaHorasDesdeLecturas = function() {
 };
 
 window.shareLecturaACCAR = function(btnEl) {
-  const title = titleTarget?.textContent || 'Lectura del día';
+  const en = esEn();
+  const title = titleTarget?.textContent || (en ? 'Daily Reading' : 'Lectura del día');
   const ref = refTarget?.textContent || '';
   const tempDiv = document.createElement('div');
   tempDiv.innerHTML = textContainer?.innerHTML || '';
@@ -1464,7 +1533,9 @@ window.shareLecturaACCAR = function(btnEl) {
 
   const shareData = {
     title: `ACCAR - ${title}`,
-    text: `*${title}*\n${ref}\n\n${textBody}\n\nLee completa en:`,
+    text: en
+      ? `*${title}*\n${ref}\n\n${textBody}\n\nRead in full at:`
+      : `*${title}*\n${ref}\n\n${textBody}\n\nLee completa en:`,
     url: window.location.href
   };
 
@@ -1475,7 +1546,7 @@ window.shareLecturaACCAR = function(btnEl) {
       const span = btnEl?.querySelector('span');
       if (span) {
         const previo = span.textContent;
-        span.textContent = '✓ Lectura copiada';
+        span.textContent = en ? '✓ Reading copied' : '✓ Lectura copiada';
         setTimeout(() => { span.textContent = previo; }, 2600);
       }
     });
@@ -1486,7 +1557,12 @@ let liturgiaData = {};
 let currentTarget = 'evangelio';
 let cargaToken = 0;
 
+function esRefDuplicada(ref, titulo) {
+  return sinAcentos(ref) === sinAcentos(titulo);
+}
+
 async function cargarLecturas(fechaYYYYMMDD) {
+  const en = esEn();
   const miToken = ++cargaToken;
   currentDate = fechaYYYYMMDD;
 
@@ -1495,11 +1571,11 @@ async function cargarLecturas(fechaYYYYMMDD) {
   if (barraControles) barraControles.style.display = 'none';
 
   liturgiaData = {
-    evangelio: { titulo: 'Evangelio', ref: '', html: '' },
-    primera: { titulo: 'Primera Lectura', ref: '', html: '' },
-    salmo: { titulo: 'Salmo Responsorial', ref: '', html: '' },
-    segunda: { titulo: 'Segunda Lectura', ref: '', html: '' },
-    reflexion: { titulo: 'Reflexión', ref: '', html: '' }
+    evangelio: { key: 'evangelio', ref: '', html: '' },
+    primera:   { key: 'primera',   ref: '', html: '' },
+    salmo:     { key: 'salmo',     ref: '', html: '' },
+    segunda:   { key: 'segunda',   ref: '', html: '' },
+    reflexion: { key: 'reflexion', ref: '', html: '' }
   };
 
   ['evangelio', 'primera', 'salmo', 'segunda', 'reflexion'].forEach(k => {
@@ -1513,15 +1589,16 @@ async function cargarLecturas(fechaYYYYMMDD) {
   document.getElementById('btn-reflexion-mobile').style.display = 'none';
 
   const fechaObj = new Date(`${fechaYYYYMMDD}T12:00:00`);
-  const fechaTexto = fechaObj.toLocaleDateString('es-ES', opcionesFecha);
+  const fechaTexto = fechaObj.toLocaleDateString(en ? 'en-US' : 'es-ES', opcionesFecha);
   const badgeFecha = document.getElementById('lecturas-fecha-actual');
   if (badgeFecha) {
     badgeFecha.textContent = fechaTexto.charAt(0).toUpperCase() + fechaTexto.slice(1);
   }
 
   try {
+    const langParam = en ? 'en' : 'es';
     const [resEv, santoFirestore] = await Promise.all([
-      fetch(`/api/evangelizo?date=${fechaYYYYMMDD}`),
+      fetch(`/api/evangelizo?date=${fechaYYYYMMDD}&lang=${langParam}`),
       obtenerSantoPorFecha(fechaYYYYMMDD)
     ]);
 
@@ -1535,23 +1612,24 @@ async function cargarLecturas(fechaYYYYMMDD) {
     root.setAttribute('data-tiempo', colorTiempoClave);
 
     if (cicloTarget) {
-      cicloTarget.textContent = String(fiesta.ciclo || '').replace(/^CICLO\s*/i, '').trim() || '—';
+      cicloTarget.textContent = String(fiesta.ciclo || '').replace(/^(CICLO|CYCLE|YEAR)\s*/i, '').trim() || '—';
     }
     if (anioTarget) {
-      anioTarget.textContent = String(fiesta.anio || '').replace(/^A[ÑN]O\s*/i, '').trim() || '—';
+      anioTarget.textContent = String(fiesta.anio || '').replace(/^(A[ÑN]O|YEAR)\s*/i, '').trim() || '—';
     }
     if (colorTarget) {
-      colorTarget.textContent = capitalizarPalabra(colorTiempoRaw);
+      const tradCol = COLORES_TRAD[colorTiempoClave];
+      colorTarget.textContent = tradCol ? (en ? tradCol.en : tradCol.es) : capitalizarPalabra(colorTiempoRaw);
     }
     if (semanaTarget) {
-      semanaTarget.textContent = fiesta.semana || 'Tiempo Litúrgico';
+      semanaTarget.textContent = traducirSemanaLiturgica(fiesta.semana);
     }
 
     let nombreSantoMostrar = '';
     let idSantoEnlace = null;
 
     if (santoFirestore) {
-      nombreSantoMostrar = santoFirestore.nombre;
+      nombreSantoMostrar = en ? (santoFirestore.nombreEn || santoFirestore.nombreEs) : santoFirestore.nombreEs;
       idSantoEnlace = santoFirestore.id;
     } else if (fiesta.santo && fiesta.santo.toUpperCase() !== 'FERIA') {
       nombreSantoMostrar = fiesta.santo;
@@ -1583,7 +1661,7 @@ async function cargarLecturas(fechaYYYYMMDD) {
 
         if (reading.type === 'GSP') {
           liturgiaData.evangelio = {
-            titulo: 'Evangelio',
+            key: 'evangelio',
             ref: refBase,
             html: formatearProsaLectura(reading.text, 'evangelio')
           };
@@ -1591,28 +1669,30 @@ async function cargarLecturas(fechaYYYYMMDD) {
           if (c) c.textContent = refBase;
         } else if (reading.type === 'FR') {
           liturgiaData.primera = {
-            titulo: 'Primera Lectura',
+            key: 'primera',
             ref: refBase,
             html: formatearProsaLectura(reading.text, 'primera')
           };
           const c = document.getElementById('cita-btn-primera');
           if (c) c.textContent = refBase;
         } else if (reading.type === 'PS') {
-          const esGenerico = /^(salmo(\s+responsorial)?)$/i.test(refBase);
+          const esGenerico = /^(salmo(\s+responsorial)?|responsorial\s+psalm|psalm)$/i.test(refBase);
           let citaSalmo = esGenerico ? '' : refBase;
           if (citaSalmo && /^\d/.test(citaSalmo)) {
-            citaSalmo = `Salmo ${citaSalmo}`;
+            citaSalmo = en ? `Psalm ${citaSalmo}` : `Salmo ${citaSalmo}`;
+          } else if (en && citaSalmo) {
+            citaSalmo = citaSalmo.replace(/^Salmo\b/i, 'Psalm').replace(/^Sal\b/i, 'Ps');
           }
           liturgiaData.salmo = {
-            titulo: 'Salmo Responsorial',
-            ref: citaSalmo || 'Salmo Responsorial',
+            key: 'salmo',
+            ref: citaSalmo || (en ? 'Responsorial Psalm' : 'Salmo Responsorial'),
             html: formatearSalmoLecturas(reading.text, reading.antifona)
           };
           const c = document.getElementById('cita-btn-salmo');
           if (c) c.textContent = citaSalmo;
         } else if (reading.type === 'SR') {
           liturgiaData.segunda = {
-            titulo: 'Segunda Lectura',
+            key: 'segunda',
             ref: refBase,
             html: formatearProsaLectura(reading.text, 'segunda')
           };
@@ -1621,11 +1701,14 @@ async function cargarLecturas(fechaYYYYMMDD) {
           document.getElementById('btn-segunda').style.display = 'flex';
           document.getElementById('btn-segunda-mobile').style.display = 'inline-flex';
         } else if (reading.type === 'RE') {
+          const lblRefl = en ? 'Reflection' : 'Reflexión';
           liturgiaData.reflexion = {
-            titulo: 'Reflexión',
-            ref: esRefDuplicada(refBase, 'Reflexión') ? '' : refBase,
+            key: 'reflexion',
+            ref: (esRefDuplicada(refBase, 'Reflexión') || esRefDuplicada(refBase, 'Reflection')) ? '' : refBase,
             html: formatearProsaLectura(reading.text, 'reflexion')
           };
+          const c = document.getElementById('cita-btn-reflexion');
+          if (c) c.textContent = liturgiaData.reflexion.ref || lblRefl;
           document.getElementById('btn-reflexion').style.display = 'flex';
           document.getElementById('btn-reflexion-mobile').style.display = 'inline-flex';
         }
@@ -1641,42 +1724,80 @@ async function cargarLecturas(fechaYYYYMMDD) {
 
       renderReading(currentTarget);
     } else {
-      lblTarget.textContent = '✠ LECCIONARIO';
-      titleTarget.textContent = 'Lecturas del día';
+      lblTarget.textContent = en ? '✠ LECTIONARY' : '✠ LECCIONARIO';
+      titleTarget.textContent = en ? 'Daily Readings' : 'Lecturas del día';
       refTarget.textContent = '';
-      textContainer.innerHTML = '<p>Las lecturas para esta fecha aún no se encuentran cargadas en el leccionario.</p>';
+      textContainer.innerHTML = en
+        ? '<p>The readings for this date are not yet available in the digital lectionary.</p>'
+        : '<p>Las lecturas para esta fecha aún no se encuentran cargadas en el leccionario.</p>';
     }
   } catch (error) {
     console.error('Error conectando al Leccionario:', error);
-    refTarget.textContent = 'Conexión interrumpida';
-    textContainer.innerHTML = '<p>No fue posible descargar las lecturas del día en este momento.</p>';
+    refTarget.textContent = esEn() ? 'Connection interrupted' : 'Conexión interrumpida';
+    textContainer.innerHTML = esEn()
+      ? '<p>Unable to download the daily readings right now.</p>'
+      : '<p>No fue posible descargar las lecturas del día en este momento.</p>';
   } finally {
     if (miToken === cargaToken && spinner) spinner.style.display = 'none';
   }
-}
-
-function esRefDuplicada(ref, titulo) {
-  return sinAcentos(ref) === sinAcentos(titulo);
 }
 
 function renderReading(targetId) {
   const d = liturgiaData[targetId];
   if (!d) return;
 
-  lblTarget.textContent = `✠ ${d.titulo.toUpperCase()} DE HOY`;
-  titleTarget.textContent = d.titulo;
+  const en = esEn();
+  const metaTit = TITULOS_LECTURA[targetId] || TITULOS_LECTURA.evangelio;
+  const tituloMostrar = en ? metaTit.en : metaTit.es;
 
-  if (!d.ref || esRefDuplicada(d.ref, d.titulo)) {
+  lblTarget.textContent = en ? metaTit.kickerEn : metaTit.kickerEs;
+  titleTarget.textContent = tituloMostrar;
+
+  if (!d.ref || esRefDuplicada(d.ref, metaTit.es) || esRefDuplicada(d.ref, metaTit.en)) {
     refTarget.style.display = 'none';
   } else {
     refTarget.style.display = 'block';
     refTarget.textContent = d.ref;
   }
 
-  textContainer.innerHTML = d.html || '<p>El texto completo de esta sección no se encuentra disponible en la fuente digital para la fecha seleccionada.</p>';
+  textContainer.innerHTML = d.html || (en
+    ? '<p>The full text for this section is not available from the digital source for the selected date.</p>'
+    : '<p>El texto completo de esta sección no se encuentra disponible en la fuente digital para la fecha seleccionada.</p>');
   barraControles.style.display = 'flex';
   btnBackTop.style.display = 'block';
 }
+
+function sincronizarAtributosLecturas() {
+  if (!root || !document.body.contains(root)) return;
+  const en = esEn();
+  root.querySelectorAll('[data-aria-es], [data-aria-en]').forEach(el => {
+    const v = el.getAttribute(en ? 'data-aria-en' : 'data-aria-es');
+    if (v) el.setAttribute('aria-label', v);
+  });
+  root.querySelectorAll('[data-title-es], [data-title-en]').forEach(el => {
+    const v = el.getAttribute(en ? 'data-title-en' : 'data-title-es');
+    if (v) el.setAttribute('title', v);
+  });
+}
+
+function alCambiarIdiomaLecturas() {
+  if (!document.getElementById('accar-lecturas-root')) {
+    if (window.__accarLecturasLangListener) {
+      window.removeEventListener('accar:langchange', window.__accarLecturasLangListener);
+      window.__accarLecturasLangListener = null;
+    }
+    return;
+  }
+  sincronizarAtributosLecturas();
+  aplicarPreferenciasLectura();
+  cargarLecturas(currentDate);
+}
+
+if (window.__accarLecturasLangListener) {
+  window.removeEventListener('accar:langchange', window.__accarLecturasLangListener);
+}
+window.__accarLecturasLangListener = alCambiarIdiomaLecturas;
+window.addEventListener('accar:langchange', window.__accarLecturasLangListener);
 
 btnBackTop.addEventListener('click', () => {
   root.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1719,5 +1840,6 @@ if (datePicker) {
   });
 }
 
+sincronizarAtributosLecturas();
 cargarLecturas(currentDate);
 </script>
