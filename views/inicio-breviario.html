@@ -1265,32 +1265,32 @@ function embellecerHtmlBreviario(htmlCrudo) {
   temp.innerHTML = htmlCrudo || '';
 
   let primerElementoVisto = false;
-  const parrafos = Array.from(temp.querySelectorAll('p'));
+  const bloques = Array.from(temp.querySelectorAll('p, h1, h2, h3, h4'));
 
-  parrafos.forEach((p) => {
-    const txt = (p.textContent || '').replace(/\s+/g, ' ').trim();
+  bloques.forEach((el) => {
+    const txt = (el.textContent || '').replace(/\s+/g, ' ').trim();
     if (!txt) {
-      p.remove();
+      el.remove();
       return;
     }
 
     if (!primerElementoVisto) {
       primerElementoVisto = true;
-      if (/^(HORA\s+(TERCIA|SEXTA|NONA|INTERMEDIA)|OFICIO\s+DE\s+LECTURA|LAUDES|V[ÍI]SPERAS|COMPLETAS)$/i.test(txt)) {
-        p.remove();
+      if (/^(HORA\s+(TERCIA|SEXTA|NONA|INTERMEDIA)|OFICIO\s+DE\s+LECTURA|LAUDES|V[ÍI]SPERAS|COMPLETAS|OFFICE\s+OF\s+READINGS|MORNING\s+PRAYER|TERCE|SEXT|NONE|MID-?MORNING\s+PRAYER|MIDDAY\s+PRAYER|MID-?AFTERNOON\s+PRAYER|DAYTIME\s+PRAYER|EVENING\s+PRAYER|VESPERS|NIGHT\s+PRAYER|COMPLINE)$/i.test(txt)) {
+        el.remove();
         return;
       }
     }
 
-    if (/^(INVOCACI[ÓO]N\s+INICIAL|HIMNO|SALMODIA|LECTURA\s+BREVE|RESPONSORIO(\s+BREVE)?|C[ÁA]NTICO\s+EVANG[ÉE]LICO|PRECES|ORACI[ÓO]N(\s+FINAL)?|CONCLUSI[ÓO]N|PRIMERA\s+LECTURA|SEGUNDA\s+LECTURA|TE\s+DEUM|EXAMEN\s+DE\s+CONCIENCIA)$/i.test(txt)) {
-      p.classList.add('accar-brev-seccion');
+    if (/^(INVOCACI[ÓO]N\s+INICIAL|HIMNO|SALMODIA|LECTURA\s+BREVE|RESPONSORIO(\s+BREVE)?|C[ÁA]NTICO\s+EVANG[ÉE]LICO|PRECES|ORACI[ÓO]N(\s+FINAL)?|CONCLUSI[ÓO]N|PRIMERA\s+LECTURA|SEGUNDA\s+LECTURA|TE\s+DEUM|EXAMEN\s+DE\s+CONCIENCIA|INTRODUCTION|INVITATORY|HYMN|PSALMODY|WORD\s+OF\s+GOD|(SHORT|FIRST|SECOND)\s+READING|READING|SHORT\s+RESPONSORY|RESPONSORY|GOSPEL\s+CANTICLE|INTERCESSIONS|THE\s+LORD['’]S\s+PRAYER|CONCLUDING\s+PRAYER|COLLECT|DISMISSAL|EXAMINATION\s+OF\s+CONSCIENCE)$/i.test(txt)) {
+      el.classList.add('accar-brev-seccion');
       return;
     }
 
-    const brCount = p.querySelectorAll('br').length;
-    if (brCount === 0 && txt.length < 130 && /^(Himno:|Salmo\s+\d+|C[áa]ntico\b)/i.test(txt)) {
-      p.classList.add('accar-brev-pieza');
-      const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+    const brCount = el.querySelectorAll('br').length;
+    if (brCount === 0 && txt.length < 130 && /^(Himno:|Hymn\b|Salmo\s+\d+|Psalm\s+\d+|C[áa]ntico\b|Canticle\b)/i.test(txt)) {
+      el.classList.add('accar-brev-pieza');
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
       let node;
       while ((node = walker.nextNode())) {
         node.nodeValue = node.nodeValue.replace(/\s+-\s+/g, ' — ');
@@ -1298,13 +1298,13 @@ function embellecerHtmlBreviario(htmlCrudo) {
       return;
     }
 
-    if (/^Ant\.?\s*\d*\.?\s+/i.test(txt)) {
-      p.classList.add('accar-brev-antifona');
+    if (/^(Ant\.?|Antiphon)\s*\d*[:.]?\s+/i.test(txt)) {
+      el.classList.add('accar-brev-antifona');
       return;
     }
 
-    if (brCount >= 2 && !/^(V\.|R\.|℣|℟|Ant\.?\s)/i.test(txt)) {
-      p.classList.add('accar-brev-estrofa');
+    if (el.tagName === 'P' && brCount >= 1 && !/^(V\.|R\.|℣|℟|Ant\.?\s|Antiphon\s)/i.test(txt)) {
+      el.classList.add('accar-brev-estrofa');
     }
   });
 
@@ -1591,7 +1591,7 @@ async function cargarHora(horaParam) {
   if (btnTop) btnTop.style.display = 'none';
 
   try {
-    const response = await fetch(`/api/breviario?hora=${horaParam}&fecha=${currentDate}`);
+    const response = await fetch(`/api/breviario?hora=${horaParam}&fecha=${currentDate}&lang=${esEn() ? 'en' : 'es'}`);
     if (miToken !== horaToken || !document.getElementById('accar-breviario-root')) return;
     if (!response.ok) throw new Error('No disponible');
 
@@ -1641,7 +1641,7 @@ function alCambiarIdiomaBreviario() {
   aplicarPreferenciasBreviario();
   actualizarCabeceraHoraUI();
   renderizarMetadatosDesdeCache();
-  if (ultimoEstadoHora !== 'ok') pintarMensajeEstadoHora();
+  cargarHora(currentHora);
 }
 
 if (window.__accarBreviarioLangListener) {
