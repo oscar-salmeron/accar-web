@@ -1,4 +1,4 @@
-<!-- ===== ACCAR | DIRECTORIO DE CONCILIOS Y SÍNODOS (42 ASAMBLEAS) ===== -->
+<!-- ===== ACCAR | DIRECTORIO DE CONCILIOS Y SÍNODOS (42 ASAMBLEAS · BILINGÜE ES | EN) ===== -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
@@ -9,18 +9,18 @@
 
     <!-- BARRA SUPERIOR: MIGAS DE RETORNO + CONMUTADOR DE SALAS HISTÓRICAS -->
     <div class="accar-hist-topbar">
-      <nav class="accar-hist-breadcrumb" aria-label="Ruta de navegación">
-        <a href="#" onclick="event.preventDefault(); loadView('views/inicio.html');">Inicio</a>
+      <nav class="accar-hist-breadcrumb" aria-label="Ruta de navegación" data-aria-es="Ruta de navegación" data-aria-en="Breadcrumb navigation">
+        <a href="#" onclick="event.preventDefault(); loadView('views/inicio.html');" data-es="Inicio" data-en="Home">Inicio</a>
         <span aria-hidden="true">›</span>
-        <a href="#" onclick="event.preventDefault(); loadView('views/historia.html');">Historia de la Iglesia</a>
+        <a href="#" onclick="event.preventDefault(); loadView('views/historia.html');" data-es="Historia de la Iglesia" data-en="History of the Church">Historia de la Iglesia</a>
         <span aria-hidden="true">›</span>
-        <strong>Directorio de Concilios</strong>
+        <strong data-es="Directorio de Concilios" data-en="Directory of Councils">Directorio de Concilios</strong>
       </nav>
 
-      <div class="accar-hist-switch" role="navigation" aria-label="Cambiar de directorio histórico">
-        <button type="button" class="accar-hist-switch-btn" onclick="loadView('views/historia-lista-de-papas.html')">Papas</button>
-        <button type="button" class="accar-hist-switch-btn activa" aria-current="page">Concilios</button>
-        <button type="button" class="accar-hist-switch-btn" onclick="loadView('views/historia-lista-de-padres.html')">Padres</button>
+      <div class="accar-hist-switch" role="navigation" aria-label="Cambiar de directorio histórico" data-aria-es="Cambiar de directorio histórico" data-aria-en="Switch historical directory">
+        <button type="button" class="accar-hist-switch-btn" onclick="loadView('views/historia-lista-de-papas.html')" data-es="Papas" data-en="Popes">Papas</button>
+        <button type="button" class="accar-hist-switch-btn activa" aria-current="page" data-es="Concilios" data-en="Councils">Concilios</button>
+        <button type="button" class="accar-hist-switch-btn" onclick="loadView('views/historia-lista-de-padres.html')" data-es="Padres" data-en="Fathers">Padres</button>
       </div>
     </div>
 
@@ -28,12 +28,12 @@
     <header class="accar-dir-header">
       <div class="accar-dir-kicker">
         <span aria-hidden="true">✠</span>
-        <span>Visum est Spiritui Sancto et nobis · 42 Asambleas</span>
+        <span data-es="Visum est Spiritui Sancto et nobis · 42 Asambleas" data-en="Visum est Spiritui Sancto et nobis · 42 Assemblies">Visum est Spiritui Sancto et nobis · 42 Asambleas</span>
         <span aria-hidden="true">✠</span>
       </div>
 
       <div class="accar-dir-title-wrap">
-        <h1 class="accar-dir-title">Directorio de Concilios</h1>
+        <h1 class="accar-dir-title" data-es="Directorio de Concilios" data-en="Directory of Councils">Directorio de Concilios</h1>
       </div>
 
       <p class="accar-dir-motto">«Ubi Petrus, ibi Ecclesia»</p>
@@ -46,18 +46,18 @@
               <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
             </svg>
           </span>
-          <input type="text" id="accar-conc-search" placeholder="Buscar por concilio, Papa, año o dogma (ej. Jerusalén, Canon bíblico, Theotokos, Trento)..." autocomplete="off" aria-label="Buscar Concilio o Sínodo">
-          <button type="button" id="accar-conc-clear" aria-label="Limpiar búsqueda">✕</button>
+          <input type="text" id="accar-conc-search" placeholder="Buscar por concilio, Papa, año o dogma (ej. Jerusalén, Canon bíblico, Theotokos, Trento)..." data-placeholder-es="Buscar por concilio, Papa, año o dogma (ej. Jerusalén, Canon bíblico, Theotokos, Trento)..." data-placeholder-en="Search by council, Pope, year, or dogma (e.g. Jerusalem, Biblical Canon, Theotokos, Trent)..." autocomplete="off" aria-label="Buscar Concilio o Sínodo" data-aria-es="Buscar Concilio o Sínodo" data-aria-en="Search Council or Synod">
+          <button type="button" id="accar-conc-clear" aria-label="Limpiar búsqueda" data-aria-es="Limpiar búsqueda" data-aria-en="Clear search">✕</button>
         </div>
 
         <div class="accar-conc-filters">
-          <button type="button" class="accar-conc-filter-btn activo" data-filtro="todos">Todas las asambleas (42)</button>
-          <button type="button" class="accar-conc-filter-btn" data-filtro="disponibles">✠ Códices disponibles (3)</button>
+          <button type="button" class="accar-conc-filter-btn activo" data-filtro="todos" data-es="Todas las asambleas (42)" data-en="All Assemblies (42)">Todas las asambleas (42)</button>
+          <button type="button" class="accar-conc-filter-btn" data-filtro="disponibles" data-es="✠ Códices disponibles (3)" data-en="✠ Available Codices (3)">✠ Códices disponibles (3)</button>
         </div>
       </div>
     </header>
 
-    <div id="accar-conc-empty">No se encontraron concilios ni sínodos que coincidan con tu búsqueda.</div>
+    <div id="accar-conc-empty" data-es="No se encontraron concilios ni sínodos que coincidan con tu búsqueda." data-en="No councils or synods matched your search.">No se encontraron concilios ni sínodos que coincidan con tu búsqueda.</div>
 
     <!-- =========================================================
          ACORDEONES CONCILIARES (ORDEN HISTÓRICO-GENÉTICO)
@@ -72,14 +72,14 @@
           <div class="accar-conc-acc-left">
             <img src="/assets/img/concilios_particulares.png" alt="Sínodos y Concilios Particulares" class="accar-conc-acc-icon">
             <div class="accar-conc-acc-copy">
-              <span class="accar-acc-era-pill">Siglos I al XI · Raíz Apostólica y Disciplina Antigua</span>
-              <h2>Sínodos y Concilios Particulares</h2>
-              <p>Inaugurados por el Concilio Apostólico de Jerusalén (~50 d.C.), estas asambleas provinciales y regionales precedieron durante casi tres siglos a los concilios ecuménicos y, en comunión con la Sede de Pedro, fijaron el canon bíblico, forjaron la disciplina clerical y abatieron las herejías locales.</p>
+              <span class="accar-acc-era-pill" data-es="Siglos I al XI · Raíz Apostólica y Disciplina Antigua" data-en="1st to 11th Centuries · Apostolic Root &amp; Ancient Discipline">Siglos I al XI · Raíz Apostólica y Disciplina Antigua</span>
+              <h2 data-es="Sínodos y Concilios Particulares" data-en="Particular Synods &amp; Councils">Sínodos y Concilios Particulares</h2>
+              <p data-es="Inaugurados por el Concilio Apostólico de Jerusalén (~50 d.C.), estas asambleas provinciales y regionales precedieron durante casi tres siglos a los concilios ecuménicos y, en comunión con la Sede de Pedro, fijaron el canon bíblico, forjaron la disciplina clerical y abatieron las herejías locales." data-en="Inaugurated by the Apostolic Council of Jerusalem (~50 A.D.), these provincial and regional assemblies preceded the ecumenical councils for nearly three centuries and, in communion with the See of Peter, established the biblical canon, forged clerical discipline, and refuted local heresies.">Inaugurados por el Concilio Apostólico de Jerusalén (~50 d.C.), estas asambleas provinciales y regionales precedieron durante casi tres siglos a los concilios ecuménicos y, en comunión con la Sede de Pedro, fijaron el canon bíblico, forjaron la disciplina clerical y abatieron las herejías locales.</p>
             </div>
           </div>
 
           <div class="accar-conc-acc-right">
-            <span class="accar-conc-count">21 Asambleas</span>
+            <span class="accar-conc-count" data-es="21 Asambleas" data-en="21 Assemblies">21 Asambleas</span>
             <span class="accar-conc-toggle" aria-hidden="true">+</span>
           </div>
         </button>
@@ -94,13 +94,13 @@
               </div>
               <div class="accar-conc-info">
                 <div class="accar-conc-meta-top">
-                  <span class="accar-conc-rank">✠ Concilio Apostólico</span>
-                  <span class="accar-conc-year">~50 d.C.</span>
+                  <span class="accar-conc-rank" data-es="✠ Concilio Apostólico" data-en="✠ Apostolic Council">✠ Concilio Apostólico</span>
+                  <span class="accar-conc-year" data-es="~50 d.C." data-en="~50 A.D.">~50 d.C.</span>
                 </div>
-                <h3>Jerusalén</h3>
-                <p class="accar-conc-pope">San Pedro, Santiago, San Pablo y San Bernabé</p>
-                <p class="accar-conc-desc">Matriz bíblica conciliar (Hechos 15): salvación por la gracia de Cristo sin circuncisión mosaica.</p>
-                <a href="#" class="accar-conc-btn">✠ Abrir Códice Conciliar →</a>
+                <h3 data-es="Jerusalén" data-en="Jerusalem">Jerusalén</h3>
+                <p class="accar-conc-pope" data-es="San Pedro, Santiago, San Pablo y San Bernabé" data-en="St. Peter, St. James, St. Paul, and St. Barnabas">San Pedro, Santiago, San Pablo y San Bernabé</p>
+                <p class="accar-conc-desc" data-es="Matriz bíblica conciliar (Hechos 15): salvación por la gracia de Cristo sin circuncisión mosaica." data-en="Biblical matrix of councils (Acts 15): salvation through the grace of Christ without Mosaic circumcision.">Matriz bíblica conciliar (Hechos 15): salvación por la gracia de Cristo sin circuncisión mosaica.</p>
+                <a href="#" class="accar-conc-btn" data-es="✠ Abrir Códice Conciliar →" data-en="✠ Open Conciliar Codex →">✠ Abrir Códice Conciliar →</a>
               </div>
             </article>
 
@@ -111,13 +111,13 @@
               </div>
               <div class="accar-conc-info">
                 <div class="accar-conc-meta-top">
-                  <span class="accar-conc-rank">Sínodo Hispano</span>
-                  <span class="accar-conc-year">~306 d.C.</span>
+                  <span class="accar-conc-rank" data-es="Sínodo Hispano" data-en="Hispanic Synod">Sínodo Hispano</span>
+                  <span class="accar-conc-year" data-es="~306 d.C." data-en="~306 A.D.">~306 d.C.</span>
                 </div>
-                <h3>Elvira</h3>
-                <p class="accar-conc-pope">Hispania Baetica · Osio de Córdoba y 19 Obispos</p>
-                <p class="accar-conc-desc">81 cánones antiquísimos; primer testimonio legal escrito de la continencia y celibato clerical (c. 33).</p>
-                <a href="#" class="accar-conc-btn">Ficha en preparación →</a>
+                <h3 data-es="Elvira" data-en="Elvira">Elvira</h3>
+                <p class="accar-conc-pope" data-es="Hispania Baetica · Osio de Córdoba y 19 Obispos" data-en="Hispania Baetica · Hosius of Córdoba &amp; 19 Bishops">Hispania Baetica · Osio de Córdoba y 19 Obispos</p>
+                <p class="accar-conc-desc" data-es="81 cánones antiquísimos; primer testimonio legal escrito de la continencia y celibato clerical (c. 33)." data-en="81 ancient canons; earliest written legal testimony to clerical continence and celibacy (Canon 33).">81 cánones antiquísimos; primer testimonio legal escrito de la continencia y celibato clerical (c. 33).</p>
+                <a href="#" class="accar-conc-btn" data-es="Ficha en preparación →" data-en="Entry in preparation →">Ficha en preparación →</a>
               </div>
             </article>
 
@@ -128,13 +128,13 @@
               </div>
               <div class="accar-conc-info">
                 <div class="accar-conc-meta-top">
-                  <span class="accar-conc-rank">Sínodo Oriental</span>
-                  <span class="accar-conc-year">314 d.C.</span>
+                  <span class="accar-conc-rank" data-es="Sínodo Oriental" data-en="Eastern Synod">Sínodo Oriental</span>
+                  <span class="accar-conc-year" data-es="314 d.C." data-en="314 A.D.">314 d.C.</span>
                 </div>
-                <h3>Ancira</h3>
-                <p class="accar-conc-pope">Anatolia (Galacia) · Marcelo de Ancira y Vital de Antioquía</p>
-                <p class="accar-conc-desc">Disciplina penitencial sacramental para reconciliar a los caídos (lapsi) tras la persecución de Maximino.</p>
-                <a href="#" class="accar-conc-btn">Ficha en preparación →</a>
+                <h3 data-es="Ancira" data-en="Ancyra">Ancira</h3>
+                <p class="accar-conc-pope" data-es="Anatolia (Galacia) · Marcelo de Ancira y Vital de Antioquía" data-en="Anatolia (Galatia) · Marcellus of Ancyra &amp; Vitalis of Antioch">Anatolia (Galacia) · Marcelo de Ancira y Vital de Antioquía</p>
+                <p class="accar-conc-desc" data-es="Disciplina penitencial sacramental para reconciliar a los caídos (lapsi) tras la persecución de Maximino." data-en="Sacramental penitential discipline to reconcile the lapsed (lapsi) following the persecution of Maximinus.">Disciplina penitencial sacramental para reconciliar a los caídos (lapsi) tras la persecución de Maximino.</p>
+                <a href="#" class="accar-conc-btn" data-es="Ficha en preparación →" data-en="Entry in preparation →">Ficha en preparación →</a>
               </div>
             </article>
 
@@ -145,13 +145,13 @@
               </div>
               <div class="accar-conc-info">
                 <div class="accar-conc-meta-top">
-                  <span class="accar-conc-rank">Concilio Occidental</span>
-                  <span class="accar-conc-year">314 d.C.</span>
+                  <span class="accar-conc-rank" data-es="Concilio Occidental" data-en="Western Council">Concilio Occidental</span>
+                  <span class="accar-conc-year" data-es="314 d.C." data-en="314 A.D.">314 d.C.</span>
                 </div>
-                <h3>Arlés</h3>
-                <p class="accar-conc-pope">Papa San Silvestre I (Legados)</p>
-                <p class="accar-conc-desc">Condena del cisma donatista y afirmación de la validez objetiva del bautismo trinitario (ex opere operato).</p>
-                <a href="#" class="accar-conc-btn">Ficha en preparación →</a>
+                <h3 data-es="Arlés" data-en="Arles">Arlés</h3>
+                <p class="accar-conc-pope" data-es="Papa San Silvestre I (Legados)" data-en="Pope St. Sylvester I (Legates)">Papa San Silvestre I (Legados)</p>
+                <p class="accar-conc-desc" data-es="Condena del cisma donatista y afirmación de la validez objetiva del bautismo trinitario (ex opere operato)." data-en="Condemnation of the Donatist schism and affirmation of the objective validity of Trinitarian baptism (ex opere operato).">Condena del cisma donatista y afirmación de la validez objetiva del bautismo trinitario (ex opere operato).</p>
+                <a href="#" class="accar-conc-btn" data-es="Ficha en preparación →" data-en="Entry in preparation →">Ficha en preparación →</a>
               </div>
             </article>
 
@@ -162,13 +162,13 @@
               </div>
               <div class="accar-conc-info">
                 <div class="accar-conc-meta-top">
-                  <span class="accar-conc-rank">Concilio General</span>
-                  <span class="accar-conc-year">343 d.C.</span>
+                  <span class="accar-conc-rank" data-es="Concilio General" data-en="General Council">Concilio General</span>
+                  <span class="accar-conc-year" data-es="343 d.C." data-en="343 A.D.">343 d.C.</span>
                 </div>
-                <h3>Sárdica</h3>
-                <p class="accar-conc-pope">Papa San Julio I · Presidencia de Osio de Córdoba</p>
-                <p class="accar-conc-desc">Rehabilitación de San Atanasio y promulgación de los célebres cánones de apelación suprema al Obispo de Roma.</p>
-                <a href="#" class="accar-conc-btn">Ficha en preparación →</a>
+                <h3 data-es="Sárdica" data-en="Serdica">Sárdica</h3>
+                <p class="accar-conc-pope" data-es="Papa San Julio I · Presidencia de Osio de Córdoba" data-en="Pope St. Julius I · Presided by Hosius of Córdoba">Papa San Julio I · Presidencia de Osio de Córdoba</p>
+                <p class="accar-conc-desc" data-es="Rehabilitación de San Atanasio y promulgación de los célebres cánones de apelación suprema al Obispo de Roma." data-en="Vindication of St. Athanasius and promulgation of the famous canons affirming supreme appeal to the Bishop of Rome.">Rehabilitación de San Atanasio y promulgación de los célebres cánones de apelación suprema al Obispo de Roma.</p>
+                <a href="#" class="accar-conc-btn" data-es="Ficha en preparación →" data-en="Entry in preparation →">Ficha en preparación →</a>
               </div>
             </article>
 
@@ -179,13 +179,13 @@
               </div>
               <div class="accar-conc-info">
                 <div class="accar-conc-meta-top">
-                  <span class="accar-conc-rank">Sínodo de Asia Menor</span>
-                  <span class="accar-conc-year">~363 – 364 d.C.</span>
+                  <span class="accar-conc-rank" data-es="Sínodo de Asia Menor" data-en="Synod of Asia Minor">Sínodo de Asia Menor</span>
+                  <span class="accar-conc-year" data-es="~363 – 364 d.C." data-en="~363 – 364 A.D.">~363 – 364 d.C.</span>
                 </div>
-                <h3>Laodicea</h3>
-                <p class="accar-conc-pope">Frigia Pacatiana · Obispos de Asia Menor</p>
-                <p class="accar-conc-desc">Ordenación litúrgica del culto, guarda del Domingo frente al judaísmo (c. 29) y lecturas canónicas.</p>
-                <a href="#" class="accar-conc-btn">Ficha en preparación →</a>
+                <h3 data-es="Laodicea" data-en="Laodicea">Laodicea</h3>
+                <p class="accar-conc-pope" data-es="Frigia Pacatiana · Obispos de Asia Menor" data-en="Phrygia Pacatiana · Bishops of Asia Minor">Frigia Pacatiana · Obispos de Asia Menor</p>
+                <p class="accar-conc-desc" data-es="Ordenación litúrgica del culto, guarda del Domingo frente al judaísmo (c. 29) y lecturas canónicas." data-en="Liturgical ordering of worship, observance of the Lord’s Day against Judaizing practices (Canon 29), and canonical readings.">Ordenación litúrgica del culto, guarda del Domingo frente al judaísmo (c. 29) y lecturas canónicas.</p>
+                <a href="#" class="accar-conc-btn" data-es="Ficha en preparación →" data-en="Entry in preparation →">Ficha en preparación →</a>
               </div>
             </article>
 
@@ -196,13 +196,13 @@
               </div>
               <div class="accar-conc-info">
                 <div class="accar-conc-meta-top">
-                  <span class="accar-conc-rank">Concilio Itálico</span>
-                  <span class="accar-conc-year">381 d.C.</span>
+                  <span class="accar-conc-rank" data-es="Concilio Itálico" data-en="Italic Council">Concilio Itálico</span>
+                  <span class="accar-conc-year" data-es="381 d.C." data-en="381 A.D.">381 d.C.</span>
                 </div>
-                <h3>Aquilea</h3>
-                <p class="accar-conc-pope">San Valeriano de Aquilea y San Ambrosio de Milán</p>
-                <p class="accar-conc-desc">Deposición de los últimos obispos arrianos de Iliria y defensa del Primado de la Iglesia Romana.</p>
-                <a href="#" class="accar-conc-btn">Ficha en preparación →</a>
+                <h3 data-es="Aquilea" data-en="Aquileia">Aquilea</h3>
+                <p class="accar-conc-pope" data-es="San Valeriano de Aquilea y San Ambrosio de Milán" data-en="St. Valerian of Aquileia &amp; St. Ambrose of Milan">San Valeriano de Aquilea y San Ambrosio de Milán</p>
+                <p class="accar-conc-desc" data-es="Deposición de los últimos obispos arrianos de Iliria y defensa del Primado de la Iglesia Romana." data-en="Deposition of the last Arian bishops of Illyria and defense of the Primacy of the Roman Church.">Deposición de los últimos obispos arrianos de Iliria y defensa del Primado de la Iglesia Romana.</p>
+                <a href="#" class="accar-conc-btn" data-es="Ficha en preparación →" data-en="Entry in preparation →">Ficha en preparación →</a>
               </div>
             </article>
 
@@ -213,13 +213,13 @@
               </div>
               <div class="accar-conc-info">
                 <div class="accar-conc-meta-top">
-                  <span class="accar-conc-rank">Sínodo Romano</span>
-                  <span class="accar-conc-year">382 d.C.</span>
+                  <span class="accar-conc-rank" data-es="Sínodo Romano" data-en="Roman Synod">Sínodo Romano</span>
+                  <span class="accar-conc-year" data-es="382 d.C." data-en="382 A.D.">382 d.C.</span>
                 </div>
-                <h3>Roma</h3>
-                <p class="accar-conc-pope">Papa San Dámaso I · San Jerónimo</p>
-                <p class="accar-conc-desc">El Tomo de Dámaso y el elenco oficial de los 73 libros inspirados del Canon Católico de la Biblia.</p>
-                <a href="#" class="accar-conc-btn">Ficha en preparación →</a>
+                <h3 data-es="Roma" data-en="Rome">Roma</h3>
+                <p class="accar-conc-pope" data-es="Papa San Dámaso I · San Jerónimo" data-en="Pope St. Damasus I · St. Jerome">Papa San Dámaso I · San Jerónimo</p>
+                <p class="accar-conc-desc" data-es="El Tomo de Dámaso y el elenco oficial de los 73 libros inspirados del Canon Católico de la Biblia." data-en="The Tome of Damasus and the official 73-book list of the Catholic Biblical Canon.">El Tomo de Dámaso y el elenco oficial de los 73 libros inspirados del Canon Católico de la Biblia.</p>
+                <a href="#" class="accar-conc-btn" data-es="Ficha en preparación →" data-en="Entry in preparation →">Ficha en preparación →</a>
               </div>
             </article>
 
@@ -230,13 +230,13 @@
               </div>
               <div class="accar-conc-info">
                 <div class="accar-conc-meta-top">
-                  <span class="accar-conc-rank">Concilio Africano</span>
-                  <span class="accar-conc-year">393 d.C.</span>
+                  <span class="accar-conc-rank" data-es="Concilio Africano" data-en="African Council">Concilio Africano</span>
+                  <span class="accar-conc-year" data-es="393 d.C." data-en="393 A.D.">393 d.C.</span>
                 </div>
-                <h3>Hipona</h3>
-                <p class="accar-conc-pope">Aurelio de Cartago · Alocución de San Agustín</p>
-                <p class="accar-conc-desc">Primer concilio plenario de África; promulgación del Canon Bíblico íntegro (incluidos los deuterocanónicos).</p>
-                <a href="#" class="accar-conc-btn">Ficha en preparación →</a>
+                <h3 data-es="Hipona" data-en="Hippo">Hipona</h3>
+                <p class="accar-conc-pope" data-es="Aurelio de Cartago · Alocución de San Agustín" data-en="Aurelius of Carthage · Address by St. Augustine">Aurelio de Cartago · Alocución de San Agustín</p>
+                <p class="accar-conc-desc" data-es="Primer concilio plenario de África; promulgación del Canon Bíblico íntegro (incluidos los deuterocanónicos)." data-en="First plenary council of Africa; promulgation of the complete Biblical Canon (including the deuterocanonical books).">Primer concilio plenario de África; promulgación del Canon Bíblico íntegro (incluidos los deuterocanónicos).</p>
+                <a href="#" class="accar-conc-btn" data-es="Ficha en preparación →" data-en="Entry in preparation →">Ficha en preparación →</a>
               </div>
             </article>
 
@@ -247,13 +247,13 @@
               </div>
               <div class="accar-conc-info">
                 <div class="accar-conc-meta-top">
-                  <span class="accar-conc-rank">Concilio Africano</span>
-                  <span class="accar-conc-year">397 d.C.</span>
+                  <span class="accar-conc-rank" data-es="Concilio Africano" data-en="African Council">Concilio Africano</span>
+                  <span class="accar-conc-year" data-es="397 d.C." data-en="397 A.D.">397 d.C.</span>
                 </div>
-                <h3>Cartago III</h3>
-                <p class="accar-conc-pope">Aurelio de Cartago y San Agustín de Hipona</p>
-                <p class="accar-conc-desc">Ratificación solemne del Canon de los 46 libros del Antiguo Testamento y 27 del Nuevo remitida a Roma.</p>
-                <a href="#" class="accar-conc-btn">Ficha en preparación →</a>
+                <h3 data-es="Cartago III" data-en="Carthage III">Cartago III</h3>
+                <p class="accar-conc-pope" data-es="Aurelio de Cartago y San Agustín de Hipona" data-en="Aurelius of Carthage &amp; St. Augustine of Hippo">Aurelio de Cartago y San Agustín de Hipona</p>
+                <p class="accar-conc-desc" data-es="Ratificación solemne del Canon de los 46 libros del Antiguo Testamento y 27 del Nuevo remitida a Roma." data-en="Solemn ratification of the Canon of 46 Old Testament and 27 New Testament books submitted to Rome for confirmation.">Ratificación solemne del Canon de los 46 libros del Antiguo Testamento y 27 del Nuevo remitida a Roma.</p>
+                <a href="#" class="accar-conc-btn" data-es="Ficha en preparación →" data-en="Entry in preparation →">Ficha en preparación →</a>
               </div>
             </article>
 
@@ -264,13 +264,13 @@
               </div>
               <div class="accar-conc-info">
                 <div class="accar-conc-meta-top">
-                  <span class="accar-conc-rank">Concilio Hispano</span>
-                  <span class="accar-conc-year">400 d.C.</span>
+                  <span class="accar-conc-rank" data-es="Concilio Hispano" data-en="Hispanic Council">Concilio Hispano</span>
+                  <span class="accar-conc-year" data-es="400 d.C." data-en="400 A.D.">400 d.C.</span>
                 </div>
-                <h3>Toledo I</h3>
-                <p class="accar-conc-pope">Patruino de Mérida · 19 Obispos Hispanos</p>
-                <p class="accar-conc-desc">Condena dogmática del gnosticismo priscilianista y profesión explícita de la procesión trinitaria del Espíritu Santo.</p>
-                <a href="#" class="accar-conc-btn">Ficha en preparación →</a>
+                <h3 data-es="Toledo I" data-en="Toledo I">Toledo I</h3>
+                <p class="accar-conc-pope" data-es="Patruino de Mérida · 19 Obispos Hispanos" data-en="Patruinus of Mérida · 19 Hispanic Bishops">Patruino de Mérida · 19 Obispos Hispanos</p>
+                <p class="accar-conc-desc" data-es="Condena dogmática del gnosticismo priscilianista y profesión explícita de la procesión trinitaria del Espíritu Santo." data-en="Dogmatic condemnation of Priscillianist Gnosticism and explicit profession of the Trinitarian procession of the Holy Spirit.">Condena dogmática del gnosticismo priscilianista y profesión explícita de la procesión trinitaria del Espíritu Santo.</p>
+                <a href="#" class="accar-conc-btn" data-es="Ficha en preparación →" data-en="Entry in preparation →">Ficha en preparación →</a>
               </div>
             </article>
 
@@ -281,13 +281,13 @@
               </div>
               <div class="accar-conc-info">
                 <div class="accar-conc-meta-top">
-                  <span class="accar-conc-rank">Concilio Plenario</span>
-                  <span class="accar-conc-year">418 – 419 d.C.</span>
+                  <span class="accar-conc-rank" data-es="Concilio Plenario" data-en="Plenary Council">Concilio Plenario</span>
+                  <span class="accar-conc-year" data-es="418 – 419 d.C." data-en="418 – 419 A.D.">418 – 419 d.C.</span>
                 </div>
-                <h3>Cartago (Sínodo)</h3>
-                <p class="accar-conc-pope">África del Norte · Confirmado por el Papa San Zósimo</p>
-                <p class="accar-conc-desc">Nueve cánones infalibles sobre el pecado original, el bautismo de niños y la necesidad absoluta de la gracia (DH 222–230).</p>
-                <a href="#" class="accar-conc-btn">Ficha en preparación →</a>
+                <h3 data-es="Cartago (Sínodo)" data-en="Carthage (Synod)">Cartago (Sínodo)</h3>
+                <p class="accar-conc-pope" data-es="África del Norte · Confirmado por el Papa San Zósimo" data-en="North Africa · Confirmed by Pope St. Zosimus">África del Norte · Confirmado por el Papa San Zósimo</p>
+                <p class="accar-conc-desc" data-es="Nueve cánones infalibles sobre el pecado original, el bautismo de niños y la necesidad absoluta de la gracia (DH 222–230)." data-en="Nine infallible canons on original sin, infant baptism, and the absolute necessity of divine grace (DH 222–230).">Nueve cánones infalibles sobre el pecado original, el bautismo de niños y la necesidad absoluta de la gracia (DH 222–230).</p>
+                <a href="#" class="accar-conc-btn" data-es="Ficha en preparación →" data-en="Entry in preparation →">Ficha en preparación →</a>
               </div>
             </article>
 
@@ -298,13 +298,13 @@
               </div>
               <div class="accar-conc-info">
                 <div class="accar-conc-meta-top">
-                  <span class="accar-conc-rank">Concilio Confirmado</span>
-                  <span class="accar-conc-year">529 d.C.</span>
+                  <span class="accar-conc-rank" data-es="Concilio Confirmado" data-en="Papally Confirmed Council">Concilio Confirmado</span>
+                  <span class="accar-conc-year" data-es="529 d.C." data-en="529 A.D.">529 d.C.</span>
                 </div>
-                <h3>Orange II</h3>
-                <p class="accar-conc-pope">San Cesáreo de Arlés · Confirmado por Bonifacio II</p>
-                <p class="accar-conc-desc">25 cánones sobre la gracia preveniente contra el semipelagianismo y rechazo de la predestinación al mal (DH 370–397).</p>
-                <a href="#" class="accar-conc-btn">Ficha en preparación →</a>
+                <h3 data-es="Orange II" data-en="Orange II">Orange II</h3>
+                <p class="accar-conc-pope" data-es="San Cesáreo de Arlés · Confirmado por Bonifacio II" data-en="St. Caesarius of Arles · Confirmed by Pope Boniface II">San Cesáreo de Arlés · Confirmado por Bonifacio II</p>
+                <p class="accar-conc-desc" data-es="25 cánones sobre la gracia preveniente contra el semipelagianismo y rechazo de la predestinación al mal (DH 370–397)." data-en="25 canons on prevenient grace against Semi-Pelagianism and rejection of predestination to evil (DH 370–397).">25 cánones sobre la gracia preveniente contra el semipelagianismo y rechazo de la predestinación al mal (DH 370–397).</p>
+                <a href="#" class="accar-conc-btn" data-es="Ficha en preparación →" data-en="Entry in preparation →">Ficha en preparación →</a>
               </div>
             </article>
 
@@ -315,13 +315,13 @@
               </div>
               <div class="accar-conc-info">
                 <div class="accar-conc-meta-top">
-                  <span class="accar-conc-rank">Concilio Galaico</span>
-                  <span class="accar-conc-year">561 d.C.</span>
+                  <span class="accar-conc-rank" data-es="Concilio Galaico" data-en="Galician Council">Concilio Galaico</span>
+                  <span class="accar-conc-year" data-es="561 d.C." data-en="561 A.D.">561 d.C.</span>
                 </div>
-                <h3>Braga I</h3>
-                <p class="accar-conc-pope">Lucrecio de Braga y San Martín de Dumio</p>
-                <p class="accar-conc-desc">17 anatemas doctrinales que erradicaron definitivamente el priscilianismo y el fatalismo astrológico en el reino suevo.</p>
-                <a href="#" class="accar-conc-btn">Ficha en preparación →</a>
+                <h3 data-es="Braga I" data-en="Braga I">Braga I</h3>
+                <p class="accar-conc-pope" data-es="Lucrecio de Braga y San Martín de Dumio" data-en="Lucretius of Braga &amp; St. Martin of Braga">Lucrecio de Braga y San Martín de Dumio</p>
+                <p class="accar-conc-desc" data-es="17 anatemas doctrinales que erradicaron definitivamente el priscilianismo y el fatalismo astrológico en el reino suevo." data-en="17 doctrinal anathemas that definitively eradicated Priscillianism and astrological fatalism in the Suevic kingdom.">17 anatemas doctrinales que erradicaron definitivamente el priscilianismo y el fatalismo astrológico en el reino suevo.</p>
+                <a href="#" class="accar-conc-btn" data-es="Ficha en preparación →" data-en="Entry in preparation →">Ficha en preparación →</a>
               </div>
             </article>
 
@@ -332,13 +332,13 @@
               </div>
               <div class="accar-conc-info">
                 <div class="accar-conc-meta-top">
-                  <span class="accar-conc-rank">Concilio Nacional</span>
-                  <span class="accar-conc-year">589 d.C.</span>
+                  <span class="accar-conc-rank" data-es="Concilio Nacional" data-en="National Council">Concilio Nacional</span>
+                  <span class="accar-conc-year" data-es="589 d.C." data-en="589 A.D.">589 d.C.</span>
                 </div>
-                <h3>Toledo III</h3>
-                <p class="accar-conc-pope">San Leandro de Sevilla y Rey Recaredo I</p>
-                <p class="accar-conc-desc">Abjuración oficial del arrianismo visigodo, unidad católica de Hispania y canto litúrgico del Credo con el Filioque.</p>
-                <a href="#" class="accar-conc-btn">Ficha en preparación →</a>
+                <h3 data-es="Toledo III" data-en="Toledo III">Toledo III</h3>
+                <p class="accar-conc-pope" data-es="San Leandro de Sevilla y Rey Recaredo I" data-en="St. Leander of Seville &amp; King Reccared I">San Leandro de Sevilla y Rey Recaredo I</p>
+                <p class="accar-conc-desc" data-es="Abjuración oficial del arrianismo visigodo, unidad católica de Hispania y canto litúrgico del Credo con el Filioque." data-en="Official abjuration of Visigothic Arianism, Catholic unity of Hispania, and liturgical chanting of the Creed with the Filioque.">Abjuración oficial del arrianismo visigodo, unidad católica de Hispania y canto litúrgico del Credo con el Filioque.</p>
+                <a href="#" class="accar-conc-btn" data-es="Ficha en preparación →" data-en="Entry in preparation →">Ficha en preparación →</a>
               </div>
             </article>
 
@@ -349,13 +349,13 @@
               </div>
               <div class="accar-conc-info">
                 <div class="accar-conc-meta-top">
-                  <span class="accar-conc-rank">Concilio General Hispano</span>
-                  <span class="accar-conc-year">633 d.C.</span>
+                  <span class="accar-conc-rank" data-es="Concilio General Hispano" data-en="General Hispanic Council">Concilio General Hispano</span>
+                  <span class="accar-conc-year" data-es="633 d.C." data-en="633 A.D.">633 d.C.</span>
                 </div>
-                <h3>Toledo IV</h3>
-                <p class="accar-conc-pope">San Isidoro de Sevilla · 62 Obispos</p>
-                <p class="accar-conc-desc">Unificación litúrgica hispana, creación de escuelas catedralicias (precursoras de los seminarios) y ordenación político-moral.</p>
-                <a href="#" class="accar-conc-btn">Ficha en preparación →</a>
+                <h3 data-es="Toledo IV" data-en="Toledo IV">Toledo IV</h3>
+                <p class="accar-conc-pope" data-es="San Isidoro de Sevilla · 62 Obispos" data-en="St. Isidore of Seville · 62 Bishops">San Isidoro de Sevilla · 62 Obispos</p>
+                <p class="accar-conc-desc" data-es="Unificación litúrgica hispana, creación de escuelas catedralicias (precursoras de los seminarios) y ordenación político-moral." data-en="Hispanic liturgical unification, establishment of cathedral schools (forerunners of seminaries), and moral-political governance.">Unificación litúrgica hispana, creación de escuelas catedralicias (precursoras de los seminarios) y ordenación político-moral.</p>
+                <a href="#" class="accar-conc-btn" data-es="Ficha en preparación →" data-en="Entry in preparation →">Ficha en preparación →</a>
               </div>
             </article>
 
@@ -366,13 +366,13 @@
               </div>
               <div class="accar-conc-info">
                 <div class="accar-conc-meta-top">
-                  <span class="accar-conc-rank">Sínodo Anglosajón</span>
-                  <span class="accar-conc-year">664 d.C.</span>
+                  <span class="accar-conc-rank" data-es="Sínodo Anglosajón" data-en="Anglo-Saxon Synod">Sínodo Anglosajón</span>
+                  <span class="accar-conc-year" data-es="664 d.C." data-en="664 A.D.">664 d.C.</span>
                 </div>
-                <h3>Whitby</h3>
-                <p class="accar-conc-pope">San Wilfrido de York y Rey Oswiu de Northumbria</p>
-                <p class="accar-conc-desc">Adopción en las Islas Británicas del cómputo pascual y usos romanos por reverencia a las llaves conferidas a San Pedro.</p>
-                <a href="#" class="accar-conc-btn">Ficha en preparación →</a>
+                <h3 data-es="Whitby" data-en="Whitby">Whitby</h3>
+                <p class="accar-conc-pope" data-es="San Wilfrido de York y Rey Oswiu de Northumbria" data-en="St. Wilfrid of York &amp; King Oswiu of Northumbria">San Wilfrido de York y Rey Oswiu de Northumbria</p>
+                <p class="accar-conc-desc" data-es="Adopción en las Islas Británicas del cómputo pascual y usos romanos por reverencia a las llaves conferidas a San Pedro." data-en="Adoption of the Roman Easter reckoning and liturgical customs in Britain out of reverence for the keys entrusted to St. Peter.">Adopción en las Islas Británicas del cómputo pascual y usos romanos por reverencia a las llaves conferidas a San Pedro.</p>
+                <a href="#" class="accar-conc-btn" data-es="Ficha en preparación →" data-en="Entry in preparation →">Ficha en preparación →</a>
               </div>
             </article>
 
@@ -383,13 +383,13 @@
               </div>
               <div class="accar-conc-info">
                 <div class="accar-conc-meta-top">
-                  <span class="accar-conc-rank">Concilio Dogmático</span>
-                  <span class="accar-conc-year">675 d.C.</span>
+                  <span class="accar-conc-rank" data-es="Concilio Dogmático" data-en="Dogmatic Council">Concilio Dogmático</span>
+                  <span class="accar-conc-year" data-es="675 d.C." data-en="675 A.D.">675 d.C.</span>
                 </div>
-                <h3>Toledo XI</h3>
-                <p class="accar-conc-pope">Quirico de Toledo · Hispania Visigoda</p>
-                <p class="accar-conc-desc">Promulgación de la célebre Fórmula de Fe Toledana, joya de precisión teológica trinitaria y cristológica (DH 525–541).</p>
-                <a href="#" class="accar-conc-btn">Ficha en preparación →</a>
+                <h3 data-es="Toledo XI" data-en="Toledo XI">Toledo XI</h3>
+                <p class="accar-conc-pope" data-es="Quirico de Toledo · Hispania Visigoda" data-en="Quiricus of Toledo · Visigothic Hispania">Quirico de Toledo · Hispania Visigoda</p>
+                <p class="accar-conc-desc" data-es="Promulgación de la célebre Fórmula de Fe Toledana, joya de precisión teológica trinitaria y cristológica (DH 525–541)." data-en="Promulgation of the celebrated Symbol of Toledo, a jewel of Trinitarian and Christological theological precision (DH 525–541).">Promulgación de la célebre Fórmula de Fe Toledana, joya de precisión teológica trinitaria y cristológica (DH 525–541).</p>
+                <a href="#" class="accar-conc-btn" data-es="Ficha en preparación →" data-en="Entry in preparation →">Ficha en preparación →</a>
               </div>
             </article>
 
@@ -400,13 +400,13 @@
               </div>
               <div class="accar-conc-info">
                 <div class="accar-conc-meta-top">
-                  <span class="accar-conc-rank">Concilio Carolingio</span>
-                  <span class="accar-conc-year">794 d.C.</span>
+                  <span class="accar-conc-rank" data-es="Concilio Carolingio" data-en="Carolingian Council">Concilio Carolingio</span>
+                  <span class="accar-conc-year" data-es="794 d.C." data-en="794 A.D.">794 d.C.</span>
                 </div>
-                <h3>Frankfurt</h3>
-                <p class="accar-conc-pope">Legados del Papa Adriano I y Carlomagno</p>
-                <p class="accar-conc-desc">Condena definitiva de la herejía adopcionista de Elipando de Toledo y Félix de Urgel en comunión con Roma.</p>
-                <a href="#" class="accar-conc-btn">Ficha en preparación →</a>
+                <h3 data-es="Frankfurt" data-en="Frankfurt">Frankfurt</h3>
+                <p class="accar-conc-pope" data-es="Legados del Papa Adriano I y Carlomagno" data-en="Legates of Pope Adrian I &amp; Charlemagne">Legados del Papa Adriano I y Carlomagno</p>
+                <p class="accar-conc-desc" data-es="Condena definitiva de la herejía adopcionista de Elipando de Toledo y Félix de Urgel en comunión con Roma." data-en="Definitive condemnation of the Adoptionist heresy of Elipandus of Toledo and Felix of Urgell in communion with Rome.">Condena definitiva de la herejía adopcionista de Elipando de Toledo y Félix de Urgel en comunión con Roma.</p>
+                <a href="#" class="accar-conc-btn" data-es="Ficha en preparación →" data-en="Entry in preparation →">Ficha en preparación →</a>
               </div>
             </article>
 
@@ -417,13 +417,13 @@
               </div>
               <div class="accar-conc-info">
                 <div class="accar-conc-meta-top">
-                  <span class="accar-conc-rank">Concilio Leonés</span>
-                  <span class="accar-conc-year">1055 d.C.</span>
+                  <span class="accar-conc-rank" data-es="Concilio Leonés" data-en="Leonese Council">Concilio Leonés</span>
+                  <span class="accar-conc-year" data-es="1055 d.C." data-en="1055 A.D.">1055 d.C.</span>
                 </div>
-                <h3>Coyanza</h3>
-                <p class="accar-conc-pope">Reino de León · Fernando I y Sancha</p>
-                <p class="accar-conc-desc">Renovación moral del clero, restauración litúrgica y preludio hispano de la gran Reforma Gregoriana.</p>
-                <a href="#" class="accar-conc-btn">Ficha en preparación →</a>
+                <h3 data-es="Coyanza" data-en="Coyanza">Coyanza</h3>
+                <p class="accar-conc-pope" data-es="Reino de León · Fernando I y Sancha" data-en="Kingdom of León · Ferdinand I &amp; Sancha">Reino de León · Fernando I y Sancha</p>
+                <p class="accar-conc-desc" data-es="Renovación moral del clero, restauración litúrgica y preludio hispano de la gran Reforma Gregoriana." data-en="Moral renewal of the clergy, liturgical restoration, and Hispanic prelude to the great Gregorian Reform.">Renovación moral del clero, restauración litúrgica y preludio hispano de la gran Reforma Gregoriana.</p>
+                <a href="#" class="accar-conc-btn" data-es="Ficha en preparación →" data-en="Entry in preparation →">Ficha en preparación →</a>
               </div>
             </article>
 
@@ -434,13 +434,13 @@
               </div>
               <div class="accar-conc-info">
                 <div class="accar-conc-meta-top">
-                  <span class="accar-conc-rank">Concilio Pontificio</span>
-                  <span class="accar-conc-year">1095 d.C.</span>
+                  <span class="accar-conc-rank" data-es="Concilio Pontificio" data-en="Pontifical Council">Concilio Pontificio</span>
+                  <span class="accar-conc-year" data-es="1095 d.C." data-en="1095 A.D.">1095 d.C.</span>
                 </div>
-                <h3>Clermont</h3>
-                <p class="accar-conc-pope">Presidido personalmente por el Papa Beato Urbano II</p>
-                <p class="accar-conc-desc">Decretos contra la simonía y la investidura laica, promulgación de la Tregua de Dios y auxilio a los cristianos de Oriente.</p>
-                <a href="#" class="accar-conc-btn">Ficha en preparación →</a>
+                <h3 data-es="Clermont" data-en="Clermont">Clermont</h3>
+                <p class="accar-conc-pope" data-es="Presidido personalmente por el Papa Beato Urbano II" data-en="Presided personally by Pope Bl. Urban II">Presidido personalmente por el Papa Beato Urbano II</p>
+                <p class="accar-conc-desc" data-es="Decretos contra la simonía y la investidura laica, promulgación de la Tregua de Dios y auxilio a los cristianos de Oriente." data-en="Decrees against simony and lay investiture, proclamation of the Truce of God, and aid for the Christians of the East.">Decretos contra la simonía y la investidura laica, promulgación de la Tregua de Dios y auxilio a los cristianos de Oriente.</p>
+                <a href="#" class="accar-conc-btn" data-es="Ficha en preparación →" data-en="Entry in preparation →">Ficha en preparación →</a>
               </div>
             </article>
 
