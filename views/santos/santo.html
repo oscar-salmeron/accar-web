@@ -1,7 +1,7 @@
-<!-- ===== ACCAR | FICHA HAGIOGRÁFICA Y LITÚRGICA DEL SANTO ===== -->
+<!-- ===== ACCAR | FICHA HAGIOGRÁFICA Y LITÚRGICA DEL SANTO (BILINGÜE ES | EN) ===== -->
 <main id="app-santoral" class="accar-santo-ficha">
   <div class="accar-santo-inner">
-    <div id="loading" class="accar-santo-spinner">✠ Abriendo el Martirologio Romano...</div>
+    <div id="loading" class="accar-santo-spinner" data-es="✠ Abriendo el Martirologio Romano..." data-en="✠ Opening the Roman Martyrology...">✠ Abriendo el Martirologio Romano...</div>
     <article id="santo-container" style="display: none;"></article>
   </div>
 </main>
@@ -627,16 +627,36 @@ import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebase
 import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
-    apiKey: "AIzaSyDSCSWYM5dgkIfVK-uBe1oWkeU7se4fvFg",
-    authDomain: "accar-web.firebaseapp.com",
-    projectId: "accar-web",
-    storageBucket: "accar-web.firebasestorage.app",
-    messagingSenderId: "249370548582",
-    appId: "1:249370548582:web:6b35298df41771113910a7"
+  apiKey: "AIzaSyDSCSWYM5dgkIfVK-uBe1oWkeU7se4fvFg",
+  authDomain: "accar-web.firebaseapp.com",
+  projectId: "accar-web",
+  storageBucket: "accar-web.firebasestorage.app",
+  messagingSenderId: "249370548582",
+  appId: "1:249370548582:web:6b35298df41771113910a7"
 };
 
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 const db = getFirestore(app);
+
+function esEn() {
+  if (typeof window.getAccarLang === "function") return window.getAccarLang() === "en";
+  return (document.documentElement.lang || "").toLowerCase().startsWith("en");
+}
+
+const MESES_MAP = [
+  { es: "Enero", en: "January" },
+  { es: "Febrero", en: "February" },
+  { es: "Marzo", en: "March" },
+  { es: "Abril", en: "April" },
+  { es: "Mayo", en: "May" },
+  { es: "Junio", en: "June" },
+  { es: "Julio", en: "July" },
+  { es: "Agosto", en: "August" },
+  { es: "Septiembre", en: "September" },
+  { es: "Octubre", en: "October" },
+  { es: "Noviembre", en: "November" },
+  { es: "Diciembre", en: "December" }
+];
 
 const santoID = window.santoID || "san-oscar-romero";
 const mainSantoral = document.getElementById("app-santoral");
@@ -646,194 +666,301 @@ const loading = document.getElementById("loading");
 // Limpiar cualquier clase heredada en body para no teñir otras vistas
 document.body.classList.remove("theme-rojo", "theme-blanco", "theme-verde", "theme-morado", "theme-celeste", "theme-negro", "theme-realeza", "theme-gloria");
 
+if (loading) {
+  loading.textContent = esEn()
+    ? "✠ Opening the Roman Martyrology..."
+    : "✠ Abriendo el Martirologio Romano...";
+}
+
 window.navegarDesdeSanto = function(vista, mesRetorno = null) {
-    document.body.classList.remove("theme-rojo", "theme-blanco", "theme-verde", "theme-morado", "theme-celeste", "theme-negro", "theme-realeza", "theme-gloria");
-    if (mesRetorno) {
-        window.mesRetornoSantoral = mesRetorno;
-    }
-    loadView(vista);
+  document.body.classList.remove("theme-rojo", "theme-blanco", "theme-verde", "theme-morado", "theme-celeste", "theme-negro", "theme-realeza", "theme-gloria");
+  if (mesRetorno) {
+    window.mesRetornoSantoral = mesRetorno;
+  }
+  loadView(vista);
 };
 
 function normalizarImagenSanto(ruta) {
-    if (!ruta) return "";
-    let limpia = ruta.trim();
-    if (limpia.startsWith("../../")) limpia = "/" + limpia.slice(6);
-    else if (limpia.startsWith("../")) limpia = "/" + limpia.slice(3);
-    else if (!limpia.startsWith("/") && !limpia.startsWith("http://") && !limpia.startsWith("https://")) {
-        limpia = "/" + limpia;
-    }
-    return limpia;
+  if (!ruta) return "";
+  let limpia = ruta.trim();
+  if (limpia.startsWith("../../")) limpia = "/" + limpia.slice(6);
+  else if (limpia.startsWith("../")) limpia = "/" + limpia.slice(3);
+  else if (!limpia.startsWith("/") && !limpia.startsWith("http://") && !limpia.startsWith("https://")) {
+    limpia = "/" + limpia;
+  }
+  return limpia;
 }
 
 function formatearProsaSagrada(texto) {
-    if (!texto) return "";
-    const str = String(texto).trim();
-    if (/<p[\s>]|<br\s*\/?>/i.test(str)) {
-        return `<p>${str}</p>`;
-    }
-    return str
-        .split(/\n\s*\n/)
-        .map(bloque => `<p>${bloque.trim().replace(/\n/g, "<br>")}</p>`)
-        .join("");
+  if (!texto) return "";
+  const str = String(texto).trim();
+  if (/<p[\s>]|<br\s*\/?>/i.test(str)) {
+    return `<p>${str}</p>`;
+  }
+  return str
+    .split(/\n\s*\n/)
+    .map(bloque => `<p>${bloque.trim().replace(/\n/g, "<br>")}</p>`)
+    .join("");
 }
 
 function formatearLeccion(lec) {
-    const str = String(lec || "").trim();
-    if (!str || /<strong[\s>]/i.test(str)) return str;
-    const idx = str.indexOf(":");
-    if (idx > 0 && idx < 68) {
-        return `<strong>${str.slice(0, idx + 1)}</strong>${str.slice(idx + 1)}`;
-    }
-    return str;
+  const str = String(lec || "").trim();
+  if (!str || /<strong[\s>]/i.test(str)) return str;
+  const idx = str.indexOf(":");
+  if (idx > 0 && idx < 68) {
+    return `<strong>${str.slice(0, idx + 1)}</strong>${str.slice(idx + 1)}`;
+  }
+  return str;
 }
 
-if (santoID) {
-    try {
-        const docRef = doc(db, "santos", santoID);
-        const docSnap = await getDoc(docRef);
+function parsearFechaLiturgica(fechaRawEs, fechaRawEn) {
+  let mesObj = null;
+  let fechaEs = String(fechaRawEs || "").trim();
+  let fechaEn = String(fechaRawEn || "").trim();
 
-        if (docSnap.exists()) {
-            const data = docSnap.data();
-
-            const sinAcentos = (txt = "") =>
-                String(txt).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-
-            const todosLosTemas = ["rojo", "blanco", "blanco-hueso", "crema", "verde", "morado", "celeste", "negro", "realeza", "gloria"];
-            const temasClaros = ["celeste", "blanco-hueso", "crema", "blanco", "gloria"];
-
-            const colorRaw = sinAcentos(data.color || "blanco").trim();
-            const nombreClave = sinAcentos(data.nombre_completo || "");
-            const patronazgoClave = sinAcentos(data.patronazgo || "");
-            const textoClave = `${nombreClave} ${patronazgoClave}`;
-
-            const esSantaMujer = /\b(santa|santas|beata|beatas|sor|madre)\b/.test(nombreClave) &&
-                !/\b(san|santo|santos|beato|beatos)\b/.test(nombreClave);
-
-            let temaElegido = "crema";
-            if (["rojo", "verde", "morado", "negro", "realeza", "gloria", "celeste", "crema", "blanco-hueso"].includes(colorRaw)) {
-                temaElegido = colorRaw;
-            } else if (colorRaw === "hueso" || colorRaw === "virgen") {
-                temaElegido = "blanco-hueso";
-            } else {
-                // Cuando el color litúrgico base es blanco, distinguimos según la dignidad real de la celebración
-                if (/\b(virgen maria|santisima virgen|nuestra senora|madre de dios|inmaculada concepcion|asuncion de la|presentacion de la virgen|visitacion de la virgen|natividad de la virgen|bienaventurada virgen|corazon inmaculado|dulce nombre de maria|santa maria la mayor|virgen de|virgen del)\b/.test(nombreClave)) {
-                    temaElegido = "celeste";
-                } else if (/\b(jesucristo|nuestro senor|santisima trinidad|corpus christi|sagrado corazon de jesus|transfiguracion|ascension del senor|epifania|natividad del senor|bautismo del senor|sagrada familia)\b/.test(nombreClave)) {
-                    temaElegido = "gloria";
-                } else if (esSantaMujer && /\b(virgen|virgenes|monja|religiosa|abadesa|consagrada|carmelita|clarisa)\b/.test(textoClave) && !/\b(reina|viuda|esposa)\b/.test(textoClave)) {
-                    temaElegido = "blanco-hueso";
-                } else {
-                    temaElegido = "crema";
-                }
-            }
-
-            if (mainSantoral) {
-                todosLosTemas.forEach(t => mainSantoral.classList.remove(`santo-tema-${t}`));
-                mainSantoral.classList.remove("santo-lienzo-claro");
-                mainSantoral.classList.add(`santo-tema-${temaElegido}`);
-                if (temasClaros.includes(temaElegido)) {
-                    mainSantoral.classList.add("santo-lienzo-claro");
-                }
-            }
-
-            const mesesValidos = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
-            let mesValido = null;
-            if (data.fecha_texto && data.fecha_texto.includes(" de ")) {
-                const posibleMes = data.fecha_texto.split(" de ").pop().trim();
-                const encontrado = mesesValidos.find(m => m.toLowerCase() === posibleMes.toLowerCase());
-                if (encontrado) mesValido = encontrado;
-            }
-
-            const migasMesHTML = mesValido
-                ? `<a href="/ver/santoral" onclick="event.preventDefault(); window.navegarDesdeSanto('views/santos/inicio-santos.html', '${mesValido}');">${mesValido}</a> <span class="accar-bc-sep">›</span>`
-                : "";
-
-            const leccionesHTML = Array.isArray(data.lecciones) && data.lecciones.length
-                ? data.lecciones.map(lec => `<li>${formatearLeccion(lec)}</li>`).join("")
-                : "";
-
-            const santosAdicionalesHTML = Array.isArray(data.santos_adicionales) && data.santos_adicionales.length
-                ? data.santos_adicionales.map(santo => `<li>${santo}</li>`).join("")
-                : "";
-
-            const imgPath = normalizarImagenSanto(data.imagen);
-
-            document.title = `${data.nombre_completo || "Santo del Día"} | ACCAR`;
-
-            container.innerHTML = `
-                <div class="accar-santo-topbar">
-                  <nav class="accar-santo-MinimalBc" aria-label="Ruta de navegación">
-                    <a href="/" onclick="event.preventDefault(); window.navegarDesdeSanto('views/inicio.html');">Inicio</a>
-                    <span class="accar-bc-sep">›</span>
-                    <a href="/ver/santoral" onclick="event.preventDefault(); window.navegarDesdeSanto('views/santos/inicio-santos.html');">Santoral</a>
-                    <span class="accar-bc-sep">›</span>
-                    ${migasMesHTML}
-                    <span class="accar-bc-current">${data.fecha_texto || ""}</span>
-                  </nav>
-                </div>
-
-                <header class="accar-santo-hero">
-                  ${imgPath ? `
-                  <div class="accar-santo-portrait">
-                    <img src="${imgPath}" alt="${data.nombre_completo || ""}" onerror="this.onerror=null; this.parentElement.style.display='none';">
-                  </div>` : ""}
-
-                  <div class="accar-santo-head">
-                    ${data.fecha_texto ? `<div class="accar-santo-kicker"><span>✠</span><span>${data.fecha_texto}</span><span>✠</span></div>` : ""}
-                    <h1 class="accar-santo-title santo-nombre">${data.nombre_completo || ""}</h1>
-                    <div class="accar-santo-rule" aria-hidden="true"></div>
-                    ${data.patronazgo ? `<p class="accar-santo-subtitle">${data.patronazgo}</p>` : ""}
-                  </div>
-                </header>
-
-                <div class="accar-santo-article">
-                  <h2 class="accar-santo-section-title">Biografía Espiritual</h2>
-                  <div class="accar-santo-prose">
-                    ${formatearProsaSagrada(data.biografia)}
-                  </div>
-
-                  ${data.frase ? `
-                  <blockquote class="accar-santo-quote">
-                    <div class="accar-santo-quote-label">✠ Palabras de ${data.nombre_completo || "este Santo"}</div>
-                    <p class="accar-santo-quote-body">${data.frase}</p>
-                  </blockquote>` : ""}
-
-                  ${leccionesHTML ? `
-                  <h2 class="accar-santo-section-title">Lecciones Espirituales</h2>
-                  <ul class="accar-lecciones-list">${leccionesHTML}</ul>` : ""}
-
-                  ${data.cita_biblica ? `
-                  <h2 class="accar-santo-section-title">Cita Bíblica</h2>
-                  <div class="accar-cita-biblica">${data.cita_biblica}</div>` : ""}
-
-                  ${data.meditacion ? `
-                  <h2 class="accar-santo-section-title">Meditación del Día</h2>
-                  <div class="accar-santo-prose">
-                    ${formatearProsaSagrada(data.meditacion)}
-                  </div>` : ""}
-
-                  ${data.oracion ? `
-                  <div class="accar-oracion-card">
-                    <h3 class="accar-oracion-head">✠ Oración ✠</h3>
-                    <div class="accar-oracion-body">
-                      ${formatearProsaSagrada(data.oracion)}
-                    </div>
-                  </div>` : ""}
-
-                  ${santosAdicionalesHTML ? `
-                  <h2 class="accar-santo-section-title">También se celebran hoy</h2>
-                  <ul class="accar-santos-adicionales">${santosAdicionalesHTML}</ul>` : ""}
-                </div>
-            `;
-
-            loading.style.display = "none";
-            container.style.display = "block";
-        } else {
-            loading.innerHTML = "Ficha del santo no encontrada en Firebase.";
-        }
-    } catch (error) {
-        console.error("Error cargando de Firebase:", error);
-        if (loading) loading.innerHTML = "Error al conectar con la base de datos.";
+  const m = fechaEs.match(/^(\d{1,2})\s+de\s+([A-Za-zÁÉÍÓÚáéíóúñÑ]+)$/i);
+  if (m) {
+    const dia = m[1];
+    const mesNombre = m[2].trim().toLowerCase();
+    mesObj = MESES_MAP.find(item => item.es.toLowerCase() === mesNombre) || null;
+    if (mesObj && !fechaEn) {
+      fechaEn = `${mesObj.en} ${dia}`;
     }
+  } else if (fechaEs.includes(" de ")) {
+    const posibleMes = fechaEs.split(" de ").pop().trim().toLowerCase();
+    mesObj = MESES_MAP.find(item => item.es.toLowerCase() === posibleMes) || null;
+  }
+
+  return {
+    mesEs: mesObj ? mesObj.es : null,
+    mesEn: mesObj ? mesObj.en : null,
+    fechaMostrar: esEn() ? (fechaEn || fechaEs) : fechaEs
+  };
+}
+
+let cachedSantoData = null;
+let estadoCargaSanto = "loading";
+
+function renderizarFichaSanto(data) {
+  if (!container || !data) return;
+  const en = esEn();
+
+  const nombreMostrar = en
+    ? (data.nombre_completo_en || data.nombre_en || data.nombre_completo || "")
+    : (data.nombre_completo || "");
+  const patronazgoMostrar = en
+    ? (data.patronazgo_en || data.patronazgo || "")
+    : (data.patronazgo || "");
+  const biografiaMostrar = en
+    ? (data.biografia_en || data.biografia || "")
+    : (data.biografia || "");
+  const fraseMostrar = en
+    ? (data.frase_en || data.frase || "")
+    : (data.frase || "");
+  const citaBiblicaMostrar = en
+    ? (data.cita_biblica_en || data.cita_biblica || "")
+    : (data.cita_biblica || "");
+  const meditacionMostrar = en
+    ? (data.meditacion_en || data.meditacion || "")
+    : (data.meditacion || "");
+  const oracionMostrar = en
+    ? (data.oracion_en || data.oracion || "")
+    : (data.oracion || "");
+
+  const listaLecciones = (en && Array.isArray(data.lecciones_en) && data.lecciones_en.length)
+    ? data.lecciones_en
+    : data.lecciones;
+  const listaAdicionales = (en && Array.isArray(data.santos_adicionales_en) && data.santos_adicionales_en.length)
+    ? data.santos_adicionales_en
+    : data.santos_adicionales;
+
+  const infoFecha = parsearFechaLiturgica(data.fecha_texto, data.fecha_texto_en);
+
+  const migasMesHTML = infoFecha.mesEs
+    ? `<a href="/ver/santoral" onclick="event.preventDefault(); window.navegarDesdeSanto('views/santos/inicio-santos.html', '${infoFecha.mesEs}');">${en ? infoFecha.mesEn : infoFecha.mesEs}</a> <span class="accar-bc-sep">›</span>`
+    : "";
+
+  const leccionesHTML = Array.isArray(listaLecciones) && listaLecciones.length
+    ? listaLecciones.map(lec => `<li>${formatearLeccion(lec)}</li>`).join("")
+    : "";
+
+  const santosAdicionalesHTML = Array.isArray(listaAdicionales) && listaAdicionales.length
+    ? listaAdicionales.map(santo => `<li>${santo}</li>`).join("")
+    : "";
+
+  const imgPath = normalizarImagenSanto(data.imagen);
+
+  document.title = `${nombreMostrar || (en ? "Saint of the Day" : "Santo del Día")} | ACCAR`;
+
+  container.innerHTML = `
+    <div class="accar-santo-topbar">
+      <nav class="accar-santo-MinimalBc" aria-label="${en ? "Breadcrumb navigation" : "Ruta de navegación"}">
+        <a href="/" onclick="event.preventDefault(); window.navegarDesdeSanto('views/inicio.html');">${en ? "Home" : "Inicio"}</a>
+        <span class="accar-bc-sep">›</span>
+        <a href="/ver/santoral" onclick="event.preventDefault(); window.navegarDesdeSanto('views/santos/inicio-santos.html');">${en ? "Saints Calendar" : "Santoral"}</a>
+        <span class="accar-bc-sep">›</span>
+        ${migasMesHTML}
+        <span class="accar-bc-current">${infoFecha.fechaMostrar}</span>
+      </nav>
+    </div>
+
+    <header class="accar-santo-hero">
+      ${imgPath ? `
+      <div class="accar-santo-portrait">
+        <img src="${imgPath}" alt="${nombreMostrar}" onerror="this.onerror=null; this.parentElement.style.display='none';">
+      </div>` : ""}
+
+      <div class="accar-santo-head">
+        ${infoFecha.fechaMostrar ? `<div class="accar-santo-kicker"><span>✠</span><span>${infoFecha.fechaMostrar}</span><span>✠</span></div>` : ""}
+        <h1 class="accar-santo-title santo-nombre">${nombreMostrar}</h1>
+        <div class="accar-santo-rule" aria-hidden="true"></div>
+        ${patronazgoMostrar ? `<p class="accar-santo-subtitle">${patronazgoMostrar}</p>` : ""}
+      </div>
+    </header>
+
+    <div class="accar-santo-article">
+      <h2 class="accar-santo-section-title">${en ? "Spiritual Biography" : "Biografía Espiritual"}</h2>
+      <div class="accar-santo-prose">
+        ${formatearProsaSagrada(biografiaMostrar)}
+      </div>
+
+      ${fraseMostrar ? `
+      <blockquote class="accar-santo-quote">
+        <div class="accar-santo-quote-label">${en ? `✠ Words of ${nombreMostrar || "this Saint"}` : `✠ Palabras de ${nombreMostrar || "este Santo"}`}</div>
+        <p class="accar-santo-quote-body">${fraseMostrar}</p>
+      </blockquote>` : ""}
+
+      ${leccionesHTML ? `
+      <h2 class="accar-santo-section-title">${en ? "Spiritual Lessons" : "Lecciones Espirituales"}</h2>
+      <ul class="accar-lecciones-list">${leccionesHTML}</ul>` : ""}
+
+      ${citaBiblicaMostrar ? `
+      <h2 class="accar-santo-section-title">${en ? "Biblical Citation" : "Cita Bíblica"}</h2>
+      <div class="accar-cita-biblica">${citaBiblicaMostrar}</div>` : ""}
+
+      ${meditacionMostrar ? `
+      <h2 class="accar-santo-section-title">${en ? "Daily Meditation" : "Meditación del Día"}</h2>
+      <div class="accar-santo-prose">
+        ${formatearProsaSagrada(meditacionMostrar)}
+      </div>` : ""}
+
+      ${oracionMostrar ? `
+      <div class="accar-oracion-card">
+        <h3 class="accar-oracion-head">${en ? "✠ Prayer ✠" : "✠ Oración ✠"}</h3>
+        <div class="accar-oracion-body">
+          ${formatearProsaSagrada(oracionMostrar)}
+        </div>
+      </div>` : ""}
+
+      ${santosAdicionalesHTML ? `
+      <h2 class="accar-santo-section-title">${en ? "Also Celebrated Today" : "También se celebran hoy"}</h2>
+      <ul class="accar-santos-adicionales">${santosAdicionalesHTML}</ul>` : ""}
+    </div>
+  `;
+}
+
+function alCambiarIdiomaSanto() {
+  if (!document.getElementById("app-santoral")) {
+    if (window.__accarSantoLangListener) {
+      window.removeEventListener("accar:langchange", window.__accarSantoLangListener);
+      window.__accarSantoLangListener = null;
+    }
+    return;
+  }
+
+  const en = esEn();
+  if (estadoCargaSanto === "ok" && cachedSantoData) {
+    renderizarFichaSanto(cachedSantoData);
+  } else if (loading) {
+    if (estadoCargaSanto === "notfound") {
+      loading.innerHTML = en
+        ? "Saint’s entry not found in Firebase."
+        : "Ficha del santo no encontrada en Firebase.";
+    } else if (estadoCargaSanto === "error") {
+      loading.innerHTML = en
+        ? "Error connecting to the database."
+        : "Error al conectar con la base de datos.";
+    } else {
+      loading.innerHTML = en
+        ? "✠ Opening the Roman Martyrology..."
+        : "✠ Abriendo el Martirologio Romano...";
+    }
+  }
+}
+
+if (window.__accarSantoLangListener) {
+  window.removeEventListener("accar:langchange", window.__accarSantoLangListener);
+}
+window.__accarSantoLangListener = alCambiarIdiomaSanto;
+window.addEventListener("accar:langchange", window.__accarSantoLangListener);
+
+if (santoID) {
+  try {
+    const docRef = doc(db, "santos", santoID);
+    const docSnap = await getDoc(docRef);
+
+    if (docSnap.exists()) {
+      const data = docSnap.data();
+      cachedSantoData = data;
+      estadoCargaSanto = "ok";
+
+      const sinAcentos = (txt = "") =>
+        String(txt).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+      const todosLosTemas = ["rojo", "blanco", "blanco-hueso", "crema", "verde", "morado", "celeste", "negro", "realeza", "gloria"];
+      const temasClaros = ["celeste", "blanco-hueso", "crema", "blanco", "gloria"];
+
+      const colorRaw = sinAcentos(data.color || "blanco").trim();
+      const nombreClave = sinAcentos(data.nombre_completo || "");
+      const patronazgoClave = sinAcentos(data.patronazgo || "");
+      const textoClave = `${nombreClave} ${patronazgoClave}`;
+
+      const esSantaMujer = /\b(santa|santas|beata|beatas|sor|madre)\b/.test(nombreClave) &&
+        !/\b(san|santo|santos|beato|beatos)\b/.test(nombreClave);
+
+      let temaElegido = "crema";
+      if (["rojo", "verde", "morado", "negro", "realeza", "gloria", "celeste", "crema", "blanco-hueso"].includes(colorRaw)) {
+        temaElegido = colorRaw;
+      } else if (colorRaw === "hueso" || colorRaw === "virgen") {
+        temaElegido = "blanco-hueso";
+      } else {
+        if (/\b(virgen maria|santisima virgen|nuestra senora|madre de dios|inmaculada concepcion|asuncion de la|presentacion de la virgen|visitacion de la virgen|natividad de la virgen|bienaventurada virgen|corazon inmaculado|dulce nombre de maria|santa maria la mayor|virgen de|virgen del)\b/.test(nombreClave)) {
+          temaElegido = "celeste";
+        } else if (/\b(jesucristo|nuestro senor|santisima trinidad|corpus christi|sagrado corazon de jesus|transfiguracion|ascension del senor|epifania|natividad del senor|bautismo del senor|sagrada familia)\b/.test(nombreClave)) {
+          temaElegido = "gloria";
+        } else if (esSantaMujer && /\b(virgen|virgenes|monja|religiosa|abadesa|consagrada|carmelita|clarisa)\b/.test(textoClave) && !/\b(reina|viuda|esposa)\b/.test(textoClave)) {
+          temaElegido = "blanco-hueso";
+        } else {
+          temaElegido = "crema";
+        }
+      }
+
+      if (mainSantoral) {
+        todosLosTemas.forEach(t => mainSantoral.classList.remove(`santo-tema-${t}`));
+        mainSantoral.classList.remove("santo-lienzo-claro");
+        mainSantoral.classList.add(`santo-tema-${temaElegido}`);
+        if (temasClaros.includes(temaElegido)) {
+          mainSantoral.classList.add("santo-lienzo-claro");
+        }
+      }
+
+      renderizarFichaSanto(data);
+      loading.style.display = "none";
+      container.style.display = "block";
+    } else {
+      estadoCargaSanto = "notfound";
+      loading.innerHTML = esEn()
+        ? "Saint’s entry not found in Firebase."
+        : "Ficha del santo no encontrada en Firebase.";
+    }
+  } catch (error) {
+    estadoCargaSanto = "error";
+    console.error("Error cargando de Firebase:", error);
+    if (loading) {
+      loading.innerHTML = esEn()
+        ? "Error connecting to the database."
+        : "Error al conectar con la base de datos.";
+    }
+  }
 }
 </script>
