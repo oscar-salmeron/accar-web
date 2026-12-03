@@ -627,13 +627,16 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="15 18 9 12 15 6"></polyline>
         </svg>
-        <span class="btn-text-hide">Estante</span>
+        <span class="btn-text-hide" id="btnVolverLabel">Estante</span>
       </button>
     </div>
 
     <div class="book-title-bar" id="bookTitleBar">Biblioteca ACCAR</div>
 
     <div class="topbar-right">
+      <button class="icon-btn" id="btn-lang" type="button" aria-label="Switch to English" title="Switch to English">
+        EN
+      </button>
       <button class="icon-btn btn-aa" id="btn-ajustes" type="button" aria-label="Ajustes de lectura" title="Tamaño de letra, tema y modo de lectura">
         Aa
       </button>
@@ -650,7 +653,7 @@
 
   <aside class="settings-popover" id="settingsPopover" aria-label="Configuración de lectura">
     <div class="setting-group">
-      <span class="setting-label">Formato de lectura</span>
+      <span class="setting-label" id="lblReadingFormat">Formato de lectura</span>
       <div class="segmented" id="modeGroup">
         <button class="seg-btn active" data-mode="libro" type="button">Libro</button>
         <button class="seg-btn" data-mode="cascada" type="button">Cascada</button>
@@ -661,7 +664,7 @@
 
     <div class="setting-group">
       <span class="setting-label">
-        <span>Tamaño de letra (en margen fijo)</span>
+        <span id="lblFontSize">Tamaño de letra (en margen fijo)</span>
         <span id="sizeTag">Mediana</span>
       </span>
       <div class="segmented" id="sizeGroup">
@@ -673,7 +676,7 @@
     </div>
 
     <div class="setting-group">
-      <span class="setting-label">Iluminación de página</span>
+      <span class="setting-label" id="lblTheme">Iluminación de página</span>
       <div class="segmented" id="themeGroup">
         <button class="seg-btn theme-btn-orig active" data-theme="original" type="button">Día</button>
         <button class="seg-btn theme-btn-sepia" data-theme="sepia" type="button">Sepia</button>
@@ -683,7 +686,7 @@
 
     <div class="setting-group">
       <span class="setting-label">
-        <span>Brillo suave</span>
+        <span id="lblBrightness">Brillo suave</span>
         <span id="brightnessVal">100%</span>
       </span>
       <div class="brightness-row">
@@ -717,7 +720,7 @@
       <button class="mini-nav" id="btnNext" type="button" aria-label="Siguiente">▶</button>
     </div>
     <div class="page-meta">
-      <span>Página <strong id="num-pagina">1</strong> de <strong id="total-paginas">--</strong></span>
+      <span><span id="lblPageWord">Página</span> <strong id="num-pagina">1</strong> <span id="lblOfWord">de</span> <strong id="total-paginas">--</strong></span>
     </div>
   </footer>
 
@@ -728,11 +731,134 @@
       const DEFAULT_PDF = 'https://pub-197595ee43bd495bb8fed1458de61700.r2.dev/mariologia/conociendo-a-maria.pdf';
       const urlParams = new URLSearchParams(window.location.search);
       const urlLibro = urlParams.get('pdf') || DEFAULT_PDF;
-      const tituloLibro = urlParams.get('titulo') || 'Sala de Lectura ACCAR';
+      const rawTituloLibro = urlParams.get('titulo') || '';
 
-      document.getElementById('bookTitleBar').textContent = tituloLibro;
-      document.getElementById('sheetHeaderOrnament').textContent = tituloLibro;
-      document.title = tituloLibro + ' | Biblioteca ACCAR';
+      const I18N = {
+        es: {
+          defaultTitle: 'Sala de Lectura ACCAR',
+          docSuffix: 'Biblioteca ACCAR',
+          loaderTitle: 'Abriendo volumen...',
+          loaderSub: 'Conectando con la Biblioteca ACCAR',
+          downloading: 'Descargando libro...',
+          shelf: 'Estante',
+          shelfTitle: 'Volver al estante',
+          langBtn: 'EN',
+          langTitle: 'Switch to English',
+          settingsAria: 'Ajustes de lectura',
+          settingsTitle: 'Tamaño de letra, tema y modo de lectura',
+          fullscreenTitle: 'Pantalla completa',
+          popoverAria: 'Configuración de lectura',
+          readingFormat: 'Formato de lectura',
+          modes: { libro: 'Libro', cascada: 'Cascada', texto: 'Texto Aa' },
+          modeHints: {
+            libro: 'Maquetación original siempre encuadrada dentro de los márgenes.',
+            cascada: 'Desplázate hacia abajo para leer las páginas de corrido.',
+            texto: 'La letra crece dentro de la hoja sin alterar los márgenes laterales.'
+          },
+          fontSizeLabel: 'Tamaño de letra (en margen fijo)',
+          sizes: { sm: 'Pequeña', md: 'Mediana', lg: 'Grande', xl: 'Extra' },
+          themeLabel: 'Iluminación de página',
+          themes: { original: 'Día', sepia: 'Sepia', oscuro: 'Oscuro' },
+          brightnessLabel: 'Brillo suave',
+          prevPage: 'Página anterior',
+          nextPage: 'Página siguiente',
+          prev: 'Anterior',
+          next: 'Siguiente',
+          pageWord: 'Página',
+          ofWord: 'de',
+          toastCover: (sz) => 'Portada encuadrada — avanza de página para ver la letra ' + sz,
+          toastIllustrated: 'Página ilustrada encuadrada al margen',
+          toastFont: (sz) => 'Letra: ' + sz,
+          toastEnd: 'Has llegado al final del libro',
+          toastResumed: (p) => 'Retomando lectura en página ' + p,
+          toastLang: 'Idioma: Español',
+          errTitle: 'No se pudo cargar el documento',
+          errSub: 'Verifica tu conexión a internet e intenta de nuevo.',
+          retry: 'Reintentar'
+        },
+        en: {
+          defaultTitle: 'ACCAR Reading Room',
+          docSuffix: 'ACCAR Library',
+          loaderTitle: 'Opening volume...',
+          loaderSub: 'Connecting to the ACCAR Library',
+          downloading: 'Downloading book...',
+          shelf: 'Shelf',
+          shelfTitle: 'Return to shelf',
+          langBtn: 'ES',
+          langTitle: 'Cambiar a Español',
+          settingsAria: 'Reading settings',
+          settingsTitle: 'Font size, theme, and reading mode',
+          fullscreenTitle: 'Fullscreen',
+          popoverAria: 'Reading configuration',
+          readingFormat: 'Reading format',
+          modes: { libro: 'Book', cascada: 'Scroll', texto: 'Text Aa' },
+          modeHints: {
+            libro: 'Original layout always framed cleanly within the margins.',
+            cascada: 'Scroll down to read all pages continuously.',
+            texto: 'Text scales cleanly inside the page without altering side margins.'
+          },
+          fontSizeLabel: 'Font size (fixed margins)',
+          sizes: { sm: 'Small', md: 'Medium', lg: 'Large', xl: 'Extra' },
+          themeLabel: 'Page lighting',
+          themes: { original: 'Day', sepia: 'Sepia', oscuro: 'Dark' },
+          brightnessLabel: 'Soft brightness',
+          prevPage: 'Previous page',
+          nextPage: 'Next page',
+          prev: 'Previous',
+          next: 'Next',
+          pageWord: 'Page',
+          ofWord: 'of',
+          toastCover: (sz) => 'Cover framed — turn the page to view ' + sz + ' text',
+          toastIllustrated: 'Illustrated page framed to margins',
+          toastFont: (sz) => 'Font size: ' + sz,
+          toastEnd: 'You have reached the end of the book',
+          toastResumed: (p) => 'Resuming reading on page ' + p,
+          toastLang: 'Language: English',
+          errTitle: 'Could not load the document',
+          errSub: 'Please check your internet connection and try again.',
+          retry: 'Retry'
+        }
+      };
+
+      const KNOWN_BOOK_TITLES_EN = {
+        'Conociendo a María': 'Knowing Mary',
+        'Las Glorias de María': 'The Glories of Mary',
+        'Consagración Total': 'Total Consecration'
+      };
+
+      function detectInitialLang() {
+        const qLang = (urlParams.get('lang') || '').toLowerCase();
+        if (qLang === 'en' || qLang === 'es') return qLang;
+        try {
+          const keys = ['accar_lang', 'accarLang', 'accar-lang', 'lang'];
+          for (const k of keys) {
+            const val = (localStorage.getItem(k) || '').toLowerCase();
+            if (val === 'en' || val === 'es') return val;
+          }
+        } catch (e) {}
+        return 'es';
+      }
+
+      let currentLang = detectInitialLang();
+      let loadFailed = false;
+
+      function persistLang(lang) {
+        try {
+          localStorage.setItem('accar_lang', lang);
+          ['accarLang', 'accar-lang', 'lang'].forEach((k) => {
+            if (localStorage.getItem(k) !== null) localStorage.setItem(k, lang);
+          });
+        } catch (e) {}
+      }
+
+      function getDisplayBookTitle() {
+        const t = I18N[currentLang];
+        if (!rawTituloLibro) return t.defaultTitle;
+        if (currentLang === 'en' && KNOWN_BOOK_TITLES_EN[rawTituloLibro]) {
+          return KNOWN_BOOK_TITLES_EN[rawTituloLibro];
+        }
+        return rawTituloLibro;
+      }
 
       pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
@@ -748,6 +874,7 @@
       const totalPagEl = document.getElementById('total-paginas');
       const popover = document.getElementById('settingsPopover');
       const btnAjustes = document.getElementById('btn-ajustes');
+      const btnLang = document.getElementById('btn-lang');
       const loaderOverlay = document.getElementById('loaderOverlay');
       const loaderTitle = document.getElementById('loaderTitle');
       const loaderSub = document.getElementById('loaderSub');
@@ -757,17 +884,11 @@
       const PREFS_KEY = 'accar_visor_prefs_v3';
       const BOOK_KEY = 'accar_visor_page_' + btoa(unescape(encodeURIComponent(urlLibro))).slice(0, 48);
 
-      const SIZE_CONFIG = {
-        sm: { label: 'Pequeña', fontPx: 16 },
-        md: { label: 'Mediana', fontPx: 20 },
-        lg: { label: 'Grande',  fontPx: 25 },
-        xl: { label: 'Extra',   fontPx: 31 }
-      };
-
-      const MODE_HINTS = {
-        libro: 'Maquetación original siempre encuadrada dentro de los márgenes.',
-        cascada: 'Desplázate hacia abajo para leer las páginas de corrido.',
-        texto: 'La letra crece dentro de la hoja sin alterar los márgenes laterales.'
+      const SIZE_FONT_PX = {
+        sm: 16,
+        md: 20,
+        lg: 25,
+        xl: 31
       };
 
       let prefs = {
@@ -809,6 +930,69 @@
         toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
       }
 
+      function applyVisorLanguage() {
+        const t = I18N[currentLang];
+        document.documentElement.lang = currentLang;
+
+        const tituloMostrar = getDisplayBookTitle();
+        document.getElementById('bookTitleBar').textContent = tituloMostrar;
+        document.getElementById('sheetHeaderOrnament').textContent = tituloMostrar;
+        document.title = tituloMostrar + ' | ' + t.docSuffix;
+
+        document.getElementById('btnVolverLabel').textContent = t.shelf;
+        document.getElementById('btn-volver').title = t.shelfTitle;
+
+        if (btnLang) {
+          btnLang.textContent = t.langBtn;
+          btnLang.title = t.langTitle;
+          btnLang.setAttribute('aria-label', t.langTitle);
+        }
+
+        btnAjustes.setAttribute('aria-label', t.settingsAria);
+        btnAjustes.title = t.settingsTitle;
+        const btnFs = document.getElementById('btn-fullscreen');
+        btnFs.setAttribute('aria-label', t.fullscreenTitle);
+        btnFs.title = t.fullscreenTitle;
+
+        popover.setAttribute('aria-label', t.popoverAria);
+        document.getElementById('lblReadingFormat').textContent = t.readingFormat;
+        document.getElementById('lblFontSize').textContent = t.fontSizeLabel;
+        document.getElementById('lblTheme').textContent = t.themeLabel;
+        document.getElementById('lblBrightness').textContent = t.brightnessLabel;
+
+        document.querySelectorAll('#modeGroup .seg-btn').forEach(b => {
+          b.textContent = t.modes[b.dataset.mode] || b.textContent;
+        });
+        document.querySelectorAll('#sizeGroup .seg-btn').forEach(b => {
+          b.textContent = t.sizes[b.dataset.size] || b.textContent;
+        });
+        document.querySelectorAll('#themeGroup .seg-btn').forEach(b => {
+          b.textContent = t.themes[b.dataset.theme] || b.textContent;
+        });
+
+        document.getElementById('sidePrev').setAttribute('aria-label', t.prevPage);
+        document.getElementById('sideNext').setAttribute('aria-label', t.nextPage);
+        document.getElementById('btnPrev').setAttribute('aria-label', t.prev);
+        document.getElementById('btnNext').setAttribute('aria-label', t.next);
+        document.getElementById('lblPageWord').textContent = t.pageWord;
+        document.getElementById('lblOfWord').textContent = t.ofWord;
+
+        if (loadFailed) {
+          loaderTitle.textContent = t.errTitle;
+          loaderSub.innerHTML = t.errSub + '<br><br><button class="btn-retry" onclick="window.location.reload()">' + t.retry + '</button>';
+        } else if (!pdfDoc) {
+          loaderTitle.textContent = t.loaderTitle;
+          loaderSub.textContent = t.loaderSub;
+        }
+
+        cascadaContainer.querySelectorAll('.cascada-slot').forEach(slot => {
+          const ph = slot.querySelector('.slot-placeholder');
+          if (ph) ph.textContent = t.pageWord + ' ' + slot.dataset.page;
+        });
+
+        syncSettingButtons();
+      }
+
       function applyThemeAndBrightness() {
         document.body.classList.remove('tema-sepia', 'tema-oscuro');
         if (prefs.theme === 'sepia') document.body.classList.add('tema-sepia');
@@ -824,14 +1008,15 @@
       }
 
       function syncSettingButtons() {
+        const t = I18N[currentLang];
         document.querySelectorAll('#modeGroup .seg-btn').forEach(b => {
           b.classList.toggle('active', b.dataset.mode === prefs.mode);
         });
         document.querySelectorAll('#sizeGroup .seg-btn').forEach(b => {
           b.classList.toggle('active', b.dataset.size === prefs.size);
         });
-        document.getElementById('sizeTag').textContent = SIZE_CONFIG[prefs.size].label;
-        document.getElementById('modeHint').textContent = MODE_HINTS[prefs.mode];
+        document.getElementById('sizeTag').textContent = t.sizes[prefs.size] || t.sizes.md;
+        document.getElementById('modeHint').textContent = t.modeHints[prefs.mode] || t.modeHints.libro;
         document.body.classList.toggle('modo-cascada', prefs.mode === 'cascada');
       }
 
@@ -957,10 +1142,11 @@
           if (totalChars < 40) {
             await renderCanvasPage(pageNum, pageNum === 1);
             if (notifyIfCover) {
+              const t = I18N[currentLang];
               if (pageNum === 1) {
-                showToast('Portada encuadrada — avanza de página para ver la letra ' + SIZE_CONFIG[prefs.size].label);
+                showToast(t.toastCover(t.sizes[prefs.size]));
               } else {
-                showToast('Página ilustrada encuadrada al margen');
+                showToast(t.toastIllustrated);
               }
             }
             return;
@@ -1011,7 +1197,7 @@
           pageFrame.style.display = 'none';
           cascadaContainer.style.display = 'none';
           textoContainer.style.display = 'block';
-          textoBody.style.fontSize = SIZE_CONFIG[prefs.size].fontPx + 'px';
+          textoBody.style.fontSize = (SIZE_FONT_PX[prefs.size] || 20) + 'px';
 
           textoBody.innerHTML = blocks.map(b => {
             if (b.type === 'h3') {
@@ -1046,6 +1232,7 @@
         const refViewport = refPage.getViewport({ scale: refScale });
         const estW = Math.floor(refViewport.width);
         const estH = Math.floor(refViewport.height);
+        const pageWord = I18N[currentLang].pageWord;
 
         const frag = document.createDocumentFragment();
         for (let i = 1; i <= pdfDoc.numPages; i++) {
@@ -1054,7 +1241,7 @@
           slot.dataset.page = i;
           slot.style.width = estW + 'px';
           slot.style.minHeight = estH + 'px';
-          slot.innerHTML = '<span class="slot-placeholder">Página ' + i + '</span>';
+          slot.innerHTML = '<span class="slot-placeholder">' + pageWord + ' ' + i + '</span>';
           frag.appendChild(slot);
         }
         cascadaContainer.appendChild(frag);
@@ -1110,7 +1297,7 @@
             const oldSlot = renderedCascadaPages.shift();
             if (oldSlot && oldSlot !== slot) {
               const oldNum = oldSlot.dataset.page;
-              oldSlot.innerHTML = '<span class="slot-placeholder">Página ' + oldNum + '</span>';
+              oldSlot.innerHTML = '<span class="slot-placeholder">' + I18N[currentLang].pageWord + ' ' + oldNum + '</span>';
               delete oldSlot.dataset.rendered;
             }
           }
@@ -1172,6 +1359,16 @@
         else window.location.href = '/ver/biblioteca';
       });
 
+      if (btnLang) {
+        btnLang.addEventListener('click', (e) => {
+          e.stopPropagation();
+          currentLang = currentLang === 'es' ? 'en' : 'es';
+          persistLang(currentLang);
+          applyVisorLanguage();
+          showToast(I18N[currentLang].toastLang);
+        });
+      }
+
       btnAjustes.addEventListener('click', (e) => {
         e.stopPropagation();
         const isOpen = popover.classList.toggle('open');
@@ -1201,8 +1398,9 @@
           savePrefs();
           syncSettingButtons();
           if (textoContainer.style.display === 'block') {
-            textoBody.style.fontSize = SIZE_CONFIG[prefs.size].fontPx + 'px';
-            showToast('Letra: ' + SIZE_CONFIG[prefs.size].label);
+            textoBody.style.fontSize = (SIZE_FONT_PX[prefs.size] || 20) + 'px';
+            const t = I18N[currentLang];
+            showToast(t.toastFont(t.sizes[prefs.size]));
           } else {
             renderTextPage(pageNum, true);
           }
@@ -1276,7 +1474,7 @@
         if (prefs.mode !== 'cascada' && elapsed < 550 && Math.abs(dx) > 58 && Math.abs(dx) > Math.abs(dy) * 1.5) {
           if (dx < 0) {
             if (pageNum < pdfDoc.numPages) goToPage(pageNum + 1);
-            else showToast('Has llegado al final del libro');
+            else showToast(I18N[currentLang].toastEnd);
           } else if (dx > 0) {
             if (pageNum > 1) goToPage(pageNum - 1);
           }
@@ -1306,7 +1504,7 @@
 
       // ===== CARGA DEL PDF =====
       applyThemeAndBrightness();
-      syncSettingButtons();
+      applyVisorLanguage();
 
       const loadingTask = pdfjsLib.getDocument({
         url: urlLibro,
@@ -1318,7 +1516,7 @@
         if (progressData.total > 0) {
           const pct = Math.min(100, Math.round((progressData.loaded / progressData.total) * 100));
           progressFill.style.width = pct + '%';
-          loaderSub.textContent = `Descargando libro... ${pct}%`;
+          loaderSub.textContent = `${I18N[currentLang].downloading} ${pct}%`;
         }
       };
 
@@ -1334,14 +1532,16 @@
         setReadingMode(prefs.mode, false);
 
         if (resumed) {
-          showToast(`Retomando lectura en página ${pageNum}`);
+          showToast(I18N[currentLang].toastResumed(pageNum));
         }
       }).catch((err) => {
+        loadFailed = true;
         console.error('Error crítico al abrir el PDF:', err);
         document.getElementById('loaderSpinner').style.display = 'none';
         document.getElementById('progressTrack').style.display = 'none';
-        loaderTitle.textContent = 'No se pudo cargar el documento';
-        loaderSub.innerHTML = 'Verifica tu conexión a internet e intenta de nuevo.<br><br><button class="btn-retry" onclick="window.location.reload()">Reintentar</button>';
+        const t = I18N[currentLang];
+        loaderTitle.textContent = t.errTitle;
+        loaderSub.innerHTML = t.errSub + '<br><br><button class="btn-retry" onclick="window.location.reload()">' + t.retry + '</button>';
       });
     })();
   </script>
