@@ -1,4 +1,4 @@
-<!-- ===== ACCAR | DIRECTORIO DE LOS PADRES DE LA IGLESIA ===== -->
+<!-- ===== ACCAR | DIRECTORIO DE LOS PADRES DE LA IGLESIA (BILINGÜE ES | EN) ===== -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
@@ -9,18 +9,18 @@
 
     <!-- BARRA SUPERIOR: MIGAS DE RETORNO + CONMUTADOR DE SALAS HISTÓRICAS -->
     <div class="accar-hist-topbar">
-      <nav class="accar-hist-breadcrumb" aria-label="Ruta de navegación">
-        <a href="#" onclick="event.preventDefault(); loadView('views/inicio.html');">Inicio</a>
+      <nav class="accar-hist-breadcrumb" aria-label="Ruta de navegación" data-aria-es="Ruta de navegación" data-aria-en="Breadcrumb navigation">
+        <a href="#" onclick="event.preventDefault(); loadView('views/inicio.html');" data-es="Inicio" data-en="Home">Inicio</a>
         <span aria-hidden="true">›</span>
-        <a href="#" onclick="event.preventDefault(); loadView('views/historia.html');">Historia de la Iglesia</a>
+        <a href="#" onclick="event.preventDefault(); loadView('views/historia.html');" data-es="Historia de la Iglesia" data-en="History of the Church">Historia de la Iglesia</a>
         <span aria-hidden="true">›</span>
-        <strong>Padres de la Iglesia</strong>
+        <strong data-es="Padres de la Iglesia" data-en="Fathers of the Church">Padres de la Iglesia</strong>
       </nav>
 
-      <div class="accar-hist-switch" role="navigation" aria-label="Cambiar de directorio histórico">
-        <button type="button" class="accar-hist-switch-btn" onclick="loadView('views/historia-lista-de-papas.html')">Papas</button>
-        <button type="button" class="accar-hist-switch-btn" onclick="loadView('views/historia-lista-de-concilios.html')">Concilios</button>
-        <button type="button" class="accar-hist-switch-btn activa" aria-current="page">Padres</button>
+      <div class="accar-hist-switch" role="navigation" aria-label="Cambiar de directorio histórico" data-aria-es="Cambiar de directorio histórico" data-aria-en="Switch historical directory">
+        <button type="button" class="accar-hist-switch-btn" onclick="loadView('views/historia-lista-de-papas.html')" data-es="Papas" data-en="Popes">Papas</button>
+        <button type="button" class="accar-hist-switch-btn" onclick="loadView('views/historia-lista-de-concilios.html')" data-es="Concilios" data-en="Councils">Concilios</button>
+        <button type="button" class="accar-hist-switch-btn activa" aria-current="page" data-es="Padres" data-en="Fathers">Padres</button>
       </div>
     </div>
 
@@ -28,12 +28,12 @@
     <header class="accar-dir-header">
       <div class="accar-dir-kicker">
         <span aria-hidden="true">✠</span>
-        <span>Testes Traditionis · Era Patrística</span>
+        <span data-es="Testes Traditionis · Era Patrística" data-en="Testes Traditionis · Patristic Era">Testes Traditionis · Era Patrística</span>
         <span aria-hidden="true">✠</span>
       </div>
 
       <div class="accar-dir-title-wrap">
-        <h1 class="accar-dir-title">Padres de la Iglesia</h1>
+        <h1 class="accar-dir-title" data-es="Padres de la Iglesia" data-en="Fathers of the Church">Padres de la Iglesia</h1>
       </div>
 
       <p class="accar-dir-motto">«Columnae veritatis et testes Traditionis»</p>
@@ -46,19 +46,19 @@
               <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
             </svg>
           </span>
-          <input type="text" id="accar-padres-search" placeholder="Buscar Padre por nombre, sede o doctrina (ej. Eucaristía, Primado, Vulgata, Gracia, Antioquía)..." autocomplete="off" aria-label="Buscar Padre de la Iglesia">
-          <button type="button" id="accar-padres-clear" aria-label="Limpiar búsqueda">✕</button>
+          <input type="text" id="accar-padres-search" placeholder="Buscar Padre por nombre, sede o doctrina (ej. Eucaristía, Primado, Vulgata, Gracia, Antioquía)..." data-placeholder-es="Buscar Padre por nombre, sede o doctrina (ej. Eucaristía, Primado, Vulgata, Gracia, Antioquía)..." data-placeholder-en="Search Father by name, see, or doctrine (e.g. Eucharist, Primacy, Vulgate, Grace, Antioch)..." autocomplete="off" aria-label="Buscar Padre de la Iglesia" data-aria-es="Buscar Padre de la Iglesia" data-aria-en="Search Father of the Church">
+          <button type="button" id="accar-padres-clear" aria-label="Limpiar búsqueda" data-aria-es="Limpiar búsqueda" data-aria-en="Clear search">✕</button>
         </div>
 
         <div class="accar-padres-filters">
-          <button type="button" class="accar-padres-filter-btn activo" data-filtro="todos">Todos los Padres (16)</button>
-          <button type="button" class="accar-padres-filter-btn" data-filtro="martir">✠ Mártires de Sangre (6)</button>
-          <button type="button" class="accar-padres-filter-btn" data-filtro="doctor">✠ Grandes Doctores (8)</button>
+          <button type="button" class="accar-padres-filter-btn activo" data-filtro="todos" data-es="Todos los Padres (16)" data-en="All Fathers (16)">Todos los Padres (16)</button>
+          <button type="button" class="accar-padres-filter-btn" data-filtro="martir" data-es="✠ Mártires de Sangre (6)" data-en="✠ Martyrs of Blood (6)">✠ Mártires de Sangre (6)</button>
+          <button type="button" class="accar-padres-filter-btn" data-filtro="doctor" data-es="✠ Grandes Doctores (8)" data-en="✠ Great Doctors (8)">✠ Grandes Doctores (8)</button>
         </div>
       </div>
     </header>
 
-    <div id="accar-padres-empty">No se encontraron Padres de la Iglesia que coincidan con tu búsqueda.</div>
+    <div id="accar-padres-empty" data-es="No se encontraron Padres de la Iglesia que coincidan con tu búsqueda." data-en="No Fathers of the Church matched your search.">No se encontraron Padres de la Iglesia que coincidan con tu búsqueda.</div>
 
     <!-- =========================================================
          ACORDEONES PATRÍSTICOS (4 GENERACIONES TEOLÓGICAS)
@@ -73,14 +73,14 @@
           <div class="accar-padres-acc-left">
             <img src="/assets/img/icono_padres_apostolicos.png" alt="Padres Apostólicos" class="accar-padres-acc-icon">
             <div class="accar-padres-acc-copy">
-              <span class="accar-acc-era-pill">Siglos I y II · Discípulos Directos de los Doce</span>
-              <h2>Padres Apostólicos</h2>
-              <p>La generación fundacional que escuchó de viva voz a San Pedro, San Pablo y San Juan. Sus epístolas constituyen el eslabón histórico irrompible entre el Nuevo Testamento y la Iglesia Católica visible.</p>
+              <span class="accar-acc-era-pill" data-es="Siglos I y II · Discípulos Directos de los Doce" data-en="1st &amp; 2nd Centuries · Direct Disciples of the Twelve">Siglos I y II · Discípulos Directos de los Doce</span>
+              <h2 data-es="Padres Apostólicos" data-en="Apostolic Fathers">Padres Apostólicos</h2>
+              <p data-es="La generación fundacional que escuchó de viva voz a San Pedro, San Pablo y San Juan. Sus epístolas constituyen el eslabón histórico irrompible entre el Nuevo Testamento y la Iglesia Católica visible." data-en="The foundational generation who heard the living voices of St. Peter, St. Paul, and St. John. Their epistles form the unbroken historical link between the New Testament and the visible Catholic Church.">La generación fundacional que escuchó de viva voz a San Pedro, San Pablo y San Juan. Sus epístolas constituyen el eslabón histórico irrompible entre el Nuevo Testamento y la Iglesia Católica visible.</p>
             </div>
           </div>
 
           <div class="accar-padres-acc-right">
-            <span class="accar-padres-count">4 Padres</span>
+            <span class="accar-padres-count" data-es="4 Padres" data-en="4 Fathers">4 Padres</span>
             <span class="accar-padres-toggle" aria-hidden="true">+</span>
           </div>
         </button>
@@ -95,13 +95,13 @@
               </div>
               <div class="accar-padre-info">
                 <div class="accar-padre-meta-top">
-                  <span class="accar-padre-rank">✠ Papa y Mártir</span>
-                  <span class="accar-padre-year">~35 – 99 d.C.</span>
+                  <span class="accar-padre-rank" data-es="✠ Papa y Mártir" data-en="✠ Pope &amp; Martyr">✠ Papa y Mártir</span>
+                  <span class="accar-padre-year" data-es="~35 – 99 d.C." data-en="~35 – 99 A.D.">~35 – 99 d.C.</span>
                 </div>
-                <h3>San Clemente de Roma</h3>
-                <p class="accar-padre-role">4.º Obispo de Roma · Colaborador de San Pablo (Flp 4, 3)</p>
-                <p class="accar-padre-desc">Su Carta a los Corintios (~96 d.C.) documenta el primer ejercicio del Primado Romano y la Sucesión Apostólica en pleno siglo I.</p>
-                <a href="#" class="accar-padre-btn">✠ Abrir Arsenal Apologético →</a>
+                <h3 data-es="San Clemente de Roma" data-en="St. Clement of Rome">San Clemente de Roma</h3>
+                <p class="accar-padre-role" data-es="4.º Obispo de Roma · Colaborador de San Pablo (Flp 4, 3)" data-en="4th Bishop of Rome · Co-worker of St. Paul (Phil 4:3)">4.º Obispo de Roma · Colaborador de San Pablo (Flp 4, 3)</p>
+                <p class="accar-padre-desc" data-es="Su Carta a los Corintios (~96 d.C.) documenta el primer ejercicio del Primado Romano y la Sucesión Apostólica en pleno siglo I." data-en="His Epistle to the Corinthians (~96 A.D.) documents the earliest exercise of Roman Primacy and Apostolic Succession in the first century.">Su Carta a los Corintios (~96 d.C.) documenta el primer ejercicio del Primado Romano y la Sucesión Apostólica en pleno siglo I.</p>
+                <a href="#" class="accar-padre-btn" data-es="✠ Abrir Arsenal Apologético →" data-en="✠ Open Apologetic Arsenal →">✠ Abrir Arsenal Apologético →</a>
               </div>
             </article>
 
@@ -112,13 +112,13 @@
               </div>
               <div class="accar-padre-info">
                 <div class="accar-padre-meta-top">
-                  <span class="accar-padre-rank">✠ Obispo y Mártir</span>
-                  <span class="accar-padre-year">~35 – 107 d.C.</span>
+                  <span class="accar-padre-rank" data-es="✠ Obispo y Mártir" data-en="✠ Bishop &amp; Martyr">✠ Obispo y Mártir</span>
+                  <span class="accar-padre-year" data-es="~35 – 107 d.C." data-en="~35 – 107 A.D.">~35 – 107 d.C.</span>
                 </div>
-                <h3>San Ignacio de Antioquía</h3>
-                <p class="accar-padre-role">Sucesor de San Pedro en Antioquía · Discípulo Apostólico</p>
-                <p class="accar-padre-desc">Siete epístolas rumbo al Coliseo: primer registro escrito de «Iglesia Católica», Presencia Real Eucarística y jerarquía tripartita.</p>
-                <a href="#" class="accar-padre-btn">✠ Abrir Arsenal Apologético →</a>
+                <h3 data-es="San Ignacio de Antioquía" data-en="St. Ignatius of Antioch">San Ignacio de Antioquía</h3>
+                <p class="accar-padre-role" data-es="Sucesor de San Pedro en Antioquía · Discípulo Apostólico" data-en="Successor of St. Peter in Antioch · Apostolic Disciple">Sucesor de San Pedro en Antioquía · Discípulo Apostólico</p>
+                <p class="accar-padre-desc" data-es="Siete epístolas rumbo al Coliseo: primer registro escrito de «Iglesia Católica», Presencia Real Eucarística y jerarquía tripartita." data-en="Seven epistles written en route to martyrdom in Rome: earliest written witness to the “Catholic Church,” Real Presence in the Eucharist, and threefold hierarchy.">Siete epístolas rumbo al Coliseo: primer registro escrito de «Iglesia Católica», Presencia Real Eucarística y jerarquía tripartita.</p>
+                <a href="#" class="accar-padre-btn" data-es="✠ Abrir Arsenal Apologético →" data-en="✠ Open Apologetic Arsenal →">✠ Abrir Arsenal Apologético →</a>
               </div>
             </article>
 
@@ -129,13 +129,13 @@
               </div>
               <div class="accar-padre-info">
                 <div class="accar-padre-meta-top">
-                  <span class="accar-padre-rank">✠ Obispo y Mártir</span>
-                  <span class="accar-padre-year">~69 – 155 d.C.</span>
+                  <span class="accar-padre-rank" data-es="✠ Obispo y Mártir" data-en="✠ Bishop &amp; Martyr">✠ Obispo y Mártir</span>
+                  <span class="accar-padre-year" data-es="~69 – 155 d.C." data-en="~69 – 155 A.D.">~69 – 155 d.C.</span>
                 </div>
-                <h3>San Policarpo de Esmirna</h3>
-                <p class="accar-padre-role">Discípulo directo del Apóstol San Juan · Maestro de San Ireneo</p>
-                <p class="accar-padre-desc">Testigo de la Tradición joánica contra Marción; las Actas de su Martirio documentan ya en 155 d.C. la veneración católica de las reliquias.</p>
-                <a href="#" class="accar-padre-btn">✠ Abrir Arsenal Apologético →</a>
+                <h3 data-es="San Policarpo de Esmirna" data-en="St. Polycarp of Smyrna">San Policarpo de Esmirna</h3>
+                <p class="accar-padre-role" data-es="Discípulo directo del Apóstol San Juan · Maestro de San Ireneo" data-en="Direct Disciple of St. John the Apostle · Teacher of St. Irenaeus">Discípulo directo del Apóstol San Juan · Maestro de San Ireneo</p>
+                <p class="accar-padre-desc" data-es="Testigo de la Tradición joánica contra Marción; las Actas de su Martirio documentan ya en 155 d.C. la veneración católica de las reliquias." data-en="Witness of Johannine Tradition against Marcion; the Acts of his Martyrdom already record Catholic veneration of relics in 155 A.D.">Testigo de la Tradición joánica contra Marción; las Actas de su Martirio documentan ya en 155 d.C. la veneración católica de las reliquias.</p>
+                <a href="#" class="accar-padre-btn" data-es="✠ Abrir Arsenal Apologético →" data-en="✠ Open Apologetic Arsenal →">✠ Abrir Arsenal Apologético →</a>
               </div>
             </article>
 
@@ -146,13 +146,13 @@
               </div>
               <div class="accar-padre-info">
                 <div class="accar-padre-meta-top">
-                  <span class="accar-padre-rank">✠ Obispo Apostólico</span>
-                  <span class="accar-padre-year">~70 – 163 d.C.</span>
+                  <span class="accar-padre-rank" data-es="✠ Obispo Apostólico" data-en="✠ Apostolic Bishop">✠ Obispo Apostólico</span>
+                  <span class="accar-padre-year" data-es="~70 – 163 d.C." data-en="~70 – 163 A.D.">~70 – 163 d.C.</span>
                 </div>
-                <h3>Papías de Hierápolis</h3>
-                <p class="accar-padre-role">Obispo en Frigia · Compañero de San Policarpo</p>
-                <p class="accar-padre-desc">Custodio de la Tradición oral («la voz viva y permanente») y primer testigo histórico sobre la autoría de los Evangelios de Mateo y Marcos.</p>
-                <a href="#" class="accar-padre-btn">✠ Abrir Arsenal Apologético →</a>
+                <h3 data-es="Papías de Hierápolis" data-en="Papias of Hierapolis">Papías de Hierápolis</h3>
+                <p class="accar-padre-role" data-es="Obispo en Frigia · Compañero de San Policarpo" data-en="Bishop in Phrygia · Companion of St. Polycarp">Obispo en Frigia · Compañero de San Policarpo</p>
+                <p class="accar-padre-desc" data-es="Custodio de la Tradición oral («la voz viva y permanente») y primer testigo histórico sobre la autoría de los Evangelios de Mateo y Marcos." data-en="Guardian of oral Tradition (“the living and abiding voice”) and earliest historical witness to the authorship of the Gospels of Matthew and Mark.">Custodio de la Tradición oral («la voz viva y permanente») y primer testigo histórico sobre la autoría de los Evangelios de Mateo y Marcos.</p>
+                <a href="#" class="accar-padre-btn" data-es="✠ Abrir Arsenal Apologético →" data-en="✠ Open Apologetic Arsenal →">✠ Abrir Arsenal Apologético →</a>
               </div>
             </article>
 
@@ -168,14 +168,14 @@
           <div class="accar-padres-acc-left">
             <img src="/assets/img/icono_padres_griegos.png" alt="Padres Griegos y Apologistas" class="accar-padres-acc-icon">
             <div class="accar-padres-acc-copy">
-              <span class="accar-acc-era-pill">Siglos II al IV · Los Titanes del Oriente Cristiano</span>
-              <h2>Padres Griegos y Apologistas</h2>
-              <p>Filósofos mártires y grandes luminares de Alejandría, Capadocia y Constantinopla que defendieron la fe ante los emperadores paganos y formularon con precisión eterna el dogma trinitario y cristológico.</p>
+              <span class="accar-acc-era-pill" data-es="Siglos II al IV · Los Titanes del Oriente Cristiano" data-en="2nd to 4th Centuries · Titans of the Christian East">Siglos II al IV · Los Titanes del Oriente Cristiano</span>
+              <h2 data-es="Padres Griegos y Apologistas" data-en="Greek Fathers &amp; Apologists">Padres Griegos y Apologistas</h2>
+              <p data-es="Filósofos mártires y grandes luminares de Alejandría, Capadocia y Constantinopla que defendieron la fe ante los emperadores paganos y formularon con precisión eterna el dogma trinitario y cristológico." data-en="Martyr-philosophers and towering luminaries of Alexandria, Cappadocia, and Constantinople who defended the faith before pagan emperors and formulated Trinitarian and Christological dogma with enduring precision.">Filósofos mártires y grandes luminares de Alejandría, Capadocia y Constantinopla que defendieron la fe ante los emperadores paganos y formularon con precisión eterna el dogma trinitario y cristológico.</p>
             </div>
           </div>
 
           <div class="accar-padres-acc-right">
-            <span class="accar-padres-count">7 Padres</span>
+            <span class="accar-padres-count" data-es="7 Padres" data-en="7 Fathers">7 Padres</span>
             <span class="accar-padres-toggle" aria-hidden="true">+</span>
           </div>
         </button>
@@ -190,13 +190,13 @@
               </div>
               <div class="accar-padre-info">
                 <div class="accar-padre-meta-top">
-                  <span class="accar-padre-rank">✠ Filósofo y Mártir</span>
-                  <span class="accar-padre-year">~100 – 165 d.C.</span>
+                  <span class="accar-padre-rank" data-es="✠ Filósofo y Mártir" data-en="✠ Philosopher &amp; Martyr">✠ Filósofo y Mártir</span>
+                  <span class="accar-padre-year" data-es="~100 – 165 d.C." data-en="~100 – 165 A.D.">~100 – 165 d.C.</span>
                 </div>
-                <h3>San Justino Mártir</h3>
-                <p class="accar-padre-role">Príncipe de los Apologistas del Siglo II · Decapitado en Roma</p>
-                <p class="accar-padre-desc">Su Primera Apología (~155 d.C.) describe paso a paso la liturgia idéntica de la Santa Misa dominical y la fe en la Carne y Sangre real de Jesús.</p>
-                <a href="#" class="accar-padre-btn">✠ Abrir Arsenal Apologético →</a>
+                <h3 data-es="San Justino Mártir" data-en="St. Justin Martyr">San Justino Mártir</h3>
+                <p class="accar-padre-role" data-es="Príncipe de los Apologistas del Siglo II · Decapitado en Roma" data-en="Prince of 2nd-Century Apologists · Beheaded in Rome">Príncipe de los Apologistas del Siglo II · Decapitado en Roma</p>
+                <p class="accar-padre-desc" data-es="Su Primera Apología (~155 d.C.) describe paso a paso la liturgia idéntica de la Santa Misa dominical y la fe en la Carne y Sangre real de Jesús." data-en="His First Apology (~155 A.D.) describes step by step the unmistakable liturgy of Sunday Mass and faith in the true Flesh and Blood of Jesus.">Su Primera Apología (~155 d.C.) describe paso a paso la liturgia idéntica de la Santa Misa dominical y la fe en la Carne y Sangre real de Jesús.</p>
+                <a href="#" class="accar-padre-btn" data-es="✠ Abrir Arsenal Apologético →" data-en="✠ Open Apologetic Arsenal →">✠ Abrir Arsenal Apologético →</a>
               </div>
             </article>
 
@@ -207,13 +207,13 @@
               </div>
               <div class="accar-padre-info">
                 <div class="accar-padre-meta-top">
-                  <span class="accar-padre-rank">✠ Obispo, Mártir y Doctor</span>
-                  <span class="accar-padre-year">~130 – 202 d.C.</span>
+                  <span class="accar-padre-rank" data-es="✠ Obispo, Mártir y Doctor" data-en="✠ Bishop, Martyr &amp; Doctor">✠ Obispo, Mártir y Doctor</span>
+                  <span class="accar-padre-year" data-es="~130 – 202 d.C." data-en="~130 – 202 A.D.">~130 – 202 d.C.</span>
                 </div>
-                <h3>San Ireneo de Lyon</h3>
-                <p class="accar-padre-role">Discípulo de San Policarpo · Doctor de la Unidad (2022)</p>
-                <p class="accar-padre-desc">En Contra las Herejías (~180 d.C.) traza la lista de Papas desde Pedro, proclama la «preeminencia más poderosa» de Roma y a María Nueva Eva.</p>
-                <a href="#" class="accar-padre-btn">✠ Abrir Arsenal Apologético →</a>
+                <h3 data-es="San Ireneo de Lyon" data-en="St. Irenaeus of Lyon">San Ireneo de Lyon</h3>
+                <p class="accar-padre-role" data-es="Discípulo de San Policarpo · Doctor de la Unidad (2022)" data-en="Disciple of St. Polycarp · Doctor of Unity (2022)">Discípulo de San Policarpo · Doctor de la Unidad (2022)</p>
+                <p class="accar-padre-desc" data-es="En Contra las Herejías (~180 d.C.) traza la lista de Papas desde Pedro, proclama la «preeminencia más poderosa» de Roma y a María Nueva Eva." data-en="In Against Heresies (~180 A.D.) he traces the papal succession from Peter, proclaims Rome’s “preeminent authority,” and hails Mary as the New Eve.">En Contra las Herejías (~180 d.C.) traza la lista de Papas desde Pedro, proclama la «preeminencia más poderosa» de Roma y a María Nueva Eva.</p>
+                <a href="#" class="accar-padre-btn" data-es="✠ Abrir Arsenal Apologético →" data-en="✠ Open Apologetic Arsenal →">✠ Abrir Arsenal Apologético →</a>
               </div>
             </article>
 
@@ -224,13 +224,13 @@
               </div>
               <div class="accar-padre-info">
                 <div class="accar-padre-meta-top">
-                  <span class="accar-padre-rank">✠ Patriarca y Doctor</span>
-                  <span class="accar-padre-year">~296 – 373 d.C.</span>
+                  <span class="accar-padre-rank" data-es="✠ Patriarca y Doctor" data-en="✠ Patriarch &amp; Doctor">✠ Patriarca y Doctor</span>
+                  <span class="accar-padre-year" data-es="~296 – 373 d.C." data-en="~296 – 373 A.D.">~296 – 373 d.C.</span>
                 </div>
-                <h3>San Atanasio de Alejandría</h3>
-                <p class="accar-padre-role">«Padre de la Ortodoxia» · Cinco veces desterrado</p>
-                <p class="accar-padre-desc">Espada invencible de Nicea I frente al arrianismo imperial: defensor indomable de la consustancialidad eterna del Verbo Encarnado.</p>
-                <a href="#" class="accar-padre-btn">✠ Abrir Arsenal Apologético →</a>
+                <h3 data-es="San Atanasio de Alejandría" data-en="St. Athanasius of Alexandria">San Atanasio de Alejandría</h3>
+                <p class="accar-padre-role" data-es="«Padre de la Ortodoxia» · Cinco veces desterrado" data-en="“Father of Orthodoxy” · Exiled Five Times">«Padre de la Ortodoxia» · Cinco veces desterrado</p>
+                <p class="accar-padre-desc" data-es="Espada invencible de Nicea I frente al arrianismo imperial: defensor indomable de la consustancialidad eterna del Verbo Encarnado." data-en="Invincible champion of Nicaea I against imperial Arianism: steadfast defender of the eternal consubstantiality of the Incarnate Word.">Espada invencible de Nicea I frente al arrianismo imperial: defensor indomable de la consustancialidad eterna del Verbo Encarnado.</p>
+                <a href="#" class="accar-padre-btn" data-es="✠ Abrir Arsenal Apologético →" data-en="✠ Open Apologetic Arsenal →">✠ Abrir Arsenal Apologético →</a>
               </div>
             </article>
 
@@ -241,13 +241,13 @@
               </div>
               <div class="accar-padre-info">
                 <div class="accar-padre-meta-top">
-                  <span class="accar-padre-rank">✠ Obispo y Doctor</span>
-                  <span class="accar-padre-year">330 – 379 d.C.</span>
+                  <span class="accar-padre-rank" data-es="✠ Obispo y Doctor" data-en="✠ Bishop &amp; Doctor">✠ Obispo y Doctor</span>
+                  <span class="accar-padre-year" data-es="330 – 379 d.C." data-en="330 – 379 A.D.">330 – 379 d.C.</span>
                 </div>
-                <h3>San Basilio Magno</h3>
-                <p class="accar-padre-role">Arzobispo de Cesarea · Legislador del Monacato Oriental</p>
-                <p class="accar-padre-desc">Su tratado Sobre el Espíritu Santo demuestra la divinidad de la Tercera Persona y la igual autoridad entre Escritura y Tradición no escrita.</p>
-                <a href="#" class="accar-padre-btn">✠ Abrir Arsenal Apologético →</a>
+                <h3 data-es="San Basilio Magno" data-en="St. Basil the Great">San Basilio Magno</h3>
+                <p class="accar-padre-role" data-es="Arzobispo de Cesarea · Legislador del Monacato Oriental" data-en="Archbishop of Caesarea · Legislator of Eastern Monasticism">Arzobispo de Cesarea · Legislador del Monacato Oriental</p>
+                <p class="accar-padre-desc" data-es="Su tratado Sobre el Espíritu Santo demuestra la divinidad de la Tercera Persona y la igual autoridad entre Escritura y Tradición no escrita." data-en="His treatise On the Holy Spirit proves the divinity of the Third Person and affirms the equal authority of Scripture and unwritten Apostolic Tradition.">Su tratado Sobre el Espíritu Santo demuestra la divinidad de la Tercera Persona y la igual autoridad entre Escritura y Tradición no escrita.</p>
+                <a href="#" class="accar-padre-btn" data-es="✠ Abrir Arsenal Apologético →" data-en="✠ Open Apologetic Arsenal →">✠ Abrir Arsenal Apologético →</a>
               </div>
             </article>
 
@@ -258,13 +258,13 @@
               </div>
               <div class="accar-padre-info">
                 <div class="accar-padre-meta-top">
-                  <span class="accar-padre-rank">✠ Obispo y Doctor</span>
-                  <span class="accar-padre-year">329 – 389 d.C.</span>
+                  <span class="accar-padre-rank" data-es="✠ Obispo y Doctor" data-en="✠ Bishop &amp; Doctor">✠ Obispo y Doctor</span>
+                  <span class="accar-padre-year" data-es="329 – 389 d.C." data-en="329 – 389 A.D.">329 – 389 d.C.</span>
                 </div>
-                <h3>San Gregorio Nacianceno</h3>
-                <p class="accar-padre-role">«El Teólogo» · Patriarca de Constantinopla (381)</p>
-                <p class="accar-padre-desc">Sus Cinco Discursos Teológicos acuñaron las fórmulas trinitarias definitivas y refutaron el apolinarismo («lo no asumido no es redimido»).</p>
-                <a href="#" class="accar-padre-btn">✠ Abrir Arsenal Apologético →</a>
+                <h3 data-es="San Gregorio Nacianceno" data-en="St. Gregory of Nazianzus">San Gregorio Nacianceno</h3>
+                <p class="accar-padre-role" data-es="«El Teólogo» · Patriarca de Constantinopla (381)" data-en="“The Theologian” · Patriarch of Constantinople (381)">«El Teólogo» · Patriarca de Constantinopla (381)</p>
+                <p class="accar-padre-desc" data-es="Sus Cinco Discursos Teológicos acuñaron las fórmulas trinitarias definitivas y refutaron el apolinarismo («lo no asumido no es redimido»)." data-en="His Five Theological Orations forged definitive Trinitarian formulas and refuted Apollinarianism (“what has not been assumed has not been healed”).">Sus Cinco Discursos Teológicos acuñaron las fórmulas trinitarias definitivas y refutaron el apolinarismo («lo no asumido no es redimido»).</p>
+                <a href="#" class="accar-padre-btn" data-es="✠ Abrir Arsenal Apologético →" data-en="✠ Open Apologetic Arsenal →">✠ Abrir Arsenal Apologético →</a>
               </div>
             </article>
 
@@ -275,13 +275,13 @@
               </div>
               <div class="accar-padre-info">
                 <div class="accar-padre-meta-top">
-                  <span class="accar-padre-rank">✠ Obispo y Padre Capadocio</span>
-                  <span class="accar-padre-year">~335 – 395 d.C.</span>
+                  <span class="accar-padre-rank" data-es="✠ Obispo y Padre Capadocio" data-en="✠ Bishop &amp; Cappadocian Father">✠ Obispo y Padre Capadocio</span>
+                  <span class="accar-padre-year" data-es="~335 – 395 d.C." data-en="~335 – 395 A.D.">~335 – 395 d.C.</span>
                 </div>
-                <h3>San Gregorio de Nisa</h3>
-                <p class="accar-padre-role">Hermano de San Basilio · Columna de Constantinopla I</p>
-                <p class="accar-padre-desc">Genio filosófico y místico que articuló la distinción entre una esencia (ousía) y tres personas (hipóstasis), la virginidad mariana y la Eucaristía.</p>
-                <a href="#" class="accar-padre-btn">✠ Abrir Arsenal Apologético →</a>
+                <h3 data-es="San Gregorio de Nisa" data-en="St. Gregory of Nyssa">San Gregorio de Nisa</h3>
+                <p class="accar-padre-role" data-es="Hermano de San Basilio · Columna de Constantinopla I" data-en="Brother of St. Basil · Pillar of Constantinople I">Hermano de San Basilio · Columna de Constantinopla I</p>
+                <p class="accar-padre-desc" data-es="Genio filosófico y místico que articuló la distinción entre una esencia (ousía) y tres personas (hipóstasis), la virginidad mariana y la Eucaristía." data-en="Philosophical and mystical genius who articulated the distinction between one essence (ousia) and three persons (hypostases), Marian virginity, and the Eucharist.">Genio filosófico y místico que articuló la distinción entre una esencia (ousía) y tres personas (hipóstasis), la virginidad mariana y la Eucaristía.</p>
+                <a href="#" class="accar-padre-btn" data-es="✠ Abrir Arsenal Apologético →" data-en="✠ Open Apologetic Arsenal →">✠ Abrir Arsenal Apologético →</a>
               </div>
             </article>
 
@@ -292,13 +292,13 @@
               </div>
               <div class="accar-padre-info">
                 <div class="accar-padre-meta-top">
-                  <span class="accar-padre-rank">✠ Patriarca y Doctor</span>
-                  <span class="accar-padre-year">347 – 407 d.C.</span>
+                  <span class="accar-padre-rank" data-es="✠ Patriarca y Doctor" data-en="✠ Patriarch &amp; Doctor">✠ Patriarca y Doctor</span>
+                  <span class="accar-padre-year" data-es="347 – 407 d.C." data-en="347 – 407 A.D.">347 – 407 d.C.</span>
                 </div>
-                <h3>San Juan Crisóstomo</h3>
-                <p class="accar-padre-role">«Boca de Oro» · Doctor de la Eucaristía</p>
-                <p class="accar-padre-desc">Sus homilías sobre el Sacerdocio y la Eucaristía proclaman el realismo absoluto del Cuerpo y la Sangre de Cristo y el Primado de Pedro.</p>
-                <a href="#" class="accar-padre-btn">✠ Abrir Arsenal Apologético →</a>
+                <h3 data-es="San Juan Crisóstomo" data-en="St. John Chrysostom">San Juan Crisóstomo</h3>
+                <p class="accar-padre-role" data-es="«Boca de Oro» · Doctor de la Eucaristía" data-en="“Golden-Mouthed” · Doctor of the Eucharist">«Boca de Oro» · Doctor de la Eucaristía</p>
+                <p class="accar-padre-desc" data-es="Sus homilías sobre el Sacerdocio y la Eucaristía proclaman el realismo absoluto del Cuerpo y la Sangre de Cristo y el Primado de Pedro." data-en="His homilies on the Priesthood and the Eucharist proclaim the unmistakable realism of the Body and Blood of Christ and the Primacy of Peter.">Sus homilías sobre el Sacerdocio y la Eucaristía proclaman el realismo absoluto del Cuerpo y la Sangre de Cristo y el Primado de Pedro.</p>
+                <a href="#" class="accar-padre-btn" data-es="✠ Abrir Arsenal Apologético →" data-en="✠ Open Apologetic Arsenal →">✠ Abrir Arsenal Apologético →</a>
               </div>
             </article>
 
@@ -314,14 +314,14 @@
           <div class="accar-padres-acc-left">
             <img src="/assets/img/icono_padres_latinos.png" alt="Padres Latinos" class="accar-padres-acc-icon">
             <div class="accar-padres-acc-copy">
-              <span class="accar-acc-era-pill">Siglos III al VI · Cimientos Teológicos de Occidente</span>
-              <h2>Padres Latinos</h2>
-              <p>Los gigantes de Cartago, Milán, Belén, Hipona y Roma que tradujeron las Escrituras, estructuraron la doctrina de la Gracia, los Sacramentos y la Unidad Eclesial, y modelaron la liturgia romana.</p>
+              <span class="accar-acc-era-pill" data-es="Siglos III al VI · Cimientos Teológicos de Occidente" data-en="3rd to 6th Centuries · Theological Pillars of the West">Siglos III al VI · Cimientos Teológicos de Occidente</span>
+              <h2 data-es="Padres Latinos" data-en="Latin Fathers">Padres Latinos</h2>
+              <p data-es="Los gigantes de Cartago, Milán, Belén, Hipona y Roma que tradujeron las Escrituras, estructuraron la doctrina de la Gracia, los Sacramentos y la Unidad Eclesial, y modelaron la liturgia romana." data-en="The giants of Carthage, Milan, Bethlehem, Hippo, and Rome who translated Scripture, systematized the theology of Grace, the Sacraments, and Ecclesial Unity, and shaped the Roman liturgy.">Los gigantes de Cartago, Milán, Belén, Hipona y Roma que tradujeron las Escrituras, estructuraron la doctrina de la Gracia, los Sacramentos y la Unidad Eclesial, y modelaron la liturgia romana.</p>
             </div>
           </div>
 
           <div class="accar-padres-acc-right">
-            <span class="accar-padres-count">5 Padres</span>
+            <span class="accar-padres-count" data-es="5 Padres" data-en="5 Fathers">5 Padres</span>
             <span class="accar-padres-toggle" aria-hidden="true">+</span>
           </div>
         </button>
@@ -336,13 +336,13 @@
               </div>
               <div class="accar-padre-info">
                 <div class="accar-padre-meta-top">
-                  <span class="accar-padre-rank">✠ Obispo y Mártir</span>
-                  <span class="accar-padre-year">~200 – 258 d.C.</span>
+                  <span class="accar-padre-rank" data-es="✠ Obispo y Mártir" data-en="✠ Bishop &amp; Martyr">✠ Obispo y Mártir</span>
+                  <span class="accar-padre-year" data-es="~200 – 258 d.C." data-en="~200 – 258 A.D.">~200 – 258 d.C.</span>
                 </div>
-                <h3>San Cipriano de Cartago</h3>
-                <p class="accar-padre-role">Primado de África · Mártir bajo el emperador Valeriano</p>
-                <p class="accar-padre-desc">Autor de Sobre la Unidad de la Iglesia Católica: «No puede tener a Dios por Padre quien no tiene a la Iglesia por Madre» y Cátedra de Pedro.</p>
-                <a href="#" class="accar-padre-btn">✠ Abrir Arsenal Apologético →</a>
+                <h3 data-es="San Cipriano de Cartago" data-en="St. Cyprian of Carthage">San Cipriano de Cartago</h3>
+                <p class="accar-padre-role" data-es="Primado de África · Mártir bajo el emperador Valeriano" data-en="Primate of Africa · Martyr under Emperor Valerian">Primado de África · Mártir bajo el emperador Valeriano</p>
+                <p class="accar-padre-desc" data-es="Autor de Sobre la Unidad de la Iglesia Católica: «No puede tener a Dios por Padre quien no tiene a la Iglesia por Madre» y Cátedra de Pedro." data-en="Author of On the Unity of the Catholic Church: “He cannot have God for his Father who does not have the Church for his Mother,” and defender of the Chair of Peter.">Autor de Sobre la Unidad de la Iglesia Católica: «No puede tener a Dios por Padre quien no tiene a la Iglesia por Madre» y Cátedra de Pedro.</p>
+                <a href="#" class="accar-padre-btn" data-es="✠ Abrir Arsenal Apologético →" data-en="✠ Open Apologetic Arsenal →">✠ Abrir Arsenal Apologético →</a>
               </div>
             </article>
 
@@ -353,13 +353,13 @@
               </div>
               <div class="accar-padre-info">
                 <div class="accar-padre-meta-top">
-                  <span class="accar-padre-rank">✠ Obispo y Doctor</span>
-                  <span class="accar-padre-year">~340 – 397 d.C.</span>
+                  <span class="accar-padre-rank" data-es="✠ Obispo y Doctor" data-en="✠ Bishop &amp; Doctor">✠ Obispo y Doctor</span>
+                  <span class="accar-padre-year" data-es="~340 – 397 d.C." data-en="~340 – 397 A.D.">~340 – 397 d.C.</span>
                 </div>
-                <h3>San Ambrosio de Milán</h3>
-                <p class="accar-padre-role">Gran Padre de Occidente · Padre espiritual de San Agustín</p>
-                <p class="accar-padre-desc">Acuñó el axioma «Donde está Pedro, allí está la Iglesia» (Ubi Petrus, ibi Ecclesia) y explicó la conversión sustancial eucarística en De Mysteriis.</p>
-                <a href="#" class="accar-padre-btn">✠ Abrir Arsenal Apologético →</a>
+                <h3 data-es="San Ambrosio de Milán" data-en="St. Ambrose of Milan">San Ambrosio de Milán</h3>
+                <p class="accar-padre-role" data-es="Gran Padre de Occidente · Padre espiritual de San Agustín" data-en="Great Father of the West · Spiritual Father of St. Augustine">Gran Padre de Occidente · Padre espiritual de San Agustín</p>
+                <p class="accar-padre-desc" data-es="Acuñó el axioma «Donde está Pedro, allí está la Iglesia» (Ubi Petrus, ibi Ecclesia) y explicó la conversión sustancial eucarística en De Mysteriis." data-en="Coined the axiom “Where Peter is, there is the Church” (Ubi Petrus, ibi Ecclesia) and expounded the substantial Eucharistic conversion in De Mysteriis.">Acuñó el axioma «Donde está Pedro, allí está la Iglesia» (Ubi Petrus, ibi Ecclesia) y explicó la conversión sustancial eucarística en De Mysteriis.</p>
+                <a href="#" class="accar-padre-btn" data-es="✠ Abrir Arsenal Apologético →" data-en="✠ Open Apologetic Arsenal →">✠ Abrir Arsenal Apologético →</a>
               </div>
             </article>
 
@@ -370,13 +370,13 @@
               </div>
               <div class="accar-padre-info">
                 <div class="accar-padre-meta-top">
-                  <span class="accar-padre-rank">✠ Presbítero y Doctor</span>
-                  <span class="accar-padre-year">~347 – 420 d.C.</span>
+                  <span class="accar-padre-rank" data-es="✠ Presbítero y Doctor" data-en="✠ Priest &amp; Doctor">✠ Presbítero y Doctor</span>
+                  <span class="accar-padre-year" data-es="~347 – 420 d.C." data-en="~347 – 420 A.D.">~347 – 420 d.C.</span>
                 </div>
-                <h3>San Jerónimo</h3>
-                <p class="accar-padre-role">Doctor Máximo de la Sagrada Escritura · Traductor de la Vulgata</p>
-                <p class="accar-padre-desc">Secretario del Papa San Dámaso I, defensor implacable de la Virginidad Perpetua de María contra Helvidio y de la comunión con la Cátedra de Pedro.</p>
-                <a href="#" class="accar-padre-btn">✠ Abrir Arsenal Apologético →</a>
+                <h3 data-es="San Jerónimo" data-en="St. Jerome">San Jerónimo</h3>
+                <p class="accar-padre-role" data-es="Doctor Máximo de la Sagrada Escritura · Traductor de la Vulgata" data-en="Greatest Doctor of Sacred Scripture · Translator of the Vulgate">Doctor Máximo de la Sagrada Escritura · Traductor de la Vulgata</p>
+                <p class="accar-padre-desc" data-es="Secretario del Papa San Dámaso I, defensor implacable de la Virginidad Perpetua de María contra Helvidio y de la comunión con la Cátedra de Pedro." data-en="Secretary to Pope St. Damasus I, stalwart defender of Mary’s Perpetual Virginity against Helvidius and of communion with the Chair of Peter.">Secretario del Papa San Dámaso I, defensor implacable de la Virginidad Perpetua de María contra Helvidio y de la comunión con la Cátedra de Pedro.</p>
+                <a href="#" class="accar-padre-btn" data-es="✠ Abrir Arsenal Apologético →" data-en="✠ Open Apologetic Arsenal →">✠ Abrir Arsenal Apologético →</a>
               </div>
             </article>
 
@@ -387,13 +387,13 @@
               </div>
               <div class="accar-padre-info">
                 <div class="accar-padre-meta-top">
-                  <span class="accar-padre-rank">✠ Obispo y Doctor</span>
-                  <span class="accar-padre-year">354 – 430 d.C.</span>
+                  <span class="accar-padre-rank" data-es="✠ Obispo y Doctor" data-en="✠ Bishop &amp; Doctor">✠ Obispo y Doctor</span>
+                  <span class="accar-padre-year" data-es="354 – 430 d.C." data-en="354 – 430 A.D.">354 – 430 d.C.</span>
                 </div>
-                <h3>San Agustín de Hipona</h3>
-                <p class="accar-padre-role">«Doctor de la Gracia» · El Genio Teológico de Occidente</p>
-                <p class="accar-padre-desc">Martillo de maniqueos, donatistas y pelagianos: autoridad de la Iglesia sobre el Evangelio, eficacia sacramental, Purgatorio y Roma locuta.</p>
-                <a href="#" class="accar-padre-btn">✠ Abrir Arsenal Apologético →</a>
+                <h3 data-es="San Agustín de Hipona" data-en="St. Augustine of Hippo">San Agustín de Hipona</h3>
+                <p class="accar-padre-role" data-es="«Doctor de la Gracia» · El Genio Teológico de Occidente" data-en="“Doctor of Grace” · Theological Genius of the West">«Doctor de la Gracia» · El Genio Teológico de Occidente</p>
+                <p class="accar-padre-desc" data-es="Martillo de maniqueos, donatistas y pelagianos: autoridad de la Iglesia sobre el Evangelio, eficacia sacramental, Purgatorio y Roma locuta." data-en="Hammer of Manichaeans, Donatists, and Pelagians: authority of the Church over the Gospel, sacramental efficacy, Purgatory, and Roma locuta.">Martillo de maniqueos, donatistas y pelagianos: autoridad de la Iglesia sobre el Evangelio, eficacia sacramental, Purgatorio y Roma locuta.</p>
+                <a href="#" class="accar-padre-btn" data-es="✠ Abrir Arsenal Apologético →" data-en="✠ Open Apologetic Arsenal →">✠ Abrir Arsenal Apologético →</a>
               </div>
             </article>
 
@@ -404,13 +404,13 @@
               </div>
               <div class="accar-padre-info">
                 <div class="accar-padre-meta-top">
-                  <span class="accar-padre-rank">✠ Papa y Doctor</span>
-                  <span class="accar-padre-year">~540 – 604 d.C.</span>
+                  <span class="accar-padre-rank" data-es="✠ Papa y Doctor" data-en="✠ Pope &amp; Doctor">✠ Papa y Doctor</span>
+                  <span class="accar-padre-year" data-es="~540 – 604 d.C." data-en="~540 – 604 A.D.">~540 – 604 d.C.</span>
                 </div>
-                <h3>San Gregorio Magno</h3>
-                <p class="accar-padre-role">64.º Sucesor de San Pedro · «Siervo de los siervos de Dios»</p>
-                <p class="accar-padre-desc">Cuarto gran Doctor latino: codificó la liturgia y el canto gregoriano, evangelizó Inglaterra y expuso la eficacia del Sacrificio de la Misa por los difuntos.</p>
-                <a href="#" class="accar-padre-btn">✠ Abrir Arsenal Apologético →</a>
+                <h3 data-es="San Gregorio Magno" data-en="St. Gregory the Great">San Gregorio Magno</h3>
+                <p class="accar-padre-role" data-es="64.º Sucesor de San Pedro · «Siervo de los siervos de Dios»" data-en="64th Successor of St. Peter · “Servant of the Servants of God”">64.º Sucesor de San Pedro · «Siervo de los siervos de Dios»</p>
+                <p class="accar-padre-desc" data-es="Cuarto gran Doctor latino: codificó la liturgia y el canto gregoriano, evangelizó Inglaterra y expuso la eficacia del Sacrificio de la Misa por los difuntos." data-en="Fourth great Latin Doctor: codified the liturgy and Gregorian chant, evangelized England, and expounded the efficacy of the Sacrifice of the Mass for the faithful departed.">Cuarto gran Doctor latino: codificó la liturgia y el canto gregoriano, evangelizó Inglaterra y expuso la eficacia del Sacrificio de la Misa por los difuntos.</p>
+                <a href="#" class="accar-padre-btn" data-es="✠ Abrir Arsenal Apologético →" data-en="✠ Open Apologetic Arsenal →">✠ Abrir Arsenal Apologético →</a>
               </div>
             </article>
 
@@ -426,36 +426,36 @@
           <div class="accar-padres-acc-left">
             <img src="/assets/img/icono_historia_padres.png" alt="Doctores de la Iglesia" class="accar-padres-acc-icon">
             <div class="accar-padres-acc-copy">
-              <span class="accar-acc-era-pill accar-pill-futuro">Próxima Expansión Editorial · Edad Media a Contemporánea</span>
-              <h2>Doctores de la Iglesia</h2>
-              <p>Las mentes escolásticas, místicas y apologéticas más luminosas declaradas formalmente por la Santa Sede como faros seguros de la doctrina católica a través de los siglos.</p>
+              <span class="accar-acc-era-pill accar-pill-futuro" data-es="Próxima Expansión Editorial · Edad Media a Contemporánea" data-en="Upcoming Editorial Expansion · Medieval to Modern Eras">Próxima Expansión Editorial · Edad Media a Contemporánea</span>
+              <h2 data-es="Doctores de la Iglesia" data-en="Doctors of the Church">Doctores de la Iglesia</h2>
+              <p data-es="Las mentes escolásticas, místicas y apologéticas más luminosas declaradas formalmente por la Santa Sede como faros seguros de la doctrina católica a través de los siglos." data-en="The most luminous scholastic, mystical, and apologetic minds formally proclaimed by the Holy See as sure beacons of Catholic doctrine across the centuries.">Las mentes escolásticas, místicas y apologéticas más luminosas declaradas formalmente por la Santa Sede como faros seguros de la doctrina católica a través de los siglos.</p>
             </div>
           </div>
 
           <div class="accar-padres-acc-right">
-            <span class="accar-padres-count">En Preparación</span>
+            <span class="accar-padres-count" data-es="En Preparación" data-en="In Preparation">En Preparación</span>
             <span class="accar-padres-toggle" aria-hidden="true">+</span>
           </div>
         </button>
 
         <div class="accar-padres-acc-body">
           <div class="accar-doctores-preview">
-            <span class="accar-preview-kicker">✠ Códices Doctorales en Preparación Editorial ✠</span>
-            <h3>El Tesoro Escolástico y Místico de la Iglesia</h3>
-            <p>
+            <span class="accar-preview-kicker" data-es="✠ Códices Doctorales en Preparación Editorial ✠" data-en="✠ Doctoral Codices in Editorial Preparation ✠">✠ Códices Doctorales en Preparación Editorial ✠</span>
+            <h3 data-es="El Tesoro Escolástico y Místico de la Iglesia" data-en="The Scholastic and Mystical Treasury of the Church">El Tesoro Escolástico y Místico de la Iglesia</h3>
+            <p data-es="Esta sala incorporará próximamente las fichas apologéticas completas de los grandes Doctores posteriores a la era patrística que coronaron la teología católica:" data-en="This hall will soon incorporate complete apologetic dossiers of the great post-patristic Doctors who crowned Catholic theology:">
               Esta sala incorporará próximamente las fichas apologéticas completas de los grandes Doctores posteriores a la era patrística que coronaron la teología católica:
             </p>
             <div class="accar-doctores-chips">
-              <span>✠ Santo Tomás de Aquino (Doctor Angélico)</span>
-              <span>✠ San Buenaventura (Doctor Seráfico)</span>
-              <span>✠ San Anselmo de Canterbury</span>
-              <span>✠ San Bernardo de Claraval</span>
-              <span>✠ Santa Catalina de Siena</span>
-              <span>✠ Santa Teresa de Jesús</span>
-              <span>✠ San Juan de la Cruz</span>
-              <span>✠ San Roberto Belarmino</span>
-              <span>✠ San Francisco de Sales</span>
-              <span>✠ San Alfonso María de Ligorio</span>
+              <span data-es="✠ Santo Tomás de Aquino (Doctor Angélico)" data-en="✠ St. Thomas Aquinas (Angelic Doctor)">✠ Santo Tomás de Aquino (Doctor Angélico)</span>
+              <span data-es="✠ San Buenaventura (Doctor Seráfico)" data-en="✠ St. Bonaventure (Seraphic Doctor)">✠ San Buenaventura (Doctor Seráfico)</span>
+              <span data-es="✠ San Anselmo de Canterbury" data-en="✠ St. Anselm of Canterbury">✠ San Anselmo de Canterbury</span>
+              <span data-es="✠ San Bernardo de Claraval" data-en="✠ St. Bernard of Clairvaux">✠ San Bernardo de Claraval</span>
+              <span data-es="✠ Santa Catalina de Siena" data-en="✠ St. Catherine of Siena">✠ Santa Catalina de Siena</span>
+              <span data-es="✠ Santa Teresa de Jesús" data-en="✠ St. Teresa of Ávila">✠ Santa Teresa de Jesús</span>
+              <span data-es="✠ San Juan de la Cruz" data-en="✠ St. John of the Cross">✠ San Juan de la Cruz</span>
+              <span data-es="✠ San Roberto Belarmino" data-en="✠ St. Robert Bellarmine">✠ San Roberto Belarmino</span>
+              <span data-es="✠ San Francisco de Sales" data-en="✠ St. Francis de Sales">✠ San Francisco de Sales</span>
+              <span data-es="✠ San Alfonso María de Ligorio" data-en="✠ St. Alphonsus Maria de Liguori">✠ San Alfonso María de Ligorio</span>
             </div>
           </div>
         </div>
@@ -1307,6 +1307,17 @@
   const root = document.getElementById('accar-dir-padres-root');
   if (!root) return;
 
+  if (typeof window.__accarPadresCleanup === 'function') {
+    window.__accarPadresCleanup();
+  }
+
+  function obtenerIdiomaPadres() {
+    if (typeof window.getAccarLang === 'function') {
+      return window.getAccarLang() === 'en' ? 'en' : 'es';
+    }
+    return (document.documentElement.lang || '').toLowerCase().startsWith('en') ? 'en' : 'es';
+  }
+
   function sinAcentos(str) {
     return String(str || '')
       .normalize('NFD')
@@ -1315,17 +1326,40 @@
       .trim();
   }
 
+  function construirIndiceBilingue(card) {
+    const fragmentos = [card.textContent || ''];
+    card.querySelectorAll('[data-es], [data-en]').forEach((el) => {
+      const es = el.getAttribute('data-es');
+      const en = el.getAttribute('data-en');
+      if (es) fragmentos.push(es);
+      if (en) fragmentos.push(en);
+    });
+    return sinAcentos(fragmentos.join(' '));
+  }
+
+  function sincronizarAtributosPadres() {
+    const lang = obtenerIdiomaPadres();
+    root.querySelectorAll('[data-placeholder-es], [data-placeholder-en]').forEach((el) => {
+      const val = el.getAttribute(lang === 'en' ? 'data-placeholder-en' : 'data-placeholder-es');
+      if (val) el.setAttribute('placeholder', val);
+    });
+    root.querySelectorAll('[data-aria-es], [data-aria-en]').forEach((el) => {
+      const val = el.getAttribute(lang === 'en' ? 'data-aria-en' : 'data-aria-es');
+      if (val) el.setAttribute('aria-label', val);
+    });
+  }
+
   const acordeones = Array.from(root.querySelectorAll('.accar-padres-acc'));
   const tarjetas = Array.from(root.querySelectorAll('.accar-padre-card'));
 
-  // 1. Indexar las 16 tarjetas patrísticas y conectar sus rutas SPA
+  // 1. Indexar las 16 tarjetas patrísticas (ES + EN) y conectar sus rutas SPA
   tarjetas.forEach((card) => {
     const vistaActiva = card.getAttribute('data-vista');
     const btn = card.querySelector('.accar-padre-btn');
     const accPadre = card.closest('.accar-padres-acc');
     const idxPadre = accPadre ? Number(accPadre.dataset.accIdx) : 0;
 
-    card.dataset.searchIndex = sinAcentos(card.textContent || '');
+    card.dataset.searchIndex = construirIndiceBilingue(card);
 
     if (vistaActiva) {
       const abrirPadre = (e) => {
@@ -1438,5 +1472,11 @@
       aplicarFiltros();
     });
   });
+
+  sincronizarAtributosPadres();
+  window.addEventListener('accar:langchange', sincronizarAtributosPadres);
+  window.__accarPadresCleanup = function() {
+    window.removeEventListener('accar:langchange', sincronizarAtributosPadres);
+  };
 })();
 </script>
