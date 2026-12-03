@@ -787,18 +787,18 @@
 
     <!-- BARRA SUPERIOR: MIGAS DE RETORNO + PUENTE RÁPIDO ENTRE DIRECTORIOS -->
     <div class="accar-hist-topbar">
-      <nav class="accar-hist-breadcrumb" aria-label="Ruta de navegación">
-        <a href="#" onclick="event.preventDefault(); loadView('views/inicio.html');">Inicio</a>
+      <nav class="accar-hist-breadcrumb" aria-label="Ruta de navegación" data-aria-es="Ruta de navegación" data-aria-en="Breadcrumb navigation">
+        <a href="#" onclick="event.preventDefault(); loadView('views/inicio.html');" data-es="Inicio" data-en="Home">Inicio</a>
         <span aria-hidden="true">›</span>
-        <a href="#" onclick="event.preventDefault(); loadView('views/historia.html');">Historia de la Iglesia</a>
+        <a href="#" onclick="event.preventDefault(); loadView('views/historia.html');" data-es="Historia de la Iglesia" data-en="History of the Church">Historia de la Iglesia</a>
         <span aria-hidden="true">›</span>
-        <strong>Directorio Pontificio</strong>
+        <strong data-es="Directorio Pontificio" data-en="Pontifical Directory">Directorio Pontificio</strong>
       </nav>
 
-      <div class="accar-hist-switch" role="navigation" aria-label="Cambiar de directorio histórico">
-        <button type="button" class="accar-hist-switch-btn activa" aria-current="page">Papas</button>
-        <button type="button" class="accar-hist-switch-btn" onclick="loadView('views/historia-lista-de-concilios.html')">Concilios</button>
-        <button type="button" class="accar-hist-switch-btn" onclick="loadView('views/historia-lista-de-padres.html')">Padres</button>
+      <div class="accar-hist-switch" role="navigation" aria-label="Cambiar de directorio histórico" data-aria-es="Cambiar de directorio histórico" data-aria-en="Switch historical directory">
+        <button type="button" class="accar-hist-switch-btn activa" aria-current="page" data-es="Papas" data-en="Popes">Papas</button>
+        <button type="button" class="accar-hist-switch-btn" onclick="loadView('views/historia-lista-de-concilios.html')" data-es="Concilios" data-en="Councils">Concilios</button>
+        <button type="button" class="accar-hist-switch-btn" onclick="loadView('views/historia-lista-de-padres.html')" data-es="Padres" data-en="Fathers">Padres</button>
       </div>
     </div>
 
@@ -806,12 +806,12 @@
     <header class="accar-dir-header">
       <div class="accar-dir-kicker">
         <span aria-hidden="true">✠</span>
-        <span>Vicarius Christi · 267 Sucesores</span>
+        <span data-es="Vicarius Christi · 267 Sucesores" data-en="Vicarius Christi · 267 Successors">Vicarius Christi · 267 Sucesores</span>
         <span aria-hidden="true">✠</span>
       </div>
 
       <div class="accar-dir-title-wrap">
-        <h1 class="accar-dir-title">Directorio Pontificio</h1>
+        <h1 class="accar-dir-title" data-es="Directorio Pontificio" data-en="Pontifical Directory">Directorio Pontificio</h1>
       </div>
 
       <p class="accar-dir-motto">«Ubi Petrus, ibi Ecclesia»</p>
@@ -824,18 +824,18 @@
               <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
             </svg>
           </span>
-          <input type="text" id="accar-papas-search" placeholder="Buscar Papa por nombre, nombre secular o año (ej. León XIV, Wojtyła, Pío)..." autocomplete="off" aria-label="Buscar Sumo Pontífice">
-          <button type="button" id="accar-papas-clear" aria-label="Limpiar búsqueda">✕</button>
+          <input type="text" id="accar-papas-search" placeholder="Buscar Papa por nombre, nombre secular o año (ej. León XIV, Wojtyła, Pío)..." data-placeholder-es="Buscar Papa por nombre, nombre secular o año (ej. León XIV, Wojtyła, Pío)..." data-placeholder-en="Search Pope by name, birth name, or year (e.g. Leo XIV, Wojtyła, Pius)..." autocomplete="off" aria-label="Buscar Sumo Pontífice" data-aria-es="Buscar Sumo Pontífice" data-aria-en="Search Supreme Pontiff">
+          <button type="button" id="accar-papas-clear" aria-label="Limpiar búsqueda" data-aria-es="Limpiar búsqueda" data-aria-en="Clear search">✕</button>
         </div>
 
         <div class="accar-papas-filters">
-          <button type="button" class="accar-papas-filter-btn activo" data-filtro="todos">Todos los siglos (267)</button>
-          <button type="button" class="accar-papas-filter-btn" data-filtro="disponibles">✠ Fichas disponibles (4)</button>
+          <button type="button" class="accar-papas-filter-btn activo" data-filtro="todos" data-es="Todos los siglos (267)" data-en="All Centuries (267)">Todos los siglos (267)</button>
+          <button type="button" class="accar-papas-filter-btn" data-filtro="disponibles" data-es="✠ Fichas disponibles (4)" data-en="✠ Available Entries (4)">✠ Fichas disponibles (4)</button>
         </div>
       </div>
     </header>
 
-    <div id="accar-papas-empty">No se encontraron Sumos Pontífices que coincidan con tu búsqueda.</div>
+    <div id="accar-papas-empty" data-es="No se encontraron Sumos Pontífices que coincidan con tu búsqueda." data-en="No Supreme Pontiffs matched your search.">No se encontraron Sumos Pontífices que coincidan con tu búsqueda.</div>
 
     <!-- SEPARADOR: EDAD CONTEMPORÁNEA -->
     <div class="dir-era-separator">
