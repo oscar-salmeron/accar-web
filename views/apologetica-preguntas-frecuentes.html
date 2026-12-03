@@ -4311,7 +4311,501 @@
       }
     ]
   };
-  /* === ACCAR_FAQ_PARTE_4_ANCHOR === */
+
+  const refDataEn = {
+    "mt16-18": {
+      label: "Sacred Scripture",
+      category: "escritura",
+      title: "Matt 16:18",
+      source: "Biblical Synthesis — King James Version (KJV) Reference",
+      verses: [
+        { n: "18", t: "Christ declares to Simon that he is Peter, the rock upon which the Lord Himself builds His one Church, promising that the powers of hell will never triumph over her." }
+      ],
+      reflection: "Our Lord speaks of a single, concrete Church established by His own authority; His promise of indefectibility refutes the claim that the true Church vanished for centuries."
+    },
+    "ef2-19-20": {
+      label: "Sacred Scripture",
+      category: "escritura",
+      title: "Eph 2:19-20",
+      source: "Biblical Synthesis — King James Version (KJV) Reference",
+      verses: [
+        { n: "19", t: "Believers are no longer outsiders or strangers, but fellow citizens with the saints and members of God's own household." },
+        { n: "20", t: "This household is erected upon the foundation of the Apostles and prophets, with Jesus Christ Himself serving as the chief cornerstone." }
+      ],
+      reflection: "Saint Paul presents a visible, structured Church resting directly upon an apostolic foundation."
+    },
+    "cec811-816": {
+      label: "Catechism",
+      category: "doctrina",
+      title: "CCC 811-816",
+      source: "Catechism of the Catholic Church — Doctrinal Summary",
+      literal: "Exposition of the four essential marks of the Church—one, holy, catholic, and apostolic—and how the sole Church of Christ subsists in the Catholic Church governed by the Successor of Peter and the bishops in communion with him.",
+      reflection: "The four marks serve as objective criteria in history for identifying the Church founded by Christ."
+    },
+    "cec811-870": {
+      label: "Catechism",
+      category: "doctrina",
+      title: "CCC 811-870",
+      source: "Catechism of the Catholic Church — Doctrinal Summary",
+      literal: "Comprehensive doctrinal treatment of the unity, holiness, catholicity, and apostolicity that belong inseparably to Christ's Church.",
+      reflection: "The Catechism demonstrates that these four notes are permanent, visible properties willed by the Redeemer."
+    },
+    "ef4-4-6": {
+      label: "Sacred Scripture",
+      category: "escritura",
+      title: "Eph 4:4-6",
+      source: "Biblical Synthesis — King James Version (KJV) Reference",
+      verses: [
+        { n: "4", t: "Paul proclaims that there is one Body and one Holy Spirit, corresponding to the single hope to which Christians are called." },
+        { n: "5", t: "There is one Lord, one shared faith, and one Baptism." },
+        { n: "6", t: "There is one God and Father of all, who reigns above all, works through all, and dwells in all." }
+      ],
+      reflection: "Apostolic Christianity recognizes one visible Body and one integral faith, never rival denominations."
+    },
+    "jn14-6": {
+      label: "Sacred Scripture",
+      category: "escritura",
+      title: "John 14:6",
+      source: "Biblical Synthesis — King James Version (KJV) Reference",
+      verses: [
+        { n: "6", t: "Jesus identifies Himself as the Way, the Truth, and the Life, affirming that no one comes to the Father except through Him." }
+      ],
+      reflection: "Every grace of salvation comes exclusively from Christ and operates according to the ecclesial order He established."
+    },
+    "cec846-848": {
+      label: "Catechism",
+      category: "doctrina",
+      title: "CCC 846-848",
+      source: "Catechism of the Catholic Church — Doctrinal Summary",
+      literal: "Explanation of the patristic axiom that outside the Church there is no salvation: all salvation comes from Christ the Head through His Body the Church, while accounting for those who through no fault of their own do not yet know the Gospel.",
+      reflection: "Salvation is never independent of Christ nor detached from the grace entrusted to His Mystical Body."
+    },
+    "ef2-8-10": {
+      label: "Sacred Scripture",
+      category: "escritura",
+      title: "Eph 2:8-10",
+      source: "Biblical Synthesis — King James Version (KJV) Reference",
+      verses: [
+        { n: "8", t: "Salvation comes by divine grace received through faith as a pure gift of God, not from autonomous human effort." },
+        { n: "9", t: "It does not originate from self-reliant works, excluding all human boasting before God." },
+        { n: "10", t: "Believers are God's workmanship, created anew in Christ Jesus specifically to walk in the good works prepared beforehand by God." }
+      ],
+      reflection: "The very passage invoked to oppose good works explicitly teaches that grace recreates man to perform them."
+    },
+    "stg2-17-26": {
+      label: "Sacred Scripture",
+      category: "escritura",
+      title: "Jas 2:17, 26",
+      source: "Biblical Synthesis — King James Version (KJV) Reference",
+      verses: [
+        { n: "17", t: "Saint James teaches that faith, when devoid of corresponding works of obedience and charity, is dead when standing alone." },
+        { n: "26", t: "Just as the human body separated from the spirit is lifeless, so too faith separated from works is dead." }
+      ],
+      reflection: "Scripture explicitly refutes the notion that an inert, workless faith can justify man before God."
+    },
+    "cec1987-2005-1815": {
+      label: "Catechism",
+      category: "doctrina",
+      title: "CCC 1987-2005, 1815",
+      source: "Catechism of the Catholic Church — Doctrinal Summary",
+      literal: "Doctrine on justification, sanctifying grace, and filial merit: God's free initiative inwardly renews man so that saving faith works through charity.",
+      reflection: "Catholic theology upholds the absolute primacy of grace while affirming real interior transformation."
+    },
+    "cec161-1814-1816": {
+      label: "Catechism",
+      category: "doctrina",
+      title: "CCC 161; 1814-1816",
+      source: "Catechism of the Catholic Church — Doctrinal Summary",
+      literal: "Teaching on the theological virtue of faith as necessary for salvation, requiring active charity, public witness, and lifelong perseverance.",
+      reflection: "Authentic Christian faith unites assent to revealed truth with loving obedience."
+    },
+    "cec1854-1864": {
+      label: "Catechism",
+      category: "doctrina",
+      title: "CCC 1854-1864",
+      source: "Catechism of the Catholic Church — Doctrinal Summary",
+      literal: "Moral distinction between mortal sin—which destroys sanctifying grace when grave matter, full knowledge, and deliberate consent concur—and venial sin, which wounds charity without severing it.",
+      reflection: "The Church preserves the biblical distinction between sins that wound spiritual life and sins that extinguish grace."
+    },
+    "1jn5-16-17": {
+      label: "Sacred Scripture",
+      category: "escritura",
+      title: "1 John 5:16-17",
+      source: "Biblical Synthesis — King James Version (KJV) Reference",
+      verses: [
+        { n: "16", t: "Saint John distinguishes between sins that do not lead unto spiritual death, for which intercessory prayer restores life, and grave sin that leads unto death." },
+        { n: "17", t: "While every wrongdoing constitutes sin, not every sin destroys the life of grace." }
+      ],
+      reflection: "The Apostle John provides the direct biblical foundation for distinguishing mortal from venial sin."
+    },
+    "cec1030-1032": {
+      label: "Catechism",
+      category: "doctrina",
+      title: "CCC 1030-1032",
+      source: "Catechism of the Catholic Church — Doctrinal Summary",
+      literal: "Doctrine on Purgatory as the final purification of the elect who die in God's friendship yet still require cleansing, together with the ancient practice of offering Masses and prayers for the departed.",
+      reflection: "Purgatory applies the redeeming Blood of Christ to perfect the soul's holiness before entering heaven."
+    },
+    "1cor3-13-15": {
+      label: "Sacred Scripture",
+      category: "escritura",
+      title: "1 Cor 3:13-15",
+      source: "Biblical Synthesis — King James Version (KJV) Reference",
+      verses: [
+        { n: "13", t: "Each believer's work will be brought to light on the Day of the Lord and tested by fire to reveal its true quality." },
+        { n: "14", t: "Whoever has built enduring spiritual work upon the foundation of Christ will receive a reward." },
+        { n: "15", t: "Whoever has imperfect work consumed will suffer loss, yet he himself will be saved, though passing as through purifying fire." }
+      ],
+      reflection: "Saint Paul describes a post-mortem state involving loss and fiery purification that culminates in salvation—something neither heaven nor hell can be."
+    },
+    "2mac12-44-46": {
+      label: "Sacred Scripture",
+      category: "escritura",
+      title: "2 Macc 12:44-46",
+      source: "Biblical Synthesis — Catholic Deuterocanonical Canon",
+      verses: [
+        { n: "44", t: "Sacred Scripture notes that praying for the fallen soldiers would have been pointless had Judas Maccabeus not firmly expected the resurrection of the dead." },
+        { n: "45", t: "Looking to the rich reward awaiting those who fall asleep in godliness, he acted with holy and pious conviction." },
+        { n: "46", t: "Therefore he offered an atoning sacrifice on behalf of the departed so that they might be delivered from the lingering debt of their sin." }
+      ],
+      reflection: "Already prior to Christ's coming, God's covenant people practiced prayer and expiatory sacrifice for the faithful departed."
+    },
+    "cec1023-1029-1033-1037": {
+      label: "Catechism",
+      category: "doctrina",
+      title: "CCC 1023-1029; 1033-1037",
+      source: "Catechism of the Catholic Church — Doctrinal Summary",
+      literal: "Teaching on Heaven as definitive beatific communion with the Most Holy Trinity, and on Hell as eternal separation resulting from unrepented mortal sin—never from predestination to evil.",
+      reflection: "The Church upholds human freedom and the eternal weight of our moral choices."
+    },
+    "mt25-31-46": {
+      label: "Sacred Scripture",
+      category: "escritura",
+      title: "Matt 25:31-46",
+      source: "Biblical Synthesis — King James Version (KJV) Reference",
+      verses: [
+        { n: "46", t: "Concluding the discourse on the Last Judgment, Christ states that the unrepentant depart into everlasting punishment, whereas the righteous enter eternal life." }
+      ],
+      reflection: "Our Lord Himself solemnly affirms the eternal reality of both heaven and hell."
+    },
+    "mt28-19": {
+      label: "Sacred Scripture",
+      category: "escritura",
+      title: "Matt 28:19",
+      source: "Biblical Synthesis — King James Version (KJV) Reference",
+      verses: [
+        { n: "19", t: "The risen Lord commands His Apostles to make disciples of all nations by baptizing them in the single Name of the Father, and of the Son, and of the Holy Spirit." }
+      ],
+      reflection: "Christ establishes Trinitarian Baptism as the universal sacrament of incorporation into His discipleship."
+    },
+    "cec1213-1284": {
+      label: "Catechism",
+      category: "doctrina",
+      title: "CCC 1213-1284",
+      source: "Catechism of the Catholic Church — Doctrinal Summary",
+      literal: "Complete exposition of the Sacrament of Baptism: its institution by Christ, necessity for salvation, infant Baptism, forgiveness of original and personal sin, and indelible sacramental seal.",
+      reflection: "Baptism effects real supernatural regeneration, not merely an external community ceremony."
+    },
+    "jn20-21-23": {
+      label: "Sacred Scripture",
+      category: "escritura",
+      title: "John 20:21-23",
+      source: "Biblical Synthesis — King James Version (KJV) Reference",
+      verses: [
+        { n: "21", t: "Bestowing His peace, the risen Jesus sends the Apostles forth with the very mission He received from the Father." },
+        { n: "22", t: "He breathes upon them and confers the gift of the Holy Spirit for this ministry." },
+        { n: "23", t: "He grants them judicial authority: whose sins they forgive are truly forgiven, and whose sins they retain remain retained." }
+      ],
+      reflection: "Because priests must judge whether to forgive or retain sins, vocal confession of sins to apostolic ministers flows directly from Christ's decree."
+    },
+    "mt16-19": {
+      label: "Sacred Scripture",
+      category: "escritura",
+      title: "Matt 16:19",
+      source: "Biblical Synthesis — King James Version (KJV) Reference",
+      verses: [
+        { n: "19", t: "Christ entrusts to Peter the keys of the kingdom of heaven, declaring that whatever he binds on earth is bound in heaven, and whatever he looses on earth is loosed in heaven." }
+      ],
+      reflection: "The power of binding and loosing manifests real ministerial jurisdiction ratified by God in heaven."
+    },
+    "cec1422-1498": {
+      label: "Catechism",
+      category: "doctrina",
+      title: "CCC 1422-1498",
+      source: "Catechism of the Catholic Church — Doctrinal Summary",
+      literal: "Doctrine on the Sacrament of Penance and Reconciliation: contrition, confession of grave sins to a validly ordained priest, sacramental absolution, and satisfaction.",
+      reflection: "Sacramental Confession is the tribunal of divine mercy instituted by Christ for fallen believers."
+    },
+    "mt26-26-28": {
+      label: "Sacred Scripture",
+      category: "escritura",
+      title: "Matt 26:26-28",
+      source: "Biblical Synthesis — King James Version (KJV) Reference",
+      verses: [
+        { n: "26", t: "At the Last Supper Jesus takes bread, blesses and breaks it, gives it to the disciples, and declares plainly that it is His Body." },
+        { n: "27", t: "Taking the cup and giving thanks, He hands it to them commanding all of them to drink from it." },
+        { n: "28", t: "He declares that it is His Blood of the New Covenant, poured out for many unto the remission of sins." }
+      ],
+      reflection: "Christ uses direct, sacrificial, ontological language—never figurative disclaimers."
+    },
+    "jn6-51-58": {
+      label: "Sacred Scripture",
+      category: "escritura",
+      title: "John 6:51-58",
+      source: "Biblical Synthesis — King James Version (KJV) Reference",
+      verses: [
+        { n: "51", t: "Jesus proclaims Himself the Living Bread come down from heaven and identifies the bread He will give as His own Flesh for the life of the world." },
+        { n: "52", t: "His listeners dispute sharply among themselves, asking how this man can possibly give them His flesh to eat." },
+        { n: "53", t: "Rather than correcting a literal misunderstanding, Jesus solemnly warns that unless they eat the Flesh of the Son of Man and drink His Blood, they have no life in them." },
+        { n: "54", t: "Whoever feeds on His Flesh and drinks His Blood possesses eternal life and will be raised up by Him on the last day." },
+        { n: "55", t: "He affirms that His Flesh is true food indeed, and His Blood is true drink indeed." },
+        { n: "56", t: "Whoever eats His Flesh and drinks His Blood abides intimately in Christ, and Christ in him." },
+        { n: "57", t: "Just as the living Father sent Him and He lives because of the Father, so whoever feeds on Christ will live because of Him." },
+        { n: "58", t: "Unlike the manna eaten by the ancestors who still died, whoever eats this heavenly Bread will live forever." }
+      ],
+      reflection: "In the Bread of Life Discourse, Our Lord reinforces Eucharistic realism with unmistakable solemnity."
+    },
+    "cec1373-1377": {
+      label: "Catechism",
+      category: "doctrina",
+      title: "CCC 1373-1377",
+      source: "Catechism of the Catholic Church — Doctrinal Summary",
+      literal: "Dogmatic teaching on transubstantiation and the Real Presence: in the Blessed Sacrament, the Body and Blood together with the Soul and Divinity of Our Lord Jesus Christ are truly, really, and substantially contained.",
+      reflection: "The Church upholds the full Eucharistic faith professed since the Apostolic Fathers."
+    },
+    "1cor10-16": {
+      label: "Sacred Scripture",
+      category: "escritura",
+      title: "1 Cor 10:16",
+      source: "Biblical Synthesis — King James Version (KJV) Reference",
+      verses: [
+        { n: "16", t: "Saint Paul asks rhetorically whether the consecrated cup of blessing is not a real participation (communion) in the Blood of Christ, and the broken bread a real participation in the Body of Christ." }
+      ],
+      reflection: "Apostolic worship understood the Eucharist as real communion with Christ's Body and Blood, not a bare memorial."
+    },
+    "cec495-509": {
+      label: "Catechism",
+      category: "doctrina",
+      title: "CCC 495, 509",
+      source: "Catechism of the Catholic Church — Doctrinal Summary",
+      literal: "Christological foundation of Mary's title Mother of God (Theotokos): the Child conceived in her womb by the Holy Spirit is none other than the eternal Son of the Father in His assumed human nature.",
+      reflection: "Confessing Mary as Mother of God safeguards the unity of Christ's Divine Person."
+    },
+    "lc1-43": {
+      label: "Sacred Scripture",
+      category: "escritura",
+      title: "Luke 1:43",
+      source: "Biblical Synthesis — King James Version (KJV) Reference",
+      verses: [
+        { n: "43", t: "Filled with the Holy Spirit, Elizabeth marvels aloud that the Mother of her Lord should come to visit her." }
+      ],
+      reflection: "In biblical usage, 'Lord' (Adonai / Kyrios) designates divinity; Scripture itself salutes Mary as Mother of the Lord."
+    },
+    "cec971": {
+      label: "Catechism",
+      category: "doctrina",
+      title: "CCC 971",
+      source: "Catechism of the Catholic Church — Doctrinal Summary",
+      literal: "Clarification of Marian devotion: the Church's special veneration of the Blessed Virgin belongs intrinsically to Christian worship, while differing essentially from the adoration offered exclusively to the Triune God.",
+      reflection: "Catholic theology draws an unbreakable line between adoration due to God alone and honor paid to His Mother."
+    },
+    "lc1-48-49": {
+      label: "Sacred Scripture",
+      category: "escritura",
+      title: "Luke 1:48-49",
+      source: "Biblical Synthesis — King James Version (KJV) Reference",
+      verses: [
+        { n: "48", t: "In the Magnificat Mary prophesies under divine inspiration that, because God looked upon His lowly handmaid, all generations shall call her blessed." },
+        { n: "49", t: "She gives all glory to the Almighty, who has done great things for her and whose Name is holy." }
+      ],
+      reflection: "Catholics fulfill Luke 1:48 directly whenever they honor Mary as blessed while glorifying God as the source of her grace."
+    },
+    "cec101-108": {
+      label: "Catechism",
+      category: "doctrina",
+      title: "CCC 101-108",
+      source: "Catechism of the Catholic Church — Doctrinal Summary",
+      literal: "Doctrine on Sacred Scripture as the inspired speech of God consigned to writing, clarifying that Christianity is the religion of the incarnate and living Word of God rather than a religion of a mute book alone.",
+      reflection: "Scripture lives within the Church that received and venerates it."
+    },
+    "2tim3-16": {
+      label: "Sacred Scripture",
+      category: "escritura",
+      title: "2 Tim 3:16",
+      source: "Biblical Synthesis — King James Version (KJV) Reference",
+      verses: [
+        { n: "16", t: "Paul affirms that all Scripture is God-breathed (inspired by God) and profitable for teaching, reproof, correction, and training in righteousness." }
+      ],
+      reflection: "Saying Scripture is inspired and profitable never implies that Tradition and the Church are excluded—just as saying water is profitable for life does not mean food is unneeded."
+    },
+    "cec105-107": {
+      label: "Catechism",
+      category: "doctrina",
+      title: "CCC 105-107",
+      source: "Catechism of the Catholic Church — Doctrinal Summary",
+      literal: "Teaching on divine authorship and biblical inerrancy: God inspired the human sacred writers so that the books of Scripture teach solidly, faithfully, and without error the truth God willed put down for our salvation.",
+      reflection: "Divine inspiration guarantees the complete trustworthiness of God's saving Word."
+    },
+    "2pe1-20-21": {
+      label: "Sacred Scripture",
+      category: "escritura",
+      title: "2 Pet 1:20-21",
+      source: "Biblical Synthesis — King James Version (KJV) Reference",
+      verses: [
+        { n: "20", t: "Saint Peter lays down as a primary rule that no prophecy of Scripture is a matter of isolated private interpretation." },
+        { n: "21", t: "For biblical prophecy never originated from mere human will; rather, holy men spoke from God as moved by the Holy Spirit." }
+      ],
+      reflection: "The first Pope joins the divine inspiration of Scripture directly to the rejection of individualistic interpretation."
+    },
+    "hch8-30-31": {
+      label: "Sacred Scripture",
+      category: "escritura",
+      title: "Acts 8:30-31",
+      source: "Biblical Synthesis — King James Version (KJV) Reference",
+      verses: [
+        { n: "30", t: "Approaching the chariot, the deacon Philip hears the Ethiopian official reading the prophet Isaiah and asks whether he understands what he is reading." },
+        { n: "31", t: "The official replies honestly by asking how he could possibly understand unless an authorized teacher guides him." }
+      ],
+      reflection: "Acts 8 illustrates the biblical norm: Sacred Scripture calls for authoritative apostolic guidance."
+    },
+    "cec100-111-114": {
+      label: "Catechism",
+      category: "autoridad",
+      title: "CCC 100, 111-114",
+      source: "Catechism of the Catholic Church — Doctrinal Summary",
+      literal: "Hermeneutical rules for reading Scripture in the Spirit: attending to the unity of the whole Bible, reading within the living Tradition of the universal Church, and respecting the analogy of faith under the Magisterium.",
+      reflection: "These three ecclesial criteria prevent subjective distortion of the sacred text."
+    },
+    "cec120": {
+      label: "Catechism",
+      category: "doctrina",
+      title: "CCC 120",
+      source: "Catechism of the Catholic Church — Doctrinal Summary",
+      literal: "Affirmation that Apostolic Tradition enabled the Church to discern which writings belong to the sacred canon of 46 Old Testament and 27 New Testament books.",
+      reflection: "Without the discerning authority of the Catholic Church, Christians would have no certainty regarding the biblical canon."
+    },
+    "trento-sesion-iv": {
+      label: "Council",
+      category: "autoridad",
+      title: "Council of Trent, Session IV",
+      source: "Ecumenical Council (1546) — Doctrinal Summary",
+      literal: "Solemn dogmatic decree receiving and venerating with equal devotion both the written books of the Old and New Testaments—listing all 73 books intact—and the unwritten apostolic traditions preserved continuously in the Catholic Church.",
+      reflection: "Trent dogmatically sealed against Protestant excisions the exact same 73-book canon affirmed at Hippo and Carthage over a millennium earlier."
+    },
+    "2tes2-15": {
+      label: "Sacred Scripture",
+      category: "escritura",
+      title: "2 Thess 2:15",
+      source: "Biblical Synthesis — King James Version (KJV) Reference",
+      verses: [
+        { n: "15", t: "Saint Paul exhorts the brethren to stand firm and hold fast to the traditions they were taught, whether delivered by spoken word or by apostolic epistle." }
+      ],
+      reflection: "Scripture itself places oral apostolic teaching and written Scripture on the same binding footing."
+    },
+    "cec80-82-85-87": {
+      label: "Catechism",
+      category: "autoridad",
+      title: "CCC 80-82, 85-87",
+      source: "Catechism of the Catholic Church — Doctrinal Summary",
+      literal: "Exposition of the single sacred Deposit of the Word of God formed by Sacred Tradition and Sacred Scripture, together with the exclusive office of the living Magisterium as servant of that Word.",
+      reflection: "The three-legged triad of Scripture, Tradition, and Magisterium stands together seamlessly."
+    },
+    "cec80-82": {
+      label: "Catechism",
+      category: "tradicion",
+      title: "CCC 80-82",
+      source: "Catechism of the Catholic Church — Doctrinal Summary",
+      literal: "Teaching that Sacred Scripture and Sacred Tradition flow from the same divine wellspring and must both be honored with equal devotion and reverence.",
+      reflection: "The Church rejects every false opposition between God's written Word and living Apostolic Tradition."
+    },
+    "cec121-129": {
+      label: "Catechism",
+      category: "doctrina",
+      title: "CCC 121-129",
+      source: "Catechism of the Catholic Church — Doctrinal Summary",
+      literal: "Doctrine on the permanent divine value of the Old Testament and the typological unity whereby the New Testament lies hidden in the Old while the Old is unveiled in the New.",
+      reflection: "Both Testaments proclaim one coherent economy of redemption centered on Christ."
+    },
+    "lc24-27": {
+      label: "Sacred Scripture",
+      category: "escritura",
+      title: "Luke 24:27",
+      source: "Biblical Synthesis — King James Version (KJV) Reference",
+      verses: [
+        { n: "27", t: "On the road to Emmaus, beginning with Moses and all the prophets, the risen Jesus expounds to the disciples everything across the Scriptures concerning Himself." }
+      ],
+      reflection: "Christ Himself provides the definitive key to reading the Old Testament Christologically."
+    },
+    "cec109-119": {
+      label: "Catechism",
+      category: "doctrina",
+      title: "CCC 109-119",
+      source: "Catechism of the Catholic Church — Doctrinal Summary",
+      literal: "Explanation of literary genres, historical contexts, and the literal and spiritual senses of Sacred Scripture.",
+      reflection: "Attending to literary forms resolves superficial claims of biblical contradiction."
+    },
+    "cec105-108-111-114": {
+      label: "Catechism",
+      category: "doctrina",
+      title: "CCC 105-108; 111-114",
+      source: "Catechism of the Catholic Church — Doctrinal Summary",
+      literal: "Distinction between the objective divine inspiration of the biblical text and the ecclesial rules required for its faithful interpretation.",
+      reflection: "Divine inspiration belongs to the sacred text, never to the private whim of an isolated reader."
+    },
+    "cec131-141": {
+      label: "Catechism",
+      category: "doctrina",
+      title: "CCC 131-141",
+      source: "Catechism of the Catholic Church — Doctrinal Summary",
+      literal: "Exhortation to frequent, prayerful reading of Sacred Scripture among all the faithful, recalling Saint Jerome's maxim that ignorance of the Scriptures is ignorance of Christ.",
+      reflection: "The Catholic Church venerates the Scriptures just as she venerates the Lord's Eucharistic Body."
+    },
+    "cec103-106-108-134-141": {
+      label: "Catechism",
+      category: "doctrina",
+      title: "CCC 103; 106-108; 134-141",
+      source: "Catechism of the Catholic Church — Doctrinal Summary",
+      literal: "Overview of the central place of Sacred Scripture within the Church's liturgical celebration, theology, and daily prayer.",
+      reflection: "Catholic liturgical worship is thoroughly biblical in every prayer and reading."
+    },
+    "sc7": {
+      label: "Council / Liturgy",
+      category: "autoridad",
+      title: "Sacrosanctum Concilium 7",
+      source: "Second Vatican Council — Doctrinal Summary",
+      literal: "Conciliar teaching on the manifold presence of Christ in His liturgical celebration, affirming specifically that Christ Himself speaks whenever Sacred Scripture is read in the Church.",
+      reflection: "Proclaiming the Word of God in the Mass is a living encounter with the voice of Christ."
+    },
+    "lc10-16": {
+      label: "Sacred Scripture",
+      category: "escritura",
+      title: "Luke 10:16",
+      source: "Biblical Synthesis — King James Version (KJV) Reference",
+      verses: [
+        { n: "16", t: "Jesus declares to His commissioned disciples that whoever listens to them listens to Him, and whoever rejects them rejects both Christ and the Father who sent Him." }
+      ],
+      reflection: "Our Lord binds hearing His apostolic ministers directly to hearing Him."
+    },
+    "1tim3-15": {
+      label: "Sacred Scripture",
+      category: "escritura",
+      title: "1 Tim 3:15",
+      source: "Biblical Synthesis — King James Version (KJV) Reference",
+      verses: [
+        { n: "15", t: "Paul writes to instruct Timothy on proper conduct in the household of God, which is the Church of the living God, the pillar and ground of the truth." }
+      ],
+      reflection: "Scripture itself names the visible Church—not private Bible reading—the pillar and bulwark of the truth."
+    },
+    "cec85-87": {
+      label: "Catechism",
+      category: "autoridad",
+      title: "CCC 85-87",
+      source: "Catechism of the Catholic Church — Doctrinal Summary",
+      literal: "Teaching that the task of authentically interpreting the written and handed-down Word of God has been entrusted uniquely to the living Magisterium of the Pope and the bishops in communion with him.",
+      reflection: "The Magisterium is not superior to God's Word, but serves it faithfully so that believers may receive it free from error."
+    },
+    /* === ACCAR_FAQ_PARTE_4B_ANCHOR === */
+  };
 
   function escapeHtml(text) {
     return String(text || "")
