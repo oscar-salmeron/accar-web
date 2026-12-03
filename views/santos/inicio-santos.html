@@ -1,3 +1,4 @@
+<!-- ===== ACCAR | EL SANTORAL (BILINGÜE ES | EN) ===== -->
 <main id="app-santoral" class="accar-santoral-cal">
   <div class="accar-santoral-inner">
 
@@ -9,10 +10,10 @@
       </div>
 
       <div class="accar-santoral-title-wrap">
-        <h1>El Santoral</h1>
+        <h1 data-es="El Santoral" data-en="Saints Calendar">El Santoral</h1>
       </div>
 
-      <p class="accar-santoral-desc">
+      <p class="accar-santoral-desc" data-html-es="Explora el martirologio y acompáñate de la Iglesia triunfante<br class=&quot;accar-salto-editorial&quot;> en tu caminar diario hacia Cristo." data-html-en="Explore the Roman Martyrology and walk alongside the Church Triumphant<br class=&quot;accar-salto-editorial&quot;> on your daily journey toward Christ.">
         Explora el martirologio y acompáñate de la Iglesia triunfante<br class="accar-salto-editorial">
         en tu caminar diario hacia Cristo.
       </p>
@@ -26,7 +27,7 @@
     <!-- VISTA 2: DÍAS -->
     <section id="vista-dias" class="view-container">
       <div class="header-dias">
-        <button type="button" class="btn-volver" onclick="window.mostrarMeses()">← Volver al Calendario</button>
+        <button type="button" class="btn-volver" onclick="window.mostrarMeses()" data-es="← Volver al Calendario" data-en="← Back to Calendar">← Volver al Calendario</button>
         <h2 id="titulo-mes-seleccionado">Marzo</h2>
         <div class="header-dias-spacer" aria-hidden="true"></div>
       </div>
@@ -545,203 +546,275 @@
 
 <script>
 (function() {
-    const mesesData = [
-        { nombre: "Enero", dias: 31 }, { nombre: "Febrero", dias: 29 }, 
-        { nombre: "Marzo", dias: 31 }, { nombre: "Abril", dias: 30 },
-        { nombre: "Mayo", dias: 31 }, { nombre: "Junio", dias: 30 },
-        { nombre: "Julio", dias: 31 }, { nombre: "Agosto", dias: 31 },
-        { nombre: "Septiembre", dias: 30 }, { nombre: "Octubre", dias: 31 },
-        { nombre: "Noviembre", dias: 30 }, { nombre: "Diciembre", dias: 31 }
-    ];
+  function esEn() {
+    if (typeof window.getAccarLang === "function") return window.getAccarLang() === "en";
+    return (document.documentElement.lang || "").toLowerCase().startsWith("en");
+  }
 
-    // --- INICIO CÁLCULOS LITÚRGICOS AUTOMÁTICOS ---
-    function normalizeDate(date){
-        return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  const mesesData = [
+    { nombre: "Enero", en: "January", dias: 31 },
+    { nombre: "Febrero", en: "February", dias: 29 },
+    { nombre: "Marzo", en: "March", dias: 31 },
+    { nombre: "Abril", en: "April", dias: 30 },
+    { nombre: "Mayo", en: "May", dias: 31 },
+    { nombre: "Junio", en: "June", dias: 30 },
+    { nombre: "Julio", en: "July", dias: 31 },
+    { nombre: "Agosto", en: "August", dias: 31 },
+    { nombre: "Septiembre", en: "September", dias: 30 },
+    { nombre: "Octubre", en: "October", dias: 31 },
+    { nombre: "Noviembre", en: "November", dias: 30 },
+    { nombre: "Diciembre", en: "December", dias: 31 }
+  ];
+
+  let mesActivoObj = null;
+
+  // --- INICIO CÁLCULOS LITÚRGICOS AUTOMÁTICOS ---
+  function normalizeDate(date) {
+    return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  }
+
+  function addDays(date, days) {
+    const d = new Date(date);
+    d.setDate(d.getDate() + days);
+    return d;
+  }
+
+  function getEasterSunday(year) {
+    const a = year % 19;
+    const b = Math.floor(year / 100);
+    const c = year % 100;
+    const d = Math.floor(b / 4);
+    const e = b % 4;
+    const f = Math.floor((b + 8) / 25);
+    const g = Math.floor((b - f + 1) / 3);
+    const h = (19 * a + b - d - g + 15) % 30;
+    const i = Math.floor(c / 4);
+    const k = c % 4;
+    const l = (32 + 2 * e + 2 * i - h - k) % 7;
+    const m = Math.floor((a + 11 * h + 22 * l) / 451);
+    const month = Math.floor((h + l - 7 * m + 114) / 31);
+    const day = ((h + l - 7 * m + 114) % 31) + 1;
+    return new Date(year, month - 1, day);
+  }
+
+  function getFirstSundayOfAdvent(year) {
+    const christmas = new Date(year, 11, 25);
+    const day = christmas.getDay();
+    const fourthSunday = new Date(christmas);
+    fourthSunday.setDate(christmas.getDate() - day);
+    const firstSunday = new Date(fourthSunday);
+    firstSunday.setDate(fourthSunday.getDate() - 21);
+    return normalizeDate(firstSunday);
+  }
+
+  function verificarFiestaMovil(mesStr, diaStr) {
+    const currentYear = new Date().getFullYear();
+    const targetDate = new Date(currentYear, parseInt(mesStr, 10) - 1, parseInt(diaStr, 10));
+    const cristoRey = addDays(getFirstSundayOfAdvent(currentYear), -7);
+
+    if (targetDate.getTime() === cristoRey.getTime()) {
+      return "cristo-rey";
+    }
+    return null;
+  }
+
+  function getEndOfChristmasSeason(year) {
+    const jan6 = new Date(year, 0, 6);
+    const day = jan6.getDay();
+    const offset = day === 0 ? 7 : (7 - day);
+    return normalizeDate(addDays(jan6, offset));
+  }
+
+  function obtenerColorLiturgicoHoy() {
+    const hoy = normalizeDate(new Date());
+    const year = hoy.getFullYear();
+
+    const pascua = normalizeDate(getEasterSunday(year));
+    const miercolesCeniza = normalizeDate(addDays(pascua, -46));
+    const sabadoAntesRamos = normalizeDate(addDays(pascua, -8));
+    const domingoRamos = normalizeDate(addDays(pascua, -7));
+    const sabadoSanto = normalizeDate(addDays(pascua, -1));
+    const sabadoAntesPentecostes = normalizeDate(addDays(pascua, 48));
+    const pentecostes = normalizeDate(addDays(pascua, 49));
+
+    const inicioAdviento = getFirstSundayOfAdvent(year);
+    const nochebuena = new Date(year, 11, 24);
+    const cristoRey = normalizeDate(addDays(inicioAdviento, -7));
+
+    const navidadActual = new Date(year, 11, 25);
+    const finAnio = new Date(year, 11, 31);
+    const inicioAnio = new Date(year, 0, 1);
+    const finNavidadEnero = getEndOfChristmasSeason(year);
+
+    if ((hoy >= inicioAnio && hoy <= finNavidadEnero) || (hoy >= navidadActual && hoy <= finAnio) || hoy.getTime() === cristoRey.getTime()) {
+      return "blanco";
+    }
+    if (hoy >= miercolesCeniza && hoy <= sabadoAntesRamos) {
+      return "morado";
+    }
+    if ((hoy >= domingoRamos && hoy <= sabadoSanto) || hoy.getTime() === pentecostes.getTime()) {
+      return "rojo";
+    }
+    if (hoy >= pascua && hoy <= sabadoAntesPentecostes) {
+      return "blanco";
+    }
+    if (hoy >= inicioAdviento && hoy <= nochebuena) {
+      return "morado";
+    }
+    return "verde";
+  }
+  // --- FIN CÁLCULOS LITÚRGICOS AUTOMÁTICOS ---
+
+  async function obtenerIndiceSantoral() {
+    if (window.__accarSantoralIndexCache) return window.__accarSantoralIndexCache;
+    const res = await fetch("/assets/data/santoral-index.json");
+    const json = await res.json();
+    window.__accarSantoralIndexCache = json;
+    return json;
+  }
+
+  window.mostrarDias = function(nombreMes, cantidadDias) {
+    const buscado = String(nombreMes || "").trim().toLowerCase();
+    const encontrado = mesesData.find(
+      m => m.nombre.toLowerCase() === buscado || m.en.toLowerCase() === buscado
+    );
+    if (!encontrado) return;
+
+    mesActivoObj = encontrado;
+    const diasTotal = cantidadDias || encontrado.dias;
+    const en = esEn();
+
+    const vistaMeses = document.getElementById("vista-meses");
+    const vistaDias = document.getElementById("vista-dias");
+    const tituloMes = document.getElementById("titulo-mes-seleccionado");
+    const contenedorDias = document.getElementById("contenedor-dias");
+    if (!vistaMeses || !vistaDias || !contenedorDias) return;
+
+    vistaMeses.classList.remove("view-active");
+    if (tituloMes) {
+      tituloMes.textContent = en ? encontrado.en : encontrado.nombre;
     }
 
-    function addDays(date, days){
-        const d = new Date(date);
-        d.setDate(d.getDate() + days);
-        return d;
+    contenedorDias.innerHTML = "";
+
+    const hoy = new Date();
+    const mesActual = hoy.getMonth() + 1;
+    const diaActual = hoy.getDate();
+    const mesIndex = mesesData.indexOf(encontrado) + 1;
+
+    for (let i = 1; i <= diasTotal; i++) {
+      const esHoy = (mesIndex === mesActual && i === diaActual);
+      const cardDia = document.createElement("div");
+      cardDia.className = esHoy ? "card-dia card-dia--hoy" : "card-dia";
+
+      const mesStr = String(mesIndex).padStart(2, "0");
+      const diaStr = String(i).padStart(2, "0");
+      const fechaKey = `${mesStr}-${diaStr}`;
+
+      cardDia.innerHTML = esHoy
+        ? `<div class="numero">${i}</div><span class="etiqueta-hoy" data-es="Hoy" data-en="Today">${en ? "Today" : "Hoy"}</span>`
+        : `<div class="numero">${i}</div>`;
+
+      cardDia.onclick = async () => {
+        try {
+          const idMovil = verificarFiestaMovil(mesStr, diaStr);
+          if (idMovil) {
+            window.santoID = idMovil;
+            loadView("views/santos/santo.html");
+            return;
+          }
+
+          const index = await obtenerIndiceSantoral();
+          if (index && index[fechaKey]) {
+            window.santoID = index[fechaKey].id;
+            loadView("views/santos/santo.html");
+          } else {
+            alert(
+              esEn()
+                ? "No principal saint assigned yet for this day in the index."
+                : "Día sin santo principal asignado aún en el índice."
+            );
+          }
+        } catch (e) {
+          console.error("Error al cargar el índice:", e);
+        }
+      };
+
+      contenedorDias.appendChild(cardDia);
     }
 
-    function getEasterSunday(year){
-        const a = year % 19;
-        const b = Math.floor(year / 100);
-        const c = year % 100;
-        const d = Math.floor(b / 4);
-        const e = b % 4;
-        const f = Math.floor((b + 8) / 25);
-        const g = Math.floor((b - f + 1) / 3);
-        const h = (19 * a + b - d - g + 15) % 30;
-        const i = Math.floor(c / 4);
-        const k = c % 4;
-        const l = (32 + 2 * e + 2 * i - h - k) % 7;
-        const m = Math.floor((a + 11 * h + 22 * l) / 451);
-        const month = Math.floor((h + l - 7 * m + 114) / 31);
-        const day = ((h + l - 7 * m + 114) % 31) + 1;
-        return new Date(year, month - 1, day);
+    vistaDias.classList.add("view-active");
+  };
+
+  window.mostrarMeses = function() {
+    mesActivoObj = null;
+    document.getElementById("vista-dias")?.classList.remove("view-active");
+    document.getElementById("vista-meses")?.classList.add("view-active");
+  };
+
+  function renderizarCuadriculaMeses() {
+    const contenedorMeses = document.getElementById("contenedor-meses");
+    if (!contenedorMeses) return;
+
+    contenedorMeses.innerHTML = "";
+    const en = esEn();
+    const mesActualIndex = new Date().getMonth();
+    const colorLiturgicoHoy = obtenerColorLiturgicoHoy();
+
+    mesesData.forEach((mes, idx) => {
+      const card = document.createElement("div");
+      card.className = (idx === mesActualIndex)
+        ? `card-mes card-mes--actual card-mes--${colorLiturgicoHoy}`
+        : "card-mes";
+      card.innerHTML = `<h2 data-es="${mes.nombre}" data-en="${mes.en}">${en ? mes.en : mes.nombre}</h2>`;
+      card.onclick = () => window.mostrarDias(mes.nombre, mes.dias);
+      contenedorMeses.appendChild(card);
+    });
+  }
+
+  function sincronizarIdiomaInicioSantos() {
+    const root = document.getElementById("app-santoral");
+    if (!root || !root.classList.contains("accar-santoral-cal")) {
+      if (window.__accarInicioSantosLangListener) {
+        window.removeEventListener("accar:langchange", window.__accarInicioSantosLangListener);
+        window.__accarInicioSantosLangListener = null;
+      }
+      return;
     }
 
-    function getFirstSundayOfAdvent(year){
-        const christmas = new Date(year, 11, 25);
-        const day = christmas.getDay();
-        const fourthSunday = new Date(christmas);
-        fourthSunday.setDate(christmas.getDate() - day);
-        const firstSunday = new Date(fourthSunday);
-        firstSunday.setDate(fourthSunday.getDate() - 21);
-        return normalizeDate(firstSunday);
+    renderizarCuadriculaMeses();
+
+    if (mesActivoObj) {
+      const tituloMes = document.getElementById("titulo-mes-seleccionado");
+      if (tituloMes) {
+        tituloMes.textContent = esEn() ? mesActivoObj.en : mesActivoObj.nombre;
+      }
+      const etqHoy = root.querySelector(".etiqueta-hoy");
+      if (etqHoy) {
+        etqHoy.textContent = esEn() ? "Today" : "Hoy";
+      }
     }
+  }
 
-    function verificarFiestaMovil(mesStr, diaStr) {
-        const currentYear = new Date().getFullYear();
-        const targetDate = new Date(currentYear, parseInt(mesStr) - 1, parseInt(diaStr));
+  if (window.__accarInicioSantosLangListener) {
+    window.removeEventListener("accar:langchange", window.__accarInicioSantosLangListener);
+  }
+  window.__accarInicioSantosLangListener = sincronizarIdiomaInicioSantos;
+  window.addEventListener("accar:langchange", window.__accarInicioSantosLangListener);
 
-        // Calcular Cristo Rey (Último domingo antes de Adviento)
-        const cristoRey = addDays(getFirstSundayOfAdvent(currentYear), -7);
+  setTimeout(() => {
+    renderizarCuadriculaMeses();
 
-        // Si la fecha clickeada coincide con Cristo Rey este año, devuelve su ID
-        if (targetDate.getTime() === cristoRey.getTime()) {
-            return "cristo-rey"; 
-        }
+    const mesSolicitado = window.mesRetornoSantoral;
+    window.mesRetornoSantoral = null;
 
-        return null;
+    if (mesSolicitado) {
+      const mesData = mesesData.find(
+        m => m.nombre.toLowerCase() === String(mesSolicitado).toLowerCase() ||
+             m.en.toLowerCase() === String(mesSolicitado).toLowerCase()
+      );
+      if (mesData) window.mostrarDias(mesData.nombre, mesData.dias);
     }
-    // --- FIN CÁLCULOS LITÚRGICOS AUTOMÁTICOS ---
-
-    window.mostrarDias = function(nombreMes, cantidadDias) {
-        document.getElementById("vista-meses").classList.remove("view-active");
-        document.getElementById("titulo-mes-seleccionado").textContent = nombreMes;
-        
-        const contenedorDias = document.getElementById("contenedor-dias");
-        contenedorDias.innerHTML = ""; 
-
-        const hoy = new Date();
-        const mesActual = hoy.getMonth() + 1;
-        const diaActual = hoy.getDate();
-        const mesIndex = mesesData.findIndex(m => m.nombre === nombreMes) + 1;
-
-        for (let i = 1; i <= cantidadDias; i++) {
-            const esHoy = (mesIndex === mesActual && i === diaActual);
-            const cardDia = document.createElement("div");
-            cardDia.className = esHoy ? "card-dia card-dia--hoy" : "card-dia";
-            
-            const mesStr = String(mesIndex).padStart(2, '0');
-            const diaStr = String(i).padStart(2, '0');
-            const fechaKey = `${mesStr}-${diaStr}`;
-            
-            cardDia.innerHTML = esHoy
-                ? `<div class="numero">${i}</div><span class="etiqueta-hoy">Hoy</span>`
-                : `<div class="numero">${i}</div>`;
-            
-            cardDia.innerHTML = `<div class="numero">${i}</div>`;
-            
-            cardDia.onclick = async () => {
-                try {
-                    // 1. Verificar si la fecha es una fiesta móvil este año
-                    const idMovil = verificarFiestaMovil(mesStr, diaStr);
-                    
-                    if (idMovil) {
-                        window.santoID = idMovil;
-                        loadView('views/santos/santo.html');
-                        return; // Detiene la ejecución aquí
-                    }
-
-                    // 2. Si no es fiesta móvil, busca en el índice fijo
-                    const res = await fetch('assets/data/santoral-index.json');
-                    const index = await res.json();
-                    if(index[fechaKey]) {
-                        window.santoID = index[fechaKey].id;
-                        loadView('views/santos/santo.html');
-                    } else {
-                        alert(`Día sin santo principal asignado aún en el índice.`);
-                    }
-                } catch(e) {
-                    console.error("Error al cargar el índice:", e);
-                }
-            };
-            contenedorDias.appendChild(cardDia);
-        }
-        document.getElementById("vista-dias").classList.add("view-active");
-    };
-
-    window.mostrarMeses = function() {
-        document.getElementById("vista-dias").classList.remove("view-active");
-        document.getElementById("vista-meses").classList.add("view-active");
-    };
-
-    function getEndOfChristmasSeason(year) {
-        const jan6 = new Date(year, 0, 6);
-        const day = jan6.getDay();
-        const offset = day === 0 ? 7 : (7 - day);
-        return normalizeDate(addDays(jan6, offset));
-    }
-
-    function obtenerColorLiturgicoHoy() {
-        const hoy = normalizeDate(new Date());
-        const year = hoy.getFullYear();
-
-        const pascua = normalizeDate(getEasterSunday(year));
-        const miercolesCeniza = normalizeDate(addDays(pascua, -46));
-        const sabadoAntesRamos = normalizeDate(addDays(pascua, -8));
-        const domingoRamos = normalizeDate(addDays(pascua, -7));
-        const sabadoSanto = normalizeDate(addDays(pascua, -1));
-        const sabadoAntesPentecostes = normalizeDate(addDays(pascua, 48));
-        const pentecostes = normalizeDate(addDays(pascua, 49));
-
-        const inicioAdviento = getFirstSundayOfAdvent(year);
-        const nochebuena = new Date(year, 11, 24);
-        const cristoRey = normalizeDate(addDays(inicioAdviento, -7));
-
-        const navidadActual = new Date(year, 11, 25);
-        const finAnio = new Date(year, 11, 31);
-        const inicioAnio = new Date(year, 0, 1);
-        const finNavidadEnero = getEndOfChristmasSeason(year);
-
-        if ((hoy >= inicioAnio && hoy <= finNavidadEnero) || (hoy >= navidadActual && hoy <= finAnio) || hoy.getTime() === cristoRey.getTime()) {
-            return "blanco";
-        }
-        if (hoy >= miercolesCeniza && hoy <= sabadoAntesRamos) {
-            return "morado";
-        }
-        if ((hoy >= domingoRamos && hoy <= sabadoSanto) || hoy.getTime() === pentecostes.getTime()) {
-            return "rojo";
-        }
-        if (hoy >= pascua && hoy <= sabadoAntesPentecostes) {
-            return "blanco";
-        }
-        if (hoy >= inicioAdviento && hoy <= nochebuena) {
-            return "morado";
-        }
-        return "verde";
-    }
-
-    setTimeout(() => {
-        const contenedorMeses = document.getElementById("contenedor-meses");
-        if(contenedorMeses) {
-            contenedorMeses.innerHTML = '';
-            
-            const mesSolicitado = window.mesRetornoSantoral;
-            window.mesRetornoSantoral = null; 
-
-            const mesActualIndex = new Date().getMonth();
-            const colorLiturgicoHoy = obtenerColorLiturgicoHoy();
-
-            mesesData.forEach((mes, idx) => {
-                const card = document.createElement("div");
-                card.className = (idx === mesActualIndex)
-                    ? `card-mes card-mes--actual card-mes--${colorLiturgicoHoy}`
-                    : "card-mes";
-                card.innerHTML = `<h2>${mes.nombre}</h2>`;
-                card.onclick = () => window.mostrarDias(mes.nombre, mes.dias);
-                contenedorMeses.appendChild(card);
-            });
-            
-            if (mesSolicitado) {
-                const mesData = mesesData.find(m => m.nombre === mesSolicitado);
-                if (mesData) window.mostrarDias(mesData.nombre, mesData.dias);
-            }
-        }
-    }, 100);
+  }, 60);
 })();
 </script>
