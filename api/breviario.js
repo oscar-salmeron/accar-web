@@ -21,17 +21,19 @@ function limpiarHtmlUniversalis(htmlCrudo) {
     }
   });
 
+  // Conservar rúbricas en rojo litúrgico
   $('.r, .rubric').each(function () {
     const inner = $(this).html() || $(this).text();
-    $(this).replaceWith(`<span style="color:red">${inner}</span>`);
+    $(this).replaceWith(`<span class="accar-u-rubric" style="color:red">${inner}</span>`);
   });
 
+  // Limpiar enlaces promocionales o controles interactivos
   $('a').each(function () {
     const href = String($(this).attr('href') || '');
-    const txt = $(this).text().trim();
+    const txt = $(this).text().replace(/\s+/g, ' ').trim();
     if (
-      /^(more[….]+|hide|show|listen|audio|buy|get the app)$/i.test(txt) ||
-      /itunes\.apple|play\.google|amazon\./i.test(href)
+      /^(more[….]+|hide|show|listen|audio|buy|get the app|continue|click here|\(other days\)|spoken word|donate|tweet|show qr code)$/i.test(txt) ||
+      /itunes\.apple|play\.google|amazon\.|windows|mac|android/i.test(href)
     ) {
       $(this).remove();
     } else {
@@ -39,102 +41,433 @@ function limpiarHtmlUniversalis(htmlCrudo) {
     }
   });
 
-  // Convertir tablas de adentro hacia afuera en una sola pasada (sin bucles infinitos)
+  // Desarmar tablas de adentro hacia afuera preservando sangrías de versos
   const tablas = $('table').get().reverse();
   tablas.forEach((tablaEl) => {
     const $tabla = $(tablaEl);
     const salida = [];
-    let estrofaActual = [];
-
-    const cerrarEstrofa = () => {
-      if (estrofaActual.length > 0) {
-        salida.push(`<p>${estrofaActual.join('<br>')}</p>`);
-        estrofaActual = [];
-      }
-    };
 
     $tabla.find('tr').each(function () {
       const celdas = [];
       $(this).children('th, td').each(function () {
-        const txtLimpio = $(this).text().replace(/\u00a0/g, ' ').trim();
+        const rawTxt = $(this).text();
+        const txtLimpio = rawTxt.replace(/[\u00a0\s]+/g, ' ').trim();
         if (txtLimpio.length > 0) {
+          const tieneSangria = /^[\u00a0\s]{2,}/.test(rawTxt) || /indent|i[1-9]|v[2-9]/i.test($(this).attr('class') || '');
           celdas.push({
             txt: txtLimpio,
+            tieneSangria,
             html: ($(this).html() || '').replace(/^(?:&nbsp;|\s)+|(?:&nbsp;|\s)+$/gi, '').trim()
           });
         }
       });
 
-      if (celdas.length === 0) {
-        cerrarEstrofa();
-        return;
-      }
+      if (celdas.length === 0) return;
 
-      if (celdas.length === 2 && /^(V\.?|R\.?|℣\.?|℟\.?|Ant\.?\s*\d*[:.]?)$/i.test(celdas[0].txt)) {
-        cerrarEstrofa();
-        salida.push(`<p><span style="color:red">${celdas[0].txt}</span> ${celdas[1].html}</p>`);
+      if (celdas.length === 2 && /^(V\u0304?\.?|R\u0304?\.?|℣\.?|℟\.?|Ant\.?\s*\d*[:.]?)$/i.test(celdas[0].txt)) {
+        const marca = /^V|℣/i.test(celdas[0].txt) ? 'V.' : (/^R|℟/i.test(celdas[0].txt) ? 'R.' : celdas[0].txt);
+        salida.push(`<p data-vr="1"><span style="color:red">${marca}</span> ${celdas[1].html}</p>`);
         return;
       }
 
       if (celdas.length === 2 && /^\d{1,3}[a-z]?\.?$/.test(celdas[0].txt)) {
-        estrofaActual.push(`<span style="color:red">${celdas[0].txt}</span> ${celdas[1].html}`);
+        const attrIndent = celdas[1].tieneSangria ? ' data-indent="1"' : '';
+        salida.push(`<p${attrIndent}><span style="color:red">${celdas[0].txt}</span> ${celdas[1].html}</p>`);
         return;
       }
 
-      const lineaCombinada = celdas.map((c) => c.html).join(' ');
-      const textoPlano = celdas.map((c) => c.txt).join(' ');
-
-      if (
-        /<br\s*\/?>/i.test(lineaCombinada) ||
-        textoPlano.length > 140 ||
-        /^(Ant\.?|Antiphon|Let us pray|Glory be)/i.test(textoPlano)
-      ) {
-        cerrarEstrofa();
-        salida.push(`<p>${lineaCombinada}</p>`);
-      } else {
-        estrofaActual.push(lineaCombinada);
-      }
+      const attrIndent = celdas[0].tieneSangria ? ' data-indent="1"' : '';
+      salida.push(`<p${attrIndent}>${celdas.map((c) => c.html).join(' ')}</p>`);
     });
 
-    cerrarEstrofa();
     $tabla.replaceWith(salida.join('\n'));
   });
 
-  $('hr').remove();
-
-  $('div').each(function () {
-    if ($(this).find('p, div, h1, h2, h3, h4').length === 0) {
-      const h = ($(this).html() || '').trim();
-      if (h) $(this).replaceWith(`<p>${h}</p>`);
-      else $(this).remove();
+  $('hr, ul, ol').each(function () {
+    if (this.tagName.toLowerCase() === 'hr') {
+      $(this).remove();
+    } else {
+      $(this).replaceWith($(this).html() || '');
     }
   });
 
-  let cortarResto = false;
+  // Aplanar contenedores div/li/blockquote hoja en párrafos <p>
+  let huboCambio = true;
+  let pasadas = 0;
+  while (huboCambio && pasadas < 6) {
+    huboCambio = false;
+    pasadas++;
+    $('div, li, blockquote').each(function () {
+      if ($(this).find('p, div, li, blockquote, h1, h2, h3, h4').length === 0) {
+        const raw = $(this).text() || '';
+        const tieneSangria = /^[\u00a0\s]{2,}/.test(raw) || /indent|i[1-9]|p-indent/i.test(($(this).attr('class') || '') + ' ' + ($(this).attr('style') || ''));
+        const h = ($(this).html() || '').trim();
+        if (h) {
+          $(this).replaceWith(`<p${tieneSangria ? ' data-indent="1"' : ''}>${h}</p>`);
+        } else {
+          $(this).remove();
+        }
+        huboCambio = true;
+      }
+    });
+  }
+
+  // Recolectar bloques planos en orden
+  const nodosCrudos = [];
   $('body').find('h1, h2, h3, h4, p').each(function () {
-    if (cortarResto) {
-      $(this).remove();
-      return;
-    }
-    const txt = $(this).text().replace(/\s+/g, ' ').trim();
-    if (!txt) {
-      $(this).remove();
-      return;
-    }
-    if (/copyright\s*©|universalis publishing|this page belongs to universalis|all rights reserved/i.test(txt)) {
-      cortarResto = true;
-      $(this).remove();
-      return;
-    }
-    if (
-      (/office of readings/i.test(txt) && /morning prayer|lauds/i.test(txt) && /vespers|evening prayer/i.test(txt)) ||
-      /^(about today|calendar|change date|previous day|next day)$/i.test(txt)
-    ) {
-      $(this).remove();
-    }
+    if ($(this).parents('p, h1, h2, h3, h4').length > 0) return;
+
+    const tag = this.tagName.toLowerCase();
+    const rawText = $(this).text() || '';
+    const txt = rawText
+      .replace(/V\u0304\.?|℣\.?/g, 'V.')
+      .replace(/R\u0304\.?|℟\.?/g, 'R.')
+      .replace(/[\u00a0\s]+/g, ' ')
+      .trim();
+
+    if (!txt) return;
+
+    const cls = String($(this).attr('class') || '');
+    const st = String($(this).attr('style') || '');
+    const indent =
+      $(this).attr('data-indent') === '1' ||
+      /^[\u00a0\s]{2,}/.test(rawText) ||
+      /\bi[1-9]\b|indent/i.test(cls) ||
+      /margin-left|padding-left|text-indent/i.test(st);
+
+    let html = ($(this).html() || '')
+      .replace(/V\u0304\.?|℣\.?/g, '<span style="color:red">V.</span>')
+      .replace(/R\u0304\.?|℟\.?/g, '<span style="color:red">R.</span>')
+      .replace(/^(?:&nbsp;|\s)+|(?:&nbsp;|\s)+$/gi, '')
+      .trim();
+
+    const soloCursiva = (() => {
+      const hijos = $(this).contents().filter((_, n) => !(n.type === 'text' && !$(n).text().trim()));
+      if (hijos.length === 1 && (hijos[0].name === 'i' || hijos[0].name === 'em')) return true;
+      return /\bant\b|antiphon/i.test(cls);
+    })();
+
+    const soloRubrica = $(this).find('.accar-u-rubric, [style*="color:red"]').text().replace(/\s+/g, ' ').trim() === txt;
+
+    nodosCrudos.push({ tag, txt, html, indent, soloCursiva, soloRubrica });
   });
 
-  return ($('body').html() || '').trim();
+  // 1. Recortar cabecera de Universalis (todo hasta el <h1> del título de la Hora o hasta INTRODUCTION / INVITATORY)
+  let indiceInicio = 0;
+  const idxH1 = nodosCrudos.findIndex((n) =>
+    n.tag === 'h1' ||
+    /^(office of readings|morning prayer|mid-?morning prayer|midday prayer|mid-?afternoon prayer|daytime prayer|evening prayer|night prayer|lauds|terce|sext|none|vespers|compline)/i.test(n.txt)
+  );
+  const idxIntro = nodosCrudos.findIndex((n) =>
+    /^(INTRODUCTION|INVITATORY|PENITENTIAL ACT|HYMN|PSALMODY|PSALMS OF THE DAY)$/i.test(n.txt)
+  );
+
+  if (idxIntro !== -1 && (idxH1 === -1 || idxIntro >= idxH1)) {
+    indiceInicio = idxIntro;
+  } else if (idxH1 !== -1) {
+    indiceInicio = idxH1 + 1;
+  }
+
+  // 2. Filtrar bloques intermedios (saltar COMPLEMENTARY PSALMS, botones UI y cortar pie de página)
+  const bloquesLimpios = [];
+  let saltandoComplementarios = false;
+  let seccionActual = 'INTRODUCTION';
+
+  for (let i = indiceInicio; i < nodosCrudos.length; i++) {
+    const n = nodosCrudos[i];
+    const t = n.txt;
+
+    // Corte definitivo al llegar al aviso legal o calendario inferior de Universalis
+    if (
+      /^(the psalms and canticles here|scripture readings from the|extracts from the|canticles from the|you can also get the hours|this page belongs to universalis|copyright\s*©|universalis publishing|dates$|other dates$|calendar used$|local calendars$)/i.test(t)
+    ) {
+      break;
+    }
+
+    // Descartar residuos de navegación si quedaran arriba
+    if (
+      /^(universalis$|using calendar:|pages$|links$|get universalis|—\s*and change your life|about today\s*[-·])/i.test(t) ||
+      (/office of readings/i.test(t) && /morning prayer/i.test(t) && /evening prayer/i.test(t))
+    ) {
+      continue;
+    }
+
+    // Saltar salmodia complementaria opcional en Horas Intermedias hasta llegar a Lectura Breve / Conclusión
+    if (/^(COMPLEMENTARY PSALMS|OR:\s*At the daytime hours)/i.test(t)) {
+      saltandoComplementarios = true;
+      continue;
+    }
+
+    if (saltandoComplementarios) {
+      if (/^(CONCLUSION|SHORT READING|SCRIPTURE READING|READING|RESPONSORY|SHORT RESPONSORY|CONCLUDING PRAYER|LET US PRAY\.?)$/i.test(t) || /^Scripture Reading\b/i.test(t)) {
+        saltandoComplementarios = false;
+      } else {
+        continue;
+      }
+    }
+
+    // Descartar botones internos o notas de interfaz web de Universalis
+    if (
+      /^(psalms of the day|complementary psalms|continue|click here|show latin|hide latin|listen to this page)$/i.test(t) ||
+      /^the psalms of the day are shown here\./i.test(t) ||
+      (t.length < 48 && /\bhymnal\b$/i.test(t))
+    ) {
+      continue;
+    }
+
+    // Normalizar encabezados de secciones mayores
+    if (/^PSALMS OF THE DAY$/i.test(t)) {
+      seccionActual = 'PSALMODY';
+      bloquesLimpios.push({ tipo: 'seccion', html: '<p class="accar-brev-seccion">PSALMODY</p>' });
+      continue;
+    }
+
+    if (/^Scripture Reading\s+(.+)$/i.test(t)) {
+      const mCita = t.match(/^Scripture Reading\s+(.+)$/i);
+      if (bloquesLimpios.length > 0 && bloquesLimpios[bloquesLimpios.length - 1].esConclusionGenerica) {
+        bloquesLimpios.pop();
+      }
+      seccionActual = 'READING';
+      bloquesLimpios.push({ tipo: 'seccion', html: '<p class="accar-brev-seccion">SHORT READING</p>' });
+      if (mCita && mCita[1]) {
+        bloquesLimpios.push({ tipo: 'cita', html: `<p><span style="color:red">${mCita[1].trim()}</span></p>` });
+      }
+      continue;
+    }
+
+    if (/^(INTRODUCTION|INVITATORY|HYMN|PSALMODY|WORD OF GOD|FIRST READING|SECOND READING|SHORT READING|READING|RESPONSORY|SHORT RESPONSORY|CANTICLE|GOSPEL CANTICLE|INTERCESSIONS|PRAYERS|THE LORD['’]S PRAYER|CONCLUDING PRAYER|COLLECT|CONCLUSION|DISMISSAL|TE DEUM|MARIAN ANTIPHON)$/i.test(t)) {
+      const upper = t.toUpperCase();
+      if (upper === 'CONCLUSION') {
+        seccionActual = 'CONCLUSION';
+        bloquesLimpios.push({
+          tipo: 'seccion',
+          esConclusionGenerica: true,
+          html: '<p class="accar-brev-seccion">CONCLUSION</p>'
+        });
+      } else {
+        if (/READING/.test(upper)) seccionActual = 'READING';
+        else if (/HYMN/.test(upper)) seccionActual = 'HYMN';
+        else if (/PSALMODY|INVITATORY/.test(upper)) seccionActual = 'PSALMODY';
+        else if (/CANTICLE/.test(upper)) seccionActual = 'CANTICLE';
+        else if (/INTERCESSIONS|PRAYERS/.test(upper)) seccionActual = 'INTERCESSIONS';
+        else if (/RESPONSORY/.test(upper)) seccionActual = 'RESPONSORY';
+        else if (/CONCLUDING|COLLECT/.test(upper)) seccionActual = 'PRAYER';
+        else seccionActual = upper;
+
+        bloquesLimpios.push({ tipo: 'seccion', html: `<p class="accar-brev-seccion">${upper}</p>` });
+      }
+      continue;
+    }
+
+    // Detectar "Let us pray." para abrir sección CONCLUDING PRAYER si venía dentro de CONCLUSION
+    if (/^Let us pray\.?$/i.test(t)) {
+      if (seccionActual !== 'PRAYER') {
+        seccionActual = 'PRAYER';
+        bloquesLimpios.push({ tipo: 'seccion', html: '<p class="accar-brev-seccion">CONCLUDING PRAYER</p>' });
+      }
+      bloquesLimpios.push({ tipo: 'fijo', html: '<p><span style="color:red">Let us pray.</span></p>' });
+      continue;
+    }
+
+    // Encabezados de Salmos y Cánticos (ej. Psalm 118(119): 17-24 o Canticle: Benedictus)
+    if (
+      (n.tag === 'h2' || n.tag === 'h3' || n.tag === 'h4' || n.soloRubrica) &&
+      /^(Psalm\b|Canticle\b|Magnificat\b|Benedictus\b|Nunc dimittis\b)/i.test(t)
+    ) {
+      bloquesLimpios.push({
+        tipo: 'pieza',
+        html: `<p class="accar-brev-pieza"><span style="color:red">${n.html}</span></p>`
+      });
+      continue;
+    }
+
+    // Detectar Antífonas (con "Ant." explícito o en cursiva dentro de Salmodia / Cántico)
+    if (/^(Ant\.?|Antiphon)\s*\d*[:.]?\s+/i.test(t)) {
+      const limpioAnt = n.html.replace(/^(?:<[^>]+>)*(?:Ant\.?|Antiphon)\s*\d*[:.]?\s*/i, '');
+      bloquesLimpios.push({
+        tipo: 'antifona',
+        html: `<p class="accar-brev-antifona"><span style="color:red">Ant.</span> ${limpioAnt}</p>`
+      });
+      continue;
+    }
+
+    if (
+      (seccionActual === 'PSALMODY' || seccionActual === 'CANTICLE') &&
+      n.soloCursiva &&
+      !n.soloRubrica &&
+      t.length >= 12 &&
+      t.length <= 280 &&
+      !/^([-–—]|V\.|R\.|Glory be|Lord, have mercy|Christ, have mercy|Amen)/i.test(t)
+    ) {
+      const sinTagI = n.html.replace(/^<(?:i|em)>|<\/(?:i|em)>$/gi, '').trim();
+      bloquesLimpios.push({
+        tipo: 'antifona',
+        html: `<p class="accar-brev-antifona"><span style="color:red">Ant.</span> ${sinTagI}</p>`
+      });
+      continue;
+    }
+
+    // Versículos V. / R.
+    if (/^(V\.|R\.)\s+/i.test(t)) {
+      if (seccionActual === 'READING') {
+        seccionActual = 'RESPONSORY';
+        bloquesLimpios.push({ tipo: 'seccion', html: '<p class="accar-brev-seccion">SHORT RESPONSORY</p>' });
+      }
+      bloquesLimpios.push({ tipo: 'vr', txt: t, html: n.html });
+      continue;
+    }
+
+    // Despedida final ("Let us praise the Lord." / "May the Lord bless us...")
+    if (/^(Let us praise the Lord\.?|May the Lord bless us|May the all-powerful Lord)/i.test(t)) {
+      if (seccionActual !== 'CONCLUSION') {
+        seccionActual = 'CONCLUSION';
+        bloquesLimpios.push({ tipo: 'seccion', html: '<p class="accar-brev-seccion">CONCLUSION</p>' });
+      }
+    }
+
+    bloquesLimpios.push({
+      tipo: 'linea',
+      seccion: seccionActual,
+      txt: t,
+      html: n.html,
+      indent: n.indent,
+      soloRubrica: n.soloRubrica
+    });
+  }
+
+  // 3. Agrupar versos cortos en estrofas poéticas limpias (sin tocar los párrafos largos de las lecturas)
+  const htmlSalida = [];
+  let i = 0;
+
+  while (i < bloquesLimpios.length) {
+    const b = bloquesLimpios[i];
+
+    if (b.tipo === 'seccion' || b.tipo === 'pieza' || b.tipo === 'antifona' || b.tipo === 'cita' || b.tipo === 'fijo') {
+      htmlSalida.push(b.html);
+      i++;
+      continue;
+    }
+
+    // Agrupar pares V. / R. consecutivos
+    if (b.tipo === 'vr') {
+      const grupoVR = [b.html];
+      i++;
+      while (i < bloquesLimpios.length && bloquesLimpios[i].tipo === 'vr') {
+        grupoVR.push(bloquesLimpios[i].html);
+        i++;
+      }
+      htmlSalida.push(`<p>${grupoVR.join('<br>')}</p>`);
+      continue;
+    }
+
+    // Rúbricas sueltas
+    if (b.soloRubrica) {
+      htmlSalida.push(`<p>${b.html}</p>`);
+      i++;
+      continue;
+    }
+
+    // Lecturas bíblicas o patrísticas en prosa: mantener cada párrafo intacto
+    if (b.seccion === 'READING') {
+      htmlSalida.push(`<p>${b.html}</p>`);
+      i++;
+      continue;
+    }
+
+    // Doxología "Glory be to the Father..." -> unir completa hasta "Amen." / "Amen. Alleluia."
+    if (/^Glory be to the Father/i.test(b.txt)) {
+      const dox = [b.html];
+      i++;
+      while (i < bloquesLimpios.length && bloquesLimpios[i].tipo === 'linea' && !bloquesLimpios[i].soloRubrica && dox.length < 8) {
+        const cur = bloquesLimpios[i];
+        dox.push(cur.indent ? `&nbsp;&nbsp;${cur.html}` : cur.html);
+        i++;
+        if (/^Amen\b/i.test(cur.txt)) break;
+      }
+      htmlSalida.push(`<p class="accar-brev-estrofa">${dox.join('<br>')}</p>`);
+      continue;
+    }
+
+    // Invocación inicial ("O God, come to our aid." + "O Lord, make haste to help us.")
+    if (/^(O God, come to our aid|Lord, open my lips)/i.test(b.txt)) {
+      const inv = [`<span style="color:red">V.</span> ${b.html}`];
+      i++;
+      if (i < bloquesLimpios.length && bloquesLimpios[i].tipo === 'linea') {
+        inv.push(`<span style="color:red">R.</span> ${bloquesLimpios[i].html}`);
+        i++;
+      }
+      htmlSalida.push(`<p>${inv.join('<br>')}</p>`);
+      continue;
+    }
+
+    // Himnos: agrupar de 4 en 4 versos por estrofa
+    if (b.seccion === 'HYMN' && b.txt.length < 95) {
+      const versos = [b.html];
+      i++;
+      while (
+        versos.length < 4 &&
+        i < bloquesLimpios.length &&
+        bloquesLimpios[i].tipo === 'linea' &&
+        bloquesLimpios[i].seccion === 'HYMN' &&
+        !bloquesLimpios[i].soloRubrica &&
+        bloquesLimpios[i].txt.length < 95
+      ) {
+        versos.push(bloquesLimpios[i].html);
+        i++;
+      }
+      htmlSalida.push(`<p class="accar-brev-estrofa">${versos.join('<br>')}</p>`);
+      continue;
+    }
+
+    // Salmos y Cánticos: agrupar dísticos/tercetos en estrofas de ~4 líneas sin cortar líneas sangradas
+    if ((b.seccion === 'PSALMODY' || b.seccion === 'CANTICLE') && b.txt.length < 115) {
+      const estrofa = [b.indent ? `&nbsp;&nbsp;${b.html}` : b.html];
+      i++;
+      while (
+        i < bloquesLimpios.length &&
+        bloquesLimpios[i].tipo === 'linea' &&
+        (bloquesLimpios[i].seccion === 'PSALMODY' || bloquesLimpios[i].seccion === 'CANTICLE') &&
+        !bloquesLimpios[i].soloRubrica &&
+        !/^Glory be to the Father/i.test(bloquesLimpios[i].txt) &&
+        bloquesLimpios[i].txt.length < 115
+      ) {
+        const sig = bloquesLimpios[i];
+        if (estrofa.length >= 4 && !sig.indent) break;
+        if (estrofa.length >= 6) break;
+        estrofa.push(sig.indent ? `&nbsp;&nbsp;${sig.html}` : sig.html);
+        i++;
+      }
+      htmlSalida.push(`<p class="accar-brev-estrofa">${estrofa.join('<br>')}</p>`);
+      continue;
+    }
+
+    // Oración conclusiva y despedida: unir renglones cortos consecutivos con elegancia
+    if ((b.seccion === 'PRAYER' || b.seccion === 'CONCLUSION' || b.seccion === 'INTERCESSIONS') && b.txt.length < 110) {
+      const grupo = [b.indent ? `&nbsp;&nbsp;${b.html}` : b.html];
+      i++;
+      while (
+        grupo.length < 6 &&
+        i < bloquesLimpios.length &&
+        bloquesLimpios[i].tipo === 'linea' &&
+        bloquesLimpios[i].seccion === b.seccion &&
+        !bloquesLimpios[i].soloRubrica &&
+        bloquesLimpios[i].txt.length < 110
+      ) {
+        const sig = bloquesLimpios[i];
+        if (b.seccion === 'INTERCESSIONS' && grupo.length >= 2 && !sig.indent && !/^[-–—]/.test(sig.txt)) break;
+        grupo.push(sig.indent ? `&nbsp;&nbsp;${sig.html}` : sig.html);
+        i++;
+        if (/^Amen\.?$/i.test(sig.txt)) break;
+      }
+      htmlSalida.push(`<p>${grupo.join('<br>')}</p>`);
+      continue;
+    }
+
+    htmlSalida.push(`<p>${b.html}</p>`);
+    i++;
+  }
+
+  return htmlSalida.join('\n').trim();
 }
 
 export default async function handler(req, res) {
@@ -198,7 +531,7 @@ export default async function handler(req, res) {
     const monthPadded = String(monthNumber).padStart(2, '0');
     const dayPadded = String(day).padStart(2, '0');
 
-    // 1. Modo Inglés (Universalis)
+    // 1. Modo Inglés (Universalis estructurado como Breviario Romano)
     if (langParam === 'en') {
       const slugEn = mapHorasEn[horaParam] || 'lauds';
       const ymd = `${year}${monthPadded}${dayPadded}`;
@@ -219,7 +552,7 @@ export default async function handler(req, res) {
                 'Accept-Language': 'en-US,en;q=0.9'
               }
             },
-            4000
+            4200
           );
 
           if (!respEn.ok) continue;
