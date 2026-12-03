@@ -4160,6 +4160,17 @@
   const root = document.getElementById('accar-dir-papas-root');
   if (!root) return;
 
+  if (typeof window.__accarPapasCleanup === 'function') {
+    window.__accarPapasCleanup();
+  }
+
+  function obtenerIdiomaPapas() {
+    if (typeof window.getAccarLang === 'function') {
+      return window.getAccarLang() === 'en' ? 'en' : 'es';
+    }
+    return (document.documentElement.lang || '').toLowerCase().startsWith('en') ? 'en' : 'es';
+  }
+
   function sinAcentos(str) {
     return String(str || '')
       .normalize('NFD')
@@ -4168,23 +4179,184 @@
       .trim();
   }
 
+  // Diccionario de nombres pontificios ES -> EN
+  const PAPA_NOMBRES_EN = {
+    'León': 'Leo',
+    'Francisco': 'Francis',
+    'Benedicto': 'Benedict',
+    'Juan Pablo': 'John Paul',
+    'Pablo': 'Paul',
+    'Paulo': 'Paul',
+    'Juan': 'John',
+    'Pío': 'Pius',
+    'Gregorio': 'Gregory',
+    'Clemente': 'Clement',
+    'Inocencio': 'Innocent',
+    'Alejandro': 'Alexander',
+    'Urbano': 'Urban',
+    'Sixto': 'Sixtus',
+    'Marcelo': 'Marcellus',
+    'Julio': 'Julius',
+    'Adriano': 'Adrian',
+    'Calixto': 'Callixtus',
+    'Nicolás': 'Nicholas',
+    'Eugenio': 'Eugene',
+    'Martín': 'Martin',
+    'Bonifacio': 'Boniface',
+    'Celestino': 'Celestine',
+    'Honorio': 'Honorius',
+    'Lucio': 'Lucius',
+    'Anastasio': 'Anastasius',
+    'Gelasio': 'Gelasius',
+    'Pascual': 'Paschal',
+    'Víctor': 'Victor',
+    'Esteban': 'Stephen',
+    'Dámaso': 'Damasus',
+    'Silvestre': 'Sylvester',
+    'Sergio': 'Sergius',
+    'Landon': 'Lando',
+    'Agapito': 'Agapetus',
+    'Marino': 'Marinus',
+    'Teodoro': 'Theodore',
+    'Romano': 'Romanus',
+    'Formoso': 'Formosus',
+    'Valentín': 'Valentine',
+    'Zacarías': 'Zachary',
+    'Constantino': 'Constantine',
+    'Sisinio': 'Sisinnius',
+    'Conón': 'Conon',
+    'Agatón': 'Agatho',
+    'Dono': 'Donus',
+    'Adeodato': 'Adeodatus',
+    'Vitaliano': 'Vitalian',
+    'Severino': 'Severinus',
+    'Sabiniano': 'Sabinian',
+    'Pelagio': 'Pelagius',
+    'Vigilio': 'Vigilius',
+    'Silverio': 'Silverius',
+    'Félix': 'Felix',
+    'Hormisdas': 'Hormisdas',
+    'Símaco': 'Symmachus',
+    'Simplicio': 'Simplicius',
+    'Hilario': 'Hilarius',
+    'Siricio': 'Siricius',
+    'Liberio': 'Liberius',
+    'Marco': 'Mark',
+    'Melquíades': 'Miltiades',
+    'Eusebio': 'Eusebius',
+    'Marcelino': 'Marcellinus',
+    'Cayo': 'Caius',
+    'Eutiquiano': 'Eutychian',
+    'Dionisio': 'Dionysius',
+    'Cornelio': 'Cornelius',
+    'Fabián': 'Fabian',
+    'Antero': 'Anterus',
+    'Ponciano': 'Pontian',
+    'Ceferino': 'Zephyrinus',
+    'Eleuterio': 'Eleutherius',
+    'Sotero': 'Soter',
+    'Aniceto': 'Anicetus',
+    'Higinio': 'Hyginus',
+    'Telesforo': 'Telesphorus',
+    'Evaristo': 'Evaristus',
+    'Anacleto': 'Anacletus',
+    'Lino': 'Linus',
+    'Pedro': 'Peter'
+  };
+
+  function traducirNombrePapa(nombreEs) {
+    let s = String(nombreEs || '').trim();
+    let prefijo = '';
+    if (s.startsWith('San ')) { prefijo = 'St. '; s = s.slice(4); }
+    else if (s.startsWith('Beato ')) { prefijo = 'Bl. '; s = s.slice(6); }
+    else if (s.startsWith('Venerable ')) { prefijo = 'Ven. '; s = s.slice(10); }
+
+    let sufijo = '';
+    if (s.endsWith(' (Magno)')) {
+      sufijo = ' (the Great)';
+      s = s.slice(0, -8);
+    }
+
+    let base = s;
+    let romano = '';
+    const m = s.match(/^(.*)\s+([IVX]+)$/);
+    if (m) {
+      base = m[1];
+      romano = ' ' + m[2];
+    }
+
+    return prefijo + (PAPA_NOMBRES_EN[base] || base) + romano + sufijo;
+  }
+
+  const EDADES_EN = {
+    'Edad Contemporánea': {
+      h2: 'Contemporary Era',
+      p: '19th to 21st Centuries · The Church facing modernity and the new millennium'
+    },
+    'Edad Moderna': {
+      h2: 'Early Modern Era',
+      p: '16th to 18th Centuries · The Renaissance, the Reformation, and the Council of Trent'
+    },
+    'Baja Edad Media': {
+      h2: 'High & Late Middle Ages',
+      p: '11th to 15th Centuries · The Crusades, the Avignon Papacy, and the Western Schism'
+    },
+    'Alta Edad Media': {
+      h2: 'Early Middle Ages',
+      p: '5th to 10th Centuries · The fall of Rome, the Carolingian Empire, and the Saeculum Obscurum'
+    },
+    'Edad Antigua': {
+      h2: 'Ancient Era',
+      p: '1st to 4th Centuries · The early Church, the persecutions, and the Roman Empire'
+    }
+  };
+
+  const SIGLOS_EN = {
+    'Siglo XXI': { h2: '21st Century', lema: 'Popes of the third millennium' },
+    'Siglo XX': { h2: '20th Century', lema: 'The Church facing world wars and modernity' },
+    'Siglo XIX': { h2: '19th Century', lema: 'Restoration, Vatican I, and Catholic Social Doctrine' },
+    'Siglo XVIII': { h2: '18th Century', lema: 'The Church facing the Enlightenment' },
+    'Siglo XVII': { h2: '17th Century', lema: 'The Baroque, the Catholic Reform, and the Missions' },
+    'Siglo XVI': { h2: '16th Century', lema: 'The Council of Trent and the Catholic Reform' },
+    'Siglo XV': { h2: '15th Century', lema: 'The end of the Schism and the early Renaissance' },
+    'Siglo XIV': { h2: '14th Century', lema: 'The Avignon Papacy and the Western Schism' },
+    'Siglo XIII': { h2: '13th Century', lema: 'Medieval splendor, Lateran IV, and mendicant orders' },
+    'Siglo XII': { h2: '12th Century', lema: 'The Cistercians, the Crusades, and papal apogee' },
+    'Siglo XI': { h2: '11th Century', lema: 'The Gregorian Reform and the First Crusade' },
+    'Siglo X': { h2: '10th Century', lema: 'The iron century of the papacy and the year 1000' },
+    'Siglo IX': { h2: '9th Century', lema: 'The Carolingian Empire, Nicholas I the Great, and the Cadaver Synod' },
+    'Siglo VIII': { h2: '8th Century', lema: 'The Papal States, the Franks, and the Carolingian Empire' },
+    'Siglo VII': { h2: '7th Century', lema: 'Monothelitism, St. Martin I, and Constantinople III' },
+    'Siglo VI': { h2: '6th Century', lema: 'Justinian, the Lombards, and St. Gregory the Great' },
+    'Siglo V': { h2: '5th Century', lema: 'The fall of Rome, Attila, and the Council of Chalcedon' },
+    'Siglo IV': { h2: '4th Century', lema: 'End of the persecutions, Constantine, and the Council of Nicaea' },
+    'Siglo III': { h2: '3rd Century', lema: 'The age of the great martyrs and the catacombs' },
+    'Siglo II': { h2: '2nd Century', lema: 'The Apostolic Fathers and consolidation in Rome' },
+    'Siglo I': { h2: '1st Century', lema: 'The origins, the Apostles, and the Founding of the Church' }
+  };
+
   // Pontífices con enlace externo oficial o ficha histórica terminada
   const FICHAS_ACTIVAS = {
     'leon xiv': {
-      externo: 'https://www.vatican.va/content/leo-xiv/es.html',
-      texto: 'Portal Oficial · Santa Sede ↗'
+      externoEs: 'https://www.vatican.va/content/leo-xiv/es.html',
+      externoEn: 'https://www.vatican.va/content/leo-xiv/en.html',
+      textoEs: 'Portal Oficial · Santa Sede ↗',
+      textoEn: 'Official Portal · Holy See ↗'
     },
     'francisco': {
       vista: 'views/directorio_papas/SIGLO 21/francisco.html',
-      texto: '✠ Abrir Ficha Pontificia →'
+      textoEs: '✠ Abrir Ficha Pontificia →',
+      textoEn: '✠ Open Pontifical Entry →'
     },
     'benedicto xvi': {
       vista: 'views/directorio_papas/SIGLO 21/benedicto16.html',
-      texto: '✠ Abrir Ficha Pontificia →'
+      textoEs: '✠ Abrir Ficha Pontificia →',
+      textoEn: '✠ Open Pontifical Entry →'
     },
     'san juan pablo ii': {
       vista: 'views/directorio_papas/SIGLO 20/juan_pablo_2.html',
-      texto: '✠ Abrir Ficha Pontificia →'
+      textoEs: '✠ Abrir Ficha Pontificia →',
+      textoEn: '✠ Open Pontifical Entry →'
     }
   };
 
@@ -4197,18 +4369,62 @@
     if (idx > 6) img.loading = 'lazy';
   });
 
-  // 2. Estilizar subtítulos cronológicos de cada siglo ("2001 – Presente | ...")
-  root.querySelectorAll('.dir-century-title-box p').forEach((p) => {
-    const txt = p.textContent || '';
-    if (txt.includes('|') && !p.querySelector('.accar-century-years')) {
-      const partes = txt.split('|');
-      const rango = partes.shift().trim();
-      const lema = partes.join('|').trim();
-      p.innerHTML = `<span class="accar-century-years">${rango}</span><span>${lema}</span>`;
+  // 2. Preparar atributos bilingües en separadores de edades y cabeceras de siglos
+  root.querySelectorAll('.dir-era-separator').forEach((sep) => {
+    const h2 = sep.querySelector('h2');
+    const p = sep.querySelector('p');
+    if (!h2) return;
+    const key = h2.textContent.trim();
+    const tr = EDADES_EN[key];
+    if (tr) {
+      h2.setAttribute('data-es', key);
+      h2.setAttribute('data-en', tr.h2);
+      if (p) {
+        p.setAttribute('data-es', p.textContent.trim());
+        p.setAttribute('data-en', tr.p);
+      }
     }
   });
 
-  // 3. Enriquecer cada tarjeta con su número de Sucesión Petrina y activar sus rutas reales
+  root.querySelectorAll('.dir-century-title-box').forEach((box) => {
+    const h2 = box.querySelector('h2');
+    const p = box.querySelector('p');
+    const key = h2 ? h2.textContent.trim() : '';
+    const tr = SIGLOS_EN[key];
+
+    if (h2 && tr) {
+      h2.setAttribute('data-es', key);
+      h2.setAttribute('data-en', tr.h2);
+    }
+
+    if (p) {
+      const txt = p.textContent || '';
+      if (txt.includes('|') && !p.querySelector('.accar-century-years')) {
+        const partes = txt.split('|');
+        const rangoEs = partes.shift().trim();
+        const rangoEn = rangoEs.replace(/Presente/g, 'Present');
+        const lemaEs = partes.join('|').trim();
+        const lemaEn = tr ? tr.lema : lemaEs;
+
+        p.innerHTML = '';
+        const spanYears = document.createElement('span');
+        spanYears.className = 'accar-century-years';
+        spanYears.textContent = rangoEs;
+        spanYears.setAttribute('data-es', rangoEs);
+        spanYears.setAttribute('data-en', rangoEn);
+
+        const spanLema = document.createElement('span');
+        spanLema.textContent = lemaEs;
+        spanLema.setAttribute('data-es', lemaEs);
+        spanLema.setAttribute('data-en', lemaEn);
+
+        p.appendChild(spanYears);
+        p.appendChild(spanLema);
+      }
+    }
+  });
+
+  // 3. Enriquecer cada tarjeta con su número de Sucesión Petrina, datos bilingües y rutas reales
   const todasLasTarjetas = Array.from(root.querySelectorAll('.dir-pope-card'));
 
   todasLasTarjetas.forEach((card) => {
@@ -4219,50 +4435,106 @@
     const btnEl = card.querySelector('.dir-pope-btn');
 
     const nombreTexto = nombreEl ? nombreEl.textContent.trim() : '';
+    const nombreEn = traducirNombrePapa(nombreTexto);
     const claveNombre = sinAcentos(nombreTexto);
-    const fechasTexto = fechasEl ? fechasEl.textContent.trim() : '';
-    const srcImg = imgEl ? (imgEl.getAttribute('src') || '') : '';
 
-    let etiquetaNum = '';
-    if (claveNombre === 'san pedro') {
-      etiquetaNum = '✠ Príncipe de los Apóstoles · I ✠';
-    } else if (claveNombre === 'pio iii') {
-      etiquetaNum = 'Sucesor n.º 215';
-    } else if (claveNombre === 'julio ii') {
-      etiquetaNum = 'Sucesor n.º 216';
-    } else if (claveNombre === 'benedicto ix') {
-      if (fechasTexto.includes('1047')) etiquetaNum = 'Sucesor n.º 150 · 3.º Pont.';
-      else if (fechasTexto.includes('1045')) etiquetaNum = 'Sucesor n.º 147 · 2.º Pont.';
-      else etiquetaNum = 'Sucesor n.º 145 · 1.º Pont.';
-    } else {
-      const m = srcImg.match(/\/0*(\d+)_/);
-      if (m && m[1]) etiquetaNum = `Sucesor n.º ${parseInt(m[1], 10)}`;
+    if (nombreEl) {
+      nombreEl.setAttribute('data-es', nombreTexto);
+      nombreEl.setAttribute('data-en', nombreEn);
     }
 
-    if (etiquetaNum && !card.querySelector('.accar-pope-num-badge')) {
+    if (secularEl) {
+      const secTxt = secularEl.textContent.trim();
+      if (secTxt.includes('Príncipe de los Apóstoles')) {
+        secularEl.setAttribute('data-es', secTxt);
+        secularEl.setAttribute('data-en', 'Simon Bar-Jonah · Prince of the Apostles');
+      } else if (secTxt === 'Clemente Romano') {
+        secularEl.setAttribute('data-es', secTxt);
+        secularEl.setAttribute('data-en', 'Clement of Rome');
+      }
+    }
+
+    const fechasTexto = fechasEl ? fechasEl.textContent.trim() : '';
+    if (fechasEl) {
+      const reinanteEl = fechasEl.querySelector('.dir-pope-reinante');
+      if (reinanteEl) {
+        fechasEl.innerHTML =
+          '<span data-es="2025 – Presente" data-en="2025 – Present">2025 – Presente</span>' +
+          '<span class="dir-pope-reinante" data-es="Papa Reinante" data-en="Reigning Pope">Papa Reinante</span>';
+      } else if (fechasTexto.includes('d.C.')) {
+        fechasEl.setAttribute('data-es', fechasTexto);
+        fechasEl.setAttribute('data-en', fechasTexto.replace(/d\.C\./g, 'A.D.'));
+      }
+    }
+
+    const srcImg = imgEl ? (imgEl.getAttribute('src') || '') : '';
+
+    let etiquetaNumEs = '';
+    let etiquetaNumEn = '';
+    if (claveNombre === 'san pedro') {
+      etiquetaNumEs = '✠ Príncipe de los Apóstoles · I ✠';
+      etiquetaNumEn = '✠ Prince of the Apostles · I ✠';
+    } else if (claveNombre === 'pio iii') {
+      etiquetaNumEs = 'Sucesor n.º 215';
+      etiquetaNumEn = 'Successor No. 215';
+    } else if (claveNombre === 'julio ii') {
+      etiquetaNumEs = 'Sucesor n.º 216';
+      etiquetaNumEn = 'Successor No. 216';
+    } else if (claveNombre === 'benedicto ix') {
+      if (fechasTexto.includes('1047')) {
+        etiquetaNumEs = 'Sucesor n.º 150 · 3.º Pont.';
+        etiquetaNumEn = 'Successor No. 150 · 3rd Pont.';
+      } else if (fechasTexto.includes('1045')) {
+        etiquetaNumEs = 'Sucesor n.º 147 · 2.º Pont.';
+        etiquetaNumEn = 'Successor No. 147 · 2nd Pont.';
+      } else {
+        etiquetaNumEs = 'Sucesor n.º 145 · 1.º Pont.';
+        etiquetaNumEn = 'Successor No. 145 · 1st Pont.';
+      }
+    } else {
+      const m = srcImg.match(/\/0*(\d+)_/);
+      if (m && m[1]) {
+        const n = parseInt(m[1], 10);
+        etiquetaNumEs = `Sucesor n.º ${n}`;
+        etiquetaNumEn = `Successor No. ${n}`;
+      }
+    }
+
+    if (etiquetaNumEs && !card.querySelector('.accar-pope-num-badge')) {
       const badge = document.createElement('span');
       badge.className = 'accar-pope-num-badge';
-      badge.textContent = etiquetaNum;
+      badge.textContent = etiquetaNumEs;
+      badge.setAttribute('data-es', etiquetaNumEs);
+      badge.setAttribute('data-en', etiquetaNumEn);
       card.insertBefore(badge, card.firstChild);
     }
 
-    card.dataset.searchIndex = sinAcentos(`${nombreTexto} ${secularEl?.textContent || ''} ${fechasTexto} ${etiquetaNum}`);
+    card.dataset.searchIndex = sinAcentos(
+      `${nombreTexto} ${nombreEn} ${secularEl?.textContent || ''} ${fechasTexto} ${etiquetaNumEs} ${etiquetaNumEn}`
+    );
 
     const configActiva = FICHAS_ACTIVAS[claveNombre];
 
     if (configActiva && btnEl) {
       card.classList.add('dir-pope-card--disponible');
       card.dataset.disponible = '1';
-      btnEl.textContent = configActiva.texto;
+      btnEl.textContent = configActiva.textoEs;
+      btnEl.setAttribute('data-es', configActiva.textoEs);
+      btnEl.setAttribute('data-en', configActiva.textoEn);
       btnEl.removeAttribute('onclick');
 
-      if (configActiva.externo) {
-        btnEl.href = configActiva.externo;
+      if (configActiva.externoEs) {
+        btnEl.setAttribute('data-href-es', configActiva.externoEs);
+        btnEl.setAttribute('data-href-en', configActiva.externoEn || configActiva.externoEs);
+        btnEl.href = configActiva.externoEs;
         btnEl.target = '_blank';
         btnEl.rel = 'noopener noreferrer';
         card.onclick = (e) => {
           if (e.target.closest('a')) return;
-          window.open(configActiva.externo, '_blank', 'noopener');
+          const url = obtenerIdiomaPapas() === 'en'
+            ? (configActiva.externoEn || configActiva.externoEs)
+            : configActiva.externoEs;
+          window.open(url, '_blank', 'noopener');
         };
       } else if (configActiva.vista) {
         btnEl.href = '#';
@@ -4283,6 +4555,8 @@
       btnEl.href = '#';
       btnEl.removeAttribute('target');
       btnEl.textContent = 'Ficha en preparación →';
+      btnEl.setAttribute('data-es', 'Ficha en preparación →');
+      btnEl.setAttribute('data-en', 'Entry in preparation →');
       const irAConstruccion = (e) => {
         e.preventDefault();
         loadView('views/construccion.html');
@@ -4295,7 +4569,7 @@
     }
   });
 
-  // 4. Acordeones con contador de Pontífices y memoria al volver desde una ficha
+  // 4. Acordeones con contador de Pontífices bilingüe y memoria al volver desde una ficha
   const acordeones = Array.from(root.querySelectorAll('.dir-century-acc'));
 
   acordeones.forEach((acc, idx) => {
@@ -4306,7 +4580,11 @@
     if (header && toggle && !header.querySelector('.accar-century-count')) {
       const countBadge = document.createElement('span');
       countBadge.className = 'accar-century-count';
-      countBadge.textContent = totalCards === 1 ? '1 Pontífice' : `${totalCards} Pontífices`;
+      const txtEs = totalCards === 1 ? '1 Pontífice' : `${totalCards} Pontífices`;
+      const txtEn = totalCards === 1 ? '1 Pontiff' : `${totalCards} Pontiffs`;
+      countBadge.textContent = txtEs;
+      countBadge.setAttribute('data-es', txtEs);
+      countBadge.setAttribute('data-en', txtEn);
       header.insertBefore(countBadge, toggle);
     }
 
@@ -4332,7 +4610,30 @@
     acordeones[window.__accarUltimoSigloPapas].classList.add('open');
   }
 
-  // 5. Buscador instantáneo y filtro de fichas disponibles
+  // 5. Sincronización bilingüe instantánea de todos los nodos y atributos
+  function sincronizarIdiomaPapas() {
+    const lang = obtenerIdiomaPapas();
+    const attr = lang === 'en' ? 'data-en' : 'data-es';
+
+    root.querySelectorAll('[data-es][data-en]').forEach((el) => {
+      const val = el.getAttribute(attr);
+      if (val !== null) el.textContent = val;
+    });
+    root.querySelectorAll('[data-placeholder-es], [data-placeholder-en]').forEach((el) => {
+      const val = el.getAttribute(lang === 'en' ? 'data-placeholder-en' : 'data-placeholder-es');
+      if (val) el.setAttribute('placeholder', val);
+    });
+    root.querySelectorAll('[data-aria-es], [data-aria-en]').forEach((el) => {
+      const val = el.getAttribute(lang === 'en' ? 'data-aria-en' : 'data-aria-es');
+      if (val) el.setAttribute('aria-label', val);
+    });
+    root.querySelectorAll('[data-href-es], [data-href-en]').forEach((el) => {
+      const val = el.getAttribute(lang === 'en' ? 'data-href-en' : 'data-href-es');
+      if (val) el.setAttribute('href', val);
+    });
+  }
+
+  // 6. Buscador instantáneo y filtro de fichas disponibles
   const inputSearch = document.getElementById('accar-papas-search');
   const btnClear = document.getElementById('accar-papas-clear');
   const emptyBox = document.getElementById('accar-papas-empty');
@@ -4399,5 +4700,11 @@
       aplicarFiltros();
     });
   });
+
+  sincronizarIdiomaPapas();
+  window.addEventListener('accar:langchange', sincronizarIdiomaPapas);
+  window.__accarPapasCleanup = function() {
+    window.removeEventListener('accar:langchange', sincronizarIdiomaPapas);
+  };
 })();
 </script>
