@@ -12,15 +12,15 @@
 
     <div class="accar-adoracion-kicker">
       <span aria-hidden="true">✠</span>
-      <span>Sancta Sanctorum · Adoración Perpetua</span>
+      <span data-es="Sancta Sanctorum · Adoración Perpetua" data-en="Sancta Sanctorum · Perpetual Adoration">Sancta Sanctorum · Adoración Perpetua</span>
       <span aria-hidden="true">✠</span>
     </div>
 
     <div class="accar-adoracion-title-wrap">
-      <h1 class="accar-adoracion-title">Adoración Eucarística</h1>
+      <h1 class="accar-adoracion-title" data-es="Adoración Eucarística" data-en="Eucharistic Adoration">Adoración Eucarística</h1>
     </div>
 
-    <p class="accar-adoracion-desc">
+    <p class="accar-adoracion-desc" data-html-es="Capilla de velación perpetua en directo ante Jesús Sacramentado.<br class=&quot;accar-salto-editorial&quot;> Acompaña al Señor en silencio orante con el tesoro de los himnos y plegarias tradicionales de la Iglesia." data-html-en="Live chapel of perpetual Eucharistic watch before Jesus in the Blessed Sacrament.<br class=&quot;accar-salto-editorial&quot;> Accompany the Lord in prayerful silence with the treasury of the Church’s traditional hymns and prayers.">
       Capilla de velación perpetua en directo ante Jesús Sacramentado.<br class="accar-salto-editorial">
       Acompaña al Señor en silencio orante con el tesoro de los himnos y plegarias tradicionales de la Iglesia.
     </p>
@@ -30,31 +30,31 @@
       <div class="accar-live-left">
         <div class="accar-live-pill">
           <span class="accar-live-pulse-dot"></span>
-          <span>EN VIVO</span>
+          <span data-es="EN VIVO" data-en="LIVE">EN VIVO</span>
         </div>
-        <span class="accar-live-location">Santuario de Niepokalanów · Polonia</span>
+        <span class="accar-live-location" data-es="Santuario de Niepokalanów · Polonia" data-en="Sanctuary of Niepokalanów · Poland">Santuario de Niepokalanów · Polonia</span>
       </div>
 
       <div class="accar-live-right">
-        <button type="button" class="accar-altar-ctrl-btn" id="accar-btn-recogimiento" title="Atenuar el entorno para orar en penumbra">
+        <button type="button" class="accar-altar-ctrl-btn" id="accar-btn-recogimiento" title="Atenuar el entorno para orar en penumbra" data-title-es="Atenuar el entorno para orar en penumbra" data-title-en="Dim the surroundings to pray in quiet recollection">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 2c1.8 3.2 3 5.4 3 7.5a3 3 0 1 1-6 0C9 7.4 10.2 5.2 12 2z"></path>
             <path d="M9 14h6v7H9z"></path>
             <path d="M7 21h10"></path>
           </svg>
-          <span>Modo Recogimiento</span>
+          <span data-es="Modo Recogimiento" data-en="Recollection Mode">Modo Recogimiento</span>
         </button>
 
-        <button type="button" class="accar-altar-ctrl-btn active" id="accar-btn-pin-video" title="Mantener visible una mini-ventana del Santísimo al bajar a leer los himnos">
+        <button type="button" class="accar-altar-ctrl-btn active" id="accar-btn-pin-video" title="Mantener visible una mini-ventana del Santísimo al bajar a leer los himnos" data-title-es="Mantener visible una mini-ventana del Santísimo al bajar a leer los himnos" data-title-en="Keep a mini-window of the Blessed Sacrament visible while scrolling down to read the hymns">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="2" y="4" width="20" height="14" rx="2"></rect>
             <rect x="12" y="10" width="8" height="6" rx="1"></rect>
           </svg>
-          <span>Custodia Flotante</span>
+          <span data-es="Custodia Flotante" data-en="Floating Monstrance">Custodia Flotante</span>
         </button>
 
-        <div class="accar-live-clock-box" title="Hora local en el Santuario de Niepokalanów (Polonia)">
-          <span class="accar-clock-label">Polonia</span>
+        <div class="accar-live-clock-box" title="Hora local en el Santuario de Niepokalanów (Polonia)" data-title-es="Hora local en el Santuario de Niepokalanów (Polonia)" data-title-en="Local time at the Sanctuary of Niepokalanów (Poland)">
+          <span class="accar-clock-label" data-es="Polonia" data-en="Poland">Polonia</span>
           <span id="accar-polonia-time">--:--:--</span>
         </div>
       </div>
@@ -64,16 +64,18 @@
     <div class="accar-video-slot" id="accar-video-slot">
       <div class="accar-adoracion-video-container" id="accar-video-relicario">
         <div class="accar-floating-bar">
-          <span class="accar-floating-title">✠ Santísimo Sacramento · En Vivo</span>
+          <span class="accar-floating-title" data-es="✠ Santísimo Sacramento · En Vivo" data-en="✠ Blessed Sacrament · Live">✠ Santísimo Sacramento · En Vivo</span>
           <div class="accar-floating-actions">
-            <button type="button" id="accar-floating-top" title="Subir al Altar principal">↑ Subir</button>
-            <button type="button" id="accar-floating-close" title="Desactivar ventana flotante">✕</button>
+            <button type="button" id="accar-floating-top" title="Subir al Altar principal" data-title-es="Subir al Altar principal" data-title-en="Return to Main Altar" data-es="↑ Subir" data-en="↑ Top">↑ Subir</button>
+            <button type="button" id="accar-floating-close" title="Desactivar ventana flotante" data-title-es="Desactivar ventana flotante" data-title-en="Close floating window">✕</button>
           </div>
         </div>
         <div class="accar-video-wrapper">
           <iframe
             src="https://www.youtube.com/embed/Orc7lHFSqNY?autoplay=1&mute=1&rel=0"
             title="Adoración Eucarística Perpetua en Vivo — Niepokalanów"
+            data-title-es="Adoración Eucarística Perpetua en Vivo — Niepokalanów"
+            data-title-en="Live Perpetual Eucharistic Adoration — Niepokalanów"
             frameborder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowfullscreen>
@@ -94,10 +96,10 @@
       <span class="accar-eucologio-tag" id="accar-eucologio-tag">✠ Eucologio Eucarístico · Visita al Santísimo</span>
 
       <div class="accar-eucologio-controls">
-        <div class="accar-lang-switch" role="group" aria-label="Idioma de las oraciones">
-          <button type="button" class="accar-lang-btn active" data-lang="dual">Bilingüe</button>
-          <button type="button" class="accar-lang-btn" data-lang="esp">Español</button>
-          <button type="button" class="accar-lang-btn" data-lang="lat">Latín</button>
+        <div class="accar-lang-switch" role="group" aria-label="Idioma de las oraciones" data-aria-es="Idioma de las oraciones" data-aria-en="Prayer display language">
+          <button type="button" class="accar-lang-btn active" data-lang="dual" data-es="Bilingüe" data-en="Bilingual">Bilingüe</button>
+          <button type="button" class="accar-lang-btn" data-lang="esp" data-es="Español" data-en="English">Español</button>
+          <button type="button" class="accar-lang-btn" data-lang="lat" data-es="Latín" data-en="Latin">Latín</button>
         </div>
 
         <button type="button" class="accar-eucologio-tool-btn" id="accar-adoracion-theme-btn">
@@ -113,7 +115,7 @@
           <span id="accar-adoracion-theme-lbl">Modo Pergamino</span>
         </button>
 
-        <div class="accar-eucologio-sizes" role="group" aria-label="Tamaño de letra">
+        <div class="accar-eucologio-sizes" role="group" aria-label="Tamaño de letra" data-aria-es="Tamaño de letra" data-aria-en="Font size">
           <button type="button" class="accar-eucologio-tool-btn btn-adoracion-size" data-size="0.93">A-</button>
           <button type="button" class="accar-eucologio-tool-btn btn-adoracion-size active" data-size="1">A</button>
           <button type="button" class="accar-eucologio-tool-btn btn-adoracion-size" data-size="1.12">A+</button>
@@ -122,10 +124,10 @@
     </div>
 
     <!-- Pestañas Litúrgicas -->
-    <div class="accar-misal-tabs" role="tablist" aria-label="Oraciones e himnos eucarísticos">
-      <button type="button" class="accar-tab-btn active" onclick="window.abrirOracion(event, 'visita')">Visita al Santísimo</button>
-      <button type="button" class="accar-tab-btn" onclick="window.abrirOracion(event, 'horasanta')">Guía de Hora Santa</button>
-      <button type="button" class="accar-tab-btn" onclick="window.abrirOracion(event, 'desagravio')">Actos de Desagravio</button>
+    <div class="accar-misal-tabs" role="tablist" aria-label="Oraciones e himnos eucarísticos" data-aria-es="Oraciones e himnos eucarísticos" data-aria-en="Eucharistic prayers and hymns">
+      <button type="button" class="accar-tab-btn active" onclick="window.abrirOracion(event, 'visita')" data-es="Visita al Santísimo" data-en="Visit to the Blessed Sacrament">Visita al Santísimo</button>
+      <button type="button" class="accar-tab-btn" onclick="window.abrirOracion(event, 'horasanta')" data-es="Guía de Hora Santa" data-en="Holy Hour Guide">Guía de Hora Santa</button>
+      <button type="button" class="accar-tab-btn" onclick="window.abrirOracion(event, 'desagravio')" data-es="Actos de Desagravio" data-en="Acts of Reparation">Actos de Desagravio</button>
       <button type="button" class="accar-tab-btn" onclick="window.abrirOracion(event, 'adoro')">Adoro te devote</button>
       <button type="button" class="accar-tab-btn" onclick="window.abrirOracion(event, 'pange')">Pange lingua</button>
       <button type="button" class="accar-tab-btn" onclick="window.abrirOracion(event, 'tantum')">Tantum ergo</button>
@@ -137,17 +139,17 @@
 
     <div class="accar-misal-content" id="accar-eucologio-body">
 
-      <!-- 1. VISITA AL SANTÍSIMO SACRAMENTO (TEXTO RESTAURADO Y CORREGIDO) -->
+      <!-- 1. VISITA AL SANTÍSIMO SACRAMENTO -->
       <div id="visita" class="accar-oracion-tab active">
-        <h3 class="accar-oracion-titulo">Visita al Santísimo Sacramento</h3>
+        <h3 class="accar-oracion-titulo" data-es="Visita al Santísimo Sacramento" data-en="Visit to the Most Blessed Sacrament">Visita al Santísimo Sacramento</h3>
 
         <div class="accar-audio-group">
           <div class="accar-audio-player">
-            <span>Cantos Eucarísticos (1 Hora)</span>
+            <span data-es="Cantos Eucarísticos (1 Hora)" data-en="Eucharistic Chants (1 Hour)">Cantos Eucarísticos (1 Hora)</span>
             <audio controls controlsList="nodownload" preload="none"><source src="/media/cantos-eucaristicos.mp3" type="audio/mpeg"></audio>
           </div>
           <div class="accar-audio-player">
-            <span>Canciones al Santísimo</span>
+            <span data-es="Canciones al Santísimo" data-en="Songs to the Blessed Sacrament">Canciones al Santísimo</span>
             <audio controls controlsList="nodownload" preload="none"><source src="/media/canciones-santisimo.mp3" type="audio/mpeg"></audio>
           </div>
         </div>
@@ -175,47 +177,62 @@
             Creo, Jesús mío, que estás real y verdaderamente presente en el Santísimo Sacramento del Altar. Te amo sobre todas las cosas y deseo vivamente recibirte dentro de mi alma; pero no pudiendo hacerlo ahora sacramentalmente, ven al menos espiritualmente a mi corazón.<br><br>
             Y como si ya te hubiese recibido, te abrazo y me uno del todo a Ti. Señor, no permitas que jamás me aparte de Ti. Amén.
           </div>
+          <div class="accar-oracion-col eng">
+            <strong>Station &amp; Eucharistic Greeting</strong><br>
+            V. Let us adore forever the Most Blessed Sacrament.<br>
+            R. Let us adore forever the Most Blessed Sacrament.<br><br>
+            V. May the Most Blessed Sacrament be praised and adored forevermore.<br>
+            R. Amen.<br><br>
+            <em>Pray three times the Our Father, Hail Mary, and Glory Be in reverence to Jesus upon the Altar.</em><br><br>
+            <strong>Act of Spiritual Communion (St. Alphonsus Liguori)</strong><br>
+            My Jesus, I believe that Thou art truly and really present in the Most Blessed Sacrament of the Altar. I love Thee above all things, and I earnestly desire to receive Thee into my soul; since I cannot now receive Thee sacramentally, come at least spiritually into my heart.<br><br>
+            As though Thou wert already come, I embrace Thee and unite myself wholly to Thee; O Lord, permit not that I should ever be separated from Thee. Amen.
+          </div>
         </div>
       </div>
 
       <!-- 2. GUÍA PASTORAL DE LOS 4 TIEMPOS PARA LA HORA SANTA -->
       <div id="horasanta" class="accar-oracion-tab" style="display:none;">
-        <h3 class="accar-oracion-titulo">Guía para la Hora Santa Eucarística</h3>
+        <h3 class="accar-oracion-titulo" data-es="Guía para la Hora Santa Eucarística" data-en="Guide for the Eucharistic Holy Hour">Guía para la Hora Santa Eucarística</h3>
 
         <div class="accar-guia-grid">
           <article class="accar-guia-card">
-            <span class="accar-guia-step">✠ Primer Tiempo · 15 min</span>
-            <h4>I. Adoración y Silencio Interior</h4>
-            <p>Aquieta tus pensamientos ante la Custodia recordando la pregunta del Señor en Getsemaní: <em>«¿No habéis podido velar una hora conmigo?»</em> (Mt 26, 40). Rinde tu inteligencia y tu voluntad reconociendo que bajo el velo de la Hostia consagrada está presente Cristo vivo en Cuerpo, Sangre, Alma y Divinidad.</p>
-            <span class="accar-guia-cita">Lectura sugerida: Juan 6, 51–58 · Himno: Adoro te devote</span>
+            <span class="accar-guia-step" data-es="✠ Primer Tiempo · 15 min" data-en="✠ First Movement · 15 min">✠ Primer Tiempo · 15 min</span>
+            <h4 data-es="I. Adoración y Silencio Interior" data-en="I. Adoration &amp; Interior Silence">I. Adoración y Silencio Interior</h4>
+            <p data-only-lang="es">Aquieta tus pensamientos ante la Custodia recordando la pregunta del Señor en Getsemaní: <em>«¿No habéis podido velar una hora conmigo?»</em> (Mt 26, 40). Rinde tu inteligencia y tu voluntad reconociendo que bajo el velo de la Hostia consagrada está presente Cristo vivo en Cuerpo, Sangre, Alma y Divinidad.</p>
+            <p data-only-lang="en">Quiet your thoughts before the Monstrance recalling the Lord’s question in Gethsemane: <em>“Could you not watch one hour with Me?”</em> (Matt 26:40). Bow your intellect and will in faith, acknowledging that beneath the veil of the consecrated Host dwells the living Christ—Body, Blood, Soul, and Divinity.</p>
+            <span class="accar-guia-cita" data-es="Lectura sugerida: Juan 6, 51–58 · Himno: Adoro te devote" data-en="Suggested Reading: John 6:51–58 · Hymn: Adoro te devote">Lectura sugerida: Juan 6, 51–58 · Himno: Adoro te devote</span>
           </article>
 
           <article class="accar-guia-card">
-            <span class="accar-guia-step">✠ Segundo Tiempo · 15 min</span>
-            <h4>II. Acción de Gracias (Eucharistía)</h4>
-            <p>«Eucaristía» significa acción de gracias. Agradece pausadamente al Señor el don de la vida, la fe católica, el Bautismo, el perdón recibido en la Confesión, la protección de María Santísima, tu familia y hasta las cruces que purifican tu alma.</p>
-            <span class="accar-guia-cita">Lectura sugerida: Salmo 116 (115) · Himno: Lauda Sion</span>
+            <span class="accar-guia-step" data-es="✠ Segundo Tiempo · 15 min" data-en="✠ Second Movement · 15 min">✠ Segundo Tiempo · 15 min</span>
+            <h4 data-es="II. Acción de Gracias (Eucharistía)" data-en="II. Thanksgiving (Eucharistia)">II. Acción de Gracias (Eucharistía)</h4>
+            <p data-only-lang="es">«Eucaristía» significa acción de gracias. Agradece pausadamente al Señor el don de la vida, la fe católica, el Bautismo, el perdón recibido en la Confesión, la protección de María Santísima, tu familia y hasta las cruces que purifican tu alma.</p>
+            <p data-only-lang="en">“Eucharist” means thanksgiving. Calmly thank the Lord for the gift of life, the Catholic faith, Baptism, the mercy received in Sacramental Confession, the maternal protection of the Blessed Virgin Mary, your family, and even the crosses that purify your soul.</p>
+            <span class="accar-guia-cita" data-es="Lectura sugerida: Salmo 116 (115) · Himno: Lauda Sion" data-en="Suggested Reading: Psalm 116 (115) · Hymn: Lauda Sion">Lectura sugerida: Salmo 116 (115) · Himno: Lauda Sion</span>
           </article>
 
           <article class="accar-guia-card">
-            <span class="accar-guia-step">✠ Tercer Tiempo · 15 min</span>
-            <h4>III. Reparación y Desagravio Amoroso</h4>
-            <p>Consuela el Corazón Eucarístico de Jesús por la frialdad, el olvido de tantos sagrarios solitarios, las comuniones sacrílegas y las ofensas contra su Iglesia, ofreciendo tu compañía humilde en unión con la Santísima Virgen al pie de la Cruz.</p>
-            <span class="accar-guia-cita">Lectura sugerida: Isaías 53, 3–6 · Pestaña: Actos de Desagravio</span>
+            <span class="accar-guia-step" data-es="✠ Tercer Tiempo · 15 min" data-en="✠ Third Movement · 15 min">✠ Tercer Tiempo · 15 min</span>
+            <h4 data-es="III. Reparación y Desagravio Amoroso" data-en="III. Loving Reparation &amp; Atonement">III. Reparación y Desagravio Amoroso</h4>
+            <p data-only-lang="es">Consuela el Corazón Eucarístico de Jesús por la frialdad, el olvido de tantos sagrarios solitarios, las comuniones sacrílegas y las ofensas contra su Iglesia, ofreciendo tu compañía humilde en unión con la Santísima Virgen al pie de la Cruz.</p>
+            <p data-only-lang="en">Console the Eucharistic Heart of Jesus for coldness, the abandonment of so many solitary tabernacles, sacrilegious communions, and offenses against His Church, offering your humble company united with the Most Blessed Virgin Mary at the foot of the Cross.</p>
+            <span class="accar-guia-cita" data-es="Lectura sugerida: Isaías 53, 3–6 · Pestaña: Actos de Desagravio" data-en="Suggested Reading: Isaiah 53:3–6 · Tab: Acts of Reparation">Lectura sugerida: Isaías 53, 3–6 · Pestaña: Actos de Desagravio</span>
           </article>
 
           <article class="accar-guia-card">
-            <span class="accar-guia-step">✠ Cuarto Tiempo · 15 min</span>
-            <h4>IV. Súplica e Intercesión Sacerdotal</h4>
-            <p>Cristo vive siempre para interceder por nosotros (Hb 7, 25). Presenta ante el Altar al Romano Pontífice, la santificación de los sacerdotes, la conversión de los pecadores, los agonizantes de hoy, las almas del Purgatorio y tus propias necesidades, cerrando con la Comunión Espiritual y el <em>Tantum ergo</em>.</p>
-            <span class="accar-guia-cita">Lectura sugerida: Hebreos 4, 14–16 · Himno: Tantum ergo</span>
+            <span class="accar-guia-step" data-es="✠ Cuarto Tiempo · 15 min" data-en="✠ Fourth Movement · 15 min">✠ Cuarto Tiempo · 15 min</span>
+            <h4 data-es="IV. Súplica e Intercesión Sacerdotal" data-en="IV. Supplication &amp; Priestly Intercession">IV. Súplica e Intercesión Sacerdotal</h4>
+            <p data-only-lang="es">Cristo vive siempre para interceder por nosotros (Hb 7, 25). Presenta ante el Altar al Romano Pontífice, la santificación de los sacerdotes, la conversión de los pecadores, los agonizantes de hoy, las almas del Purgatorio y tus propias necesidades, cerrando con la Comunión Espiritual y el <em>Tantum ergo</em>.</p>
+            <p data-only-lang="en">Christ lives forever to make intercession for us (Heb 7:25). Place before the Altar the Roman Pontiff, the sanctification of priests, the conversion of sinners, those dying today, the Holy Souls in Purgatory, and your own intentions, concluding with Spiritual Communion and the <em>Tantum ergo</em>.</p>
+            <span class="accar-guia-cita" data-es="Lectura sugerida: Hebreos 4, 14–16 · Himno: Tantum ergo" data-en="Suggested Reading: Hebrews 4:14–16 · Hymn: Tantum ergo">Lectura sugerida: Hebreos 4, 14–16 · Himno: Tantum ergo</span>
           </article>
         </div>
       </div>
 
       <!-- 3. ACTOS DE FE, ADORACIÓN Y DESAGRAVIO EUCARÍSTICO -->
       <div id="desagravio" class="accar-oracion-tab" style="display:none;">
-        <h3 class="accar-oracion-titulo">Actos de Adoración y Desagravio</h3>
+        <h3 class="accar-oracion-titulo" data-es="Actos de Adoración y Desagravio" data-en="Acts of Adoration &amp; Reparation">Actos de Adoración y Desagravio</h3>
 
         <div class="accar-oracion-columnas">
           <div class="accar-oracion-col lat">
@@ -258,15 +275,36 @@
             para que con tus Santos te alabe<br>
             por los siglos de los siglos. Amén.
           </div>
+          <div class="accar-oracion-col eng">
+            <strong>Act of Faith &amp; Adoration</strong><br>
+            Lord Jesus Christ, eternal Word of the Father, I confess with unwavering faith that Thou art truly, really, and substantially present beneath the sacramental veils. I adore Thee profoundly in union with Mary, Thine Immaculate Mother, and with all the Angels and Saints of heaven.<br><br>
+            <strong>Prayer of Eucharistic Reparation</strong><br>
+            My God, I believe, I adore, I hope, and I love Thee! I beg pardon for all those who do not believe, do not adore, do not hope, and do not love Thee.<br><br>
+            <strong>Soul of Christ (14th-Century Prayer)</strong><br>
+            Soul of Christ, sanctify me.<br>
+            Body of Christ, save me.<br>
+            Blood of Christ, inebriate me.<br>
+            Water from the side of Christ, wash me.<br>
+            Passion of Christ, strengthen me.<br>
+            O good Jesus, hear me.<br>
+            Within Thy wounds hide me.<br>
+            Suffer me not to be separated from Thee.<br>
+            From the malignant enemy defend me.<br>
+            In the hour of my death call me,<br>
+            and bid me come to Thee,<br>
+            that with Thy Saints I may praise Thee<br>
+            forever and ever. Amen.
+          </div>
         </div>
       </div>
 
+      <!-- 4. ADORO TE DEVOTE -->
       <div id="adoro" class="accar-oracion-tab" style="display:none;">
         <h3 class="accar-oracion-titulo">Adoro te devote</h3>
         <div class="accar-audio-group">
           <div class="accar-audio-player">
-            <span>🎧 Escuchar Canto Gregoriano:</span>
-            <audio controls><source src="../media/adoro-te-devote.mp3" type="audio/mpeg"></audio>
+            <span data-es="Escuchar Canto Gregoriano" data-en="Listen to Gregorian Chant">🎧 Escuchar Canto Gregoriano:</span>
+            <audio controls><source src="/media/adoro-te-devote.mp3" type="audio/mpeg"></audio>
           </div>
         </div>
         <div class="accar-oracion-columnas">
@@ -277,7 +315,7 @@
             4. Plagas, sicut Thomas, non vídeo:<br>Deum tamen meum te confíteor:<br>fac me tibi semper magis crédere,<br>in te spem habére, te dilígere.<br><br>
             5. O memoriále mortis Dómini,<br>panis vivus, vitam præstans hómini:<br>præsta meæ menti de te vívere,<br>et te illi semper dulce sápere.<br><br>
             6. Pie pellicáne, Iesu Dómine,<br>me immúndum munda tuo sánguine:<br>cuius una stilla salvum fácere<br>totum mundum quit ab omni scélere.<br><br>
-            7. Iesu, quem velátum nunc áspice,<br>oro, fiat illud quod tam sítio:<br>ut te reveláta cernens fácie,<br>visu sim beátus tuæ glóriæ. Amén.
+            7. Iesu, quem velátum nunc aspício,<br>oro, fiat illud quod tam sítio:<br>ut te reveláta cernens fácie,<br>visu sim beátus tuæ glóriæ. Amen.
           </div>
           <div class="accar-oracion-col esp">
             1. Te adoro con devoción, Dios escondido,<br>oculto verdaderamente bajo estas apariencias.<br>A ti se somete mi corazón por completo,<br>y se rinde totalmente al contemplarte.<br><br>
@@ -288,15 +326,25 @@
             6. Pelícano piadoso, Señor Jesús,<br>límpiame a mí, inmundo, con tu Sangre,<br>de la que una sola gota puede salvar<br>a todo el mundo de cualquier pecado.<br><br>
             7. Jesús, a quien ahora veo oculto,<br>te ruego que se cumpla lo que tanto deseo:<br>que al mirar tu rostro cara a cara,<br>sea yo dichoso con la visión de tu gloria. Amén.
           </div>
+          <div class="accar-oracion-col eng">
+            1. Devoutly I adore Thee, hidden Deity,<br>truly concealed beneath these sacramental signs:<br>to Thee my whole heart yields itself completely,<br>for contemplating Thee, it wholly faints away.<br><br>
+            2. Sight, touch, and taste in Thee are each deceived,<br>yet by hearing alone we safely believe:<br>I believe whatever the Son of God hath spoken;<br>nothing is truer than this Word of Truth.<br><br>
+            3. Upon the Cross Thy Godhead alone lay hidden,<br>while here Thy Manhood too lies concealed:<br>yet believing and confessing both together,<br>I ask for what the repentant thief implored.<br><br>
+            4. Thy wounds, as Thomas saw, I do not see,<br>yet I confess Thee as my Lord and my God:<br>grant me evermore to believe in Thee,<br>in Thee to place my hope, and Thee to love.<br><br>
+            5. O thou Memorial of the death of the Lord,<br>Living Bread that givest life to man:<br>grant unto my soul ever to live on Thee,<br>and ever to savor Thy sweetness deeply.<br><br>
+            6. O loving Pelican, Lord Jesus Christ,<br>cleanse me, unclean, in Thine own precious Blood,<br>whereof a single drop hath power to save<br>all the world from every stain of sin.<br><br>
+            7. Jesus, whom now I look upon veiled,<br>I pray let that begranted for which I thirst:<br>that beholding Thy countenance unveiled,<br>I may be blessed with the vision of Thy glory. Amen.
+          </div>
         </div>
       </div>
 
+      <!-- 5. PANGE LINGUA -->
       <div id="pange" class="accar-oracion-tab" style="display:none;">
         <h3 class="accar-oracion-titulo">Pange lingua</h3>
         <div class="accar-audio-group">
           <div class="accar-audio-player">
-            <span>🎧 Escuchar Música con los Heraldos:</span>
-            <audio controls><source src="../media/pange-lingua.mp3" type="audio/mpeg"></audio>
+            <span data-es="Escuchar Música con los Heraldos" data-en="Listen with the Heralds of the Gospel">🎧 Escuchar Música con los Heraldos:</span>
+            <audio controls><source src="/media/pange-lingua.mp3" type="audio/mpeg"></audio>
           </div>
         </div>
         <div class="accar-oracion-columnas">
@@ -316,15 +364,24 @@
             5. Veneremos, pues, postrados<br>tan grande Sacramento;<br>y la antigua figura ceda el puesto<br>al nuevo rito;<br>la fe supla la incapacidad<br>de los sentidos.<br><br>
             6. Al Padre y al Hijo<br>sean dadas alabanza y júbilo,<br>salud, honor, poder<br>y bendición;<br>una gloria igual sea dada<br>al que de uno y de otro procede. Amén.
           </div>
+          <div class="accar-oracion-col eng">
+            1. Sing, my tongue, the Savior’s glory,<br>of His Flesh the mystery sing;<br>of the Blood, all price exceeding,<br>shed by our immortal King,<br>destined, for the world’s redemption,<br>from a noble womb to spring.<br><br>
+            2. Of a pure and spotless Virgin<br>born for us on earth below,<br>He, as Man, with man conversing,<br>stayed, the seeds of truth to sow;<br>then He closed in solemn order<br>wondrously His life of woe.<br><br>
+            3. On the night of that Last Supper,<br>seated with His chosen band,<br>He, the Paschal victim eating,<br>first fulfills the Law’s command;<br>then as Food to His Apostles<br>gives Himself with His own hand.<br><br>
+            4. Word-made-Flesh, the bread of nature<br>by His word to Flesh He turns;<br>wine into His Blood He changes:<br>what though sense no change discerns?<br>Only be the heart in earnest,<br>faith her lesson quickly learns.<br><br>
+            5. Down in adoration falling,<br>lo! the sacred Host we hail;<br>lo! o’er ancient forms departing<br>newer rites of grace prevail;<br>faith for all defects supplying,<br>where the feeble senses fail.<br><br>
+            6. To the everlasting Father,<br>and the Son who reigns on high,<br>with the Holy Spirit proceeding<br>forth from each eternally,<br>be salvation, honor, blessing,<br>might, and endless majesty. Amen.
+          </div>
         </div>
       </div>
 
+      <!-- 6. TANTUM ERGO -->
       <div id="tantum" class="accar-oracion-tab" style="display:none;">
         <h3 class="accar-oracion-titulo">Tantum ergo</h3>
         <div class="accar-audio-group">
           <div class="accar-audio-player">
-            <span>🎧 Escuchar Himno:</span>
-            <audio controls><source src="../media/tantum-ergo.mp3" type="audio/mpeg"></audio>
+            <span data-es="Escuchar Himno" data-en="Listen to Hymn">🎧 Escuchar Himno:</span>
+            <audio controls><source src="/media/tantum-ergo.mp3" type="audio/mpeg"></audio>
           </div>
         </div>
         <div class="accar-oracion-columnas">
@@ -344,15 +401,24 @@
             <strong>Oremos:</strong><br>
             Oh Dios, que en este admirable sacramento nos dejaste el memorial de tu Pasión, te pedimos nos concedas venerar de tal modo los sagrados misterios de tu Cuerpo y de tu Sangre, que experimentemos constantemente el fruto de tu redención. Tú que vives y reinas por los siglos de los siglos. Amén.
           </div>
+          <div class="accar-oracion-col eng">
+            Down in adoration falling,<br>lo! the sacred Host we hail;<br>lo! o’er ancient forms departing<br>newer rites of grace prevail;<br>faith for all defects supplying,<br>where the feeble senses fail.<br><br>
+            To the everlasting Father,<br>and the Son who reigns on high,<br>with the Holy Spirit proceeding<br>forth from each eternally,<br>be salvation, honor, blessing,<br>might, and endless majesty. Amen.<br><br>
+            V. Thou hast given them bread from heaven.<br>
+            R. Having within it all sweetness.<br><br>
+            <strong>Let us pray:</strong><br>
+            O God, who in this wonderful Sacrament hast left us a memorial of Thy Passion, grant us, we beseech Thee, so to venerate the sacred mysteries of Thy Body and Blood that we may ever experience within ourselves the fruit of Thy redemption. Who livest and reignest world without end. Amen.
+          </div>
         </div>
       </div>
 
+      <!-- 7. LAUDA SION -->
       <div id="lauda" class="accar-oracion-tab" style="display:none;">
         <h3 class="accar-oracion-titulo">Lauda Sion</h3>
         <div class="accar-audio-group">
           <div class="accar-audio-player">
-            <span>🎧 Escuchar Canto Gregoriano:</span>
-            <audio controls><source src="../media/lauda-sion.mp3" type="audio/mpeg"></audio>
+            <span data-es="Escuchar Canto Gregoriano" data-en="Listen to Gregorian Chant">🎧 Escuchar Canto Gregoriano:</span>
+            <audio controls><source src="/media/lauda-sion.mp3" type="audio/mpeg"></audio>
           </div>
         </div>
         <div class="accar-oracion-columnas">
@@ -384,15 +450,30 @@
             11. En figuras fue preanunciado,<br>cuando Isaac es inmolado,<br>cuando el Cordero Pascual es designado,<br>cuando el maná es dado a los padres.<br>Buen pastor, pan verdadero,<br>Jesús, ten piedad de nosotros:<br>apaciéntanos, protégenos,<br>haznos ver los bienes<br>en la tierra de los vivientes.<br><br>
             12. Tú, que todo lo sabes y lo puedes,<br>que nos apacientas aquí, siendo mortales:<br>haznos allí tus comensales,<br>coherederos y compañeros<br>de los santos ciudadanos. Amén.
           </div>
+          <div class="accar-oracion-col eng">
+            1. Laud, O Sion, thy Salvation,<br>laud with hymns of exultation<br>Christ, thy King and Shepherd true:<br>bring Him all the praise thou knowest,<br>He is more than thou bestowest,<br>never canst thou reach His due.<br><br>
+            2. Special theme for glad thanksgiving<br>is the quickening and living<br>Bread today before thee set:<br>from His hands of old partaken,<br>as we know, by faith unshaken,<br>where the Twelve at supper met.<br><br>
+            3. Full and clear ring out thy chanting,<br>joy nor sweetest grace be wanting,<br>from thy heart let praises burst:<br>for today the feast is holden,<br>when the institution olden<br>of that Supper was rehearsed.<br><br>
+            4. Here the new Law’s new oblation,<br>by the new King’s revelation,<br>ends the form of ancient rite:<br>now the new the old effaces,<br>truth away the shadow chases,<br>light dispels the gloom of night.<br><br>
+            5. What He did at supper seated,<br>Christ ordained to be repeated,<br>His memorial ne’er to cease:<br>and His rule for guidance taking,<br>bread and wine we hallow, making<br>thus our Sacrifice of peace.<br><br>
+            6. This the truth each Christian learneth,<br>bread into His Flesh He turneth,<br>to His precious Blood the wine:<br>sight hath failed, nor thought conceiveth,<br>but a dauntless faith believeth,<br>resting on a power divine.<br><br>
+            7. Here beneath these signs are hidden<br>priceless things to sense forbidden;<br>signs, not things, are all we see:<br>Blood is poured and Flesh is broken,<br>yet in either wondrous token<br>Christ entire we know to be.<br><br>
+            8. Whoso of this Food partaketh,<br>rendeth not the Lord nor breaketh;<br>Christ is whole to all that taste:<br>thousands are, as one, receivers,<br>one, as thousands of believers,<br>eats of Him who cannot waste.<br><br>
+            9. Bad and good the feast are sharing,<br>of what divers dooms preparing,<br>endless death, or endless life:<br>life to these, to those damnation,<br>see how like participation<br>is with unlike issues rife.<br><br>
+            10. When the Sacrament is broken,<br>doubt not, rough-hewn though the token,<br>that each fragment holds entire<br>all the Lord the whole concealeth.<br>Lo! the Angel’s Food is given<br>to the pilgrim who hath striven;<br>see the children’s Bread from heaven,<br>which on dogs may not be spent.<br><br>
+            11. Truth the ancient types fulfilling,<br>Isaac bound, a victim willing,<br>Paschal lamb, its lifeblood spilling,<br>manna to the fathers sent.<br>Very Bread, Good Shepherd, tend us,<br>Jesu, of Thy love befriend us,<br>Thou refresh us, Thou defend us,<br>Thine eternal goodness send us<br>in the land of life to see.<br><br>
+            12. Thou who all things canst and knowest,<br>who on earth such Food bestowest,<br>grant us with Thy Saints, though lowest,<br>where the heavenly feast Thou showest,<br>fellow heirs and guests to be. Amen.
+          </div>
         </div>
       </div>
 
+      <!-- 8. SACRIS SOLEMNIIS -->
       <div id="sacris" class="accar-oracion-tab" style="display:none;">
         <h3 class="accar-oracion-titulo">Sacris solemniis</h3>
         <div class="accar-audio-group">
           <div class="accar-audio-player">
-            <span>🎧 Escuchar Himno:</span>
-            <audio controls><source src="../media/sacris-solemniis.mp3" type="audio/mpeg"></audio>
+            <span data-es="Escuchar Himno" data-en="Listen to Hymn">🎧 Escuchar Himno:</span>
+            <audio controls><source src="/media/sacris-solemniis.mp3" type="audio/mpeg"></audio>
           </div>
         </div>
         <div class="accar-oracion-columnas">
@@ -412,15 +493,24 @@
             5. El pan de los ángeles se hace pan de los hombres;<br>el pan del cielo pone fin a las figuras:<br>¡Oh cosa admirable! se alimenta de su Señor<br>el pobre, el siervo y el humilde.<br><br>
             6. A ti, Deidad trina y una, te rogamos:<br>que así nos visites, como nosotros te damos culto;<br>por tus sendas condúcenos a donde tendemos,<br>a la luz en que habitas. Amén.
           </div>
+          <div class="accar-oracion-col eng">
+            1. At this our solemn feast let holy joys abound,<br>and from the inmost heart let songs of praise resound;<br>let ancient rites depart, and all be new around,<br>in every act, and voice, and heart.<br><br>
+            2. Remember we that night when, the Last Supper spread,<br>Christ to His brethren gave the lamb and unleavened bread,<br>fulfilling faithfully all that the Law had said<br>to our forefathers ages past.<br><br>
+            3. The typic lamb consumed, the legal feast complete,<br>the Lord unto the Twelve His Body gave to eat;<br>the whole to all, no less the whole to each did mete<br>with His own hands, as we confess.<br><br>
+            4. He gave them, weak and frail, His Flesh their food to be;<br>on them, downcast and sad, His Blood bestowed He,<br>and thus unto them spake: “Receive this Cup from Me,<br>and all of you drink ye thereof.”<br><br>
+            5. Thus Angels’ Bread is made the Bread of mortal man;<br>shows forth this heavenly Bread the end of shadows’ plan:<br>O wondrous thing! the poor, the humble servant can<br>feed here upon his sovereign Lord.<br><br>
+            6. O Triune Deity, One God whom we implore,<br>come visit us in grace, as Thee we now adore;<br>and lead us by Thy paths unto the blessed shore<br>of unapproached eternal Light. Amen.
+          </div>
         </div>
       </div>
 
+      <!-- 9. IESU DULCIS MEMORIA -->
       <div id="jesu" class="accar-oracion-tab" style="display:none;">
         <h3 class="accar-oracion-titulo">Iesu dulcis memoria</h3>
         <div class="accar-audio-group">
           <div class="accar-audio-player">
-            <span>🎧 Escuchar Canto Gregoriano:</span>
-            <audio controls><source src="../media/jesu-dulcis.mp3" type="audio/mpeg"></audio>
+            <span data-es="Escuchar Canto Gregoriano" data-en="Listen to Gregorian Chant">🎧 Escuchar Canto Gregoriano:</span>
+            <audio controls><source src="/media/jesu-dulcis.mp3" type="audio/mpeg"></audio>
           </div>
         </div>
         <div class="accar-oracion-columnas">
@@ -438,15 +528,23 @@
             4. Ni la lengua es capaz de decirlo,<br>ni la palabra escrita de expresarlo:<br>sólo el que lo ha experimentado puede creer<br>lo que es amar a Jesús.<br><br>
             5. Sé, Jesús, nuestra alegría,<br>Tú que serás nuestra recompensa futura:<br>que nuestra gloria esté en ti,<br>por todos los siglos de los siglos. Amén.
           </div>
+          <div class="accar-oracion-col eng">
+            1. Jesus, the very thought of Thee<br>with sweetness fills the breast;<br>but sweeter far Thy face to see,<br>and in Thy presence rest.<br><br>
+            2. Nor voice can sing, nor heart can frame,<br>nor can the memory find<br>a sweeter sound than Thy blest Name,<br>O Savior of mankind!<br><br>
+            3. O Hope of every contrite heart,<br>O Joy of all the meek,<br>to those who fall, how kind Thou art!<br>How good to those who seek!<br><br>
+            4. But what to those who find? Ah, this<br>nor tongue nor pen can show:<br>the love of Jesus, what it is,<br>none but His loved ones know.<br><br>
+            5. Jesus, our only joy be Thou,<br>as Thou our prize wilt be;<br>Jesus, be Thou our glory now,<br>and through eternity. Amen.
+          </div>
         </div>
       </div>
 
+      <!-- 10. VERBUM SUPERNUM -->
       <div id="verbum" class="accar-oracion-tab" style="display:none;">
         <h3 class="accar-oracion-titulo">Verbum supernum</h3>
         <div class="accar-audio-group">
           <div class="accar-audio-player">
-            <span>🎧 Escuchar Himno:</span>
-            <audio controls><source src="../media/verbum-supernum.mp3" type="audio/mpeg"></audio>
+            <span data-es="Escuchar Himno" data-en="Listen to Hymn">🎧 Escuchar Himno:</span>
+            <audio controls><source src="/media/verbum-supernum.mp3" type="audio/mpeg"></audio>
           </div>
         </div>
         <div class="accar-oracion-columnas">
@@ -465,6 +563,14 @@
             4. Al nacer se nos dio como compañero,<br>comiendo se entregó como alimento,<br>muriendo se entregó como precio de rescate,<br>reinando se da como premio.<br><br>
             5. ¡Oh Hostia de salvación,<br>que abres la puerta del cielo!<br>Las guerras hostiles nos oprimen:<br>danos fuerza, concédenos tu auxilio.<br><br>
             6. Al Señor Uno y Trino<br>sea la gloria sempiterna,<br>que nos conceda una vida sin fin<br>en la patria celestial. Amén.
+          </div>
+          <div class="accar-oracion-col eng">
+            1. The heavenly Word proceeding forth,<br>yet leaving not the Father’s side,<br>and going to His work on earth,<br>had reached at length life’s eventide.<br><br>
+            2. By false disciple to be given<br>to foemen for His life athirst,<br>Himself, the Living Bread from heaven,<br>He gave to His disciples first.<br><br>
+            3. To them He gave, in twofold kind,<br>His very Flesh, His very Blood;<br>of twofold substance man is made,<br>and He of man would be the Food.<br><br>
+            4. In birth, man’s fellow Man was He;<br>His Meat, while sitting at the board;<br>He died, his Ransomer to be;<br>He reigns, to be his great Reward.<br><br>
+            5. O saving Victim, opening wide<br>the gate of heaven to man below,<br>our foes press on from every side:<br>Thine aid supply, Thy strength bestow.<br><br>
+            6. To Thy great Name be endless praise,<br>Immortal Godhead, One in Three;<br>oh, grant us endless length of days<br>in our true native land with Thee. Amen.
           </div>
         </div>
       </div>
@@ -1480,6 +1586,10 @@
   const root = document.getElementById('accar-adoracion-root');
   if (!root) return;
 
+  function esInglesAdoracion() {
+    return typeof window.getAccarLang === 'function' && window.getAccarLang() === 'en';
+  }
+
   const codex = document.getElementById('accar-eucologio-codex');
   const tagEl = document.getElementById('accar-eucologio-tag');
   const videoSlot = document.getElementById('accar-video-slot');
@@ -1489,21 +1599,53 @@
   const btnFloatTop = document.getElementById('accar-floating-top');
   const btnFloatClose = document.getElementById('accar-floating-close');
 
-  // Metadatos históricos y litúrgicos de cada oración/himno
+  // Metadatos históricos y litúrgicos bilingües de cada oración/himno
   const META_ORACIONES = {
-    visita:     { tag: 'Visita al Santísimo',     sub: 'Piedad Eucarística Tradicional · Estación Mayor y Comunión Espiritual de San Alfonso M.ª de Ligorio' },
-    horasanta:  { tag: 'Guía de Hora Santa',      sub: 'Método Eucarístico de los Cuatro Fines · Inspirado en San Pedro Julián Eymard' },
-    desagravio: { tag: 'Actos de Desagravio',     sub: 'Reparación al Corazón Eucarístico de Jesús e invocación medieval Ánima Christi (s. XIV)' },
-    adoro:      { tag: 'Adoro te devote',         sub: 'Santo Tomás de Aquino (~1264) · Himno de contemplación ante la Presencia Real' },
-    pange:      { tag: 'Pange lingua',            sub: 'Santo Tomás de Aquino (1264) · Himno procesional solemne del Corpus Christi' },
-    tantum:     { tag: 'Tantum ergo',             sub: 'Santo Tomás de Aquino · Himno y Oración Colecta para la Bendición con el Santísimo Sacramento' },
-    lauda:      { tag: 'Lauda Sion',              sub: 'Santo Tomás de Aquino (1264) · Secuencia dogmática de la Solemnidad del Cuerpo y la Sangre de Cristo' },
-    sacris:     { tag: 'Sacris solemniis',        sub: 'Santo Tomás de Aquino (1264) · Himno del Oficio de Lectura del Corpus Christi (incluye Panis Angelicus)' },
-    jesu:       { tag: 'Iesu dulcis memoria',     sub: 'Tradición Monástica Cisterciense (s. XII) · Himno místico sobre la dulzura del Nombre de Jesús' },
-    verbum:     { tag: 'Verbum supernum',         sub: 'Santo Tomás de Aquino (1264) · Himno de Laudes del Corpus Christi (incluye O Salutaris Hostia)' }
+    visita: {
+      es: { tag: 'Visita al Santísimo', sub: 'Piedad Eucarística Tradicional · Estación Mayor y Comunión Espiritual de San Alfonso M.ª de Ligorio' },
+      en: { tag: 'Visit to the Blessed Sacrament', sub: 'Traditional Eucharistic Piety · Greater Station & Spiritual Communion of St. Alphonsus Liguori' }
+    },
+    horasanta: {
+      es: { tag: 'Guía de Hora Santa', sub: 'Método Eucarístico de los Cuatro Fines · Inspirado en San Pedro Julián Eymard' },
+      en: { tag: 'Holy Hour Guide', sub: 'Eucharistic Method of the Four Ends · Inspired by St. Peter Julian Eymard' }
+    },
+    desagravio: {
+      es: { tag: 'Actos de Desagravio', sub: 'Reparación al Corazón Eucarístico de Jesús e invocación medieval Ánima Christi (s. XIV)' },
+      en: { tag: 'Acts of Reparation', sub: 'Reparation to the Eucharistic Heart of Jesus & Medieval Invocation Anima Christi (14th c.)' }
+    },
+    adoro: {
+      es: { tag: 'Adoro te devote', sub: 'Santo Tomás de Aquino (~1264) · Himno de contemplación ante la Presencia Real' },
+      en: { tag: 'Adoro te devote', sub: 'St. Thomas Aquinas (~1264) · Hymn of Contemplation before the Real Presence' }
+    },
+    pange: {
+      es: { tag: 'Pange lingua', sub: 'Santo Tomás de Aquino (1264) · Himno procesional solemne del Corpus Christi' },
+      en: { tag: 'Pange lingua', sub: 'St. Thomas Aquinas (1264) · Solemn Processional Hymn of Corpus Christi' }
+    },
+    tantum: {
+      es: { tag: 'Tantum ergo', sub: 'Santo Tomás de Aquino · Himno y Oración Colecta para la Bendición con el Santísimo Sacramento' },
+      en: { tag: 'Tantum ergo', sub: 'St. Thomas Aquinas · Hymn & Collect Prayer for Benediction of the Most Blessed Sacrament' }
+    },
+    lauda: {
+      es: { tag: 'Lauda Sion', sub: 'Santo Tomás de Aquino (1264) · Secuencia dogmática de la Solemnidad del Cuerpo y la Sangre de Cristo' },
+      en: { tag: 'Lauda Sion', sub: 'St. Thomas Aquinas (1264) · Dogmatic Sequence for the Solemnity of the Body and Blood of Christ' }
+    },
+    sacris: {
+      es: { tag: 'Sacris solemniis', sub: 'Santo Tomás de Aquino (1264) · Himno del Oficio de Lectura del Corpus Christi (incluye Panis Angelicus)' },
+      en: { tag: 'Sacris solemniis', sub: 'St. Thomas Aquinas (1264) · Office of Readings Hymn for Corpus Christi (includes Panis Angelicus)' }
+    },
+    jesu: {
+      es: { tag: 'Iesu dulcis memoria', sub: 'Tradición Monástica Cisterciense (s. XII) · Himno místico sobre la dulzura del Nombre de Jesús' },
+      en: { tag: 'Iesu dulcis memoria', sub: 'Cistercian Monastic Tradition (12th c.) · Mystical Hymn on the Sweetness of the Name of Jesus' }
+    },
+    verbum: {
+      es: { tag: 'Verbum supernum', sub: 'Santo Tomás de Aquino (1264) · Himno de Laudes del Corpus Christi (incluye O Salutaris Hostia)' },
+      en: { tag: 'Verbum supernum', sub: 'St. Thomas Aquinas (1264) · Lauds Hymn for Corpus Christi (includes O Salutaris Hostia)' }
+    }
   };
 
-  // 1. Formatear estrofas en paralelo, corregir errata latina e inyectar subtítulos históricos
+  let oracionActivaId = 'visita';
+
+  // 1. Formatear estrofas en paralelo (Latín + Español / Inglés) e inyectar subtítulos históricos bilingües
   function formatearCeldaLiturgica(rawHtml) {
     let s = String(rawHtml || '').trim();
     s = s.replace(/nunc\s+áspice/gi, 'nunc aspício');
@@ -1517,7 +1659,7 @@
 
     s = s
       .replace(/(^|<br\s*\/?>)\s*(V\.|V\/\.|R\.|R\/\.)/g, '$1<span class="accar-rubrica">$2</span>')
-      .replace(/\b(Orémus:|Oremos:|Amen\.|Amén\.)/g, '<span class="accar-rubrica">$1</span>');
+      .replace(/\b(Orémus:|Oremos:|Let us pray:|Amen\.|Amén\.)/g, '<span class="accar-rubrica">$1</span>');
 
     return badgeNum + s;
   }
@@ -1528,7 +1670,9 @@
     if (tituloEl && META_ORACIONES[id] && !tab.querySelector('.accar-hymn-sub')) {
       const sub = document.createElement('span');
       sub.className = 'accar-hymn-sub';
-      sub.textContent = META_ORACIONES[id].sub;
+      sub.setAttribute('data-es', META_ORACIONES[id].es.sub);
+      sub.setAttribute('data-en', META_ORACIONES[id].en.sub);
+      sub.textContent = esInglesAdoracion() ? META_ORACIONES[id].en.sub : META_ORACIONES[id].es.sub;
       tituloEl.insertAdjacentElement('afterend', sub);
     }
 
@@ -1537,18 +1681,22 @@
 
     const latEl = colsWrap.querySelector('.lat');
     const espEl = colsWrap.querySelector('.esp');
+    const engEl = colsWrap.querySelector('.eng');
     if (!latEl || !espEl) return;
 
     const latBloques = latEl.innerHTML.split(/(?:<br\s*\/?>\s*){2,}/i).map(b => b.trim()).filter(Boolean);
     const espBloques = espEl.innerHTML.split(/(?:<br\s*\/?>\s*){2,}/i).map(b => b.trim()).filter(Boolean);
-    const total = Math.max(latBloques.length, espBloques.length);
+    const engBloques = engEl
+      ? engEl.innerHTML.split(/(?:<br\s*\/?>\s*){2,}/i).map(b => b.trim()).filter(Boolean)
+      : espBloques;
+    const total = Math.max(latBloques.length, espBloques.length, engBloques.length);
 
     const sheet = document.createElement('div');
     sheet.className = 'accar-stanza-sheet';
     sheet.innerHTML = `
       <div class="accar-stanza-head-row" aria-hidden="true">
-        <span>Texto Latino Tradicional</span>
-        <span>Traducción Castellana</span>
+        <span data-es="Texto Latino Tradicional" data-en="Traditional Latin Text">Texto Latino Tradicional</span>
+        <span data-es="Traducción Castellana" data-en="English Translation">Traducción Castellana</span>
       </div>
     `;
 
@@ -1557,7 +1705,10 @@
       row.className = 'accar-stanza-row';
       row.innerHTML = `
         <div class="accar-stanza-cell col-lat">${formatearCeldaLiturgica(latBloques[i] || '')}</div>
-        <div class="accar-stanza-cell col-esp">${formatearCeldaLiturgica(espBloques[i] || '')}</div>
+        <div class="accar-stanza-cell col-esp">
+          <div data-only-lang="es">${formatearCeldaLiturgica(espBloques[i] || '')}</div>
+          <div data-only-lang="en">${formatearCeldaLiturgica(engBloques[i] || espBloques[i] || '')}</div>
+        </div>
       `;
       sheet.appendChild(row);
     }
@@ -1565,7 +1716,7 @@
     colsWrap.replaceWith(sheet);
   });
 
-  // 2. Transformar barras blancas <audio> en reproductores litúrgicos dorados
+  // 2. Transformar barras blancas <audio> en reproductores litúrgicos dorados bilingües
   const SVG_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>';
   const SVG_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>';
 
@@ -1584,13 +1735,16 @@
     });
   }
 
+  function limpiarEtiquetaAudio(txt) {
+    return String(txt || '').replace(/🎧/g, '').replace(/:\s*$/, '').trim();
+  }
+
   root.querySelectorAll('.accar-audio-player').forEach((wrap) => {
     const audio = wrap.querySelector('audio');
     const spanLbl = wrap.querySelector('span');
     if (!audio || wrap.dataset.upgraded === '1') return;
     wrap.dataset.upgraded = '1';
 
-    // Normalizar ruta ../media/... a /media/... para SPA
     const srcEl = audio.querySelector('source');
     if (srcEl) {
       const rawSrc = srcEl.getAttribute('src') || '';
@@ -1600,10 +1754,10 @@
       }
     }
 
-    const tituloLimpio = (spanLbl ? spanLbl.textContent : 'Canto Sagrado')
-      .replace(/🎧/g, '')
-      .replace(/:\s*$/, '')
-      .trim();
+    const rawEs = spanLbl ? (spanLbl.getAttribute('data-es') || spanLbl.textContent) : 'Canto Sagrado';
+    const rawEn = spanLbl ? (spanLbl.getAttribute('data-en') || rawEs) : 'Sacred Chant';
+    const tituloEs = limpiarEtiquetaAudio(rawEs);
+    const tituloEn = limpiarEtiquetaAudio(rawEn);
 
     audio.removeAttribute('controls');
     audio.style.display = 'none';
@@ -1612,17 +1766,19 @@
     const playBtn = document.createElement('button');
     playBtn.type = 'button';
     playBtn.className = 'accar-chant-play';
-    playBtn.setAttribute('aria-label', 'Reproducir o pausar ' + tituloLimpio);
+    playBtn.setAttribute('aria-label', 'Reproducir o pausar ' + tituloEs);
+    playBtn.setAttribute('data-aria-es', 'Reproducir o pausar ' + tituloEs);
+    playBtn.setAttribute('data-aria-en', 'Play or pause ' + tituloEn);
     playBtn.innerHTML = SVG_PLAY;
 
     const body = document.createElement('div');
     body.className = 'accar-chant-body';
     body.innerHTML = `
       <div class="accar-chant-top">
-        <span class="accar-chant-title">✠ ${tituloLimpio}</span>
+        <span class="accar-chant-title" data-es="✠ ${tituloEs}" data-en="✠ ${tituloEn}">✠ ${esInglesAdoracion() ? tituloEn : tituloEs}</span>
         <span class="accar-chant-time">00:00 / --:--</span>
       </div>
-      <input type="range" class="accar-chant-range" min="0" max="1000" value="0" aria-label="Progreso del audio">
+      <input type="range" class="accar-chant-range" min="0" max="1000" value="0" aria-label="Progreso del audio" data-aria-es="Progreso del audio" data-aria-en="Audio progress">
     `;
 
     wrap.insertBefore(body, audio);
@@ -1666,10 +1822,30 @@
     });
   });
 
-  // 3. Navegación entre pestañas de oración
+  // 3. Etiquetas dinámicas del Eucologio y Navegación entre pestañas
+  const themeBtn = document.getElementById('accar-adoracion-theme-btn');
+  const themeLbl = document.getElementById('accar-adoracion-theme-lbl');
+
+  function actualizarEtiquetaEucologio() {
+    if (!tagEl || !META_ORACIONES[oracionActivaId]) return;
+    const en = esInglesAdoracion();
+    const pref = en ? '✠ Eucharistic Euchologion · ' : '✠ Eucologio Eucarístico · ';
+    tagEl.textContent = pref + (en ? META_ORACIONES[oracionActivaId].en.tag : META_ORACIONES[oracionActivaId].es.tag);
+  }
+
+  function actualizarBotonTemaAdoracion() {
+    if (!themeLbl || !codex) return;
+    const esClaro = codex.classList.contains('theme-light');
+    const en = esInglesAdoracion();
+    themeLbl.textContent = esClaro
+      ? (en ? 'Vigil Mode' : 'Modo Velación')
+      : (en ? 'Parchment Mode' : 'Modo Pergamino');
+  }
+
   window.abrirOracion = function(evento, idOracion) {
     if (evento) evento.preventDefault();
     pausarTodosLosAudios(null);
+    oracionActivaId = idOracion;
 
     root.querySelectorAll('.accar-oracion-tab').forEach((panel) => {
       const activo = panel.id === idOracion;
@@ -1685,16 +1861,12 @@
       evento.currentTarget.classList.add('active');
     }
 
-    if (tagEl && META_ORACIONES[idOracion]) {
-      tagEl.textContent = '✠ Eucologio Eucarístico · ' + META_ORACIONES[idOracion].tag;
-    }
+    actualizarEtiquetaEucologio();
   };
 
-  // 4. Controles del Eucologio (Idioma, Tema Velación/Pergamino y Tamaño de Letra)
+  // 4. Controles del Eucologio (Idioma Litúrgico, Tema Velación/Pergamino y Tamaño de Letra)
   const langBtns = Array.from(root.querySelectorAll('.accar-lang-btn'));
   const sizeBtns = Array.from(root.querySelectorAll('.btn-adoracion-size'));
-  const themeBtn = document.getElementById('accar-adoracion-theme-btn');
-  const themeLbl = document.getElementById('accar-adoracion-theme-lbl');
 
   langBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -1706,8 +1878,8 @@
 
   if (themeBtn) {
     themeBtn.addEventListener('click', () => {
-      const esClaro = codex.classList.toggle('theme-light');
-      if (themeLbl) themeLbl.textContent = esClaro ? 'Modo Velación' : 'Modo Pergamino';
+      codex.classList.toggle('theme-light');
+      actualizarBotonTemaAdoracion();
     });
   }
 
@@ -1785,7 +1957,7 @@
       if (window.__accarPoloniaTimer) clearInterval(window.__accarPoloniaTimer);
       return;
     }
-    const fmt = new Intl.DateTimeFormat('es-ES', {
+    const fmt = new Intl.DateTimeFormat(esInglesAdoracion() ? 'en-US' : 'es-ES', {
       timeZone: 'Europe/Warsaw',
       hour: '2-digit',
       minute: '2-digit',
@@ -1798,5 +1970,30 @@
   if (window.__accarPoloniaTimer) clearInterval(window.__accarPoloniaTimer);
   actualizarHoraPolonia();
   window.__accarPoloniaTimer = setInterval(actualizarHoraPolonia, 1000);
+
+  // 7. Sincronización instantánea al alternar ES | EN en el encabezado
+  function sincronizarIdiomaAdoracion() {
+    if (!document.body.contains(root)) {
+      if (window.__accarAdoracionLangListener) {
+        window.removeEventListener('accar:langchange', window.__accarAdoracionLangListener);
+        window.__accarAdoracionLangListener = null;
+      }
+      return;
+    }
+    actualizarEtiquetaEucologio();
+    actualizarBotonTemaAdoracion();
+    actualizarHoraPolonia();
+  }
+
+  sincronizarIdiomaAdoracion();
+  if (typeof window.applyAccarTranslations === 'function') {
+    window.applyAccarTranslations(root);
+  }
+
+  if (window.__accarAdoracionLangListener) {
+    window.removeEventListener('accar:langchange', window.__accarAdoracionLangListener);
+  }
+  window.__accarAdoracionLangListener = sincronizarIdiomaAdoracion;
+  window.addEventListener('accar:langchange', window.__accarAdoracionLangListener);
 })();
 </script>
