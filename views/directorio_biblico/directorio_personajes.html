@@ -786,6 +786,7 @@
 }
 </style>
 
+<!-- ===== ACCAR | DIRECTORIO DE PERSONAJES BÍBLICOS (BILINGÜE ES | EN) ===== -->
 <section class="accar-personajes-page">
   <div class="accar-personajes-inner">
 
@@ -798,10 +799,10 @@
       </div>
 
       <div class="accar-personajes-title-wrap">
-        <h1 class="accar-personajes-title">Directorio de Personajes</h1>
+        <h1 class="accar-personajes-title" data-es="Directorio de Personajes" data-en="Directory of Biblical Figures">Directorio de Personajes</h1>
       </div>
 
-      <p class="accar-personajes-desc">
+      <p class="accar-personajes-desc" data-html-es="Compendio exegético y tipológico de las figuras de la Historia de la Salvación<br class=&quot;accar-salto-editorial&quot;> según el canon inalterable de 73 libros custodiado por la Iglesia Católica." data-html-en="Exegetical and typological compendium of the figures of Salvation History<br class=&quot;accar-salto-editorial&quot;> according to the immutable 73-book canon guarded by the Catholic Church.">
         Compendio exegético y tipológico de las figuras de la Historia de la Salvación<br class="accar-salto-editorial">
         según el canon inalterable de 73 libros custodiado por la Iglesia Católica.
       </p>
@@ -818,7 +819,7 @@
             </div>
             <div class="testament-rule" aria-hidden="true"></div>
             <span class="testament-entrar">
-              <span>Explorar Personajes</span>
+              <span data-es="Explorar Personajes" data-en="Explore Figures">Explorar Personajes</span>
               <span class="testament-arrow" aria-hidden="true">→</span>
             </span>
           </div>
@@ -831,7 +832,7 @@
             </div>
             <div class="testament-rule" aria-hidden="true"></div>
             <span class="testament-entrar">
-              <span>Explorar Personajes</span>
+              <span data-es="Explorar Personajes" data-en="Explore Figures">Explorar Personajes</span>
               <span class="testament-arrow" aria-hidden="true">→</span>
             </span>
           </div>
@@ -843,42 +844,42 @@
     <!-- PANTALLA 2: CONTENEDOR DEL ANTIGUO TESTAMENTO -->
     <div id="ot-container" style="display: none; width: 100%; flex-direction: column; align-items: center;">
       <div class="accar-personajes-toolbar">
-        <button type="button" class="btn-compendio" onclick="volverInicio()">← Volver a los Testamentos</button>
-        <h2 class="accar-personajes-heading">Antiguo Testamento</h2>
+        <button type="button" class="btn-compendio" onclick="volverInicio()" data-es="← Volver a los Testamentos" data-en="← Return to Testaments">← Volver a los Testamentos</button>
+        <h2 class="accar-personajes-heading" data-es="Antiguo Testamento" data-en="Old Testament">Antiguo Testamento</h2>
         <div class="accar-personajes-spacer" aria-hidden="true"></div>
       </div>
       <div class="accordion-container" id="accordion-ot">
         
-       <!-- ==========================================
+        <!-- ==========================================
              CAJA MAESTRA 1: EL PENTATEUCO
         =========================================== -->
         <div class="master-accordion-item" id="master-pentateuco">
             <div class="master-header" onclick="toggleMaster('master-pentateuco')">
                 <div class="master-title-area">
-                    <h2>I. El Pentateuco</h2>
+                    <h2 data-es="I. El Pentateuco" data-en="I. The Pentateuch">I. El Pentateuco</h2>
                     <span class="master-icon">+</span>
                 </div>
-                <p class="master-synopsis">Los cinco libros fundacionales de la Historia de la Salvación. Narran desde la creación del mundo y la fe de los Patriarcas, hasta la liberación de Egipto y la entrega de la Ley a través de Moisés.</p>
+                <p class="master-synopsis" data-es="Los cinco libros fundacionales de la Historia de la Salvación. Narran desde la creación del mundo y la fe de los Patriarcas, hasta la liberación de Egipto y la entrega de la Ley a través de Moisés." data-en="The five foundational books of Salvation History, recounting the creation of the world and the faith of the Patriarchs through the liberation from Egypt and the giving of the Law through Moses.">Los cinco libros fundacionales de la Historia de la Salvación. Narran desde la creación del mundo y la fe de los Patriarcas, hasta la liberación de Egipto y la entrega de la Ley a través de Moisés.</p>
             </div>
             <div class="master-content">
                 
                 <div class="compendio-action">
-                    <button class="btn-compendio" onclick="alert('Próximamente: Introducción Teológica al Pentateuco')">
+                    <button class="btn-compendio" onclick="alert((window.getAccarLang && window.getAccarLang() === 'en') ? 'Coming soon: Theological Introduction to the Pentateuch' : 'Próximamente: Introducción Teológica al Pentateuco')" data-es="Leer Introducción Teológica" data-en="Read Theological Introduction">
                         Leer Introducción Teológica
                     </button>
                 </div>
 
                 <div class="accordion-item" id="bloque-genesis">
                     <button class="accordion-header" onclick="toggleAccordion('bloque-genesis')">
-                        <div><span class="title-text">Génesis</span><span class="subtitle-text">Los Patriarcas (Abraham, Isaac, Jacob, José)</span></div>
+                        <div><span class="title-text" data-es="Génesis" data-en="Genesis">Génesis</span><span class="subtitle-text" data-es="Los Patriarcas (Abraham, Isaac, Jacob, José)" data-en="The Patriarchs (Abraham, Isaac, Jacob, Joseph)">Los Patriarcas (Abraham, Isaac, Jacob, José)</span></div>
                         <span class="icon-toggle">+</span>
                     </button>
-                    <div class="accordion-content"><div id="grid-genesis" class="accar-grid-container"><p class="loading-text">Cargando archivo eclesial...</p></div></div>
+                    <div class="accordion-content"><div id="grid-genesis" class="accar-grid-container"><p class="loading-text" data-es="Cargando archivo eclesial..." data-en="Loading ecclesial archive...">Cargando archivo eclesial...</p></div></div>
                 </div>
 
                 <div class="accordion-item" id="bloque-exodo">
                     <button class="accordion-header" onclick="toggleAccordion('bloque-exodo')">
-                        <div><span class="title-text">Éxodo</span><span class="subtitle-text">Moisés, Aarón, Josué</span></div>
+                        <div><span class="title-text" data-es="Éxodo" data-en="Exodus">Éxodo</span><span class="subtitle-text" data-es="Moisés, Aarón, Josué" data-en="Moses, Aaron, Joshua">Moisés, Aarón, Josué</span></div>
                         <span class="icon-toggle">+</span>
                     </button>
                     <div class="accordion-content"><div id="grid-exodo" class="accar-grid-container"></div></div>
@@ -886,7 +887,7 @@
                 
                 <div class="accordion-item" id="bloque-levitico">
                     <button class="accordion-header" onclick="toggleAccordion('bloque-levitico')">
-                        <div><span class="title-text">Levítico</span><span class="subtitle-text">Leyes y Sacerdocio</span></div>
+                        <div><span class="title-text" data-es="Levítico" data-en="Leviticus">Levítico</span><span class="subtitle-text" data-es="Leyes y Sacerdocio" data-en="Laws and Priesthood">Leyes y Sacerdocio</span></div>
                         <span class="icon-toggle">+</span>
                     </button>
                     <div class="accordion-content"><div id="grid-levitico" class="accar-grid-container"></div></div>
@@ -894,7 +895,7 @@
                 
                 <div class="accordion-item" id="bloque-numeros">
                     <button class="accordion-header" onclick="toggleAccordion('bloque-numeros')">
-                        <div><span class="title-text">Números</span><span class="subtitle-text">El Censo y el Desierto</span></div>
+                        <div><span class="title-text" data-es="Números" data-en="Numbers">Números</span><span class="subtitle-text" data-es="El Censo y el Desierto" data-en="The Census and the Wilderness">El Censo y el Desierto</span></div>
                         <span class="icon-toggle">+</span>
                     </button>
                     <div class="accordion-content"><div id="grid-numeros" class="accar-grid-container"></div></div>
@@ -902,7 +903,7 @@
 
                 <div class="accordion-item" id="bloque-deuteronomio">
                     <button class="accordion-header" onclick="toggleAccordion('bloque-deuteronomio')">
-                        <div><span class="title-text">Deuteronomio</span><span class="subtitle-text">La Segunda Ley</span></div>
+                        <div><span class="title-text" data-es="Deuteronomio" data-en="Deuteronomy">Deuteronomio</span><span class="subtitle-text" data-es="La Segunda Ley" data-en="The Second Law">La Segunda Ley</span></div>
                         <span class="icon-toggle">+</span>
                     </button>
                     <div class="accordion-content"><div id="grid-deuteronomio" class="accar-grid-container"></div></div>
@@ -916,15 +917,15 @@
         <div class="master-accordion-item" id="master-historicos">
             <div class="master-header" onclick="toggleMaster('master-historicos')">
                 <div class="master-title-area">
-                    <h2>II. Libros Históricos</h2>
+                    <h2 data-es="II. Libros Históricos" data-en="II. Historical Books">II. Libros Históricos</h2>
                     <span class="master-icon">+</span>
                 </div>
-                <p class="master-synopsis">Narran la historia del pueblo de Israel desde su entrada a la Tierra Prometida, pasando por la monarquía y el exilio babilónico, hasta la heroica resistencia de los Macabeos.</p>
+                <p class="master-synopsis" data-es="Narran la historia del pueblo de Israel desde su entrada a la Tierra Prometida, pasando por la monarquía y el exilio babilónico, hasta la heroica resistencia de los Macabeos." data-en="Recount the history of the people of Israel from their entry into the Promised Land, through the monarchy and Babylonian exile, to the heroic resistance of the Maccabees.">Narran la historia del pueblo de Israel desde su entrada a la Tierra Prometida, pasando por la monarquía y el exilio babilónico, hasta la heroica resistencia de los Macabeos.</p>
             </div>
             <div class="master-content">
                 
                 <div class="compendio-action">
-                    <button class="btn-compendio" onclick="alert('Próximamente: Introducción Teológica a los Libros Históricos')">
+                    <button class="btn-compendio" onclick="alert((window.getAccarLang && window.getAccarLang() === 'en') ? 'Coming soon: Theological Introduction to the Historical Books' : 'Próximamente: Introducción Teológica a los Libros Históricos')" data-es="Leer Introducción Teológica" data-en="Read Theological Introduction">
                         Leer Introducción Teológica
                     </button>
                 </div>
@@ -933,17 +934,17 @@
                 <div class="accordion-item" id="parte-historicos-1">
                     <button class="accordion-header" onclick="toggleAccordion('parte-historicos-1')">
                         <div>
-                            <span class="title-text" style="color: #D4AF37; font-weight: bold; text-transform: uppercase;">Primera Parte</span>
-                            <span class="subtitle-text">De la Conquista al Reino de David</span>
+                            <span class="title-text" style="color: #D4AF37; font-weight: bold; text-transform: uppercase;" data-es="Primera Parte" data-en="Part One">Primera Parte</span>
+                            <span class="subtitle-text" data-es="De la Conquista al Reino de David" data-en="From the Conquest to the Kingdom of David">De la Conquista al Reino de David</span>
                         </div>
                         <span class="icon-toggle">+</span>
                     </button>
                     <div class="accordion-content">
-                        <p class="sub-section-desc" style="margin-top: 15px;">Abarca los acontecimientos desde la conquista de Canaán bajo el mando de Josué y la época de los Jueces, hasta la instauración y consolidación del reino unido bajo David.</p>
+                        <p class="sub-section-desc" style="margin-top: 15px;" data-es="Abarca los acontecimientos desde la conquista de Canaán bajo el mando de Josué y la época de los Jueces, hasta la instauración y consolidación del reino unido bajo David." data-en="Covers the events from the conquest of Canaan under Joshua and the era of the Judges to the establishment and consolidation of the united kingdom under David.">Abarca los acontecimientos desde la conquista de Canaán bajo el mando de Josué y la época de los Jueces, hasta la instauración y consolidación del reino unido bajo David.</p>
 
                         <div class="accordion-item" id="bloque-josue">
                             <button class="accordion-header" onclick="toggleAccordion('bloque-josue')">
-                                <div><span class="title-text">Josué</span><span class="subtitle-text">La Conquista de Canaán</span></div>
+                                <div><span class="title-text" data-es="Josué" data-en="Joshua">Josué</span><span class="subtitle-text" data-es="La Conquista de Canaán" data-en="The Conquest of Canaan">La Conquista de Canaán</span></div>
                                 <span class="icon-toggle">+</span>
                             </button>
                             <div class="accordion-content"><div id="grid-josue" class="accar-grid-container"></div></div>
@@ -951,7 +952,7 @@
 
                         <div class="accordion-item" id="bloque-jueces">
                             <button class="accordion-header" onclick="toggleAccordion('bloque-jueces')">
-                                <div><span class="title-text">Jueces</span><span class="subtitle-text">Los Libertadores de Israel</span></div>
+                                <div><span class="title-text" data-es="Jueces" data-en="Judges">Jueces</span><span class="subtitle-text" data-es="Los Libertadores de Israel" data-en="The Deliverers of Israel">Los Libertadores de Israel</span></div>
                                 <span class="icon-toggle">+</span>
                             </button>
                             <div class="accordion-content"><div id="grid-jueces" class="accar-grid-container"></div></div>
@@ -959,7 +960,7 @@
 
                         <div class="accordion-item" id="bloque-rut">
                             <button class="accordion-header" onclick="toggleAccordion('bloque-rut')">
-                                <div><span class="title-text">Rut</span><span class="subtitle-text">Fidelidad y Redención</span></div>
+                                <div><span class="title-text" data-es="Rut" data-en="Ruth">Rut</span><span class="subtitle-text" data-es="Fidelidad y Redención" data-en="Fidelity and Redemption">Fidelidad y Redención</span></div>
                                 <span class="icon-toggle">+</span>
                             </button>
                             <div class="accordion-content"><div id="grid-rut" class="accar-grid-container"></div></div>
@@ -967,7 +968,7 @@
 
                         <div class="accordion-item" id="bloque-1_samuel">
                             <button class="accordion-header" onclick="toggleAccordion('bloque-1_samuel')">
-                                <div><span class="title-text">1 Samuel</span><span class="subtitle-text">El Fin de los Jueces y el Rey Saúl</span></div>
+                                <div><span class="title-text">1 Samuel</span><span class="subtitle-text" data-es="El Fin de los Jueces y el Rey Saúl" data-en="The End of the Judges and King Saul">El Fin de los Jueces y el Rey Saúl</span></div>
                                 <span class="icon-toggle">+</span>
                             </button>
                             <div class="accordion-content"><div id="grid-1_samuel" class="accar-grid-container"></div></div>
@@ -975,7 +976,7 @@
 
                         <div class="accordion-item" id="bloque-2_samuel">
                             <button class="accordion-header" onclick="toggleAccordion('bloque-2_samuel')">
-                                <div><span class="title-text">2 Samuel</span><span class="subtitle-text">El Reinado de David</span></div>
+                                <div><span class="title-text">2 Samuel</span><span class="subtitle-text" data-es="El Reinado de David" data-en="The Reign of David">El Reinado de David</span></div>
                                 <span class="icon-toggle">+</span>
                             </button>
                             <div class="accordion-content"><div id="grid-2_samuel" class="accar-grid-container"></div></div>
@@ -987,17 +988,17 @@
                 <div class="accordion-item" id="parte-historicos-2" style="margin-top: 15px;">
                     <button class="accordion-header" onclick="toggleAccordion('parte-historicos-2')">
                         <div>
-                            <span class="title-text" style="color: #D4AF37; font-weight: bold; text-transform: uppercase;">Segunda Parte</span>
-                            <span class="subtitle-text">El Reino Dividido y los Profetas</span>
+                            <span class="title-text" style="color: #D4AF37; font-weight: bold; text-transform: uppercase;" data-es="Segunda Parte" data-en="Part Two">Segunda Parte</span>
+                            <span class="subtitle-text" data-es="El Reino Dividido y los Profetas" data-en="The Divided Kingdom and the Prophets">El Reino Dividido y los Profetas</span>
                         </div>
                         <span class="icon-toggle">+</span>
                     </button>
                     <div class="accordion-content">
-                        <p class="sub-section-desc" style="margin-top: 15px;">Abarca el esplendor del reinado de Salomón, el trágico cisma entre Israel y Judá, el ministerio de grandes profetas como Elías y Eliseo, hasta la caída de los reinos y el exilio.</p>
+                        <p class="sub-section-desc" style="margin-top: 15px;" data-es="Abarca el esplendor del reinado de Salomón, el trágico cisma entre Israel y Judá, el ministerio de grandes profetas como Elías y Eliseo, hasta la caída de los reinos y el exilio." data-en="Covers the splendor of Solomon’s reign, the tragic schism between Israel and Judah, the ministry of great prophets such as Elijah and Elisha, and the fall of the kingdoms into exile.">Abarca el esplendor del reinado de Salomón, el trágico cisma entre Israel y Judá, el ministerio de grandes profetas como Elías y Eliseo, hasta la caída de los reinos y el exilio.</p>
 
                         <div class="accordion-item" id="bloque-1_reyes">
                             <button class="accordion-header" onclick="toggleAccordion('bloque-1_reyes')">
-                                <div><span class="title-text">1 Reyes</span><span class="subtitle-text">Salomón, el Cisma y Elías</span></div>
+                                <div><span class="title-text" data-es="1 Reyes" data-en="1 Kings">1 Reyes</span><span class="subtitle-text" data-es="Salomón, el Cisma y Elías" data-en="Solomon, the Schism, and Elijah">Salomón, el Cisma y Elías</span></div>
                                 <span class="icon-toggle">+</span>
                             </button>
                             <div class="accordion-content"><div id="grid-1_reyes" class="accar-grid-container"></div></div>
@@ -1005,7 +1006,7 @@
 
                         <div class="accordion-item" id="bloque-2_reyes">
                             <button class="accordion-header" onclick="toggleAccordion('bloque-2_reyes')">
-                                <div><span class="title-text">2 Reyes</span><span class="subtitle-text">Eliseo y el Exilio</span></div>
+                                <div><span class="title-text" data-es="2 Reyes" data-en="2 Kings">2 Reyes</span><span class="subtitle-text" data-es="Eliseo y el Exilio" data-en="Elisha and the Exile">Eliseo y el Exilio</span></div>
                                 <span class="icon-toggle">+</span>
                             </button>
                             <div class="accordion-content"><div id="grid-2_reyes" class="accar-grid-container"></div></div>
@@ -1013,7 +1014,7 @@
 
                         <div class="accordion-item" id="bloque-1_cronicas">
                             <button class="accordion-header" onclick="toggleAccordion('bloque-1_cronicas')">
-                                <div><span class="title-text">1 Crónicas</span><span class="subtitle-text">Genealogías y el Rey David</span></div>
+                                <div><span class="title-text" data-es="1 Crónicas" data-en="1 Chronicles">1 Crónicas</span><span class="subtitle-text" data-es="Genealogías y el Rey David" data-en="Genealogies and King David">Genealogías y el Rey David</span></div>
                                 <span class="icon-toggle">+</span>
                             </button>
                             <div class="accordion-content"><div id="grid-1_cronicas" class="accar-grid-container"></div></div>
@@ -1021,7 +1022,7 @@
 
                         <div class="accordion-item" id="bloque-2_cronicas">
                             <button class="accordion-header" onclick="toggleAccordion('bloque-2_cronicas')">
-                                <div><span class="title-text">2 Crónicas</span><span class="subtitle-text">Los Reyes de Judá hasta el Decreto de Ciro</span></div>
+                                <div><span class="title-text" data-es="2 Crónicas" data-en="2 Chronicles">2 Crónicas</span><span class="subtitle-text" data-es="Los Reyes de Judá hasta el Decreto de Ciro" data-en="The Kings of Judah to the Decree of Cyrus">Los Reyes de Judá hasta el Decreto de Ciro</span></div>
                                 <span class="icon-toggle">+</span>
                             </button>
                             <div class="accordion-content"><div id="grid-2_cronicas" class="accar-grid-container"></div></div>
@@ -1033,17 +1034,17 @@
                 <div class="accordion-item" id="parte-historicos-3" style="margin-top: 15px;">
                     <button class="accordion-header" onclick="toggleAccordion('parte-historicos-3')">
                         <div>
-                            <span class="title-text" style="color: #D4AF37; font-weight: bold; text-transform: uppercase;">Tercera Parte</span>
-                            <span class="subtitle-text">Restauración y Relatos de Fe</span>
+                            <span class="title-text" style="color: #D4AF37; font-weight: bold; text-transform: uppercase;" data-es="Tercera Parte" data-en="Part Three">Tercera Parte</span>
+                            <span class="subtitle-text" data-es="Restauración y Relatos de Fe" data-en="Restoration and Narratives of Faith">Restauración y Relatos de Fe</span>
                         </div>
                         <span class="icon-toggle">+</span>
                     </button>
                     <div class="accordion-content">
-                        <p class="sub-section-desc" style="margin-top: 15px;">Narra el retorno del exilio babilónico, la reconstrucción del Templo y las historias edificantes sobre la providencia divina hacia su pueblo.</p>
+                        <p class="sub-section-desc" style="margin-top: 15px;" data-es="Narra el retorno del exilio babilónico, la reconstrucción del Templo y las historias edificantes sobre la providencia divina hacia su pueblo." data-en="Recounts the return from Babylonian exile, the rebuilding of the Temple, and edifying accounts of divine providence toward God’s people.">Narra el retorno del exilio babilónico, la reconstrucción del Templo y las historias edificantes sobre la providencia divina hacia su pueblo.</p>
 
                         <div class="accordion-item" id="bloque-esdras">
                             <button class="accordion-header" onclick="toggleAccordion('bloque-esdras')">
-                                <div><span class="title-text">Esdras</span><span class="subtitle-text">El Retorno y el Nuevo Templo</span></div>
+                                <div><span class="title-text" data-es="Esdras" data-en="Ezra">Esdras</span><span class="subtitle-text" data-es="El Retorno y el Nuevo Templo" data-en="The Return and the New Temple">El Retorno y el Nuevo Templo</span></div>
                                 <span class="icon-toggle">+</span>
                             </button>
                             <div class="accordion-content"><div id="grid-esdras" class="accar-grid-container"></div></div>
@@ -1051,7 +1052,7 @@
 
                         <div class="accordion-item" id="bloque-nehemias">
                             <button class="accordion-header" onclick="toggleAccordion('bloque-nehemias')">
-                                <div><span class="title-text">Nehemías</span><span class="subtitle-text">La Reconstrucción de las Murallas</span></div>
+                                <div><span class="title-text" data-es="Nehemías" data-en="Nehemiah">Nehemías</span><span class="subtitle-text" data-es="La Reconstrucción de las Murallas" data-en="The Rebuilding of the Walls">La Reconstrucción de las Murallas</span></div>
                                 <span class="icon-toggle">+</span>
                             </button>
                             <div class="accordion-content"><div id="grid-nehemias" class="accar-grid-container"></div></div>
@@ -1059,7 +1060,7 @@
 
                         <div class="accordion-item" id="bloque-tobias">
                             <button class="accordion-header" onclick="toggleAccordion('bloque-tobias')">
-                                <div><span class="title-text">Tobías</span><span class="subtitle-text">La Providencia y el Arcángel Rafael</span></div>
+                                <div><span class="title-text" data-es="Tobías" data-en="Tobit">Tobías</span><span class="subtitle-text" data-es="La Providencia y el Arcángel Rafael" data-en="Providence and the Archangel Raphael">La Providencia y el Arcángel Rafael</span></div>
                                 <span class="icon-toggle">+</span>
                             </button>
                             <div class="accordion-content"><div id="grid-tobias" class="accar-grid-container"></div></div>
@@ -1067,7 +1068,7 @@
 
                         <div class="accordion-item" id="bloque-judit">
                             <button class="accordion-header" onclick="toggleAccordion('bloque-judit')">
-                                <div><span class="title-text">Judit</span><span class="subtitle-text">La Salvación por Mano de una Mujer</span></div>
+                                <div><span class="title-text" data-es="Judit" data-en="Judith">Judit</span><span class="subtitle-text" data-es="La Salvación por Mano de una Mujer" data-en="Salvation by the Hand of a Woman">La Salvación por Mano de una Mujer</span></div>
                                 <span class="icon-toggle">+</span>
                             </button>
                             <div class="accordion-content"><div id="grid-judit" class="accar-grid-container"></div></div>
@@ -1075,7 +1076,7 @@
 
                         <div class="accordion-item" id="bloque-ester">
                             <button class="accordion-header" onclick="toggleAccordion('bloque-ester')">
-                                <div><span class="title-text">Ester</span><span class="subtitle-text">La Reina que Salvó a su Pueblo</span></div>
+                                <div><span class="title-text" data-es="Ester" data-en="Esther">Ester</span><span class="subtitle-text" data-es="La Reina que Salvó a su Pueblo" data-en="The Queen Who Saved Her People">La Reina que Salvó a su Pueblo</span></div>
                                 <span class="icon-toggle">+</span>
                             </button>
                             <div class="accordion-content"><div id="grid-ester" class="accar-grid-container"></div></div>
@@ -1087,17 +1088,17 @@
                 <div class="accordion-item" id="parte-historicos-4" style="margin-top: 15px;">
                     <button class="accordion-header" onclick="toggleAccordion('parte-historicos-4')">
                         <div>
-                            <span class="title-text" style="color: #D4AF37; font-weight: bold; text-transform: uppercase;">Cuarta Parte</span>
-                            <span class="subtitle-text">La Resistencia Macabea</span>
+                            <span class="title-text" style="color: #D4AF37; font-weight: bold; text-transform: uppercase;" data-es="Cuarta Parte" data-en="Part Four">Cuarta Parte</span>
+                            <span class="subtitle-text" data-es="La Resistencia Macabea" data-en="The Maccabean Resistance">La Resistencia Macabea</span>
                         </div>
                         <span class="icon-toggle">+</span>
                     </button>
                     <div class="accordion-content">
-                        <p class="sub-section-desc" style="margin-top: 15px;">Relata la heroica defensa de la fe y las tradiciones de Israel frente a la persecución del imperio seléucida.</p>
+                        <p class="sub-section-desc" style="margin-top: 15px;" data-es="Relata la heroica defensa de la fe y las tradiciones de Israel frente a la persecución del imperio seléucida." data-en="Relates the heroic defense of Israel’s faith and traditions against persecution by the Seleucid Empire.">Relata la heroica defensa de la fe y las tradiciones de Israel frente a la persecución del imperio seléucida.</p>
 
                         <div class="accordion-item" id="bloque-1_macabeos">
                             <button class="accordion-header" onclick="toggleAccordion('bloque-1_macabeos')">
-                                <div><span class="title-text">1 Macabeos</span><span class="subtitle-text">La Rebelión y Purificación del Templo</span></div>
+                                <div><span class="title-text" data-es="1 Macabeos" data-en="1 Maccabees">1 Macabeos</span><span class="subtitle-text" data-es="La Rebelión y Purificación del Templo" data-en="The Revolt and Purification of the Temple">La Rebelión y Purificación del Templo</span></div>
                                 <span class="icon-toggle">+</span>
                             </button>
                             <div class="accordion-content"><div id="grid-1_macabeos" class="accar-grid-container"></div></div>
@@ -1105,7 +1106,7 @@
 
                         <div class="accordion-item" id="bloque-2_macabeos">
                             <button class="accordion-header" onclick="toggleAccordion('bloque-2_macabeos')">
-                                <div><span class="title-text">2 Macabeos</span><span class="subtitle-text">Martirio, Oración por los Difuntos y Teología</span></div>
+                                <div><span class="title-text" data-es="2 Macabeos" data-en="2 Maccabees">2 Macabeos</span><span class="subtitle-text" data-es="Martirio, Oración por los Difuntos y Teología" data-en="Martyrdom, Prayer for the Dead, and Theology">Martirio, Oración por los Difuntos y Teología</span></div>
                                 <span class="icon-toggle">+</span>
                             </button>
                             <div class="accordion-content"><div id="grid-2_macabeos" class="accar-grid-container"></div></div>
@@ -1122,22 +1123,22 @@
         <div class="master-accordion-item" id="master-sapienciales">
             <div class="master-header" onclick="toggleMaster('master-sapienciales')">
                 <div class="master-title-area">
-                    <h2>III. Libros Sapienciales y Poéticos</h2>
+                    <h2 data-es="III. Libros Sapienciales y Poéticos" data-en="III. Wisdom &amp; Poetic Books">III. Libros Sapienciales y Poéticos</h2>
                     <span class="master-icon">+</span>
                 </div>
-                <p class="master-synopsis">Colección de oraciones, cánticos, reflexiones existenciales y consejos prácticos para alcanzar la sabiduría. Enseñan a vivir en el temor de Dios y prefiguran a Cristo como la Sabiduría encarnada.</p>
+                <p class="master-synopsis" data-es="Colección de oraciones, cánticos, reflexiones existenciales y consejos prácticos para alcanzar la sabiduría. Enseñan a vivir en el temor de Dios y prefiguran a Cristo como la Sabiduría encarnada." data-en="A collection of prayers, canticles, existential reflections, and practical counsel for attaining wisdom, teaching reverence for God and prefiguring Christ as Wisdom Incarnate.">Colección de oraciones, cánticos, reflexiones existenciales y consejos prácticos para alcanzar la sabiduría. Enseñan a vivir en el temor de Dios y prefiguran a Cristo como la Sabiduría encarnada.</p>
             </div>
             <div class="master-content">
                 
                 <div class="compendio-action">
-                    <button class="btn-compendio" onclick="alert('Próximamente: Introducción Teológica a los Libros Sapienciales')">
+                    <button class="btn-compendio" onclick="alert((window.getAccarLang && window.getAccarLang() === 'en') ? 'Coming soon: Theological Introduction to the Wisdom Books' : 'Próximamente: Introducción Teológica a los Libros Sapienciales')" data-es="Leer Introducción Teológica" data-en="Read Theological Introduction">
                         Leer Introducción Teológica
                     </button>
                 </div>
 
                 <div class="accordion-item" id="bloque-job">
                     <button class="accordion-header" onclick="toggleAccordion('bloque-job')">
-                        <div><span class="title-text">Job</span><span class="subtitle-text">El Misterio del Sufrimiento del Justo</span></div>
+                        <div><span class="title-text">Job</span><span class="subtitle-text" data-es="El Misterio del Sufrimiento del Justo" data-en="The Mystery of the Suffering of the Just">El Misterio del Sufrimiento del Justo</span></div>
                         <span class="icon-toggle">+</span>
                     </button>
                     <div class="accordion-content"><div id="grid-job" class="accar-grid-container"></div></div>
@@ -1145,7 +1146,7 @@
 
                 <div class="accordion-item" id="bloque-salmos">
                     <button class="accordion-header" onclick="toggleAccordion('bloque-salmos')">
-                        <div><span class="title-text">Salmos</span><span class="subtitle-text">La Oración del Pueblo de Dios</span></div>
+                        <div><span class="title-text" data-es="Salmos" data-en="Psalms">Salmos</span><span class="subtitle-text" data-es="La Oración del Pueblo de Dios" data-en="The Prayer of the People of God">La Oración del Pueblo de Dios</span></div>
                         <span class="icon-toggle">+</span>
                     </button>
                     <div class="accordion-content"><div id="grid-salmos" class="accar-grid-container"></div></div>
@@ -1153,7 +1154,7 @@
 
                 <div class="accordion-item" id="bloque-proverbios">
                     <button class="accordion-header" onclick="toggleAccordion('bloque-proverbios')">
-                        <div><span class="title-text">Proverbios</span><span class="subtitle-text">La Sabiduría Práctica</span></div>
+                        <div><span class="title-text" data-es="Proverbios" data-en="Proverbs">Proverbios</span><span class="subtitle-text" data-es="La Sabiduría Práctica" data-en="Practical Wisdom">La Sabiduría Práctica</span></div>
                         <span class="icon-toggle">+</span>
                     </button>
                     <div class="accordion-content"><div id="grid-proverbios" class="accar-grid-container"></div></div>
@@ -1161,7 +1162,7 @@
 
                 <div class="accordion-item" id="bloque-eclesiastes">
                     <button class="accordion-header" onclick="toggleAccordion('bloque-eclesiastes')">
-                        <div><span class="title-text">Eclesiastés</span><span class="subtitle-text">La Vanidad de las Cosas Terrenas</span></div>
+                        <div><span class="title-text" data-es="Eclesiastés" data-en="Ecclesiastes">Eclesiastés</span><span class="subtitle-text" data-es="La Vanidad de las Cosas Terrenas" data-en="The Vanity of Earthly Things">La Vanidad de las Cosas Terrenas</span></div>
                         <span class="icon-toggle">+</span>
                     </button>
                     <div class="accordion-content"><div id="grid-eclesiastes" class="accar-grid-container"></div></div>
@@ -1169,7 +1170,7 @@
 
                 <div class="accordion-item" id="bloque-cantar">
                     <button class="accordion-header" onclick="toggleAccordion('bloque-cantar')">
-                        <div><span class="title-text">Cantar de los Cantares</span><span class="subtitle-text">El Amor de Dios y su Esposa</span></div>
+                        <div><span class="title-text" data-es="Cantar de los Cantares" data-en="Song of Songs">Cantar de los Cantares</span><span class="subtitle-text" data-es="El Amor de Dios y su Esposa" data-en="The Love of God and His Bride">El Amor de Dios y su Esposa</span></div>
                         <span class="icon-toggle">+</span>
                     </button>
                     <div class="accordion-content"><div id="grid-cantar" class="accar-grid-container"></div></div>
@@ -1177,22 +1178,22 @@
 
                 <div class="accordion-item" id="bloque-sabiduria">
                     <button class="accordion-header" onclick="toggleAccordion('bloque-sabiduria')">
-                        <div><span class="title-text">Sabiduría</span><span class="subtitle-text">La Inmortalidad y la Justicia</span></div>
+                        <div><span class="title-text" data-es="Sabiduría" data-en="Wisdom">Sabiduría</span><span class="subtitle-text" data-es="La Inmortalidad y la Justicia" data-en="Immortality and Justice">La Inmortalidad y la Justicia</span></div>
                         <span class="icon-toggle">+</span>
                     </button>
                     <div class="accordion-content"><div id="grid-sabiduria" class="accar-grid-container"></div></div>
                 </div>
 
                 <div class="accordion-item" id="bloque-eclesiastico">
-                            <button class="accordion-header" onclick="toggleAccordion('bloque-eclesiastico')">
-                                <div><span class="title-text">Eclesiástico</span><span class="subtitle-text">La Sabiduría en la Vida Cotidiana</span></div>
-                                <span class="icon-toggle">+</span>
-                            </button>
-                            <div class="accordion-content"><div id="grid-eclesiastico" class="accar-grid-container"></div></div>
-                        </div>
-
-                    </div>
+                    <button class="accordion-header" onclick="toggleAccordion('bloque-eclesiastico')">
+                        <div><span class="title-text" data-es="Eclesiástico" data-en="Sirach (Ecclesiasticus)">Eclesiástico</span><span class="subtitle-text" data-es="La Sabiduría en la Vida Cotidiana" data-en="Wisdom in Daily Life">La Sabiduría en la Vida Cotidiana</span></div>
+                        <span class="icon-toggle">+</span>
+                    </button>
+                    <div class="accordion-content"><div id="grid-eclesiastico" class="accar-grid-container"></div></div>
                 </div>
+
+            </div>
+        </div>
 
         <!-- ==========================================
              CAJA MAESTRA 4: LIBROS PROFÉTICOS
@@ -1200,15 +1201,15 @@
         <div class="master-accordion-item" id="master-profeticos">
             <div class="master-header" onclick="toggleMaster('master-profeticos')">
                 <div class="master-title-area">
-                    <h2>IV. Libros Proféticos</h2>
+                    <h2 data-es="IV. Libros Proféticos" data-en="IV. Prophetic Books">IV. Libros Proféticos</h2>
                     <span class="master-icon">+</span>
                 </div>
-                <p class="master-synopsis">Los mensajeros de Dios que llamaron al pueblo a la conversión, denunciaron la injusticia y anunciaron la venida del Mesías y el establecimiento del Reino definitivo.</p>
+                <p class="master-synopsis" data-es="Los mensajeros de Dios que llamaron al pueblo a la conversión, denunciaron la injusticia y anunciaron la venida del Mesías y el establecimiento del Reino definitivo." data-en="God’s messengers who called the people to conversion, denounced injustice, and foretold the coming of the Messiah and the definitive Kingdom.">Los mensajeros de Dios que llamaron al pueblo a la conversión, denunciaron la injusticia y anunciaron la venida del Mesías y el establecimiento del Reino definitivo.</p>
             </div>
             <div class="master-content">
                 
                 <div class="compendio-action">
-                    <button class="btn-compendio" onclick="alert('Próximamente: Introducción Teológica a los Profetas')">
+                    <button class="btn-compendio" onclick="alert((window.getAccarLang && window.getAccarLang() === 'en') ? 'Coming soon: Theological Introduction to the Prophets' : 'Próximamente: Introducción Teológica a los Profetas')" data-es="Leer Introducción Teológica" data-en="Read Theological Introduction">
                         Leer Introducción Teológica
                     </button>
                 </div>
@@ -1217,17 +1218,17 @@
                 <div class="accordion-item" id="parte-profetas-mayores">
                     <button class="accordion-header" onclick="toggleAccordion('parte-profetas-mayores')">
                         <div>
-                            <span class="title-text" style="color: #D4AF37; font-weight: bold; text-transform: uppercase;">Profetas Mayores</span>
-                            <span class="subtitle-text">Los grandes oráculos de salvación y juicio</span>
+                            <span class="title-text" style="color: #D4AF37; font-weight: bold; text-transform: uppercase;" data-es="Profetas Mayores" data-en="Major Prophets">Profetas Mayores</span>
+                            <span class="subtitle-text" data-es="Los grandes oráculos de salvación y juicio" data-en="The great oracles of salvation and judgment">Los grandes oráculos de salvación y juicio</span>
                         </div>
                         <span class="icon-toggle">+</span>
                     </button>
                     <div class="accordion-content">
-                        <p class="sub-section-desc" style="margin-top: 15px;">Obras extensas que abarcan visiones majestuosas, advertencias sobre el exilio y promesas luminosas de la Nueva Alianza y el Mesías sufriente.</p>
+                        <p class="sub-section-desc" style="margin-top: 15px;" data-es="Obras extensas que abarcan visiones majestuosas, advertencias sobre el exilio y promesas luminosas de la Nueva Alianza y el Mesías sufriente." data-en="Extensive works encompassing majestic visions, warnings of exile, and luminous promises of the New Covenant and the Suffering Messiah.">Obras extensas que abarcan visiones majestuosas, advertencias sobre el exilio y promesas luminosas de la Nueva Alianza y el Mesías sufriente.</p>
 
                         <div class="accordion-item" id="bloque-isaias">
                             <button class="accordion-header" onclick="toggleAccordion('bloque-isaias')">
-                                <div><span class="title-text">Isaías</span><span class="subtitle-text">El Profeta del Mesías</span></div>
+                                <div><span class="title-text" data-es="Isaías" data-en="Isaiah">Isaías</span><span class="subtitle-text" data-es="El Profeta del Mesías" data-en="The Prophet of the Messiah">El Profeta del Mesías</span></div>
                                 <span class="icon-toggle">+</span>
                             </button>
                             <div class="accordion-content"><div id="grid-isaias" class="accar-grid-container"></div></div>
@@ -1235,7 +1236,7 @@
 
                         <div class="accordion-item" id="bloque-jeremias">
                             <button class="accordion-header" onclick="toggleAccordion('bloque-jeremias')">
-                                <div><span class="title-text">Jeremías</span><span class="subtitle-text">El Profeta Llorón y la Nueva Alianza</span></div>
+                                <div><span class="title-text" data-es="Jeremías" data-en="Jeremiah">Jeremías</span><span class="subtitle-text" data-es="El Profeta Llorón y la Nueva Alianza" data-en="The Weeping Prophet and the New Covenant">El Profeta Llorón y la Nueva Alianza</span></div>
                                 <span class="icon-toggle">+</span>
                             </button>
                             <div class="accordion-content"><div id="grid-jeremias" class="accar-grid-container"></div></div>
@@ -1243,7 +1244,7 @@
 
                         <div class="accordion-item" id="bloque-lamentaciones">
                             <button class="accordion-header" onclick="toggleAccordion('bloque-lamentaciones')">
-                                <div><span class="title-text">Lamentaciones</span><span class="subtitle-text">El Dolor por Jerusalén</span></div>
+                                <div><span class="title-text" data-es="Lamentaciones" data-en="Lamentations">Lamentaciones</span><span class="subtitle-text" data-es="El Dolor por Jerusalén" data-en="Sorrow over Jerusalem">El Dolor por Jerusalén</span></div>
                                 <span class="icon-toggle">+</span>
                             </button>
                             <div class="accordion-content"><div id="grid-lamentaciones" class="accar-grid-container"></div></div>
@@ -1251,7 +1252,7 @@
 
                         <div class="accordion-item" id="bloque-baruc">
                             <button class="accordion-header" onclick="toggleAccordion('bloque-baruc')">
-                                <div><span class="title-text">Baruc</span><span class="subtitle-text">Arrepentimiento en el Exilio</span></div>
+                                <div><span class="title-text" data-es="Baruc" data-en="Baruch">Baruc</span><span class="subtitle-text" data-es="Arrepentimiento en el Exilio" data-en="Repentance in Exile">Arrepentimiento en el Exilio</span></div>
                                 <span class="icon-toggle">+</span>
                             </button>
                             <div class="accordion-content"><div id="grid-baruc" class="accar-grid-container"></div></div>
@@ -1259,7 +1260,7 @@
 
                         <div class="accordion-item" id="bloque-ezequiel">
                             <button class="accordion-header" onclick="toggleAccordion('bloque-ezequiel')">
-                                <div><span class="title-text">Ezequiel</span><span class="subtitle-text">Visiones de Restauración</span></div>
+                                <div><span class="title-text" data-es="Ezequiel" data-en="Ezekiel">Ezequiel</span><span class="subtitle-text" data-es="Visiones de Restauración" data-en="Visions of Restoration">Visiones de Restauración</span></div>
                                 <span class="icon-toggle">+</span>
                             </button>
                             <div class="accordion-content"><div id="grid-ezequiel" class="accar-grid-container"></div></div>
@@ -1267,7 +1268,7 @@
 
                         <div class="accordion-item" id="bloque-daniel">
                             <button class="accordion-header" onclick="toggleAccordion('bloque-daniel')">
-                                <div><span class="title-text">Daniel</span><span class="subtitle-text">Fidelidad y Revelaciones Apocalípticas</span></div>
+                                <div><span class="title-text">Daniel</span><span class="subtitle-text" data-es="Fidelidad y Revelaciones Apocalípticas" data-en="Fidelity and Apocalyptic Revelations">Fidelidad y Revelaciones Apocalípticas</span></div>
                                 <span class="icon-toggle">+</span>
                             </button>
                             <div class="accordion-content"><div id="grid-daniel" class="accar-grid-container"></div></div>
@@ -1279,94 +1280,94 @@
                 <div class="accordion-item" id="parte-profetas-menores" style="margin-top: 15px;">
                     <button class="accordion-header" onclick="toggleAccordion('parte-profetas-menores')">
                         <div>
-                            <span class="title-text" style="color: #D4AF37; font-weight: bold; text-transform: uppercase;">Profetas Menores</span>
-                            <span class="subtitle-text">El Libro de los Doce</span>
+                            <span class="title-text" style="color: #D4AF37; font-weight: bold; text-transform: uppercase;" data-es="Profetas Menores" data-en="Minor Prophets">Profetas Menores</span>
+                            <span class="subtitle-text" data-es="El Libro de los Doce" data-en="The Book of the Twelve">El Libro de los Doce</span>
                         </div>
                         <span class="icon-toggle">+</span>
                     </button>
                     <div class="accordion-content">
-                        <p class="sub-section-desc" style="margin-top: 15px;">Mensajes proféticos más breves pero de profundo peso teológico, enfocados en la justicia social, el arrepentimiento y el Día del Señor.</p>
+                        <p class="sub-section-desc" style="margin-top: 15px;" data-es="Mensajes proféticos más breves pero de profundo peso teológico, enfocados en la justicia social, el arrepentimiento y el Día del Señor." data-en="Shorter prophetic books of profound theological weight focused on social justice, repentance, and the Day of the Lord.">Mensajes proféticos más breves pero de profundo peso teológico, enfocados en la justicia social, el arrepentimiento y el Día del Señor.</p>
 
                         <div class="accordion-item" id="bloque-oseas">
                             <button class="accordion-header" onclick="toggleAccordion('bloque-oseas')">
-                                <div><span class="title-text">Oseas</span><span class="subtitle-text">El Amor Fiel de Dios</span></div>
+                                <div><span class="title-text" data-es="Oseas" data-en="Hosea">Oseas</span><span class="subtitle-text" data-es="El Amor Fiel de Dios" data-en="The Faithful Love of God">El Amor Fiel de Dios</span></div>
                                 <span class="icon-toggle">+</span>
                             </button>
                             <div class="accordion-content"><div id="grid-oseas" class="accar-grid-container"></div></div>
                         </div>
                         <div class="accordion-item" id="bloque-joel">
                             <button class="accordion-header" onclick="toggleAccordion('bloque-joel')">
-                                <div><span class="title-text">Joel</span><span class="subtitle-text">El Derramamiento del Espíritu</span></div>
+                                <div><span class="title-text">Joel</span><span class="subtitle-text" data-es="El Derramamiento del Espíritu" data-en="The Outpouring of the Spirit">El Derramamiento del Espíritu</span></div>
                                 <span class="icon-toggle">+</span>
                             </button>
                             <div class="accordion-content"><div id="grid-joel" class="accar-grid-container"></div></div>
                         </div>
                         <div class="accordion-item" id="bloque-amos">
                             <button class="accordion-header" onclick="toggleAccordion('bloque-amos')">
-                                <div><span class="title-text">Amós</span><span class="subtitle-text">La Justicia Social</span></div>
+                                <div><span class="title-text" data-es="Amós" data-en="Amos">Amós</span><span class="subtitle-text" data-es="La Justicia Social" data-en="Social Justice">La Justicia Social</span></div>
                                 <span class="icon-toggle">+</span>
                             </button>
                             <div class="accordion-content"><div id="grid-amos" class="accar-grid-container"></div></div>
                         </div>
                         <div class="accordion-item" id="bloque-abdias">
                             <button class="accordion-header" onclick="toggleAccordion('bloque-abdias')">
-                                <div><span class="title-text">Abdías</span><span class="subtitle-text">El Juicio sobre Edom</span></div>
+                                <div><span class="title-text" data-es="Abdías" data-en="Obadiah">Abdías</span><span class="subtitle-text" data-es="El Juicio sobre Edom" data-en="Judgment upon Edom">El Juicio sobre Edom</span></div>
                                 <span class="icon-toggle">+</span>
                             </button>
                             <div class="accordion-content"><div id="grid-abdias" class="accar-grid-container"></div></div>
                         </div>
                         <div class="accordion-item" id="bloque-jonas">
                             <button class="accordion-header" onclick="toggleAccordion('bloque-jonas')">
-                                <div><span class="title-text">Jonás</span><span class="subtitle-text">La Misericordia Universal de Dios</span></div>
+                                <div><span class="title-text" data-es="Jonás" data-en="Jonah">Jonás</span><span class="subtitle-text" data-es="La Misericordia Universal de Dios" data-en="God’s Universal Mercy">La Misericordia Universal de Dios</span></div>
                                 <span class="icon-toggle">+</span>
                             </button>
                             <div class="accordion-content"><div id="grid-jonas" class="accar-grid-container"></div></div>
                         </div>
                         <div class="accordion-item" id="bloque-miqueas">
                             <button class="accordion-header" onclick="toggleAccordion('bloque-miqueas')">
-                                <div><span class="title-text">Miqueas</span><span class="subtitle-text">Juicio y Promesa en Belén</span></div>
+                                <div><span class="title-text" data-es="Miqueas" data-en="Micah">Miqueas</span><span class="subtitle-text" data-es="Juicio y Promesa en Belén" data-en="Judgment and Promise in Bethlehem">Juicio y Promesa en Belén</span></div>
                                 <span class="icon-toggle">+</span>
                             </button>
                             <div class="accordion-content"><div id="grid-miqueas" class="accar-grid-container"></div></div>
                         </div>
                         <div class="accordion-item" id="bloque-nahum">
                             <button class="accordion-header" onclick="toggleAccordion('bloque-nahum')">
-                                <div><span class="title-text">Nahúm</span><span class="subtitle-text">La Caída de Nínive</span></div>
+                                <div><span class="title-text" data-es="Nahúm" data-en="Nahum">Nahúm</span><span class="subtitle-text" data-es="La Caída de Nínive" data-en="The Fall of Nineveh">La Caída de Nínive</span></div>
                                 <span class="icon-toggle">+</span>
                             </button>
                             <div class="accordion-content"><div id="grid-nahum" class="accar-grid-container"></div></div>
                         </div>
                         <div class="accordion-item" id="bloque-habacuc">
                             <button class="accordion-header" onclick="toggleAccordion('bloque-habacuc')">
-                                <div><span class="title-text">Habacuc</span><span class="subtitle-text">El Justo Vivirá por la Fe</span></div>
+                                <div><span class="title-text" data-es="Habacuc" data-en="Habakkuk">Habacuc</span><span class="subtitle-text" data-es="El Justo Vivirá por la Fe" data-en="The Just Shall Live by Faith">El Justo Vivirá por la Fe</span></div>
                                 <span class="icon-toggle">+</span>
                             </button>
                             <div class="accordion-content"><div id="grid-habacuc" class="accar-grid-container"></div></div>
                         </div>
                         <div class="accordion-item" id="bloque-sofonias">
                             <button class="accordion-header" onclick="toggleAccordion('bloque-sofonias')">
-                                <div><span class="title-text">Sofonías</span><span class="subtitle-text">El Día del Señor y el Remanente</span></div>
+                                <div><span class="title-text" data-es="Sofonías" data-en="Zephaniah">Sofonías</span><span class="subtitle-text" data-es="El Día del Señor y el Remanente" data-en="The Day of the Lord and the Remnant">El Día del Señor y el Remanente</span></div>
                                 <span class="icon-toggle">+</span>
                             </button>
                             <div class="accordion-content"><div id="grid-sofonias" class="accar-grid-container"></div></div>
                         </div>
                         <div class="accordion-item" id="bloque-ageo">
                             <button class="accordion-header" onclick="toggleAccordion('bloque-ageo')">
-                                <div><span class="title-text">Ageo</span><span class="subtitle-text">Reconstrucción del Templo</span></div>
+                                <div><span class="title-text" data-es="Ageo" data-en="Haggai">Ageo</span><span class="subtitle-text" data-es="Reconstrucción del Templo" data-en="Rebuilding of the Temple">Reconstrucción del Templo</span></div>
                                 <span class="icon-toggle">+</span>
                             </button>
                             <div class="accordion-content"><div id="grid-ageo" class="accar-grid-container"></div></div>
                         </div>
                         <div class="accordion-item" id="bloque-zacarias">
                             <button class="accordion-header" onclick="toggleAccordion('bloque-zacarias')">
-                                <div><span class="title-text">Zacarías</span><span class="subtitle-text">Visiones del Rey Humilde</span></div>
+                                <div><span class="title-text" data-es="Zacarías" data-en="Zechariah">Zacarías</span><span class="subtitle-text" data-es="Visiones del Rey Humilde" data-en="Visions of the Humble King">Visiones del Rey Humilde</span></div>
                                 <span class="icon-toggle">+</span>
                             </button>
                             <div class="accordion-content"><div id="grid-zacarias" class="accar-grid-container"></div></div>
                         </div>
                         <div class="accordion-item" id="bloque-malaquias">
                             <button class="accordion-header" onclick="toggleAccordion('bloque-malaquias')">
-                                <div><span class="title-text">Malaquías</span><span class="subtitle-text">El Mensajero del Pacto</span></div>
+                                <div><span class="title-text" data-es="Malaquías" data-en="Malachi">Malaquías</span><span class="subtitle-text" data-es="El Mensajero del Pacto" data-en="The Messenger of the Covenant">El Mensajero del Pacto</span></div>
                                 <span class="icon-toggle">+</span>
                             </button>
                             <div class="accordion-content"><div id="grid-malaquias" class="accar-grid-container"></div></div>
@@ -1378,15 +1379,15 @@
             </div> <!-- Cierre master-content Libros Profeticos -->
         </div> <!-- Cierre master-accordion-item Libros Profeticos -->
 
-        </div> <!-- AQUÍ SE CIERRA CORRECTAMENTE EL ACCORDION-OT -->
-    </div> <!-- AQUÍ SE CIERRA CORRECTAMENTE EL OT-CONTAINER (¡Solución del error!) -->
+      </div> <!-- AQUÍ SE CIERRA CORRECTAMENTE EL ACCORDION-OT -->
+    </div> <!-- AQUÍ SE CIERRA CORRECTAMENTE EL OT-CONTAINER -->
 
 
     <!-- CONTENEDOR DEL NUEVO TESTAMENTO (Oculto por defecto) -->
     <div id="nt-container" style="display: none; width: 100%; flex-direction: column; align-items: center;">
       <div class="accar-personajes-toolbar">
-        <button type="button" class="btn-compendio" onclick="volverInicio()">← Volver a los Testamentos</button>
-        <h2 class="accar-personajes-heading">Nuevo Testamento</h2>
+        <button type="button" class="btn-compendio" onclick="volverInicio()" data-es="← Volver a los Testamentos" data-en="← Return to Testaments">← Volver a los Testamentos</button>
+        <h2 class="accar-personajes-heading" data-es="Nuevo Testamento" data-en="New Testament">Nuevo Testamento</h2>
         <div class="accar-personajes-spacer" aria-hidden="true"></div>
       </div>
       <div class="accordion-container" id="accordion-nt">
@@ -1395,29 +1396,29 @@
             <div class="master-accordion-item" id="master-evangelios">
                 <div class="master-header" onclick="toggleMaster('master-evangelios')">
                     <div class="master-title-area">
-                        <h2>V. Evangelios y Hechos</h2>
+                        <h2 data-es="V. Evangelios y Hechos" data-en="V. Gospels &amp; Acts">V. Evangelios y Hechos</h2>
                         <span class="master-icon">+</span>
                     </div>
-                    <p class="master-synopsis">La vida, pasión, muerte y resurrección de nuestro Señor Jesucristo, y el nacimiento de su Iglesia guiada por el Espíritu Santo.</p>
+                    <p class="master-synopsis" data-es="La vida, pasión, muerte y resurrección de nuestro Señor Jesucristo, y el nacimiento de su Iglesia guiada por el Espíritu Santo." data-en="The life, passion, death, and resurrection of Our Lord Jesus Christ, and the birth of His Church guided by the Holy Spirit.">La vida, pasión, muerte y resurrección de nuestro Señor Jesucristo, y el nacimiento de su Iglesia guiada por el Espíritu Santo.</p>
                 </div>
                 <div class="master-content">
                     <div class="accordion-item" id="bloque-sinopticos">
                         <button class="accordion-header" onclick="toggleAccordion('bloque-sinopticos')">
-                            <div><span class="title-text">Evangelios Sinópticos</span><span class="subtitle-text">Mateo, Marcos y Lucas</span></div>
+                            <div><span class="title-text" data-es="Evangelios Sinópticos" data-en="Synoptic Gospels">Evangelios Sinópticos</span><span class="subtitle-text" data-es="Mateo, Marcos y Lucas" data-en="Matthew, Mark, and Luke">Mateo, Marcos y Lucas</span></div>
                             <span class="icon-toggle">+</span>
                         </button>
                         <div class="accordion-content"><div id="grid-sinopticos" class="accar-grid-container"></div></div>
                     </div>
                     <div class="accordion-item" id="bloque-juan">
                         <button class="accordion-header" onclick="toggleAccordion('bloque-juan')">
-                            <div><span class="title-text">Evangelio de Juan</span><span class="subtitle-text">El Verbo Encarnado</span></div>
+                            <div><span class="title-text" data-es="Evangelio de Juan" data-en="Gospel of John">Evangelio de Juan</span><span class="subtitle-text" data-es="El Verbo Encarnado" data-en="The Word Incarnate">El Verbo Encarnado</span></div>
                             <span class="icon-toggle">+</span>
                         </button>
                         <div class="accordion-content"><div id="grid-juan" class="accar-grid-container"></div></div>
                     </div>
                     <div class="accordion-item" id="bloque-hechos">
                         <button class="accordion-header" onclick="toggleAccordion('bloque-hechos')">
-                            <div><span class="title-text">Hechos de los Apóstoles</span><span class="subtitle-text">La Expansión de la Iglesia</span></div>
+                            <div><span class="title-text" data-es="Hechos de los Apóstoles" data-en="Acts of the Apostles">Hechos de los Apóstoles</span><span class="subtitle-text" data-es="La Expansión de la Iglesia" data-en="The Expansion of the Church">La Expansión de la Iglesia</span></div>
                             <span class="icon-toggle">+</span>
                         </button>
                         <div class="accordion-content"><div id="grid-hechos" class="accar-grid-container"></div></div>
@@ -1429,22 +1430,22 @@
             <div class="master-accordion-item" id="master-paulinas">
                 <div class="master-header" onclick="toggleMaster('master-paulinas')">
                     <div class="master-title-area">
-                        <h2>VI. Epístolas Paulinas</h2>
+                        <h2 data-es="VI. Epístolas Paulinas" data-en="VI. Pauline Epistles">VI. Epístolas Paulinas</h2>
                         <span class="master-icon">+</span>
                     </div>
-                    <p class="master-synopsis">La profunda exégesis teológica del Apóstol de los Gentiles dirigida a las primeras comunidades cristianas y a sus colaboradores pastorales.</p>
+                    <p class="master-synopsis" data-es="La profunda exégesis teológica del Apóstol de los Gentiles dirigida a las primeras comunidades cristianas y a sus colaboradores pastorales." data-en="The profound theological teaching of the Apostle to the Gentiles addressed to the early Christian communities and his pastoral co-workers.">La profunda exégesis teológica del Apóstol de los Gentiles dirigida a las primeras comunidades cristianas y a sus colaboradores pastorales.</p>
                 </div>
                 <div class="master-content">
                     <div class="accordion-item" id="bloque-paulinas">
                         <button class="accordion-header" onclick="toggleAccordion('bloque-paulinas')">
-                            <div><span class="title-text">Cartas Paulinas</span><span class="subtitle-text">A las Iglesias y Pastorales</span></div>
+                            <div><span class="title-text" data-es="Cartas Paulinas" data-en="Pauline Letters">Cartas Paulinas</span><span class="subtitle-text" data-es="A las Iglesias y Pastorales" data-en="To the Churches and Pastoral Epistles">A las Iglesias y Pastorales</span></div>
                             <span class="icon-toggle">+</span>
                         </button>
                         <div class="accordion-content"><div id="grid-paulinas" class="accar-grid-container"></div></div>
                     </div>
                     <div class="accordion-item" id="bloque-hebreos">
                         <button class="accordion-header" onclick="toggleAccordion('bloque-hebreos')">
-                            <div><span class="title-text">Carta a los Hebreos</span><span class="subtitle-text">El Sumo Sacerdote Definitivo</span></div>
+                            <div><span class="title-text" data-es="Carta a los Hebreos" data-en="Letter to the Hebrews">Carta a los Hebreos</span><span class="subtitle-text" data-es="El Sumo Sacerdote Definitivo" data-en="The Eternal High Priest">El Sumo Sacerdote Definitivo</span></div>
                             <span class="icon-toggle">+</span>
                         </button>
                         <div class="accordion-content"><div id="grid-hebreos" class="accar-grid-container"></div></div>
@@ -1456,22 +1457,22 @@
             <div class="master-accordion-item" id="master-catolicas">
                 <div class="master-header" onclick="toggleMaster('master-catolicas')">
                     <div class="master-title-area">
-                        <h2>VII. Cartas Católicas y Apocalipsis</h2>
+                        <h2 data-es="VII. Cartas Católicas y Apocalipsis" data-en="VII. Catholic Epistles &amp; Revelation">VII. Cartas Católicas y Apocalipsis</h2>
                         <span class="master-icon">+</span>
                     </div>
-                    <p class="master-synopsis">Las epístolas universales de los Apóstoles y la revelación profética final sobre el triunfo definitivo de Cristo y su Esposa, la Iglesia.</p>
+                    <p class="master-synopsis" data-es="Las epístolas universales de los Apóstoles y la revelación profética final sobre el triunfo definitivo de Cristo y su Esposa, la Iglesia." data-en="The universal epistles of the Apostles and the final prophetic revelation of the definitive triumph of Christ and His Bride, the Church.">Las epístolas universales de los Apóstoles y la revelación profética final sobre el triunfo definitivo de Cristo y su Esposa, la Iglesia.</p>
                 </div>
                 <div class="master-content">
                     <div class="accordion-item" id="bloque-cartas-catolicas">
                         <button class="accordion-header" onclick="toggleAccordion('bloque-cartas-catolicas')">
-                            <div><span class="title-text">Cartas Católicas</span><span class="subtitle-text">Santiago, Pedro, Juan y Judas</span></div>
+                            <div><span class="title-text" data-es="Cartas Católicas" data-en="Catholic Epistles">Cartas Católicas</span><span class="subtitle-text" data-es="Santiago, Pedro, Juan y Judas" data-en="James, Peter, John, and Jude">Santiago, Pedro, Juan y Judas</span></div>
                             <span class="icon-toggle">+</span>
                         </button>
                         <div class="accordion-content"><div id="grid-cartas-catolicas" class="accar-grid-container"></div></div>
                     </div>
                     <div class="accordion-item" id="bloque-apocalipsis">
                         <button class="accordion-header" onclick="toggleAccordion('bloque-apocalipsis')">
-                            <div><span class="title-text">Apocalipsis</span><span class="subtitle-text">La Revelación de San Juan</span></div>
+                            <div><span class="title-text" data-es="Apocalipsis" data-en="Book of Revelation">Apocalipsis</span><span class="subtitle-text" data-es="La Revelación de San Juan" data-en="The Revelation of Saint John">La Revelación de San Juan</span></div>
                             <span class="icon-toggle">+</span>
                         </button>
                         <div class="accordion-content"><div id="grid-apocalipsis" class="accar-grid-container"></div></div>
