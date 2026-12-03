@@ -1978,72 +1978,114 @@ const fbApp = getApps().some(a => a.name === appName)
   : initializeApp(firebaseConfig, appName);
 const db = getFirestore(fbApp);
 
-const DAY_MS = 86400000;
-const NOMBRES_MESES = [
-  'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
-  'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
-];
+function esEn() {
+  if (typeof window.getAccarLang === 'function') return window.getAccarLang() === 'en';
+  return (document.documentElement.lang || '').toLowerCase().startsWith('en');
+}
 
-const NOMBRES_COLORES = {
-  verde: 'Verde',
-  morado: 'Morado',
-  blanco: 'Blanco / Oro',
-  rojo: 'Rojo Carmesí',
-  rosado: 'Rosado',
-  celeste: 'Celeste Mariano',
-  negro: 'Negro (Luto Sagrado)'
+function t(es, en) {
+  return esEn() ? (en || es) : es;
+}
+
+const DAY_MS = 86400000;
+
+const NOMBRES_MESES = {
+  es: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+  en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 };
 
-// Celebraciones fijas mayores del Calendario Romano General (prevalecen o enriquecen el Martirologio)
+const NOMBRES_COLORES = {
+  verde:   { es: 'Verde', en: 'Green' },
+  morado:  { es: 'Morado', en: 'Violet' },
+  blanco:  { es: 'Blanco / Oro', en: 'White / Gold' },
+  rojo:    { es: 'Rojo Carmesí', en: 'Crimson Red' },
+  rosado:  { es: 'Rosado', en: 'Rose' },
+  celeste: { es: 'Celeste Mariano', en: 'Marian Blue' },
+  negro:   { es: 'Negro (Luto Sagrado)', en: 'Black (Sacred Mourning)' }
+};
+
+const RANGOS_EN = {
+  'Solemnidad': 'Solemnity',
+  'Solemnidad del Señor': 'Solemnity of the Lord',
+  'Solemnidad de Solemnidades': 'Solemnity of Solemnities',
+  'Fiesta': 'Feast',
+  'Fiesta del Señor': 'Feast of the Lord',
+  'Memoria Obligatoria': 'Obligatory Memorial',
+  'Memoria Libre': 'Optional Memorial',
+  'Memoria': 'Memorial',
+  'Conmemoración Suprema': 'Supreme Commemoration',
+  'Domingo': 'Sunday',
+  'Domingo Privilegiado': 'Privileged Sunday',
+  'Domingo de Pasión': 'Passion Sunday',
+  'Octava de Pascua': 'Easter Octave',
+  'Sagrado Triduo Pascual': 'Sacred Paschal Triduum',
+  'Feria Mayor Penitencial': 'Major Penitential Day',
+  'Feria Privilegiada': 'Privileged Weekday',
+  'Feria': 'Weekday'
+};
+
+function traducirRango(rangoEs) {
+  if (!esEn()) return rangoEs;
+  if (RANGOS_EN[rangoEs]) return RANGOS_EN[rangoEs];
+  const low = sinAcentos(rangoEs);
+  if (low.includes('solemnidad')) return 'Solemnity';
+  if (low.includes('fiesta')) return 'Feast';
+  if (low.includes('obligatoria')) return 'Obligatory Memorial';
+  if (low.includes('libre') || low.includes('opcional')) return 'Optional Memorial';
+  if (low.includes('memoria')) return 'Memorial';
+  return rangoEs;
+}
+
+// Celebraciones fijas mayores del Calendario Romano General (ES | EN)
 const FIESTAS_ROMANAS_FIJAS = {
-  '01-01': { titulo: 'Santa María, Madre de Dios', rango: 'Solemnidad', nivel: 3, color: 'celeste', precepto: true },
-  '01-02': { titulo: 'Santos Basilio Magno y Gregorio Nacianceno', rango: 'Memoria Obligatoria', nivel: 10, color: 'blanco' },
-  '01-06': { titulo: 'La Epifanía del Señor', rango: 'Solemnidad', nivel: 2, color: 'blanco', precepto: true },
-  '01-25': { titulo: 'La Conversión de San Pablo Apóstol', rango: 'Fiesta', nivel: 7, color: 'blanco' },
-  '01-28': { titulo: 'Santo Tomás de Aquino, presbítero y doctor', rango: 'Memoria Obligatoria', nivel: 10, color: 'blanco' },
-  '01-31': { titulo: 'San Juan Bosco, presbítero', rango: 'Memoria Obligatoria', nivel: 10, color: 'blanco' },
-  '02-02': { titulo: 'La Presentación del Señor', rango: 'Fiesta del Señor', nivel: 5, color: 'blanco' },
-  '02-11': { titulo: 'Nuestra Señora de Lourdes', rango: 'Memoria Libre', nivel: 11, color: 'celeste' },
-  '02-22': { titulo: 'La Cátedra de San Pedro Apóstol', rango: 'Fiesta', nivel: 7, color: 'blanco' },
-  '04-25': { titulo: 'San Marcos Evangelista', rango: 'Fiesta', nivel: 7, color: 'rojo' },
-  '05-01': { titulo: 'San José Obrero', rango: 'Memoria Libre', nivel: 11, color: 'blanco' },
-  '05-03': { titulo: 'Santos Felipe y Santiago, Apóstoles', rango: 'Fiesta', nivel: 7, color: 'rojo' },
-  '05-13': { titulo: 'Nuestra Señora de Fátima', rango: 'Memoria Libre', nivel: 11, color: 'celeste' },
-  '05-14': { titulo: 'San Matías Apóstol', rango: 'Fiesta', nivel: 7, color: 'rojo' },
-  '05-31': { titulo: 'La Visitación de la Virgen María', rango: 'Fiesta', nivel: 7, color: 'celeste' },
-  '06-24': { titulo: 'La Natividad de San Juan Bautista', rango: 'Solemnidad', nivel: 3, color: 'blanco' },
-  '06-29': { titulo: 'Santos Pedro y Pablo, Apóstoles', rango: 'Solemnidad', nivel: 3, color: 'rojo', precepto: true },
-  '07-03': { titulo: 'Santo Tomás Apóstol', rango: 'Fiesta', nivel: 7, color: 'rojo' },
-  '07-16': { titulo: 'Nuestra Señora del Carmen', rango: 'Memoria Libre', nivel: 11, color: 'celeste' },
-  '07-22': { titulo: 'Santa María Magdalena', rango: 'Fiesta', nivel: 7, color: 'blanco' },
-  '07-25': { titulo: 'Santiago el Mayor, Apóstol', rango: 'Fiesta', nivel: 7, color: 'rojo' },
-  '07-26': { titulo: 'Santos Joaquín y Ana, padres de la Virgen', rango: 'Memoria Obligatoria', nivel: 10, color: 'blanco' },
-  '08-06': { titulo: 'La Transfiguración del Señor', rango: 'Fiesta del Señor', nivel: 5, color: 'blanco' },
-  '08-10': { titulo: 'San Lorenzo, diácono y mártir', rango: 'Fiesta', nivel: 7, color: 'rojo' },
-  '08-15': { titulo: 'La Asunción de la Santísima Virgen María', rango: 'Solemnidad', nivel: 3, color: 'celeste', precepto: true },
-  '08-22': { titulo: 'Santa María Reina', rango: 'Memoria Obligatoria', nivel: 10, color: 'celeste' },
-  '08-24': { titulo: 'San Bartolomé Apóstol', rango: 'Fiesta', nivel: 7, color: 'rojo' },
-  '08-29': { titulo: 'El Martirio de San Juan Bautista', rango: 'Memoria Obligatoria', nivel: 10, color: 'rojo' },
-  '09-08': { titulo: 'La Natividad de la Santísima Virgen María', rango: 'Fiesta', nivel: 7, color: 'celeste' },
-  '09-14': { titulo: 'La Exaltación de la Santa Cruz', rango: 'Fiesta del Señor', nivel: 5, color: 'rojo' },
-  '09-15': { titulo: 'Nuestra Señora de los Dolores', rango: 'Memoria Obligatoria', nivel: 10, color: 'blanco' },
-  '09-21': { titulo: 'San Mateo, Apóstol y Evangelista', rango: 'Fiesta', nivel: 7, color: 'rojo' },
-  '09-29': { titulo: 'Santos Arcángeles Miguel, Gabriel y Rafael', rango: 'Fiesta', nivel: 7, color: 'blanco' },
-  '10-02': { titulo: 'Los Santos Ángeles Custodios', rango: 'Memoria Obligatoria', nivel: 10, color: 'blanco' },
-  '10-07': { titulo: 'Nuestra Señora del Rosario', rango: 'Memoria Obligatoria', nivel: 10, color: 'celeste' },
-  '10-18': { titulo: 'San Lucas Evangelista', rango: 'Fiesta', nivel: 7, color: 'rojo' },
-  '10-28': { titulo: 'Santos Simón y Judas, Apóstoles', rango: 'Fiesta', nivel: 7, color: 'rojo' },
-  '11-01': { titulo: 'Todos los Santos', rango: 'Solemnidad', nivel: 3, color: 'blanco', precepto: true },
-  '11-02': { titulo: 'Conmemoración de Todos los Fieles Difuntos', rango: 'Conmemoración Suprema', nivel: 3, color: 'negro' },
-  '11-09': { titulo: 'La Dedicación de la Basílica de Letrán', rango: 'Fiesta del Señor', nivel: 5, color: 'blanco' },
-  '11-21': { titulo: 'La Presentación de la Virgen María', rango: 'Memoria Obligatoria', nivel: 10, color: 'celeste' },
-  '11-28': { titulo: 'Santa Catalina Labouré, virgen', rango: 'Memoria Libre', nivel: 11, color: 'blanco' },
-  '11-30': { titulo: 'San Andrés Apóstol', rango: 'Fiesta', nivel: 7, color: 'rojo' },
-  '12-12': { titulo: 'Nuestra Señora de Guadalupe, Patrona de América', rango: 'Fiesta', nivel: 7, color: 'celeste' },
-  '12-25': { titulo: 'La Natividad de Nuestro Señor Jesucristo', rango: 'Solemnidad', nivel: 2, color: 'blanco', precepto: true },
-  '12-26': { titulo: 'San Esteban, Protomártir', rango: 'Fiesta', nivel: 7, color: 'rojo' },
-  '12-27': { titulo: 'San Juan, Apóstol y Evangelista', rango: 'Fiesta', nivel: 7, color: 'blanco' },
-  '12-28': { titulo: 'Los Santos Inocentes, Mártires', rango: 'Fiesta', nivel: 7, color: 'rojo' }
+  '01-01': { titulo: 'Santa María, Madre de Dios', titulo_en: 'Mary, the Holy Mother of God', rango: 'Solemnidad', nivel: 3, color: 'celeste', precepto: true },
+  '01-02': { titulo: 'Santos Basilio Magno y Gregorio Nacianceno', titulo_en: 'Sts. Basil the Great and Gregory Nazianzen', rango: 'Memoria Obligatoria', nivel: 10, color: 'blanco' },
+  '01-06': { titulo: 'La Epifanía del Señor', titulo_en: 'The Epiphany of the Lord', rango: 'Solemnidad', nivel: 2, color: 'blanco', precepto: true },
+  '01-25': { titulo: 'La Conversión de San Pablo Apóstol', titulo_en: 'The Conversion of St. Paul the Apostle', rango: 'Fiesta', nivel: 7, color: 'blanco' },
+  '01-28': { titulo: 'Santo Tomás de Aquino, presbítero y doctor', titulo_en: 'St. Thomas Aquinas, Priest and Doctor', rango: 'Memoria Obligatoria', nivel: 10, color: 'blanco' },
+  '01-31': { titulo: 'San Juan Bosco, presbítero', titulo_en: 'St. John Bosco, Priest', rango: 'Memoria Obligatoria', nivel: 10, color: 'blanco' },
+  '02-02': { titulo: 'La Presentación del Señor', titulo_en: 'The Presentation of the Lord', rango: 'Fiesta del Señor', nivel: 5, color: 'blanco' },
+  '02-11': { titulo: 'Nuestra Señora de Lourdes', titulo_en: 'Our Lady of Lourdes', rango: 'Memoria Libre', nivel: 11, color: 'celeste' },
+  '02-22': { titulo: 'La Cátedra de San Pedro Apóstol', titulo_en: 'The Chair of St. Peter the Apostle', rango: 'Fiesta', nivel: 7, color: 'blanco' },
+  '04-25': { titulo: 'San Marcos Evangelista', titulo_en: 'St. Mark, Evangelist', rango: 'Fiesta', nivel: 7, color: 'rojo' },
+  '05-01': { titulo: 'San José Obrero', titulo_en: 'St. Joseph the Worker', rango: 'Memoria Libre', nivel: 11, color: 'blanco' },
+  '05-03': { titulo: 'Santos Felipe y Santiago, Apóstoles', titulo_en: 'Sts. Philip and James, Apostles', rango: 'Fiesta', nivel: 7, color: 'rojo' },
+  '05-13': { titulo: 'Nuestra Señora de Fátima', titulo_en: 'Our Lady of Fatima', rango: 'Memoria Libre', nivel: 11, color: 'celeste' },
+  '05-14': { titulo: 'San Matías Apóstol', titulo_en: 'St. Matthias, Apostle', rango: 'Fiesta', nivel: 7, color: 'rojo' },
+  '05-31': { titulo: 'La Visitación de la Virgen María', titulo_en: 'The Visitation of the Blessed Virgin Mary', rango: 'Fiesta', nivel: 7, color: 'celeste' },
+  '06-24': { titulo: 'La Natividad de San Juan Bautista', titulo_en: 'The Nativity of St. John the Baptist', rango: 'Solemnidad', nivel: 3, color: 'blanco' },
+  '06-29': { titulo: 'Santos Pedro y Pablo, Apóstoles', titulo_en: 'Sts. Peter and Paul, Apostles', rango: 'Solemnidad', nivel: 3, color: 'rojo', precepto: true },
+  '07-03': { titulo: 'Santo Tomás Apóstol', titulo_en: 'St. Thomas, Apostle', rango: 'Fiesta', nivel: 7, color: 'rojo' },
+  '07-16': { titulo: 'Nuestra Señora del Carmen', titulo_en: 'Our Lady of Mount Carmel', rango: 'Memoria Libre', nivel: 11, color: 'celeste' },
+  '07-22': { titulo: 'Santa María Magdalena', titulo_en: 'St. Mary Magdalene', rango: 'Fiesta', nivel: 7, color: 'blanco' },
+  '07-25': { titulo: 'Santiago el Mayor, Apóstol', titulo_en: 'St. James the Greater, Apostle', rango: 'Fiesta', nivel: 7, color: 'rojo' },
+  '07-26': { titulo: 'Santos Joaquín y Ana, padres de la Virgen', titulo_en: 'Sts. Joachim and Anne, Parents of the Virgin Mary', rango: 'Memoria Obligatoria', nivel: 10, color: 'blanco' },
+  '08-06': { titulo: 'La Transfiguración del Señor', titulo_en: 'The Transfiguration of the Lord', rango: 'Fiesta del Señor', nivel: 5, color: 'blanco' },
+  '08-10': { titulo: 'San Lorenzo, diácono y mártir', titulo_en: 'St. Lawrence, Deacon and Martyr', rango: 'Fiesta', nivel: 7, color: 'rojo' },
+  '08-15': { titulo: 'La Asunción de la Santísima Virgen María', titulo_en: 'The Assumption of the Blessed Virgin Mary', rango: 'Solemnidad', nivel: 3, color: 'celeste', precepto: true },
+  '08-22': { titulo: 'Santa María Reina', titulo_en: 'The Queenship of the Blessed Virgin Mary', rango: 'Memoria Obligatoria', nivel: 10, color: 'celeste' },
+  '08-24': { titulo: 'San Bartolomé Apóstol', titulo_en: 'St. Bartholomew, Apostle', rango: 'Fiesta', nivel: 7, color: 'rojo' },
+  '08-29': { titulo: 'El Martirio de San Juan Bautista', titulo_en: 'The Passion of St. John the Baptist', rango: 'Memoria Obligatoria', nivel: 10, color: 'rojo' },
+  '09-08': { titulo: 'La Natividad de la Santísima Virgen María', titulo_en: 'The Nativity of the Blessed Virgin Mary', rango: 'Fiesta', nivel: 7, color: 'celeste' },
+  '09-14': { titulo: 'La Exaltación de la Santa Cruz', titulo_en: 'The Exaltation of the Holy Cross', rango: 'Fiesta del Señor', nivel: 5, color: 'rojo' },
+  '09-15': { titulo: 'Nuestra Señora de los Dolores', titulo_en: 'Our Lady of Sorrows', rango: 'Memoria Obligatoria', nivel: 10, color: 'blanco' },
+  '09-21': { titulo: 'San Mateo, Apóstol y Evangelista', titulo_en: 'St. Matthew, Apostle and Evangelist', rango: 'Fiesta', nivel: 7, color: 'rojo' },
+  '09-29': { titulo: 'Santos Arcángeles Miguel, Gabriel y Rafael', titulo_en: 'Sts. Michael, Gabriel, and Raphael, Archangels', rango: 'Fiesta', nivel: 7, color: 'blanco' },
+  '10-02': { titulo: 'Los Santos Ángeles Custodios', titulo_en: 'The Holy Guardian Angels', rango: 'Memoria Obligatoria', nivel: 10, color: 'blanco' },
+  '10-07': { titulo: 'Nuestra Señora del Rosario', titulo_en: 'Our Lady of the Rosary', rango: 'Memoria Obligatoria', nivel: 10, color: 'celeste' },
+  '10-18': { titulo: 'San Lucas Evangelista', titulo_en: 'St. Luke, Evangelist', rango: 'Fiesta', nivel: 7, color: 'rojo' },
+  '10-28': { titulo: 'Santos Simón y Judas, Apóstoles', titulo_en: 'Sts. Simon and Jude, Apostles', rango: 'Fiesta', nivel: 7, color: 'rojo' },
+  '11-01': { titulo: 'Todos los Santos', titulo_en: 'All Saints', rango: 'Solemnidad', nivel: 3, color: 'blanco', precepto: true },
+  '11-02': { titulo: 'Conmemoración de Todos los Fieles Difuntos', titulo_en: 'The Commemoration of All the Faithful Departed', rango: 'Conmemoración Suprema', nivel: 3, color: 'negro' },
+  '11-09': { titulo: 'La Dedicación de la Basílica de Letrán', titulo_en: 'The Dedication of the Lateran Basilica', rango: 'Fiesta del Señor', nivel: 5, color: 'blanco' },
+  '11-21': { titulo: 'La Presentación de la Virgen María', titulo_en: 'The Presentation of the Blessed Virgin Mary', rango: 'Memoria Obligatoria', nivel: 10, color: 'celeste' },
+  '11-28': { titulo: 'Santa Catalina Labouré, virgen', titulo_en: 'St. Catherine Labouré, Virgin', rango: 'Memoria Libre', nivel: 11, color: 'blanco' },
+  '11-30': { titulo: 'San Andrés Apóstol', titulo_en: 'St. Andrew, Apostle', rango: 'Fiesta', nivel: 7, color: 'rojo' },
+  '12-12': { titulo: 'Nuestra Señora de Guadalupe, Patrona de América', titulo_en: 'Our Lady of Guadalupe, Patroness of the Americas', rango: 'Fiesta', nivel: 7, color: 'celeste' },
+  '12-25': { titulo: 'La Natividad de Nuestro Señor Jesucristo', titulo_en: 'The Nativity of Our Lord Jesus Christ', rango: 'Solemnidad', nivel: 2, color: 'blanco', precepto: true },
+  '12-26': { titulo: 'San Esteban, Protomártir', titulo_en: 'St. Stephen, the First Martyr', rango: 'Fiesta', nivel: 7, color: 'rojo' },
+  '12-27': { titulo: 'San Juan, Apóstol y Evangelista', titulo_en: 'St. John, Apostle and Evangelist', rango: 'Fiesta', nivel: 7, color: 'blanco' },
+  '12-28': { titulo: 'Los Santos Inocentes, Mártires', titulo_en: 'The Holy Innocents, Martyrs', rango: 'Fiesta', nivel: 7, color: 'rojo' }
 };
 
 const DICCIONARIO_ACENTOS_SLUG = {
@@ -2172,7 +2214,6 @@ function getBaptismSundayUTC(year) {
 }
 
 function getHolyFamilyUTC(year) {
-  // Domingo dentro de la Octava de Navidad (26-31 dic); si no hay domingo, el 30 de diciembre
   for (let d = 26; d <= 31; d++) {
     const dt = makeUTC(year, 12, d);
     if (dt.getUTCDay() === 0) return dt;
@@ -2214,29 +2255,37 @@ function obtenerHitosAnuales(year) {
   // Traslados rubricales automáticos según las Normas Universales (n. 60)
   let sanJoseDate = makeUTC(year, 3, 19);
   let sanJoseNota = '';
+  let sanJoseNota_en = '';
   if (sanJoseDate >= palmSunday && sanJoseDate <= easter) {
     sanJoseDate = addDaysUTC(palmSunday, -1);
     sanJoseNota = 'Trasladada desde el 19 de marzo por coincidir con la Semana Santa.';
+    sanJoseNota_en = 'Transferred from March 19 because it fell during Holy Week.';
   } else if (sanJoseDate.getUTCDay() === 0) {
     sanJoseDate = makeUTC(year, 3, 20);
     sanJoseNota = 'Trasladada al lunes por coincidir el 19 de marzo con Domingo de Cuaresma.';
+    sanJoseNota_en = 'Transferred to Monday because March 19 fell on a Sunday of Lent.';
   }
 
   let anunciacionDate = makeUTC(year, 3, 25);
   let anunciacionNota = '';
+  let anunciacionNota_en = '';
   if (anunciacionDate >= palmSunday && anunciacionDate <= easterOctaveEnd) {
     anunciacionDate = addDaysUTC(easter, 8);
     anunciacionNota = 'Trasladada al lunes posterior a la Octava de Pascua por coincidir el 25 de marzo con Semana Santa u Octava Pascual.';
+    anunciacionNota_en = 'Transferred to the Monday after the Octave of Easter because March 25 fell within Holy Week or the Easter Octave.';
   } else if (anunciacionDate.getUTCDay() === 0) {
     anunciacionDate = makeUTC(year, 3, 26);
     anunciacionNota = 'Trasladada al lunes por coincidir el 25 de marzo con Domingo de Cuaresma.';
+    anunciacionNota_en = 'Transferred to Monday because March 25 fell on a Sunday of Lent.';
   }
 
   let inmaculadaDate = makeUTC(year, 12, 8);
   let inmaculadaNota = '';
+  let inmaculadaNota_en = '';
   if (inmaculadaDate.getUTCDay() === 0) {
     inmaculadaDate = makeUTC(year, 12, 9);
     inmaculadaNota = 'Trasladada al lunes 9 de diciembre por la precedencia del II Domingo de Adviento.';
+    inmaculadaNota_en = 'Transferred to Monday, December 9 due to the precedence of the Second Sunday of Advent.';
   }
 
   const movilesMap = new Map();
@@ -2244,99 +2293,122 @@ function obtenerHitosAnuales(year) {
 
   registrar(baptismSunday, {
     titulo: 'El Bautismo del Señor',
+    titulo_en: 'The Baptism of the Lord',
     rango: 'Fiesta del Señor',
     nivel: 5,
     color: 'blanco',
-    nota: 'Clausura del Tiempo de Navidad e inicio del Tiempo Ordinario.'
+    nota: 'Clausura del Tiempo de Navidad e inicio del Tiempo Ordinario.',
+    nota_en: 'Conclusion of Christmas Time and beginning of Ordinary Time.'
   });
 
   registrar(ashWednesday, {
     titulo: 'Miércoles de Ceniza',
+    titulo_en: 'Ash Wednesday',
     rango: 'Feria Mayor Penitencial',
     nivel: 2,
     color: 'morado',
     ayuno: true,
-    nota: 'Inicio del Tiempo de Cuaresma. Día universal de ayuno y abstinencia.'
+    nota: 'Inicio del Tiempo de Cuaresma. Día universal de ayuno y abstinencia.',
+    nota_en: 'Beginning of the Season of Lent. Universal day of fasting and abstinence.'
   });
 
   registrar(laetare, {
     titulo: 'IV Domingo de Cuaresma · Domingo Laetare',
+    titulo_en: 'Fourth Sunday of Lent · Laetare Sunday',
     rango: 'Domingo Privilegiado',
     nivel: 2,
     color: 'rosado',
-    nota: '« alégrate, Jerusalén » (Is 66, 10). Uso tradicional de ornamentos rosados.'
+    nota: '«Alégrate, Jerusalén» (Is 66, 10). Uso tradicional de ornamentos rosados.',
+    nota_en: '“Rejoice, Jerusalem” (Isa 66:10). Traditional use of rose-colored vestments.'
   });
 
   registrar(palmSunday, {
     titulo: 'Domingo de Ramos en la Pasión del Señor',
+    titulo_en: 'Palm Sunday of the Passion of the Lord',
     rango: 'Domingo de Pasión',
     nivel: 2,
     color: 'rojo',
-    nota: 'Pórtico solemne de la Semana Santa: procesión de palmas y proclamación de la Pasión.'
+    nota: 'Pórtico solemne de la Semana Santa: procesión de palmas y proclamación de la Pasión.',
+    nota_en: 'Solemn gateway to Holy Week: procession with palms and proclamation of the Passion.'
   });
 
   registrar(holyThursday, {
     titulo: 'Jueves Santo · Misa de la Cena del Señor',
+    titulo_en: 'Holy Thursday · Mass of the Lord’s Supper',
     rango: 'Sagrado Triduo Pascual',
     nivel: 1,
     color: 'blanco',
-    nota: 'Institución de la Santísima Eucaristía, del Orden Sacerdotal y mandamiento del amor.'
+    nota: 'Institución de la Santísima Eucaristía, del Orden Sacerdotal y mandamiento del amor.',
+    nota_en: 'Institution of the Most Holy Eucharist, the Ministerial Priesthood, and the commandment of charity.'
   });
 
   registrar(goodFriday, {
     titulo: 'Viernes Santo en la Pasión del Señor',
+    titulo_en: 'Good Friday of the Passion of the Lord',
     rango: 'Sagrado Triduo Pascual',
     nivel: 1,
     color: 'rojo',
     ayuno: true,
-    nota: 'Día alítico de adoración de la Santa Cruz. Ayuno y abstinencia rigurosos.'
+    nota: 'Día alitúrgico de adoración de la Santa Cruz. Ayuno y abstinencia rigurosos.',
+    nota_en: 'Solemn Celebration of the Passion and Adoration of the Holy Cross. Day of fasting and abstinence.'
   });
 
   registrar(holySaturday, {
     titulo: 'Sábado Santo · Silencio del Sepulcro y Vigilia Pascual',
+    titulo_en: 'Holy Saturday · Watch at the Tomb & Easter Vigil',
     rango: 'Sagrado Triduo Pascual',
     nivel: 1,
     color: 'negro',
-    nota: 'La Iglesia vela junto al Sepulcro del Señor en ayuno y silencio hasta el Pregón Pascual nocturno.'
+    nota: 'La Iglesia vela junto al Sepulcro del Señor en ayuno y silencio hasta el Pregón Pascual nocturno.',
+    nota_en: 'The Church waits at the Lord’s tomb in fasting and silence until the nocturnal Easter Vigil.'
   });
 
   registrar(easter, {
     titulo: 'Domingo de Pascua de la Resurrección del Señor',
+    titulo_en: 'Easter Sunday of the Resurrection of the Lord',
     rango: 'Solemnidad de Solemnidades',
     nivel: 1,
     color: 'blanco',
     precepto: true,
-    nota: 'Cumbre luminosa de todo el Año Litúrgico cristiano.'
+    nota: 'Cumbre luminosa de todo el Año Litúrgico cristiano.',
+    nota_en: 'Luminous summit of the entire Christian Liturgical Year.'
   });
 
   registrar(divineMercy, {
     titulo: 'II Domingo de Pascua o de la Divina Misericordia',
+    titulo_en: 'Second Sunday of Easter · Divine Mercy Sunday',
     rango: 'Octava de Pascua',
     nivel: 2,
     color: 'blanco',
-    nota: 'Clausura solemne de la Octava de Pascua instituida como Domingo de la Divina Misericordia.'
+    nota: 'Clausura solemne de la Octava de Pascua instituida como Domingo de la Divina Misericordia.',
+    nota_en: 'Solemn close of the Octave of Easter, established as Divine Mercy Sunday.'
   });
 
   registrar(ascension, {
     titulo: 'La Ascensión del Señor',
+    titulo_en: 'The Ascension of the Lord',
     rango: 'Solemnidad',
     nivel: 2,
     color: 'blanco',
     precepto: true,
-    nota: 'En numerosas conferencias episcopales su celebración externa se traslada al VII Domingo de Pascua.'
+    nota: 'En numerosas conferencias episcopales su celebración externa se traslada al VII Domingo de Pascua.',
+    nota_en: 'In many episcopal conferences, its celebration is transferred to the Seventh Sunday of Easter.'
   });
 
   registrar(pentecost, {
     titulo: 'Domingo de Pentecostés',
+    titulo_en: 'Pentecost Sunday',
     rango: 'Solemnidad',
     nivel: 2,
     color: 'rojo',
     precepto: true,
-    nota: 'Efusión del Espíritu Santo sobre los Apóstoles y María Santísima; conclusión del Tiempo Pascual.'
+    nota: 'Efusión del Espíritu Santo sobre los Apóstoles y María Santísima; conclusión del Tiempo Pascual.',
+    nota_en: 'Outpouring of the Holy Spirit upon the Apostles and the Blessed Virgin Mary; close of Easter Time.'
   });
 
   registrar(maryMotherChurch, {
     titulo: 'Bienaventurada Virgen María, Madre de la Iglesia',
+    titulo_en: 'Blessed Virgin Mary, Mother of the Church',
     rango: 'Memoria Obligatoria',
     nivel: 10,
     color: 'celeste'
@@ -2344,6 +2416,7 @@ function obtenerHitosAnuales(year) {
 
   registrar(eternalHighPriest, {
     titulo: 'Jesucristo, Sumo y Eterno Sacerdote',
+    titulo_en: 'Our Lord Jesus Christ, the Eternal High Priest',
     rango: 'Fiesta del Señor',
     nivel: 7,
     color: 'blanco'
@@ -2351,6 +2424,7 @@ function obtenerHitosAnuales(year) {
 
   registrar(trinity, {
     titulo: 'La Santísima Trinidad',
+    titulo_en: 'The Most Holy Trinity',
     rango: 'Solemnidad del Señor',
     nivel: 3,
     color: 'blanco'
@@ -2358,14 +2432,17 @@ function obtenerHitosAnuales(year) {
 
   registrar(corpusChristi, {
     titulo: 'Santísimo Cuerpo y Sangre de Cristo (Corpus Christi)',
+    titulo_en: 'The Most Holy Body and Blood of Christ (Corpus Christi)',
     rango: 'Solemnidad del Señor',
     nivel: 3,
     color: 'blanco',
-    nota: 'Jueves tradicional del Corpus Christi; en diversas diócesis se traslada al domingo siguiente.'
+    nota: 'Jueves tradicional del Corpus Christi; en diversas diócesis se traslada al domingo siguiente.',
+    nota_en: 'Traditional Thursday of Corpus Christi; transferred to the following Sunday in many dioceses.'
   });
 
   registrar(sacredHeart, {
     titulo: 'El Sagrado Corazón de Jesús',
+    titulo_en: 'The Most Sacred Heart of Jesus',
     rango: 'Solemnidad del Señor',
     nivel: 3,
     color: 'blanco'
@@ -2373,6 +2450,7 @@ function obtenerHitosAnuales(year) {
 
   registrar(immaculateHeart, {
     titulo: 'Inmaculado Corazón de la Virgen María',
+    titulo_en: 'The Immaculate Heart of the Blessed Virgin Mary',
     rango: 'Memoria Obligatoria',
     nivel: 10,
     color: 'celeste'
@@ -2380,23 +2458,28 @@ function obtenerHitosAnuales(year) {
 
   registrar(cristoRey, {
     titulo: 'Nuestro Señor Jesucristo, Rey del Universo',
+    titulo_en: 'Our Lord Jesus Christ, King of the Universe',
     rango: 'Solemnidad del Señor',
     nivel: 3,
     color: 'blanco',
     idSantoForzado: 'cristo-rey',
-    nota: 'Último domingo del Tiempo Ordinario y coronación escatológica del Año Litúrgico.'
+    nota: 'Último domingo del Tiempo Ordinario y coronación escatológica del Año Litúrgico.',
+    nota_en: 'Final Sunday of Ordinary Time and eschatological crown of the Liturgical Year.'
   });
 
   registrar(gaudete, {
     titulo: 'III Domingo de Adviento · Domingo Gaudete',
+    titulo_en: 'Third Sunday of Advent · Gaudete Sunday',
     rango: 'Domingo Privilegiado',
     nivel: 2,
     color: 'rosado',
-    nota: '« Estad siempre alegres en el Señor » (Flp 4, 4). Se enciende la tercera vela rosada de la Corona.'
+    nota: '«Estad siempre alegres en el Señor» (Flp 4, 4). Se enciende la tercera vela rosada de la Corona.',
+    nota_en: '“Rejoice in the Lord always” (Phil 4:4). The rose candle of the Advent wreath is lit.'
   });
 
   registrar(holyFamily, {
     titulo: 'La Sagrada Familia de Jesús, María y José',
+    titulo_en: 'The Holy Family of Jesus, Mary, and Joseph',
     rango: 'Fiesta del Señor',
     nivel: 5,
     color: 'blanco'
@@ -2404,28 +2487,34 @@ function obtenerHitosAnuales(year) {
 
   registrar(sanJoseDate, {
     titulo: 'San José, Esposo de la Santísima Virgen María',
+    titulo_en: 'St. Joseph, Spouse of the Blessed Virgin Mary',
     rango: 'Solemnidad',
     nivel: 3,
     color: 'blanco',
     precepto: true,
-    nota: sanJoseNota
+    nota: sanJoseNota,
+    nota_en: sanJoseNota_en
   });
 
   registrar(anunciacionDate, {
     titulo: 'La Anunciación del Señor',
+    titulo_en: 'The Annunciation of the Lord',
     rango: 'Solemnidad del Señor',
     nivel: 3,
     color: 'blanco',
-    nota: anunciacionNota
+    nota: anunciacionNota,
+    nota_en: anunciacionNota_en
   });
 
   registrar(inmaculadaDate, {
     titulo: 'La Inmaculada Concepción de la Virgen María',
+    titulo_en: 'The Immaculate Conception of the Blessed Virgin Mary',
     rango: 'Solemnidad',
     nivel: 3,
     color: 'celeste',
     precepto: true,
-    nota: inmaculadaNota || 'Privilegio histórico de ornamento celeste en el mundo hispánico.'
+    nota: inmaculadaNota || 'Privilegio histórico de ornamento celeste en el mundo hispánico.',
+    nota_en: inmaculadaNota_en || 'Historic Hispanic liturgical privilege permitting Marian blue vestments.'
   });
 
   const obj = {
@@ -2439,22 +2528,23 @@ function obtenerHitosAnuales(year) {
   return obj;
 }
 
-function obtenerOleoTemporada(tiempo, semanaNum, esTriduo) {
-  if (esTriduo) return '/assets/img/header_triduo_pascual.webp?v=2';
-  if (tiempo === 'Adviento') {
+function obtenerOleoTemporada(tiempoKey, semanaNum, esTriduo) {
+  if (esTriduo || tiempoKey === 'triduo') return '/assets/img/header_triduo_pascual.webp?v=2';
+  if (tiempoKey === 'adviento') {
     if (semanaNum === 2) return '/assets/img/header_adviento_2.webp?v=2';
     if (semanaNum === 3) return '/assets/img/header_adviento_3.webp?v=2';
     if (semanaNum >= 4) return '/assets/img/header_adviento_4.webp?v=2';
     return '/assets/img/header_adviento.webp?v=2';
   }
-  if (tiempo === 'Navidad') return '/assets/img/header_navidad.webp?v=2';
-  if (tiempo === 'Cuaresma') return '/assets/img/header_cuaresma.webp?v=2';
-  if (tiempo === 'Semana Santa') return '/assets/img/header_semana_santa.webp?v=2';
-  if (tiempo === 'Tiempo Pascual') return '/assets/img/header_pascua.webp?v=2';
+  if (tiempoKey === 'navidad') return '/assets/img/header_navidad.webp?v=2';
+  if (tiempoKey === 'cuaresma') return '/assets/img/header_cuaresma.webp?v=2';
+  if (tiempoKey === 'semana_santa') return '/assets/img/header_semana_santa.webp?v=2';
+  if (tiempoKey === 'pascua') return '/assets/img/header_pascua.webp?v=2';
   return '/assets/img/header_tiempo_ordinario.webp?v=2';
 }
 
 function calcularDiaLiturgicoCompleto(fechaISO, santoralIndex) {
+  const en = esEn();
   const [yStr, mStr, dStr] = fechaISO.split('-');
   const year = parseInt(yStr, 10);
   const month = parseInt(mStr, 10);
@@ -2467,13 +2557,15 @@ function calcularDiaLiturgicoCompleto(fechaISO, santoralIndex) {
   const hitos = obtenerHitosAnuales(year);
   const litYear = dt >= hitos.advent1 ? year + 1 : year;
   const modCiclo = litYear % 3;
-  const ciclo = modCiclo === 1 ? 'Ciclo A' : (modCiclo === 2 ? 'Ciclo B' : 'Ciclo C');
-  const anioFerial = litYear % 2 === 1 ? 'Año I' : 'Año II';
+  const letraCiclo = modCiclo === 1 ? 'A' : (modCiclo === 2 ? 'B' : 'C');
+  const ciclo = en ? `Cycle ${letraCiclo}` : `Ciclo ${letraCiclo}`;
+  const anioFerial = litYear % 2 === 1 ? (en ? 'Year I' : 'Año I') : (en ? 'Year II' : 'Año II');
 
-  let tiempo = 'Tiempo Ordinario';
+  let tiempoKey = 'ordinario';
+  let tiempo = en ? 'Ordinary Time' : 'Tiempo Ordinario';
   let semana = '';
   let colorTiempo = 'verde';
-  let tomo = 'Tomo III';
+  let tomoNum = 'III';
   let psalterWeek = 1;
   let nivelTiempo = dow === 0 ? 6 : 13;
   let tituloTiempo = '';
@@ -2481,139 +2573,157 @@ function calcularDiaLiturgicoCompleto(fechaISO, santoralIndex) {
   let esTriduo = false;
 
   if (dt >= hitos.advent1 && dt < hitos.christmas) {
-    tiempo = 'Adviento';
+    tiempoKey = 'adviento';
+    tiempo = en ? 'Advent' : 'Adviento';
     semanaNum = Math.floor(diffDaysUTC(dt, hitos.advent1) / 7) + 1;
-    semana = `${toRoman(semanaNum)} Semana de Adviento`;
-    tomo = 'Tomo I';
+    semana = en ? `Week ${toRoman(semanaNum)} of Advent` : `${toRoman(semanaNum)} Semana de Adviento`;
+    tomoNum = 'I';
     psalterWeek = ((semanaNum - 1) % 4) + 1;
     colorTiempo = (dow === 0 && semanaNum === 3) ? 'rosado' : 'morado';
     if (dow === 0) {
       nivelTiempo = 2;
-      tituloTiempo = `${toRoman(semanaNum)} Domingo de Adviento`;
+      tituloTiempo = en ? `${toRoman(semanaNum)} Sunday of Advent` : `${toRoman(semanaNum)} Domingo de Adviento`;
     } else if (month === 12 && day >= 17) {
       nivelTiempo = 9;
-      tituloTiempo = `Feria Privilegiada de Adviento (${day} de diciembre)`;
+      tituloTiempo = en ? `Privileged Advent Weekday (Dec ${day})` : `Feria Privilegiada de Adviento (${day} de diciembre)`;
     } else {
-      tituloTiempo = `Feria de la ${semana}`;
+      tituloTiempo = en ? `Weekday of ${semana}` : `Feria de la ${semana}`;
     }
   } else if (dt >= hitos.christmas || dt <= hitos.baptismSunday) {
-    tiempo = 'Navidad';
+    tiempoKey = 'navidad';
+    tiempo = en ? 'Christmas Time' : 'Navidad';
     colorTiempo = 'blanco';
-    tomo = 'Tomo I';
+    tomoNum = 'I';
     if (month === 12 && day >= 25) {
-      semana = 'Octava de Navidad';
+      semana = en ? 'Octave of Christmas' : 'Octava de Navidad';
       psalterWeek = 1;
       nivelTiempo = 9;
-      tituloTiempo = `Día ${day - 24}º dentro de la Octava de Navidad`;
+      tituloTiempo = en ? `Day ${day - 24} within the Octave of Christmas` : `Día ${day - 24}º dentro de la Octava de Navidad`;
     } else if (month === 1 && day === 1) {
-      semana = 'Octava de Navidad';
+      semana = en ? 'Octave of Christmas' : 'Octava de Navidad';
       psalterWeek = 1;
       nivelTiempo = 3;
     } else if (month === 1 && day < 6) {
-      semana = 'Tiempo de Navidad';
+      semana = en ? 'Christmas Time' : 'Tiempo de Navidad';
       psalterWeek = 2;
-      tituloTiempo = dow === 0 ? 'II Domingo después de Navidad' : 'Feria del Tiempo de Navidad';
+      tituloTiempo = dow === 0
+        ? (en ? 'Second Sunday after the Nativity' : 'II Domingo después de Navidad')
+        : (en ? 'Christmas Weekday' : 'Feria del Tiempo de Navidad');
       if (dow === 0) nivelTiempo = 6;
     } else {
-      semana = 'Tiempo de Navidad';
+      semana = en ? 'Christmas Time' : 'Tiempo de Navidad';
       psalterWeek = 1;
-      tituloTiempo = 'Feria después de Epifanía';
+      tituloTiempo = en ? 'Weekday after Epiphany' : 'Feria después de Epifanía';
     }
   } else if (dt > hitos.baptismSunday && dt < hitos.ashWednesday) {
-    tiempo = 'Tiempo Ordinario';
+    tiempoKey = 'ordinario';
+    tiempo = en ? 'Ordinary Time' : 'Tiempo Ordinario';
     semanaNum = Math.max(1, Math.round(diffDaysUTC(sundayOfWeek, hitos.baptismSunday) / 7) + 1);
-    semana = `${toRoman(semanaNum)} Semana del Tiempo Ordinario`;
+    semana = en ? `Week ${toRoman(semanaNum)} in Ordinary Time` : `${toRoman(semanaNum)} Semana del Tiempo Ordinario`;
     colorTiempo = 'verde';
-    tomo = 'Tomo III';
+    tomoNum = 'III';
     psalterWeek = ((semanaNum - 1) % 4) + 1;
     tituloTiempo = dow === 0
-      ? `${toRoman(semanaNum)} Domingo del Tiempo Ordinario`
-      : `Feria de la ${semana}`;
+      ? (en ? `${toRoman(semanaNum)} Sunday in Ordinary Time` : `${toRoman(semanaNum)} Domingo del Tiempo Ordinario`)
+      : (en ? `Weekday of ${semana}` : `Feria de la ${semana}`);
   } else if (dt >= hitos.ashWednesday && dt < hitos.easter) {
-    tomo = 'Tomo II';
+    tomoNum = 'II';
     if (dt < hitos.lent1) {
-      tiempo = 'Cuaresma';
-      semana = diffDaysUTC(dt, hitos.ashWednesday) === 0 ? 'Miércoles de Ceniza' : 'Días después de Ceniza';
+      tiempoKey = 'cuaresma';
+      tiempo = en ? 'Lent' : 'Cuaresma';
+      semana = diffDaysUTC(dt, hitos.ashWednesday) === 0
+        ? (en ? 'Ash Wednesday' : 'Miércoles de Ceniza')
+        : (en ? 'Days after Ash Wednesday' : 'Días después de Ceniza');
       colorTiempo = 'morado';
       psalterWeek = 4;
       nivelTiempo = 9;
-      tituloTiempo = 'Feria después de Ceniza';
+      tituloTiempo = en ? 'Weekday after Ash Wednesday' : 'Feria después de Ceniza';
     } else if (dt < hitos.palmSunday) {
-      tiempo = 'Cuaresma';
+      tiempoKey = 'cuaresma';
+      tiempo = en ? 'Lent' : 'Cuaresma';
       semanaNum = Math.floor(diffDaysUTC(dt, hitos.lent1) / 7) + 1;
-      semana = `${toRoman(semanaNum)} Semana de Cuaresma`;
+      semana = en ? `Week ${toRoman(semanaNum)} of Lent` : `${toRoman(semanaNum)} Semana de Cuaresma`;
       psalterWeek = ((semanaNum - 1) % 4) + 1;
       colorTiempo = (dow === 0 && semanaNum === 4) ? 'rosado' : 'morado';
       if (dow === 0) {
         nivelTiempo = 2;
-        tituloTiempo = `${toRoman(semanaNum)} Domingo de Cuaresma`;
+        tituloTiempo = en ? `${toRoman(semanaNum)} Sunday of Lent` : `${toRoman(semanaNum)} Domingo de Cuaresma`;
       } else {
         nivelTiempo = 9;
-        tituloTiempo = `Feria de la ${semana}`;
+        tituloTiempo = en ? `Weekday of ${semana}` : `Feria de la ${semana}`;
       }
     } else if (dt < hitos.holyThursday) {
-      tiempo = 'Semana Santa';
-      semana = 'Semana Santa';
+      tiempoKey = 'semana_santa';
+      tiempo = en ? 'Holy Week' : 'Semana Santa';
+      semana = en ? 'Holy Week' : 'Semana Santa';
       psalterWeek = 2;
       nivelTiempo = 2;
       colorTiempo = diffDaysUTC(dt, hitos.palmSunday) === 0 ? 'rojo' : 'morado';
-      const diasSantos = ['Domingo de Ramos', 'Lunes Santo', 'Martes Santo', 'Miércoles Santo'];
-      tituloTiempo = diasSantos[dow] || 'Semana Santa';
+      const diasSantos = en
+        ? ['Palm Sunday', 'Monday of Holy Week', 'Tuesday of Holy Week', 'Wednesday of Holy Week']
+        : ['Domingo de Ramos', 'Lunes Santo', 'Martes Santo', 'Miércoles Santo'];
+      tituloTiempo = diasSantos[dow] || (en ? 'Holy Week' : 'Semana Santa');
     } else {
-      tiempo = 'Sagrado Triduo Pascual';
-      semana = 'Sagrado Triduo Pascual';
+      tiempoKey = 'triduo';
+      tiempo = en ? 'Sacred Paschal Triduum' : 'Sagrado Triduo Pascual';
+      semana = en ? 'Sacred Paschal Triduum' : 'Sagrado Triduo Pascual';
       psalterWeek = 1;
       nivelTiempo = 1;
       esTriduo = true;
       colorTiempo = 'negro';
     }
   } else if (dt >= hitos.easter && dt <= hitos.pentecost) {
-    tiempo = 'Tiempo Pascual';
-    tomo = 'Tomo II';
+    tiempoKey = 'pascua';
+    tiempo = en ? 'Easter Time' : 'Tiempo Pascual';
+    tomoNum = 'II';
     semanaNum = Math.floor(diffDaysUTC(dt, hitos.easter) / 7) + 1;
     if (semanaNum === 1 || diffDaysUTC(dt, hitos.divineMercy) === 0) {
-      semana = 'Octava de Pascua';
+      semana = en ? 'Octave of Easter' : 'Octava de Pascua';
       colorTiempo = 'blanco';
       psalterWeek = 1;
       nivelTiempo = 2;
-      const nombresOctava = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
-      tituloTiempo = `${nombresOctava[dow]} de la Octava de Pascua`;
+      const nombresOctava = en
+        ? ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+        : ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+      tituloTiempo = en
+        ? `${nombresOctava[dow]} within the Octave of Easter`
+        : `${nombresOctava[dow]} de la Octava de Pascua`;
     } else {
-      semana = `${toRoman(semanaNum)} Semana de Pascua`;
+      semana = en ? `Week ${toRoman(semanaNum)} of Easter` : `${toRoman(semanaNum)} Semana de Pascua`;
       colorTiempo = 'blanco';
       psalterWeek = ((semanaNum - 1) % 4) + 1;
       if (dow === 0) {
         nivelTiempo = 2;
-        tituloTiempo = `${toRoman(semanaNum)} Domingo de Pascua`;
+        tituloTiempo = en ? `${toRoman(semanaNum)} Sunday of Easter` : `${toRoman(semanaNum)} Domingo de Pascua`;
       } else {
-        tituloTiempo = `Feria de la ${semana}`;
+        tituloTiempo = en ? `Weekday of ${semana}` : `Feria de la ${semana}`;
       }
     }
   } else {
-    tiempo = 'Tiempo Ordinario';
+    tiempoKey = 'ordinario';
+    tiempo = en ? 'Ordinary Time' : 'Tiempo Ordinario';
     const diffWeeks = Math.round(diffDaysUTC(hitos.cristoRey, sundayOfWeek) / 7);
     semanaNum = 34 - diffWeeks;
     if (semanaNum < 1) semanaNum = 1;
     if (semanaNum > 34) semanaNum = 34;
-    semana = `${toRoman(semanaNum)} Semana del Tiempo Ordinario`;
+    semana = en ? `Week ${toRoman(semanaNum)} in Ordinary Time` : `${toRoman(semanaNum)} Semana del Tiempo Ordinario`;
     colorTiempo = 'verde';
-    tomo = semanaNum > 17 ? 'Tomo IV' : 'Tomo III';
+    tomoNum = semanaNum > 17 ? 'IV' : 'III';
     psalterWeek = ((semanaNum - 1) % 4) + 1;
     tituloTiempo = dow === 0
-      ? `${toRoman(semanaNum)} Domingo del Tiempo Ordinario`
-      : `Feria de la ${semana}`;
+      ? (en ? `${toRoman(semanaNum)} Sunday in Ordinary Time` : `${toRoman(semanaNum)} Domingo del Tiempo Ordinario`)
+      : (en ? `Weekday of ${semana}` : `Feria de la ${semana}`);
   }
 
-  // Candidato móvil (Pascua, Triduo, Solemnidades trasladadas, Corpus, Sagrado Corazón...)
+  const tomo = en ? `Vol. ${tomoNum}` : `Tomo ${tomoNum}`;
+
   const mov = hitos.movilesMap.get(fechaISO) || null;
 
-  // Candidato fijo del Calendario Romano (evitando duplicar si fue trasladado este año)
   let fijo = null;
   if (mmdd !== '03-19' && mmdd !== '03-25' && mmdd !== '12-08') {
     fijo = FIESTAS_ROMANAS_FIJAS[mmdd] || null;
   }
 
-  // Candidato del índice del Santoral ACCAR
   const entradaSantoral = santoralIndex ? santoralIndex[mmdd] : null;
   let santoIndexObj = null;
   if (entradaSantoral && entradaSantoral.id && entradaSantoral.id !== 'feria') {
@@ -2624,17 +2734,19 @@ function calcularDiaLiturgicoCompleto(fechaISO, santoralIndex) {
     else if (rLow.includes('fiesta')) niv = 8;
     else if (rLow.includes('obligatoria')) niv = 10;
 
-    const nomBase = entradaSantoral.nombre || entradaSantoral.titulo || humanizarSlugSanto(entradaSantoral.id);
+    const nomBase = (en && entradaSantoral.nombre_en)
+      ? entradaSantoral.nombre_en
+      : (entradaSantoral.nombre || entradaSantoral.titulo || humanizarSlugSanto(entradaSantoral.id));
     santoIndexObj = {
       id: entradaSantoral.id,
       titulo: nomBase,
+      titulo_en: nomBase,
       rango: rTxt,
       nivel: niv,
       color: inferirColorPorTexto(nomBase, rTxt)
     };
   }
 
-  // Resolver celebración ganadora según la Tabla de los Días Litúrgicos
   let ganador = {
     titulo: tituloTiempo,
     rango: dow === 0 ? 'Domingo' : (nivelTiempo <= 9 ? 'Feria Privilegiada' : 'Feria'),
@@ -2649,13 +2761,13 @@ function calcularDiaLiturgicoCompleto(fechaISO, santoralIndex) {
     if (!cand) return;
     if (cand.nivel < ganador.nivel) {
       ganador = {
-        titulo: cand.titulo,
+        titulo: en ? (cand.titulo_en || cand.titulo) : cand.titulo,
         rango: cand.rango,
         nivel: cand.nivel,
         color: (nivelTiempo === 9 && cand.nivel >= 10) ? colorTiempo : cand.color,
         precepto: Boolean(cand.precepto) || dow === 0,
         ayuno: Boolean(cand.ayuno),
-        nota: cand.nota || '',
+        nota: en ? (cand.nota_en || cand.nota || '') : (cand.nota || ''),
         idSantoForzado: cand.idSantoForzado || null
       };
     }
@@ -2667,13 +2779,14 @@ function calcularDiaLiturgicoCompleto(fechaISO, santoralIndex) {
     evaluarCandidato(santoIndexObj);
   }
 
-  // En Cuaresma y ferias de diciembre (17-24), las memorias de santos pasan a conmemoración conservando el morado
-  if ((tiempo === 'Cuaresma' || (tiempo === 'Adviento' && month === 12 && day >= 17)) && ganador.nivel >= 10) {
+  if ((tiempoKey === 'cuaresma' || (tiempoKey === 'adviento' && month === 12 && day >= 17)) && ganador.nivel >= 10) {
     ganador.color = colorTiempo;
   }
 
   const idSantoMartirologio = ganador.idSantoForzado || (santoIndexObj ? santoIndexObj.id : null);
-  const nombreSantoMartirologio = santoIndexObj ? santoIndexObj.titulo : (fijo ? fijo.titulo : '');
+  const nombreSantoMartirologio = santoIndexObj
+    ? santoIndexObj.titulo
+    : (fijo ? (en ? (fijo.titulo_en || fijo.titulo) : fijo.titulo) : '');
   const esMayor = ganador.nivel <= 8 || dow === 0;
 
   return {
@@ -2682,6 +2795,7 @@ function calcularDiaLiturgicoCompleto(fechaISO, santoralIndex) {
     month,
     day,
     dow,
+    tiempoKey,
     tiempo,
     semana,
     semanaNum,
@@ -2690,22 +2804,24 @@ function calcularDiaLiturgicoCompleto(fechaISO, santoralIndex) {
     anioFerial,
     litYear,
     tomo,
-    salterio: `Salterio ${psalterWeek}ª Sem.`,
+    salterio: en ? `Psalter Week ${psalterWeek}` : `Salterio ${psalterWeek}ª Sem.`,
+    salterioCorto: en ? `Week ${psalterWeek}` : `${psalterWeek}ª Sem.`,
     titulo: ganador.titulo,
-    rango: ganador.rango,
+    rango: traducirRango(ganador.rango),
     nivel: ganador.nivel,
     color: ganador.color,
     precepto: ganador.precepto,
     ayuno: ganador.ayuno,
     nota: ganador.nota,
     esMayor,
-    oleoTemporada: obtenerOleoTemporada(tiempo, semanaNum, esTriduo),
+    oleoTemporada: obtenerOleoTemporada(tiempoKey, semanaNum, esTriduo),
     idSanto: idSantoMartirologio,
     nombreMartirologio: nombreSantoMartirologio
   };
 }
 
 function calcularProximoHitoDesde(fechaHoyISO) {
+  const en = esEn();
   const [y, m, d] = fechaHoyISO.split('-').map(Number);
   const hoyUTC = makeUTC(y, m, d);
 
@@ -2713,18 +2829,18 @@ function calcularProximoHitoDesde(fechaHoyISO) {
   [y, y + 1].forEach(yr => {
     const h = obtenerHitosAnuales(yr);
     candidatos.push(
-      { dt: makeUTC(yr, 1, 6), nombre: 'Epifanía del Señor' },
-      { dt: h.ashWednesday, nombre: 'Miércoles de Ceniza' },
-      { dt: h.palmSunday, nombre: 'Domingo de Ramos' },
-      { dt: h.holyThursday, nombre: 'Sagrado Triduo Pascual' },
-      { dt: h.easter, nombre: 'Pascua de Resurrección' },
-      { dt: h.pentecost, nombre: 'Domingo de Pentecostés' },
+      { dt: makeUTC(yr, 1, 6), nombre: en ? 'Epiphany of the Lord' : 'Epifanía del Señor' },
+      { dt: h.ashWednesday, nombre: en ? 'Ash Wednesday' : 'Miércoles de Ceniza' },
+      { dt: h.palmSunday, nombre: en ? 'Palm Sunday' : 'Domingo de Ramos' },
+      { dt: h.holyThursday, nombre: en ? 'Sacred Paschal Triduum' : 'Sagrado Triduo Pascual' },
+      { dt: h.easter, nombre: en ? 'Easter Sunday' : 'Pascua de Resurrección' },
+      { dt: h.pentecost, nombre: en ? 'Pentecost Sunday' : 'Domingo de Pentecostés' },
       { dt: h.corpusChristi, nombre: 'Corpus Christi' },
-      { dt: makeUTC(yr, 8, 15), nombre: 'Asunción de la Virgen' },
-      { dt: makeUTC(yr, 11, 1), nombre: 'Todos los Santos' },
-      { dt: h.cristoRey, nombre: 'Cristo Rey del Universo' },
-      { dt: h.advent1, nombre: 'I Domingo de Adviento' },
-      { dt: h.christmas, nombre: 'Natividad del Señor' }
+      { dt: makeUTC(yr, 8, 15), nombre: en ? 'Assumption of Mary' : 'Asunción de la Virgen' },
+      { dt: makeUTC(yr, 11, 1), nombre: en ? 'All Saints’ Day' : 'Todos los Santos' },
+      { dt: h.cristoRey, nombre: en ? 'Christ the King' : 'Cristo Rey del Universo' },
+      { dt: h.advent1, nombre: en ? 'First Sunday of Advent' : 'I Domingo de Adviento' },
+      { dt: h.christmas, nombre: en ? 'Nativity of the Lord' : 'Natividad del Señor' }
     );
   });
 
@@ -2733,9 +2849,9 @@ function calcularProximoHitoDesde(fechaHoyISO) {
   const faltan = diffDaysUTC(sig.dt, hoyUTC);
 
   let textoDias = '';
-  if (faltan === 0) textoDias = '¡Celebramos hoy!';
-  else if (faltan === 1) textoDias = 'Mañana · 1 día';
-  else textoDias = `Faltan ${faltan} días`;
+  if (faltan === 0) textoDias = en ? 'Celebrated today!' : '¡Celebramos hoy!';
+  else if (faltan === 1) textoDias = en ? 'Tomorrow · 1 day' : 'Mañana · 1 día';
+  else textoDias = en ? `In ${faltan} days` : `Faltan ${faltan} días`;
 
   return { nombre: sig.nombre, textoDias };
 }
@@ -2871,9 +2987,11 @@ function limpiarTextoBreve(html, maxLen = 175) {
 
 function renderizarMes() {
   if (!daysGrid) return;
+  const en = esEn();
+  const mesesArr = en ? NOMBRES_MESES.en : NOMBRES_MESES.es;
 
   if (yearInput) yearInput.value = viewYear;
-  if (monthTitleEl) monthTitleEl.textContent = `${NOMBRES_MESES[viewMonth]} ${viewYear}`;
+  if (monthTitleEl) monthTitleEl.textContent = `${mesesArr[viewMonth]} ${viewYear}`;
 
   ribbonBtns.forEach(btn => {
     btn.classList.toggle('active', parseInt(btn.getAttribute('data-month'), 10) === viewMonth);
@@ -2910,8 +3028,8 @@ function renderizarMes() {
 
     let marcaRango = '';
     if (info.nivel <= 3) marcaRango = '✠ Sol.';
-    else if (info.nivel <= 8) marcaRango = '✦ Fiesta';
-    else if (info.dow === 0) marcaRango = '✠ Dom.';
+    else if (info.nivel <= 8) marcaRango = en ? '✦ Feast' : '✦ Fiesta';
+    else if (info.dow === 0) marcaRango = en ? '✠ Sun.' : '✠ Dom.';
     else if (info.nivel === 10) marcaRango = '• Mem.';
 
     btn.innerHTML = `
@@ -2948,10 +3066,14 @@ function renderizarMes() {
   const textoCiclosMes = cicloInicio === cicloFin ? cicloInicio : `${cicloInicio}  →  ${cicloFin}`;
 
   if (printTitleEl) {
-    printTitleEl.textContent = `${NOMBRES_MESES[viewMonth]} ${viewYear} · Calendario Litúrgico`;
+    printTitleEl.textContent = en
+      ? `${mesesArr[viewMonth]} ${viewYear} · Liturgical Calendar`
+      : `${mesesArr[viewMonth]} ${viewYear} · Calendario Litúrgico`;
   }
   if (printSummaryEl) {
-    printSummaryEl.textContent = `${resumenTiempos}   |   Leccionario Romano: ${textoCiclosMes}`;
+    printSummaryEl.textContent = en
+      ? `${resumenTiempos}   |   Roman Lectionary: ${textoCiclosMes}`
+      : `${resumenTiempos}   |   Leccionario Romano: ${textoCiclosMes}`;
   }
   if (printCopyYearEl) {
     printCopyYearEl.textContent = new Date().getFullYear();
@@ -2964,32 +3086,36 @@ function renderizarTabulaPaschalis(year) {
   if (!paschalisGrid) return;
   if (paschalisYearEl) paschalisYearEl.textContent = year;
 
+  const en = esEn();
   const h = obtenerHitosAnuales(year);
+  const nextCycleLetter = (year + 1) % 3 === 1 ? 'A' : ((year + 1) % 3 === 2 ? 'B' : 'C');
+
   const listaHitos = [
-    { dt: makeUTC(year, 1, 6), titulo: 'Epifanía del Señor', sub: 'Manifestación mesiánica · Blanco' },
-    { dt: h.baptismSunday, titulo: 'Bautismo del Señor', sub: 'Cierre de Navidad · Blanco' },
-    { dt: h.ashWednesday, titulo: 'Miércoles de Ceniza', sub: 'Inicio de Cuaresma · Ayuno' },
-    { dt: h.palmSunday, titulo: 'Domingo de Ramos', sub: 'Entrada en Jerusalén · Rojo' },
-    { dt: h.holyThursday, titulo: 'Sagrado Triduo Pascual', sub: 'Cena, Pasión y Sepulcro' },
-    { dt: h.easter, titulo: 'Pascua de Resurrección', sub: 'Solemnidad Suprema · Blanco' },
-    { dt: h.ascension, titulo: 'Ascensión del Señor', sub: 'XL día pascual · Blanco' },
-    { dt: h.pentecost, titulo: 'Domingo de Pentecostés', sub: 'Don del Espíritu · Rojo' },
-    { dt: h.trinity, titulo: 'Santísima Trinidad', sub: 'Domingo post-Pentecostés' },
-    { dt: h.corpusChristi, titulo: 'Corpus Christi', sub: 'Santísimo Sacramento · Blanco' },
-    { dt: h.sacredHeart, titulo: 'Sagrado Corazón de Jesús', sub: 'Viernes post-Corpus · Blanco' },
-    { dt: h.cristoRey, titulo: 'Cristo Rey del Universo', sub: 'Corona del Año Litúrgico' },
-    { dt: h.advent1, titulo: 'I Domingo de Adviento', sub: `Inicio Ciclo ${(year + 1) % 3 === 1 ? 'A' : ((year + 1) % 3 === 2 ? 'B' : 'C')} · Morado` },
-    { dt: h.inmaculadaDate, titulo: 'Inmaculada Concepción', sub: 'Solemnidad Mariana · Celeste' },
-    { dt: h.gaudete, titulo: 'Domingo Gaudete', sub: 'III de Adviento · Vela Rosada' },
-    { dt: h.christmas, titulo: 'Natividad del Señor', sub: 'Solemnidad de Precepto · Oro' }
+    { dt: makeUTC(year, 1, 6), titulo: t('Epifanía del Señor', 'Epiphany of the Lord'), sub: t('Manifestación mesiánica · Blanco', 'Messianic manifestation · White') },
+    { dt: h.baptismSunday, titulo: t('Bautismo del Señor', 'Baptism of the Lord'), sub: t('Cierre de Navidad · Blanco', 'Close of Christmas · White') },
+    { dt: h.ashWednesday, titulo: t('Miércoles de Ceniza', 'Ash Wednesday'), sub: t('Inicio de Cuaresma · Ayuno', 'Start of Lent · Fasting') },
+    { dt: h.palmSunday, titulo: t('Domingo de Ramos', 'Palm Sunday'), sub: t('Entrada en Jerusalén · Rojo', 'Entry into Jerusalem · Red') },
+    { dt: h.holyThursday, titulo: t('Sagrado Triduo Pascual', 'Sacred Paschal Triduum'), sub: t('Cena, Pasión y Sepulcro', 'Supper, Passion & Tomb') },
+    { dt: h.easter, titulo: t('Pascua de Resurrección', 'Easter Sunday'), sub: t('Solemnidad Suprema · Blanco', 'Supreme Solemnity · White') },
+    { dt: h.ascension, titulo: t('Ascensión del Señor', 'Ascension of the Lord'), sub: t('XL día pascual · Blanco', '40th day of Easter · White') },
+    { dt: h.pentecost, titulo: t('Domingo de Pentecostés', 'Pentecost Sunday'), sub: t('Don del Espíritu · Rojo', 'Gift of the Spirit · Red') },
+    { dt: h.trinity, titulo: t('Santísima Trinidad', 'Most Holy Trinity'), sub: t('Domingo post-Pentecostés', 'Sunday after Pentecost') },
+    { dt: h.corpusChristi, titulo: 'Corpus Christi', sub: t('Santísimo Sacramento · Blanco', 'Blessed Sacrament · White') },
+    { dt: h.sacredHeart, titulo: t('Sagrado Corazón de Jesús', 'Sacred Heart of Jesus'), sub: t('Viernes post-Corpus · Blanco', 'Friday after Corpus · White') },
+    { dt: h.cristoRey, titulo: t('Cristo Rey del Universo', 'Christ the King'), sub: t('Corona del Año Litúrgico', 'Crown of the Liturgical Year') },
+    { dt: h.advent1, titulo: t('I Domingo de Adviento', 'First Sunday of Advent'), sub: en ? `Start of Cycle ${nextCycleLetter} · Violet` : `Inicio Ciclo ${nextCycleLetter} · Morado` },
+    { dt: h.inmaculadaDate, titulo: t('Inmaculada Concepción', 'Immaculate Conception'), sub: t('Solemnidad Mariana · Celeste', 'Marian Solemnity · Blue') },
+    { dt: h.gaudete, titulo: t('Domingo Gaudete', 'Gaudete Sunday'), sub: t('III de Adviento · Vela Rosada', '3rd of Advent · Rose Candle') },
+    { dt: h.christmas, titulo: t('Natividad del Señor', 'Nativity of the Lord'), sub: t('Solemnidad de Precepto · Oro', 'Holy Day of Obligation · Gold') }
   ];
 
   const fmtCorto = { day: 'numeric', month: 'short' };
+  const locale = en ? 'en-US' : 'es-ES';
   paschalisGrid.innerHTML = '';
 
   listaHitos.forEach(item => {
     const iso = formatISOUTC(item.dt);
-    const fechaTxt = new Date(`${iso}T12:00:00`).toLocaleDateString('es-ES', fmtCorto);
+    const fechaTxt = new Date(`${iso}T12:00:00`).toLocaleDateString(locale, fmtCorto);
     const card = document.createElement('button');
     card.type = 'button';
     card.className = 'accar-paschalis-card';
@@ -3010,6 +3136,7 @@ function renderizarTabulaPaschalis(year) {
 }
 
 async function seleccionarFecha(fechaISO, hacerScrollMovil = false) {
+  const en = esEn();
   const miToken = ++inspectorToken;
   selectedISO = fechaISO;
 
@@ -3019,7 +3146,6 @@ async function seleccionarFecha(fechaISO, hacerScrollMovil = false) {
 
   const info = calcularDiaLiturgicoCompleto(fechaISO, santoralIndexData);
 
-  // Actualizar atmósfera superior y relicario lateral
   root?.setAttribute('data-tiempo', info.color);
   inspectorEl?.setAttribute('data-color', info.color);
 
@@ -3028,12 +3154,14 @@ async function seleccionarFecha(fechaISO, hacerScrollMovil = false) {
   }
   if (heroSub) {
     const inicioLit = info.litYear - 1;
-    heroSub.textContent = `Año Litúrgico ${inicioLit}–${info.litYear} · ${info.ciclo} Dominical · ${info.anioFerial} Ferial`;
+    heroSub.textContent = en
+      ? `Liturgical Year ${inicioLit}–${info.litYear} · Sunday ${info.ciclo} · Weekday ${info.anioFerial}`
+      : `Año Litúrgico ${inicioLit}–${info.litYear} · ${info.ciclo} Dominical · ${info.anioFerial} Ferial`;
   }
   if (statTiempo) statTiempo.textContent = info.tiempo;
   if (statSemana) statSemana.textContent = info.semana;
   if (statCiclo) statCiclo.textContent = `${info.ciclo} · ${info.anioFerial}`;
-  if (statAnioLit) statAnioLit.textContent = `Año Civil ${info.year}`;
+  if (statAnioLit) statAnioLit.textContent = en ? `Civil Year ${info.year}` : `Año Civil ${info.year}`;
   if (statTomo) statTomo.textContent = info.tomo;
   if (statSalterio) statSalterio.textContent = info.salterio;
 
@@ -3041,8 +3169,7 @@ async function seleccionarFecha(fechaISO, hacerScrollMovil = false) {
   if (statProxNombre) statProxNombre.textContent = prox.nombre;
   if (statProxDias) statProxDias.textContent = prox.textoDias;
 
-  // Cabecera del Inspector
-  const fechaLarga = new Date(`${fechaISO}T12:00:00`).toLocaleDateString('es-ES', {
+  const fechaLarga = new Date(`${fechaISO}T12:00:00`).toLocaleDateString(en ? 'en-US' : 'es-ES', {
     weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
   });
   if (inspFecha) inspFecha.textContent = fechaLarga.charAt(0).toUpperCase() + fechaLarga.slice(1);
@@ -3066,22 +3193,22 @@ async function seleccionarFecha(fechaISO, hacerScrollMovil = false) {
     }
   }
 
-  if (inspMetaColor) inspMetaColor.textContent = NOMBRES_COLORES[info.color] || 'Verde';
+  const colorObj = NOMBRES_COLORES[info.color] || NOMBRES_COLORES.verde;
+  if (inspMetaColor) inspMetaColor.textContent = en ? colorObj.en : colorObj.es;
   if (inspMetaCiclo) inspMetaCiclo.textContent = `${info.ciclo} · ${info.anioFerial}`;
-  if (inspMetaSalterio) inspMetaSalterio.textContent = info.salterio.replace(/^Salterio\s*/i, '');
+  if (inspMetaSalterio) inspMetaSalterio.textContent = info.salterioCorto;
   if (inspMetaTomo) inspMetaTomo.textContent = info.tomo;
 
   if (inspMartBox) inspMartBox.style.display = 'none';
   if (inspBtnSanto) inspBtnSanto.style.display = 'none';
   if (inspReadingsList) {
-    inspReadingsList.innerHTML = '<span class="accar-insp-loading">Consultando citas bíblicas...</span>';
+    inspReadingsList.innerHTML = `<span class="accar-insp-loading">${t('Consultando citas bíblicas...', 'Consulting biblical citations...')}</span>`;
   }
 
   if (hacerScrollMovil && window.innerWidth <= 1080) {
     inspectorEl?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
-  // Enriquecimiento asíncrono con Firestore (retrato y biografía del santo) y API del Leccionario
   const [fichaSanto, dataEv] = await Promise.all([
     obtenerFichaSantoFirestore(info.idSanto),
     obtenerLecturasDiaAPI(fechaISO)
@@ -3089,18 +3216,20 @@ async function seleccionarFecha(fechaISO, hacerScrollMovil = false) {
 
   if (miToken !== inspectorToken || !document.getElementById('accar-calendario-root')) return;
 
+  const enActual = esEn();
+
   if (fichaSanto) {
-    const nombreReal = fichaSanto.nombre_completo || info.nombreMartirologio || info.titulo;
+    const nombreReal = (enActual && fichaSanto.nombre_en)
+      ? fichaSanto.nombre_en
+      : (fichaSanto.nombre_completo || info.nombreMartirologio || info.titulo);
     const nombreCorto = nombreReal.split(',')[0].trim();
 
-    // Si hoy no es un domingo privilegiado ni solemnidad del Señor, refinar el título principal con el nombre exacto de Firestore
     if (info.nivel >= 7 && !info.idSantoForzado) {
       if (inspTitulo) inspTitulo.textContent = nombreCorto;
       const celdaActiva = document.querySelector(`#cal-days-grid .accar-cal-day[data-date="${fechaISO}"] .accar-day-title`);
       if (celdaActiva) celdaActiva.textContent = nombreCorto;
     }
 
-    // Mostrar óleo vertical del santo si no es día supremo sin retrato propio
     let imgSanto = String(fichaSanto.imagen || '').replace(/^(\.\.\/)+/, '');
     if (imgSanto && !imgSanto.startsWith('http') && !imgSanto.startsWith('/')) {
       imgSanto = '/' + imgSanto;
@@ -3113,7 +3242,10 @@ async function seleccionarFecha(fechaISO, hacerScrollMovil = false) {
 
     if (inspMartBox && inspMartNombre && inspMartResumen) {
       inspMartNombre.textContent = nombreReal;
-      inspMartResumen.textContent = limpiarTextoBreve(fichaSanto.biografia || fichaSanto.patronazgo);
+      const bioRaw = enActual
+        ? (fichaSanto.biografia_en || fichaSanto.patronazgo_en || fichaSanto.biografia || fichaSanto.patronazgo)
+        : (fichaSanto.biografia || fichaSanto.patronazgo);
+      inspMartResumen.textContent = limpiarTextoBreve(bioRaw);
       inspMartBox.style.display = 'block';
     }
 
@@ -3127,7 +3259,9 @@ async function seleccionarFecha(fechaISO, hacerScrollMovil = false) {
   } else if (info.nombreMartirologio && info.nombreMartirologio !== info.titulo) {
     if (inspMartBox && inspMartNombre && inspMartResumen) {
       inspMartNombre.textContent = info.nombreMartirologio;
-      inspMartResumen.textContent = 'Conmemorado en esta fecha en el Martirologio Romano.';
+      inspMartResumen.textContent = enActual
+        ? 'Commemorated on this date in the Roman Martyrology.'
+        : 'Conmemorado en esta fecha en el Martirologio Romano.';
       inspMartBox.style.display = 'block';
     }
   }
@@ -3135,18 +3269,33 @@ async function seleccionarFecha(fechaISO, hacerScrollMovil = false) {
   if (inspReadingsList) {
     const lecturas = dataEv?.readings || [];
     if (lecturas.length > 0) {
-      const etiquetas = { FR: '1ª Lectura', PS: 'Salmo', SR: '2ª Lectura', GSP: 'Evangelio' };
+      const etiquetas = enActual
+        ? { FR: '1st Reading', PS: 'Psalm', SR: '2nd Reading', GSP: 'Gospel' }
+        : { FR: '1ª Lectura', PS: 'Salmo', SR: '2ª Lectura', GSP: 'Evangelio' };
       const filas = lecturas
         .filter(r => etiquetas[r.type])
         .map(r => {
           const ref = String(r.referencia || r.title || '').replace(/:$/, '').trim();
           return `<div class="accar-insp-reading-row"><strong>${etiquetas[r.type]}</strong><span>${ref}</span></div>`;
         });
-      inspReadingsList.innerHTML = filas.join('') || '<span class="accar-insp-loading">Consulta el texto íntegro en la sala de Lecturas.</span>';
+      inspReadingsList.innerHTML = filas.join('') || `<span class="accar-insp-loading">${enActual ? 'Read the full texts in the Daily Readings hall.' : 'Consulta el texto íntegro en la sala de Lecturas.'}</span>`;
     } else {
-      inspReadingsList.innerHTML = '<span class="accar-insp-loading">Abre el Leccionario u Oficio Divino para consultar los textos propios.</span>';
+      inspReadingsList.innerHTML = `<span class="accar-insp-loading">${enActual ? 'Open the Lectionary or Divine Office to read the proper texts.' : 'Abre el Leccionario u Oficio Divino para consultar los textos propios.'}</span>`;
     }
   }
+}
+
+function sincronizarAtributosCalendario() {
+  if (!root || !document.body.contains(root)) return;
+  const en = esEn();
+  root.querySelectorAll('[data-aria-es], [data-aria-en]').forEach(el => {
+    const v = el.getAttribute(en ? 'data-aria-en' : 'data-aria-es');
+    if (v) el.setAttribute('aria-label', v);
+  });
+  root.querySelectorAll('[data-title-es], [data-title-en]').forEach(el => {
+    const v = el.getAttribute(en ? 'data-title-en' : 'data-title-es');
+    if (v) el.setAttribute('title', v);
+  });
 }
 
 // Eventos de navegación
@@ -3210,6 +3359,26 @@ chkOnlySolemn?.addEventListener('change', (e) => {
   daysGrid?.classList.toggle('dim-non-solemn', Boolean(e.target.checked));
 });
 
+// Sincronización en vivo al alternar ES | EN
+function alCambiarIdiomaCalendario() {
+  if (!document.getElementById('accar-calendario-root')) {
+    if (window.__accarCalendarioLangListener) {
+      window.removeEventListener('accar:langchange', window.__accarCalendarioLangListener);
+      window.__accarCalendarioLangListener = null;
+    }
+    return;
+  }
+  sincronizarAtributosCalendario();
+  renderizarMes();
+  seleccionarFecha(selectedISO, false);
+}
+
+if (window.__accarCalendarioLangListener) {
+  window.removeEventListener('accar:langchange', window.__accarCalendarioLangListener);
+}
+window.__accarCalendarioLangListener = alCambiarIdiomaCalendario;
+window.addEventListener('accar:langchange', window.__accarCalendarioLangListener);
+
 // Vigilante automático de medianoche local del visitante
 if (window.__accarCalendarioMidnightTimer) {
   clearInterval(window.__accarCalendarioMidnightTimer);
@@ -3238,6 +3407,7 @@ window.__accarCalendarioMidnightTimer = setInterval(() => {
 (async function iniciarCalendarioPerpetuo() {
   await asegurarSantoralIndex();
   if (!document.getElementById('accar-calendario-root')) return;
+  sincronizarAtributosCalendario();
   renderizarMes();
   seleccionarFecha(hoyLocalISO, false);
 })();
