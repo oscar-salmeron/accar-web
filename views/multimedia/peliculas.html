@@ -1,4 +1,4 @@
-<!-- ===== ACCAR | CATÁLOGO MULTIMEDIA (PELÍCULAS) ===== -->
+<!-- ===== ACCAR | CATÁLOGO MULTIMEDIA (PELÍCULAS · BILINGÜE ES | EN) ===== -->
 <section id="accar-multimedia-root" class="accar-peliculas-page">
 
   <div class="accar-peliculas-inner">
@@ -12,10 +12,10 @@
       </div>
 
       <div class="accar-mm-title-wrap">
-        <h1 class="accar-mm-title">Catálogo Multimedia</h1>
+        <h1 class="accar-mm-title" data-es="Catálogo Multimedia" data-en="Multimedia Catalog">Catálogo Multimedia</h1>
       </div>
 
-      <p class="accar-mm-desc">
+      <p class="accar-mm-desc" data-html-es="Formación, defensa y explicación de la fe católica a través del cine,<br class=&quot;accar-salto-editorial&quot;> series y documentales fieles al Magisterio de la Iglesia." data-html-en="Formation, defense, and explanation of the Catholic faith through cinema,<br class=&quot;accar-salto-editorial&quot;> series, and documentaries faithful to the Magisterium of the Church.">
         Formación, defensa y explicación de la fe católica a través del cine,<br class="accar-salto-editorial">
         series y documentales fieles al Magisterio de la Iglesia.
       </p>
@@ -27,8 +27,8 @@
             <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
           </svg>
         </span>
-        <input type="text" id="accar-buscador-input" placeholder="Buscar película, santo, Papa o lección..." autocomplete="off" aria-label="Buscar en el catálogo multimedia">
-        <button type="button" id="accar-buscador-limpiar" onclick="window.limpiarBusquedaMultimedia()" style="display: none;" aria-label="Limpiar búsqueda">✕</button>
+        <input type="text" id="accar-buscador-input" placeholder="Buscar película, santo, Papa o lección..." data-placeholder-es="Buscar película, santo, Papa o lección..." data-placeholder-en="Search movie, saint, Pope, or lesson..." autocomplete="off" aria-label="Buscar en el catálogo multimedia" data-aria-es="Buscar en el catálogo multimedia" data-aria-en="Search multimedia catalog">
+        <button type="button" id="accar-buscador-limpiar" onclick="window.limpiarBusquedaMultimedia()" style="display: none;" aria-label="Limpiar búsqueda" data-aria-es="Limpiar búsqueda" data-aria-en="Clear search">✕</button>
       </div>
     </header>
 
@@ -38,13 +38,13 @@
     <div id="accar-vista-busqueda" class="accar-peliculas-container" style="display: none;">
       <div class="accar-detalle-header">
         <div class="accar-detalle-nav">
-          <button type="button" onclick="window.limpiarBusquedaMultimedia()" class="accar-btn-volver">
+          <button type="button" onclick="window.limpiarBusquedaMultimedia()" class="accar-btn-volver" data-es="← Volver a Categorías" data-en="← Back to Categories">
             ← Volver a Categorías
           </button>
         </div>
 
         <div class="accar-sub-title-wrap">
-          <h2 id="accar-titulo-busqueda" class="accar-sub-title">Resultados de búsqueda</h2>
+          <h2 id="accar-titulo-busqueda" class="accar-sub-title" data-es="Resultados de búsqueda" data-en="Search Results">Resultados de búsqueda</h2>
         </div>
         <span id="accar-contador-busqueda" class="accar-mm-contador"></span>
       </div>
@@ -61,73 +61,73 @@
         <article class="accar-categoria-card" onclick="window.abrirCategoria('dios')" role="button" tabindex="0">
           <div class="accar-img-wrap">
             <img src="/assets/img/cat_madre_dios_eucaristia.jpg" alt="Nuestro Señor Jesucristo" loading="lazy">
-            <div class="accar-overlay"><span class="accar-btn-explorar">Explorar →</span></div>
+            <div class="accar-overlay"><span class="accar-btn-explorar" data-es="Explorar →" data-en="Explore →">Explorar →</span></div>
           </div>
-          <div class="accar-info"><h3>Nuestro Señor Jesucristo</h3></div>
+          <div class="accar-info"><h3 data-es="Nuestro Señor Jesucristo" data-en="Our Lord Jesus Christ">Nuestro Señor Jesucristo</h3></div>
         </article>
 
         <article class="accar-categoria-card" onclick="window.abrirCategoria('maria')" role="button" tabindex="0">
           <div class="accar-img-wrap">
             <img src="/assets/img/cat_madre_santa_maria.jpg" alt="Santa María Madre de Dios" loading="lazy">
-            <div class="accar-overlay"><span class="accar-btn-explorar">Explorar →</span></div>
+            <div class="accar-overlay"><span class="accar-btn-explorar" data-es="Explorar →" data-en="Explore →">Explorar →</span></div>
           </div>
-          <div class="accar-info"><h3>Santa María Madre de Dios</h3></div>
+          <div class="accar-info"><h3 data-es="Santa María Madre de Dios" data-en="Holy Mary, Mother of God">Santa María Madre de Dios</h3></div>
         </article>
 
         <article class="accar-categoria-card" onclick="window.abrirCategoria('santos')" role="button" tabindex="0">
           <div class="accar-img-wrap">
             <img src="/assets/img/cat_madre_vida_santos.jpg" alt="Vida de los Santos" loading="lazy">
-            <div class="accar-overlay"><span class="accar-btn-explorar">Explorar →</span></div>
+            <div class="accar-overlay"><span class="accar-btn-explorar" data-es="Explorar →" data-en="Explore →">Explorar →</span></div>
           </div>
-          <div class="accar-info"><h3>Vida de los Santos</h3></div>
+          <div class="accar-info"><h3 data-es="Vida de los Santos" data-en="Lives of the Saints">Vida de los Santos</h3></div>
         </article>
 
         <article class="accar-categoria-card" onclick="window.abrirCategoria('iglesia')" role="button" tabindex="0">
           <div class="accar-img-wrap">
             <img src="/assets/img/cat_madre_iglesia_fe.jpg" alt="Iglesia, Fe y Vocación" loading="lazy">
-            <div class="accar-overlay"><span class="accar-btn-explorar">Explorar →</span></div>
+            <div class="accar-overlay"><span class="accar-btn-explorar" data-es="Explorar →" data-en="Explore →">Explorar →</span></div>
           </div>
-          <div class="accar-info"><h3>Iglesia, Fe y Vocación</h3></div>
+          <div class="accar-info"><h3 data-es="Iglesia, Fe y Vocación" data-en="Church, Faith &amp; Vocation">Iglesia, Fe y Vocación</h3></div>
         </article>
 
         <article class="accar-categoria-card" onclick="window.abrirCategoria('biblia')" role="button" tabindex="0">
           <div class="accar-img-wrap">
             <img src="/assets/img/cat_madre_personajes_biblia.jpg" alt="Personajes de la Biblia" loading="lazy">
-            <div class="accar-overlay"><span class="accar-btn-explorar">Explorar →</span></div>
+            <div class="accar-overlay"><span class="accar-btn-explorar" data-es="Explorar →" data-en="Explore →">Explorar →</span></div>
           </div>
-          <div class="accar-info"><h3>Personajes de la Biblia</h3></div>
+          <div class="accar-info"><h3 data-es="Personajes de la Biblia" data-en="Biblical Figures">Personajes de la Biblia</h3></div>
         </article>
 
         <article class="accar-categoria-card" onclick="window.abrirCategoria('documentales')" role="button" tabindex="0">
           <div class="accar-img-wrap">
             <img src="/assets/img/cat_madre_series_documentales.jpg" alt="Series y Documentales" loading="lazy">
-            <div class="accar-overlay"><span class="accar-btn-explorar">Explorar →</span></div>
+            <div class="accar-overlay"><span class="accar-btn-explorar" data-es="Explorar →" data-en="Explore →">Explorar →</span></div>
           </div>
-          <div class="accar-info"><h3>Series y Documentales</h3></div>
+          <div class="accar-info"><h3 data-es="Series y Documentales" data-en="Series &amp; Documentaries">Series y Documentales</h3></div>
         </article>
 
         <article class="accar-categoria-card" onclick="window.abrirCategoria('papas')" role="button" tabindex="0">
           <div class="accar-img-wrap">
             <img src="/assets/img/cat_madre_sucesores_pedro.jpg" alt="Sucesores de Pedro" loading="lazy">
-            <div class="accar-overlay"><span class="accar-btn-explorar">Explorar →</span></div>
+            <div class="accar-overlay"><span class="accar-btn-explorar" data-es="Explorar →" data-en="Explore →">Explorar →</span></div>
           </div>
-          <div class="accar-info"><h3>Sucesores de Pedro (Papas)</h3></div>
+          <div class="accar-info"><h3 data-es="Sucesores de Pedro (Papas)" data-en="Successors of Peter (Popes)">Sucesores de Pedro (Papas)</h3></div>
         </article>
 
         <article class="accar-categoria-card" onclick="window.abrirCategoria('catequesis')" role="button" tabindex="0">
           <div class="accar-img-wrap">
             <img src="/assets/img/cat_madre_catequesis_respuestas.jpg" alt="Catequesis Respuestas" loading="lazy">
-            <div class="accar-overlay"><span class="accar-btn-explorar">Explorar →</span></div>
+            <div class="accar-overlay"><span class="accar-btn-explorar" data-es="Explorar →" data-en="Explore →">Explorar →</span></div>
           </div>
-          <div class="accar-info"><h3>Catequesis Respuestas</h3></div>
+          <div class="accar-info"><h3 data-es="Catequesis Respuestas" data-en="Catechesis &amp; Answers">Catequesis Respuestas</h3></div>
         </article>
 
         <article class="accar-categoria-card" onclick="window.abrirCategoria('apologetica')" role="button" tabindex="0">
           <div class="accar-img-wrap">
             <img src="/assets/img/cat_madre_apologetica_catolica.jpg" alt="Apologética Católica" loading="lazy">
-            <div class="accar-overlay"><span class="accar-btn-explorar">Explorar →</span></div>
+            <div class="accar-overlay"><span class="accar-btn-explorar" data-es="Explorar →" data-en="Explore →">Explorar →</span></div>
           </div>
-          <div class="accar-info"><h3>Apologética Católica</h3></div>
+          <div class="accar-info"><h3 data-es="Apologética Católica" data-en="Catholic Apologetics">Apologética Católica</h3></div>
         </article>
 
       </div>
@@ -139,13 +139,13 @@
     <div id="accar-vista-detalle" class="accar-peliculas-container" style="display: none;">
       <div class="accar-detalle-header">
         <div class="accar-detalle-nav">
-          <button type="button" onclick="window.volverAlCatalogo()" class="accar-btn-volver">
+          <button type="button" onclick="window.volverAlCatalogo()" class="accar-btn-volver" data-es="← Volver a Categorías" data-en="← Back to Categories">
             ← Volver a Categorías
           </button>
         </div>
 
         <div class="accar-sub-title-wrap">
-          <h2 id="accar-titulo-categoria" class="accar-sub-title">Categoría</h2>
+          <h2 id="accar-titulo-categoria" class="accar-sub-title" data-es="Categoría" data-en="Category">Categoría</h2>
         </div>
         <span id="accar-contador-categoria" class="accar-mm-contador"></span>
       </div>
@@ -162,7 +162,7 @@
     <div class="accar-lightbox-backdrop" onclick="window.cerrarTeatro()"></div>
 
     <div class="accar-teatro-contenedor">
-      <button type="button" class="accar-teatro-cerrar" onclick="window.cerrarTeatro()" aria-label="Cerrar reproductor">✕</button>
+      <button type="button" class="accar-teatro-cerrar" onclick="window.cerrarTeatro()" aria-label="Cerrar reproductor" data-aria-es="Cerrar reproductor" data-aria-en="Close player">✕</button>
 
       <div class="accar-teatro-estructura">
         <div class="accar-teatro-pantalla">
@@ -173,7 +173,7 @@
 
         <div class="accar-teatro-ficha">
           <div class="accar-ficha-badges">
-            <span id="accar-ficha-ano" class="accar-badge-ano">Cine</span>
+            <span id="accar-ficha-ano" class="accar-badge-ano" data-es="Cine" data-en="Cinema">Cine</span>
             <span id="accar-ficha-cat" class="accar-badge-cat">ACCAR</span>
           </div>
 
@@ -186,7 +186,7 @@
           </div>
 
           <a id="accar-enlace-externo" href="#" target="_blank" rel="noopener noreferrer" class="accar-btn-externo">
-            <span>Abrir en pestaña externa</span>
+            <span data-es="Abrir en pestaña externa" data-en="Open in new tab">Abrir en pestaña externa</span>
             <span aria-hidden="true">↗</span>
           </a>
         </div>
@@ -941,6 +941,49 @@
 <script>
 (function() {
   const root = document.getElementById('accar-multimedia-root');
+  if (!root) return;
+
+  function esEn() {
+    if (typeof window.getAccarLang === 'function') return window.getAccarLang() === 'en';
+    return (document.documentElement.lang || '').toLowerCase().startsWith('en');
+  }
+
+  const TITULOS_CAT_I18N = {
+    dios:         { es: 'Nuestro Señor Jesucristo', en: 'Our Lord Jesus Christ' },
+    maria:        { es: 'Santa María Madre de Dios', en: 'Holy Mary, Mother of God' },
+    santos:       { es: 'Vida de los Santos', en: 'Lives of the Saints' },
+    iglesia:      { es: 'Iglesia, Fe y Vocación', en: 'Church, Faith & Vocation' },
+    biblia:       { es: 'Personajes de la Biblia', en: 'Biblical Figures' },
+    documentales: { es: 'Series y Documentales', en: 'Series & Documentaries' },
+    papas:        { es: 'Sucesores de Pedro (Papas)', en: 'Successors of Peter (Popes)' },
+    catequesis:   { es: 'Catequesis Respuestas', en: 'Catechesis & Answers' },
+    apologetica:  { es: 'Apologética Católica', en: 'Catholic Apologetics' }
+  };
+
+  function obtenerNombreCategoria(idCat) {
+    const en = esEn();
+    if (TITULOS_CAT_I18N[idCat]) {
+      return en ? TITULOS_CAT_I18N[idCat].en : TITULOS_CAT_I18N[idCat].es;
+    }
+    if (!en && window.titulosCategorias && window.titulosCategorias[idCat]) {
+      return window.titulosCategorias[idCat];
+    }
+    return en ? 'ACCAR Catalog' : 'Catálogo ACCAR';
+  }
+
+  function obtenerTituloPelicula(item) {
+    if (!item) return '';
+    return esEn() ? (item.titulo_en || item.titulo || '') : (item.titulo || '');
+  }
+
+  function obtenerSinopsisPelicula(item) {
+    const fallback = esEn()
+      ? 'Formation and defense of the Catholic faith through audiovisual works faithful to the Magisterium of the Church.'
+      : 'Formación y defensa de la fe católica mediante material audiovisual fiel al Magisterio de la Iglesia.';
+    if (!item) return fallback;
+    return esEn() ? (item.sinopsis_en || item.sinopsis || fallback) : (item.sinopsis || fallback);
+  }
+
   const seccionMadre = document.getElementById('accar-seccion-madre');
   const vistaDetalle = document.getElementById('accar-vista-detalle');
   const vistaBusqueda = document.getElementById('accar-vista-busqueda');
@@ -959,6 +1002,9 @@
   const fichaCat = document.getElementById('accar-ficha-cat');
   const fichaTitulo = document.getElementById('accar-ficha-titulo');
   const fichaSinopsis = document.getElementById('accar-ficha-sinopsis');
+
+  let categoriaActiva = null;
+  let teatroActivo = null;
 
   function normalizarTexto(str) {
     return String(str || '')
@@ -1027,14 +1073,15 @@
   }
 
   function crearTarjetaHtml(idCategoria, index, item) {
-    const tituloSeguro = escapeHtml(item.titulo);
+    const tituloSeguro = escapeHtml(obtenerTituloPelicula(item));
     const imagenSegura = escapeHtml(item.imagen);
+    const btnPlayTxt = esEn() ? 'Play ▶' : 'Reproducir ▶';
     return `
       <article class="accar-categoria-card" onclick="window.abrirTeatro('${escapeHtml(idCategoria)}', ${index})" role="button" tabindex="0">
         <div class="accar-img-wrap">
           <img src="/assets/img/${imagenSegura}" alt="${tituloSeguro}" loading="lazy">
           <div class="accar-overlay">
-            <span class="accar-btn-explorar">Reproducir ▶</span>
+            <span class="accar-btn-explorar">${btnPlayTxt}</span>
           </div>
         </div>
         <div class="accar-info">
@@ -1058,34 +1105,45 @@
 
   activarTecladoTarjetas(seccionMadre);
 
+  function renderizarCategoriaActiva(hacerScroll) {
+    if (!categoriaActiva || !window.dbMultimedia || !window.dbMultimedia[categoriaActiva]) return;
+    const en = esEn();
+    const listado = window.dbMultimedia[categoriaActiva];
+
+    tituloCategoria.textContent = obtenerNombreCategoria(categoriaActiva);
+    contadorCategoria.textContent = listado.length === 1
+      ? (en ? '1 title available' : '1 título disponible')
+      : (en ? listado.length + ' titles available' : listado.length + ' títulos disponibles');
+
+    gridPeliculas.innerHTML = '';
+
+    if (listado.length === 0) {
+      gridPeliculas.innerHTML = `<p class="accar-mm-vacio">${en
+        ? 'Multimedia content for this doctrinal section will be added soon.'
+        : 'Próximamente se añadirá el contenido multimedia para esta sección doctrinal.'}</p>`;
+    } else {
+      listado.forEach(function(item, index) {
+        gridPeliculas.insertAdjacentHTML('beforeend', crearTarjetaHtml(categoriaActiva, index, item));
+      });
+      activarTecladoTarjetas(gridPeliculas);
+    }
+
+    seccionMadre.style.display = 'none';
+    vistaBusqueda.style.display = 'none';
+    vistaDetalle.style.display = 'block';
+    if (hacerScroll && root) root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   window.abrirCategoria = function(idCategoria) {
     asegurarBaseDatos(function() {
       if (!window.dbMultimedia || !window.dbMultimedia[idCategoria]) return;
-
-      const listado = window.dbMultimedia[idCategoria];
-      tituloCategoria.textContent = (window.titulosCategorias && window.titulosCategorias[idCategoria]) || 'Catálogo ACCAR';
-      contadorCategoria.textContent = listado.length === 1
-        ? '1 título disponible'
-        : listado.length + ' títulos disponibles';
-      gridPeliculas.innerHTML = '';
-
-      if (listado.length === 0) {
-        gridPeliculas.innerHTML = '<p class="accar-mm-vacio">Próximamente se añadirá el contenido multimedia para esta sección doctrinal.</p>';
-      } else {
-        listado.forEach(function(item, index) {
-          gridPeliculas.insertAdjacentHTML('beforeend', crearTarjetaHtml(idCategoria, index, item));
-        });
-        activarTecladoTarjetas(gridPeliculas);
-      }
-
-      seccionMadre.style.display = 'none';
-      vistaBusqueda.style.display = 'none';
-      vistaDetalle.style.display = 'block';
-      if (root) root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      categoriaActiva = idCategoria;
+      renderizarCategoriaActiva(true);
     });
   };
 
   window.volverAlCatalogo = function() {
+    categoriaActiva = null;
     vistaDetalle.style.display = 'none';
     vistaBusqueda.style.display = 'none';
     seccionMadre.style.display = 'block';
@@ -1098,28 +1156,40 @@
     window.volverAlCatalogo();
   };
 
-  buscadorInput.addEventListener('input', function() {
-    const textoOriginal = this.value.trim();
+  function ejecutarBusquedaMultimedia() {
+    const textoOriginal = (buscadorInput?.value || '').trim();
     const termino = normalizarTexto(textoOriginal);
 
     if (termino.length === 0) {
       buscadorLimpiar.style.display = 'none';
       vistaBusqueda.style.display = 'none';
-      vistaDetalle.style.display = 'none';
-      seccionMadre.style.display = 'block';
+      if (categoriaActiva) {
+        renderizarCategoriaActiva(false);
+      } else {
+        vistaDetalle.style.display = 'none';
+        seccionMadre.style.display = 'block';
+      }
       return;
     }
 
     buscadorLimpiar.style.display = 'flex';
     asegurarBaseDatos(function() {
       if (!window.dbMultimedia) return;
+      const en = esEn();
       gridBusqueda.innerHTML = '';
       let encontrados = 0;
 
       Object.keys(window.dbMultimedia).forEach(function(catId) {
-        const nombreCat = (window.titulosCategorias && window.titulosCategorias[catId]) || '';
+        const catEs = TITULOS_CAT_I18N[catId]?.es || (window.titulosCategorias && window.titulosCategorias[catId]) || '';
+        const catEn = TITULOS_CAT_I18N[catId]?.en || '';
         window.dbMultimedia[catId].forEach(function(item, idx) {
-          const texto = normalizarTexto(item.titulo + ' ' + (item.sinopsis || '') + ' ' + nombreCat);
+          const texto = normalizarTexto(
+            (item.titulo || '') + ' ' +
+            (item.titulo_en || '') + ' ' +
+            (item.sinopsis || '') + ' ' +
+            (item.sinopsis_en || '') + ' ' +
+            catEs + ' ' + catEn
+          );
           if (texto.includes(termino)) {
             gridBusqueda.insertAdjacentHTML('beforeend', crearTarjetaHtml(catId, idx, item));
             encontrados++;
@@ -1128,15 +1198,19 @@
       });
 
       tituloBusqueda.textContent = encontrados > 0
-        ? 'Resultados para «' + textoOriginal + '»'
-        : 'Sin resultados para «' + textoOriginal + '»';
+        ? (en ? 'Results for “' + textoOriginal + '”' : 'Resultados para «' + textoOriginal + '»')
+        : (en ? 'No results for “' + textoOriginal + '”' : 'Sin resultados para «' + textoOriginal + '»');
 
       contadorBusqueda.textContent = encontrados > 0
-        ? (encontrados === 1 ? '1 coincidencia' : encontrados + ' coincidencias')
+        ? (encontrados === 1
+            ? (en ? '1 match' : '1 coincidencia')
+            : (en ? encontrados + ' matches' : encontrados + ' coincidencias'))
         : '';
 
       if (encontrados === 0) {
-        gridBusqueda.innerHTML = '<p class="accar-mm-vacio">No se encontraron títulos que coincidan con tu búsqueda.</p>';
+        gridBusqueda.innerHTML = `<p class="accar-mm-vacio">${en
+          ? 'No titles matched your search.'
+          : 'No se encontraron títulos que coincidan con tu búsqueda.'}</p>`;
       } else {
         activarTecladoTarjetas(gridBusqueda);
       }
@@ -1145,17 +1219,45 @@
       vistaDetalle.style.display = 'none';
       vistaBusqueda.style.display = 'block';
     });
-  });
+  }
+
+  buscadorInput.addEventListener('input', ejecutarBusquedaMultimedia);
+
+  function actualizarTextosTeatroAbierto() {
+    if (!teatroActivo || !window.dbMultimedia) return;
+    const { idCategoria, index } = teatroActivo;
+    const pelicula = window.dbMultimedia[idCategoria]?.[index];
+    if (!pelicula) return;
+    const en = esEn();
+
+    fichaTitulo.textContent = obtenerTituloPelicula(pelicula);
+    fichaAno.textContent = pelicula.ano || (en ? 'Cinema' : 'Cine');
+    fichaCat.textContent = obtenerNombreCategoria(idCategoria);
+    fichaSinopsis.textContent = obtenerSinopsisPelicula(pelicula);
+
+    const contenedorPlaylist = document.getElementById('accar-ficha-playlist');
+    if (pelicula.playlist && pelicula.playlist.length > 0 && contenedorPlaylist) {
+      const botones = contenedorPlaylist.querySelectorAll('.accar-btn-playlist');
+      pelicula.playlist.forEach(function(parte, i) {
+        if (botones[i]) {
+          const titParte = en ? (parte.titulo_parte_en || parte.titulo_parte) : parte.titulo_parte;
+          botones[i].textContent = (i + 1) + '. ' + titParte;
+        }
+      });
+    }
+  }
 
   window.abrirTeatro = function(idCategoria, index) {
     if (!window.dbMultimedia || !window.dbMultimedia[idCategoria]) return;
     const pelicula = window.dbMultimedia[idCategoria][index];
     if (!pelicula) return;
+    const en = esEn();
 
-    fichaTitulo.textContent = pelicula.titulo;
-    fichaAno.textContent = pelicula.ano || 'Cine';
-    fichaCat.textContent = (window.titulosCategorias && window.titulosCategorias[idCategoria]) || 'ACCAR';
-    fichaSinopsis.textContent = pelicula.sinopsis || 'Formación y defensa de la fe católica mediante material audiovisual fiel al Magisterio de la Iglesia.';
+    teatroActivo = { idCategoria, index };
+    fichaTitulo.textContent = obtenerTituloPelicula(pelicula);
+    fichaAno.textContent = pelicula.ano || (en ? 'Cinema' : 'Cine');
+    fichaCat.textContent = obtenerNombreCategoria(idCategoria);
+    fichaSinopsis.textContent = obtenerSinopsisPelicula(pelicula);
 
     const contenedorPlaylist = document.getElementById('accar-ficha-playlist');
     const enlaceExterno = document.getElementById('accar-enlace-externo');
@@ -1167,7 +1269,8 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'accar-btn-playlist' + (i === 0 ? ' activo' : '');
-        btn.textContent = (i + 1) + '. ' + parte.titulo_parte;
+        const titParte = en ? (parte.titulo_parte_en || parte.titulo_parte) : parte.titulo_parte;
+        btn.textContent = (i + 1) + '. ' + titParte;
         btn.onclick = function() {
           iframeRep.src = construirEmbedUrl(parte.url);
           enlaceExterno.href = parte.url;
@@ -1193,11 +1296,47 @@
   };
 
   window.cerrarTeatro = function() {
+    teatroActivo = null;
     lightbox.style.display = 'none';
     lightbox.setAttribute('aria-hidden', 'true');
     iframeRep.src = '';
     document.body.style.overflow = '';
   };
+
+  function sincronizarAtributosMultimedia() {
+    if (!document.body.contains(root)) {
+      if (window.__accarMultimediaLangListener) {
+        window.removeEventListener('accar:langchange', window.__accarMultimediaLangListener);
+        window.__accarMultimediaLangListener = null;
+      }
+      return;
+    }
+    const en = esEn();
+    root.querySelectorAll('[data-placeholder-es], [data-placeholder-en]').forEach(function(el) {
+      const val = el.getAttribute(en ? 'data-placeholder-en' : 'data-placeholder-es');
+      if (val) el.setAttribute('placeholder', val);
+    });
+    root.querySelectorAll('[data-aria-es], [data-aria-en]').forEach(function(el) {
+      const val = el.getAttribute(en ? 'data-aria-en' : 'data-aria-es');
+      if (val) el.setAttribute('aria-label', val);
+    });
+
+    if (vistaBusqueda && vistaBusqueda.style.display === 'block') {
+      ejecutarBusquedaMultimedia();
+    } else if (categoriaActiva && vistaDetalle && vistaDetalle.style.display === 'block') {
+      renderizarCategoriaActiva(false);
+    }
+
+    if (lightbox && lightbox.style.display === 'flex') {
+      actualizarTextosTeatroAbierto();
+    }
+  }
+
+  if (window.__accarMultimediaLangListener) {
+    window.removeEventListener('accar:langchange', window.__accarMultimediaLangListener);
+  }
+  window.__accarMultimediaLangListener = sincronizarAtributosMultimedia;
+  window.addEventListener('accar:langchange', window.__accarMultimediaLangListener);
 
   if (window._accarTeatroEsc) {
     document.removeEventListener('keydown', window._accarTeatroEsc);
@@ -1209,6 +1348,7 @@
   };
   document.addEventListener('keydown', window._accarTeatroEsc);
 
+  sincronizarAtributosMultimedia();
   asegurarBaseDatos(function() {});
 })();
 </script>
