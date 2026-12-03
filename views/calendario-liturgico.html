@@ -1,4 +1,4 @@
-<!-- ===== ACCAR | SALA LITÚRGICA: CALENDARIO LITÚRGICO PERPETUO ===== -->
+<!-- ===== ACCAR | SALA LITÚRGICA: CALENDARIO LITÚRGICO PERPETUO (BILINGÜE ES | EN) ===== -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
@@ -8,12 +8,12 @@
   <div class="accar-cal-inner">
 
     <!-- MIGAS DE PAN -->
-    <nav class="accar-cal-breadcrumb" aria-label="Ruta de navegación">
-      <a href="#" onclick="event.preventDefault(); loadView('views/inicio.html');">Inicio</a>
+    <nav class="accar-cal-breadcrumb" aria-label="Ruta de navegación" data-aria-es="Ruta de navegación" data-aria-en="Breadcrumb navigation">
+      <a href="#" onclick="event.preventDefault(); loadView('views/inicio.html');" data-es="Inicio" data-en="Home">Inicio</a>
       <span aria-hidden="true">›</span>
-      <span>Vivir la Liturgia</span>
+      <span data-es="Vivir la Liturgia" data-en="Living the Liturgy">Vivir la Liturgia</span>
       <span aria-hidden="true">›</span>
-      <strong>Calendario Litúrgico Perpetuo</strong>
+      <strong data-es="Calendario Litúrgico Perpetuo" data-en="Perpetual Liturgical Calendar">Calendario Litúrgico Perpetuo</strong>
     </nav>
 
     <!-- =====================================================
@@ -26,35 +26,35 @@
       <div class="accar-cal-hero-content">
         <div class="accar-cal-kicker">
           <span aria-hidden="true">✠</span>
-          <span>Tabula Temporum · Rito Romano</span>
+          <span data-es="Tabula Temporum · Rito Romano" data-en="Tabula Temporum · Roman Rite">Tabula Temporum · Rito Romano</span>
           <span aria-hidden="true">✠</span>
         </div>
 
-        <h1 class="accar-cal-main-title">Calendario Litúrgico Perpetuo</h1>
-        <p class="accar-cal-main-sub" id="cal-hero-subtitulo">Calculando ciclo litúrgico vigente...</p>
+        <h1 class="accar-cal-main-title" data-es="Calendario Litúrgico Perpetuo" data-en="Perpetual Liturgical Calendar">Calendario Litúrgico Perpetuo</h1>
+        <p class="accar-cal-main-sub" id="cal-hero-subtitulo" data-es="Calculando ciclo litúrgico vigente..." data-en="Calculating current liturgical cycle...">Calculando ciclo litúrgico vigente...</p>
 
         <!-- 4 INSIGNIAS MONUMENTALES DE ESTADO LITÚRGICO -->
         <div class="accar-cal-hero-stats">
           <div class="accar-cal-stat-box">
-            <span class="accar-cal-stat-k">Tiempo Seleccionado</span>
+            <span class="accar-cal-stat-k" data-es="Tiempo Seleccionado" data-en="Selected Season">Tiempo Seleccionado</span>
             <strong class="accar-cal-stat-v" id="cal-stat-tiempo">—</strong>
             <span class="accar-cal-stat-s" id="cal-stat-semana">—</span>
           </div>
 
           <div class="accar-cal-stat-box">
-            <span class="accar-cal-stat-k">Leccionario Romano</span>
+            <span class="accar-cal-stat-k" data-es="Leccionario Romano" data-en="Roman Lectionary">Leccionario Romano</span>
             <strong class="accar-cal-stat-v" id="cal-stat-ciclo">—</strong>
             <span class="accar-cal-stat-s" id="cal-stat-anio-lit">—</span>
           </div>
 
           <div class="accar-cal-stat-box">
-            <span class="accar-cal-stat-k">Oficio Divino</span>
+            <span class="accar-cal-stat-k" data-es="Oficio Divino" data-en="Divine Office">Oficio Divino</span>
             <strong class="accar-cal-stat-v" id="cal-stat-tomo">—</strong>
             <span class="accar-cal-stat-s" id="cal-stat-salterio">—</span>
           </div>
 
           <div class="accar-cal-stat-box accar-cal-stat-box--hito">
-            <span class="accar-cal-stat-k">Próxima Cumbre Litúrgica</span>
+            <span class="accar-cal-stat-k" data-es="Próxima Cumbre Litúrgica" data-en="Next Major Solemnity">Próxima Cumbre Litúrgica</span>
             <strong class="accar-cal-stat-v" id="cal-stat-proximo-nombre">—</strong>
             <span class="accar-cal-stat-s" id="cal-stat-proximo-dias">—</span>
           </div>
@@ -62,23 +62,23 @@
 
         <!-- BARRA DE ACCIONES Y SALAS HERMANAS -->
         <div class="accar-cal-hero-actions">
-          <button type="button" class="accar-cal-action-btn accar-cal-action-btn--gold" id="cal-btn-hoy">
+          <button type="button" class="accar-cal-action-btn accar-cal-action-btn--gold" id="cal-btn-hoy" data-es="✠ Ir a Hoy" data-en="✠ Go to Today">
             ✠ Ir a Hoy
           </button>
 
-          <button type="button" class="accar-cal-action-btn" onclick="window.irALecturasDesdeCalendario()">
+          <button type="button" class="accar-cal-action-btn" onclick="window.irALecturasDesdeCalendario()" data-es="Evangelio del Día →" data-en="Daily Gospel →">
             Evangelio del Día →
           </button>
 
-          <button type="button" class="accar-cal-action-btn" onclick="window.irABreviarioDesdeCalendario()">
+          <button type="button" class="accar-cal-action-btn" onclick="window.irABreviarioDesdeCalendario()" data-es="Oficio Divino →" data-en="Divine Office →">
             Oficio Divino →
           </button>
 
-          <button type="button" class="accar-cal-action-btn" onclick="window.print()">
+          <button type="button" class="accar-cal-action-btn" onclick="window.print()" data-es="Imprimir Mes" data-en="Print Month">
             Imprimir Mes
           </button>
 
-          <a href="/assets/docs/calendario_liturgico_2026.pdf" target="_blank" rel="noopener noreferrer" class="accar-cal-action-btn accar-cal-action-btn--ghost">
+          <a href="/assets/docs/calendario_liturgico_2026.pdf" target="_blank" rel="noopener noreferrer" class="accar-cal-action-btn accar-cal-action-btn--ghost" data-es="Edición PDF 2026 ↗" data-en="2026 PDF Edition ↗">
             Edición PDF 2026 ↗
           </a>
         </div>
@@ -98,7 +98,7 @@
         <div class="accar-print-header" aria-hidden="true">
           <img src="/assets/img/logo-accar.png" alt="Sello ACCAR" class="accar-print-logo">
           <div class="accar-print-head-center">
-            <span class="accar-print-kicker">✠ Apologética Católica Cristiana Apostólica Romana · ACCAR ✠</span>
+            <span class="accar-print-kicker" data-es="✠ Apologética Católica Cristiana Apostólica Romana · ACCAR ✠" data-en="✠ Roman Apostolic Christian Catholic Apologetics · ACCAR ✠">✠ Apologética Católica Cristiana Apostólica Romana · ACCAR ✠</span>
             <h2 class="accar-print-title" id="print-month-title">Calendario Litúrgico · Noviembre 2026</h2>
             <span class="accar-print-sub" id="print-month-summary">Tabula Temporum · Rito Romano</span>
           </div>
@@ -108,81 +108,81 @@
         <!-- CABECERA DE NAVEGACIÓN DE AÑO Y MES -->
         <div class="accar-cal-nav-top">
           <div class="accar-cal-month-nav">
-            <button type="button" class="accar-cal-arrow-btn" id="cal-prev-month" aria-label="Mes anterior">‹</button>
+            <button type="button" class="accar-cal-arrow-btn" id="cal-prev-month" aria-label="Mes anterior" data-aria-es="Mes anterior" data-aria-en="Previous month">‹</button>
             <div class="accar-cal-current-heading">
               <h2 id="cal-month-title">Noviembre 2026</h2>
               <span id="cal-month-liturgical-summary">Tiempo Ordinario · Tiempo de Adviento</span>
             </div>
-            <button type="button" class="accar-cal-arrow-btn" id="cal-next-month" aria-label="Mes siguiente">›</button>
+            <button type="button" class="accar-cal-arrow-btn" id="cal-next-month" aria-label="Mes siguiente" data-aria-es="Mes siguiente" data-aria-en="Next month">›</button>
           </div>
 
-          <div class="accar-cal-year-stepper" aria-label="Selector de año perpetuo">
-            <button type="button" class="accar-cal-year-btn" id="cal-prev-year" title="Año anterior">− Año</button>
-            <input type="number" id="cal-year-input" class="accar-cal-year-input" min="1970" max="2199" value="2026" aria-label="Año">
-            <button type="button" class="accar-cal-year-btn" id="cal-next-year" title="Año siguiente">+ Año</button>
+          <div class="accar-cal-year-stepper" aria-label="Selector de año perpetuo" data-aria-es="Selector de año perpetuo" data-aria-en="Perpetual year selector">
+            <button type="button" class="accar-cal-year-btn" id="cal-prev-year" title="Año anterior" data-title-es="Año anterior" data-title-en="Previous year" data-es="− Año" data-en="− Year">− Año</button>
+            <input type="number" id="cal-year-input" class="accar-cal-year-input" min="1970" max="2199" value="2026" aria-label="Año" data-aria-es="Año" data-aria-en="Year">
+            <button type="button" class="accar-cal-year-btn" id="cal-next-year" title="Año siguiente" data-title-es="Año siguiente" data-title-en="Next year" data-es="+ Año" data-en="+ Year">+ Año</button>
           </div>
         </div>
 
         <!-- CINTA DE LOS 12 MESES -->
-        <div class="accar-cal-months-ribbon" id="cal-months-ribbon" role="tablist" aria-label="Meses del año">
-          <button type="button" data-month="0">Ene</button>
-          <button type="button" data-month="1">Feb</button>
-          <button type="button" data-month="2">Mar</button>
-          <button type="button" data-month="3">Abr</button>
-          <button type="button" data-month="4">May</button>
-          <button type="button" data-month="5">Jun</button>
-          <button type="button" data-month="6">Jul</button>
-          <button type="button" data-month="7">Ago</button>
-          <button type="button" data-month="8">Sep</button>
-          <button type="button" data-month="9">Oct</button>
-          <button type="button" data-month="10">Nov</button>
-          <button type="button" data-month="11">Dic</button>
+        <div class="accar-cal-months-ribbon" id="cal-months-ribbon" role="tablist" aria-label="Meses del año" data-aria-es="Meses del año" data-aria-en="Months of the year">
+          <button type="button" data-month="0" data-es="Ene" data-en="Jan">Ene</button>
+          <button type="button" data-month="1" data-es="Feb" data-en="Feb">Feb</button>
+          <button type="button" data-month="2" data-es="Mar" data-en="Mar">Mar</button>
+          <button type="button" data-month="3" data-es="Abr" data-en="Apr">Abr</button>
+          <button type="button" data-month="4" data-es="May" data-en="May">May</button>
+          <button type="button" data-month="5" data-es="Jun" data-en="Jun">Jun</button>
+          <button type="button" data-month="6" data-es="Jul" data-en="Jul">Jul</button>
+          <button type="button" data-month="7" data-es="Ago" data-en="Aug">Ago</button>
+          <button type="button" data-month="8" data-es="Sep" data-en="Sep">Sep</button>
+          <button type="button" data-month="9" data-es="Oct" data-en="Oct">Oct</button>
+          <button type="button" data-month="10" data-es="Nov" data-en="Nov">Nov</button>
+          <button type="button" data-month="11" data-es="Dic" data-en="Dec">Dic</button>
         </div>
 
         <!-- LEYENDA Y FILTRO RÁPIDO -->
         <div class="accar-cal-legend-bar">
           <div class="accar-cal-legend-items">
-            <span class="accar-leg-item"><i class="leg-dot leg-verde"></i>Verde</span>
-            <span class="accar-leg-item"><i class="leg-dot leg-morado"></i>Morado</span>
-            <span class="accar-leg-item"><i class="leg-dot leg-blanco"></i>Blanco / Oro</span>
-            <span class="accar-leg-item"><i class="leg-dot leg-rojo"></i>Rojo</span>
-            <span class="accar-leg-item"><i class="leg-dot leg-rosado"></i>Rosado</span>
-            <span class="accar-leg-item"><i class="leg-dot leg-celeste"></i>Celeste</span>
-            <span class="accar-leg-item"><i class="leg-dot leg-negro"></i>Luto</span>
+            <span class="accar-leg-item"><i class="leg-dot leg-verde"></i><span data-es="Verde" data-en="Green">Verde</span></span>
+            <span class="accar-leg-item"><i class="leg-dot leg-morado"></i><span data-es="Morado" data-en="Violet">Morado</span></span>
+            <span class="accar-leg-item"><i class="leg-dot leg-blanco"></i><span data-es="Blanco / Oro" data-en="White / Gold">Blanco / Oro</span></span>
+            <span class="accar-leg-item"><i class="leg-dot leg-rojo"></i><span data-es="Rojo" data-en="Red">Rojo</span></span>
+            <span class="accar-leg-item"><i class="leg-dot leg-rosado"></i><span data-es="Rosado" data-en="Rose">Rosado</span></span>
+            <span class="accar-leg-item"><i class="leg-dot leg-celeste"></i><span data-es="Celeste" data-en="Marian Blue">Celeste</span></span>
+            <span class="accar-leg-item"><i class="leg-dot leg-negro"></i><span data-es="Luto" data-en="Black">Luto</span></span>
           </div>
 
           <label class="accar-cal-filter-toggle">
             <input type="checkbox" id="cal-only-solemn">
-            <span>Destacar cumbres y preceptos</span>
+            <span data-es="Destacar cumbres y preceptos" data-en="Highlight solemnities &amp; obligations">Destacar cumbres y preceptos</span>
           </label>
         </div>
 
         <!-- CABECERA DE DÍAS DE LA SEMANA (INICIANDO EN DIES DOMINI) -->
         <div class="accar-cal-weekdays" aria-hidden="true">
-          <span class="is-sunday">✠ Dom</span>
-          <span>Lun</span>
-          <span>Mar</span>
-          <span>Mié</span>
-          <span>Jue</span>
-          <span>Vie</span>
-          <span>Sáb</span>
+          <span class="is-sunday" data-es="✠ Dom" data-en="✠ Sun">✠ Dom</span>
+          <span data-es="Lun" data-en="Mon">Lun</span>
+          <span data-es="Mar" data-en="Tue">Mar</span>
+          <span data-es="Mié" data-en="Wed">Mié</span>
+          <span data-es="Jue" data-en="Thu">Jue</span>
+          <span data-es="Vie" data-en="Fri">Vie</span>
+          <span data-es="Sáb" data-en="Sat">Sáb</span>
         </div>
 
         <!-- CUADRÍCULA MENSUAL -->
-        <div class="accar-cal-grid" id="cal-days-grid" role="grid" aria-label="Días del mes litúrgico"></div>
+        <div class="accar-cal-grid" id="cal-days-grid" role="grid" aria-label="Días del mes litúrgico" data-aria-es="Días del mes litúrgico" data-aria-en="Days of the liturgical month"></div>
 
         <!-- COLOFÓN Y MARCA OFICIAL EXCLUSIVA PARA IMPRESIÓN -->
         <div class="accar-print-footer" aria-hidden="true">
           <div class="accar-print-foot-left">
-            <strong>✠ ACCAR · Apologética Católica</strong>
-            <span>En fidelidad a la Escritura, la Tradición y el Magisterio</span>
+            <strong data-es="✠ ACCAR · Apologética Católica" data-en="✠ ACCAR · Catholic Apologetics">✠ ACCAR · Apologética Católica</strong>
+            <span data-es="En fidelidad a la Escritura, la Tradición y el Magisterio" data-en="In fidelity to Scripture, Tradition, and the Magisterium">En fidelidad a la Escritura, la Tradición y el Magisterio</span>
           </div>
           <div class="accar-print-foot-center">
             <em>« Extra Ecclesiam nulla salus »</em>
           </div>
           <div class="accar-print-foot-right">
             <strong>www.apologeticaccar.com</strong>
-            <span>© <span id="print-copy-year">2026</span> Apologética ACCAR · Rito Romano</span>
+            <span>© <span id="print-copy-year">2026</span> <span data-es="Apologética ACCAR · Rito Romano" data-en="ACCAR Apologetics · Roman Rite">Apologética ACCAR · Rito Romano</span></span>
           </div>
         </div>
       </div>
@@ -193,11 +193,11 @@
         <span class="accar-cal-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 
         <div class="accar-insp-top">
-          <span class="accar-insp-fecha" id="insp-fecha-larga">Cargando fecha...</span>
+          <span class="accar-insp-fecha" id="insp-fecha-larga" data-es="Cargando fecha..." data-en="Loading date...">Cargando fecha...</span>
           <div class="accar-insp-pills">
             <span class="accar-insp-rango" id="insp-rango">Feria</span>
-            <span class="accar-insp-precepto" id="insp-precepto" style="display: none;">✠ Día de Precepto</span>
-            <span class="accar-insp-ayuno" id="insp-ayuno" style="display: none;">Ayuno y Abstinencia</span>
+            <span class="accar-insp-precepto" id="insp-precepto" style="display: none;" data-es="✠ Día de Precepto" data-en="✠ Holy Day of Obligation">✠ Día de Precepto</span>
+            <span class="accar-insp-ayuno" id="insp-ayuno" style="display: none;" data-es="Ayuno y Abstinencia" data-en="Fasting &amp; Abstinence">Ayuno y Abstinencia</span>
           </div>
         </div>
 
@@ -207,59 +207,59 @@
           <span class="accar-insp-art-caption" id="insp-art-caption">Tiempo Ordinario</span>
         </div>
 
-        <span class="accar-insp-season-kicker" id="insp-semana-kicker">Tiempo Litúrgico</span>
-        <h3 class="accar-insp-title" id="insp-titulo">Cargando celebración...</h3>
+        <span class="accar-insp-season-kicker" id="insp-semana-kicker" data-es="Tiempo Litúrgico" data-en="Liturgical Season">Tiempo Litúrgico</span>
+        <h3 class="accar-insp-title" id="insp-titulo" data-es="Cargando celebración..." data-en="Loading celebration...">Cargando celebración...</h3>
         <p class="accar-insp-note" id="insp-nota-rubrica" style="display: none;"></p>
 
         <!-- METADATOS EN 4 CASILLAS -->
         <div class="accar-insp-meta-grid">
           <div class="accar-insp-meta-cell">
-            <span class="k">Color</span>
+            <span class="k" data-es="Color" data-en="Color">Color</span>
             <strong class="v" id="insp-meta-color">Verde</strong>
           </div>
           <div class="accar-insp-meta-cell">
-            <span class="k">Leccionario</span>
+            <span class="k" data-es="Leccionario" data-en="Lectionary">Leccionario</span>
             <strong class="v" id="insp-meta-ciclo">—</strong>
           </div>
           <div class="accar-insp-meta-cell">
-            <span class="k">Salterio</span>
+            <span class="k" data-es="Salterio" data-en="Psalter">Salterio</span>
             <strong class="v" id="insp-meta-salterio">—</strong>
           </div>
           <div class="accar-insp-meta-cell">
-            <span class="k">Tomo</span>
+            <span class="k" data-es="Tomo" data-en="Volume">Tomo</span>
             <strong class="v" id="insp-meta-tomo">—</strong>
           </div>
         </div>
 
         <!-- CONMEMORACIÓN EN EL MARTIROLOGIO -->
         <div class="accar-insp-martirologio" id="insp-martirologio-box" style="display: none;">
-          <span class="accar-insp-sec-label">✠ Memoria en el Martirologio Romano</span>
+          <span class="accar-insp-sec-label" data-es="✠ Memoria en el Martirologio Romano" data-en="✠ Roman Martyrology Commemoration">✠ Memoria en el Martirologio Romano</span>
           <strong id="insp-martirologio-nombre"></strong>
           <p id="insp-martirologio-resumen"></p>
         </div>
 
         <!-- LECTURAS DE LA MISA DE ESE DÍA -->
         <div class="accar-insp-readings-box">
-          <span class="accar-insp-sec-label">✠ Citas del Leccionario Romano</span>
+          <span class="accar-insp-sec-label" data-es="✠ Citas del Leccionario Romano" data-en="✠ Roman Lectionary Citations">✠ Citas del Leccionario Romano</span>
           <div id="insp-readings-list" class="accar-insp-readings-list">
-            <span class="accar-insp-loading">Consultando leccionario...</span>
+            <span class="accar-insp-loading" data-es="Consultando leccionario..." data-en="Consulting lectionary...">Consultando leccionario...</span>
           </div>
         </div>
 
         <!-- PUENTES DIRECTOS EN UN CLIC -->
         <div class="accar-insp-actions">
           <button type="button" class="accar-insp-btn accar-insp-btn--primary" onclick="window.irALecturasDesdeCalendario()">
-            <span>Proclamar Lecturas de este día</span>
+            <span data-es="Proclamar Lecturas de este día" data-en="Open Mass Readings for This Day">Proclamar Lecturas de este día</span>
             <span aria-hidden="true">→</span>
           </button>
 
           <button type="button" class="accar-insp-btn" onclick="window.irABreviarioDesdeCalendario()">
-            <span>Rezar Liturgia de las Horas</span>
+            <span data-es="Rezar Liturgia de las Horas" data-en="Pray the Liturgy of the Hours">Rezar Liturgia de las Horas</span>
             <span aria-hidden="true">→</span>
           </button>
 
           <button type="button" class="accar-insp-btn accar-insp-btn--santo" id="insp-btn-santo" style="display: none;">
-            <span>Leer Biografía y Oración del Santo</span>
+            <span data-es="Leer Biografía y Oración del Santo" data-en="Read Saint’s Biography &amp; Prayer">Leer Biografía y Oración del Santo</span>
             <span aria-hidden="true">→</span>
           </button>
         </div>
@@ -277,8 +277,8 @@
           <span>Tabula Paschalis</span>
           <span aria-hidden="true">✠</span>
         </div>
-        <h2 class="accar-cal-sec-title">Cumbres y Fiestas Móviles de <span id="cal-paschalis-year">2026</span></h2>
-        <p class="accar-cal-sec-desc">
+        <h2 class="accar-cal-sec-title"><span data-es="Cumbres y Fiestas Móviles de" data-en="Movable Feasts &amp; Solemnities of">Cumbres y Fiestas Móviles de</span> <span id="cal-paschalis-year">2026</span></h2>
+        <p class="accar-cal-sec-desc" data-es="Fechas calculadas perpetuamente en torno al Misterio Pascual de Nuestro Señor Jesucristo. Pulsa cualquier celebración para abrir su día exacto en el calendario." data-en="Dates calculated perpetually around the Paschal Mystery of Our Lord Jesus Christ. Select any celebration to jump directly to its exact day on the calendar.">
           Fechas calculadas perpetuamente en torno al Misterio Pascual de Nuestro Señor Jesucristo. Pulsa cualquier celebración para abrir su día exacto en el calendario.
         </p>
       </header>
@@ -296,8 +296,8 @@
           <span>Mysteria Christi</span>
           <span aria-hidden="true">✠</span>
         </div>
-        <h2 class="accar-cal-sec-title">Sentido Teológico del Año y los Colores Litúrgicos</h2>
-        <p class="accar-cal-sec-desc">
+        <h2 class="accar-cal-sec-title" data-es="Sentido Teológico del Año y los Colores Litúrgicos" data-en="Theological Meaning of the Liturgical Year &amp; Colors">Sentido Teológico del Año y los Colores Litúrgicos</h2>
+        <p class="accar-cal-sec-desc" data-html-es="A lo largo del círculo anual, la Santa Madre Iglesia despliega todo el misterio de Cristo desde la Encarnación hasta la espera gloriosa de su Segunda Venida <em>(Sacrosanctum Concilium, 102)</em>." data-html-en="Within the cycle of a year, Holy Mother Church unfolds the whole mystery of Christ from the Incarnation to the glorious expectation of His Second Coming <em>(Sacrosanctum Concilium, 102)</em>.">
           A lo largo del círculo anual, la Santa Madre Iglesia despliega todo el misterio de Cristo desde la Encarnación hasta la espera gloriosa de su Segunda Venida <em>(Sacrosanctum Concilium, 102)</em>.
         </p>
       </header>
@@ -307,66 +307,66 @@
         <article class="accar-season-card">
           <div class="accar-season-thumb">
             <img src="/assets/img/header_adviento.webp?v=2" alt="Tiempo de Adviento" loading="lazy">
-            <span class="accar-season-pill pill-morado">Morado · Rosado</span>
+            <span class="accar-season-pill pill-morado" data-es="Morado · Rosado" data-en="Violet · Rose">Morado · Rosado</span>
           </div>
           <div class="accar-season-body">
-            <h3>Tiempo de Adviento</h3>
-            <p>Cuatro semanas de piadosa y alegre expectativa que preparan el alma para la Navidad y renuevan la vigilancia por la Parusía gloriosa de Cristo. En el III Domingo <em>(Gaudete)</em> brilla el color rosado.</p>
+            <h3 data-es="Tiempo de Adviento" data-en="Season of Advent">Tiempo de Adviento</h3>
+            <p data-html-es="Cuatro semanas de piadosa y alegre expectativa que preparan el alma para la Navidad y renuevan la vigilancia por la Parusía gloriosa de Cristo. En el III Domingo <em>(Gaudete)</em> brilla el color rosado." data-html-en="Four weeks of devout and joyful expectation preparing the soul for Christmas and renewing watchfulness for Christ’s glorious Second Coming. On the Third Sunday <em>(Gaudete)</em>, rose vestments shine forth.">Cuatro semanas de piadosa y alegre expectativa que preparan el alma para la Navidad y renuevan la vigilancia por la Parusía gloriosa de Cristo. En el III Domingo <em>(Gaudete)</em> brilla el color rosado.</p>
           </div>
         </article>
 
         <article class="accar-season-card">
           <div class="accar-season-thumb">
             <img src="/assets/img/header_navidad.webp?v=2" alt="Tiempo de Navidad" loading="lazy">
-            <span class="accar-season-pill pill-blanco">Blanco y Oro</span>
+            <span class="accar-season-pill pill-blanco" data-es="Blanco y Oro" data-en="White &amp; Gold">Blanco y Oro</span>
           </div>
           <div class="accar-season-body">
-            <h3>Tiempo de Navidad</h3>
-            <p>Desde la Natividad del Señor hasta la Fiesta de su Bautismo, la Iglesia adora al Verbo Eterno hecho carne en Belén, manifestado a las naciones en la Epifanía y glorificado en la Sagrada Familia.</p>
+            <h3 data-es="Tiempo de Navidad" data-en="Christmas Time">Tiempo de Navidad</h3>
+            <p data-es="Desde la Natividad del Señor hasta la Fiesta de su Bautismo, la Iglesia adora al Verbo Eterno hecho carne en Belén, manifestado a las naciones en la Epifanía y glorificado en la Sagrada Familia." data-en="From the Nativity of the Lord to the Feast of His Baptism, the Church adores the Eternal Word made flesh in Bethlehem, manifested to the nations at Epiphany, and glorified in the Holy Family.">Desde la Natividad del Señor hasta la Fiesta de su Bautismo, la Iglesia adora al Verbo Eterno hecho carne en Belén, manifestado a las naciones en la Epifanía y glorificado en la Sagrada Familia.</p>
           </div>
         </article>
 
         <article class="accar-season-card">
           <div class="accar-season-thumb">
             <img src="/assets/img/header_cuaresma.webp?v=2" alt="Tiempo de Cuaresma" loading="lazy">
-            <span class="accar-season-pill pill-morado">Morado · Rosado</span>
+            <span class="accar-season-pill pill-morado" data-es="Morado · Rosado" data-en="Violet · Rose">Morado · Rosado</span>
           </div>
           <div class="accar-season-body">
-            <h3>Tiempo de Cuaresma</h3>
-            <p>Cuarenta días de combate espiritual, oración, limosna y ayuno desde el Miércoles de Ceniza. Prepara a los catecúmenos y fieles para celebrar renovados el Misterio Pascual, con tregua rosada en <em>Laetare</em>.</p>
+            <h3 data-es="Tiempo de Cuaresma" data-en="Season of Lent">Tiempo de Cuaresma</h3>
+            <p data-html-es="Cuarenta días de combate espiritual, oración, limosna y ayuno desde el Miércoles de Ceniza. Prepara a los catecúmenos y fieles para celebrar renovados el Misterio Pascual, con tregua rosada en <em>Laetare</em>." data-html-en="Forty days of spiritual combat, prayer, almsgiving, and fasting beginning on Ash Wednesday, preparing catechumens and faithful alike to celebrate the Paschal Mystery renewed, with a rose pause on <em>Laetare</em> Sunday.">Cuarenta días de combate espiritual, oración, limosna y ayuno desde el Miércoles de Ceniza. Prepara a los catecúmenos y fieles para celebrar renovados el Misterio Pascual, con tregua rosada en <em>Laetare</em>.</p>
           </div>
         </article>
 
         <article class="accar-season-card">
           <div class="accar-season-thumb">
             <img src="/assets/img/header_triduo_pascual.webp?v=2" alt="Semana Santa y Sagrado Triduo Pascual" loading="lazy">
-            <span class="accar-season-pill pill-rojo">Carmesí · Luto</span>
+            <span class="accar-season-pill pill-rojo" data-es="Carmesí · Luto" data-en="Crimson · Black">Carmesí · Luto</span>
           </div>
           <div class="accar-season-body">
-            <h3>Semana Santa y Sagrado Triduo</h3>
-            <p>Inicia con la entrada mesiánica del Domingo de Ramos y alcanza la cumbre del año en la Cena del Señor, la Cruz redentora del Viernes Santo y el silencio sepulcral del Sábado Santo hasta la Vigilia.</p>
+            <h3 data-es="Semana Santa y Sagrado Triduo" data-en="Holy Week &amp; Sacred Triduum">Semana Santa y Sagrado Triduo</h3>
+            <p data-es="Inicia con la entrada mesiánica del Domingo de Ramos y alcanza la cumbre del año en la Cena del Señor, la Cruz redentora del Viernes Santo y el silencio sepulcral del Sábado Santo hasta la Vigilia." data-en="Opens with the messianic entry on Palm Sunday and reaches the summit of the year in the Lord’s Supper, the redemptive Cross of Good Friday, and the silent watch of Holy Saturday until the Easter Vigil.">Inicia con la entrada mesiánica del Domingo de Ramos y alcanza la cumbre del año en la Cena del Señor, la Cruz redentora del Viernes Santo y el silencio sepulcral del Sábado Santo hasta la Vigilia.</p>
           </div>
         </article>
 
         <article class="accar-season-card">
           <div class="accar-season-thumb">
             <img src="/assets/img/header_pascua.webp?v=2" alt="Tiempo Pascual" loading="lazy">
-            <span class="accar-season-pill pill-blanco">Blanco · Rojo</span>
+            <span class="accar-season-pill pill-blanco" data-es="Blanco · Rojo" data-en="White · Red">Blanco · Rojo</span>
           </div>
           <div class="accar-season-body">
-            <h3>Cincuentena Pascual</h3>
-            <p>Cincuenta días celebrados como un solo «Gran Domingo» de alegría por Cristo Resucitado, iluminados por el Cirio Pascual, la Ascensión a la derecha del Padre y el fuego del Espíritu en Pentecostés.</p>
+            <h3 data-es="Cincuentena Pascual" data-en="Easter Time">Cincuentena Pascual</h3>
+            <p data-es="Cincuenta días celebrados como un solo «Gran Domingo» de alegría por Cristo Resucitado, iluminados por el Cirio Pascual, la Ascensión a la derecha del Padre y el fuego del Espíritu en Pentecostés." data-en="Fifty days celebrated as one single “Great Sunday” of joy in the Risen Christ, illumined by the Paschal Candle, the Ascension to the Father’s right hand, and the fire of the Holy Spirit at Pentecost.">Cincuenta días celebrados como un solo «Gran Domingo» de alegría por Cristo Resucitado, iluminados por el Cirio Pascual, la Ascensión a la derecha del Padre y el fuego del Espíritu en Pentecostés.</p>
           </div>
         </article>
 
         <article class="accar-season-card">
           <div class="accar-season-thumb">
             <img src="/assets/img/header_tiempo_ordinario.webp?v=2" alt="Tiempo Ordinario" loading="lazy">
-            <span class="accar-season-pill pill-verde">Verde Esmeralda</span>
+            <span class="accar-season-pill pill-verde" data-es="Verde Esmeralda" data-en="Emerald Green">Verde Esmeralda</span>
           </div>
           <div class="accar-season-body">
-            <h3>Tiempo Ordinario</h3>
-            <p>Treinta y tres o treinta y cuatro semanas de esperanza peregrina donde la Iglesia medita la vida pública y predicación del Señor, culminando en la Solemnidad de Jesucristo, Rey del Universo.</p>
+            <h3 data-es="Tiempo Ordinario" data-en="Ordinary Time">Tiempo Ordinario</h3>
+            <p data-es="Treinta y tres o treinta y cuatro semanas de esperanza peregrina donde la Iglesia medita la vida pública y predicación del Señor, culminando en la Solemnidad de Jesucristo, Rey del Universo." data-en="Thirty-three or thirty-four weeks of pilgrim hope during which the Church meditates upon the public ministry and preaching of the Lord, culminating in the Solemnity of Jesus Christ, King of the Universe.">Treinta y tres o treinta y cuatro semanas de esperanza peregrina donde la Iglesia medita la vida pública y predicación del Señor, culminando en la Solemnidad de Jesucristo, Rey del Universo.</p>
           </div>
         </article>
       </div>
@@ -376,48 +376,48 @@
         <div class="accar-color-canon-item">
           <span class="canon-swatch leg-blanco"></span>
           <div>
-            <strong>Blanco y Dorado</strong>
-            <p>Luz divina, pureza y gloria en Pascua, Navidad, fiestas del Señor (excepto Pasión), la Virgen, ángeles y santos no mártires.</p>
+            <strong data-es="Blanco y Dorado" data-en="White &amp; Gold">Blanco y Dorado</strong>
+            <p data-es="Luz divina, pureza y gloria en Pascua, Navidad, fiestas del Señor (excepto Pasión), la Virgen, ángeles y santos no mártires." data-en="Divine light, purity, and glory during Easter, Christmas, feasts of the Lord (other than the Passion), Our Lady, Angels, and non-martyr saints.">Luz divina, pureza y gloria en Pascua, Navidad, fiestas del Señor (excepto Pasión), la Virgen, ángeles y santos no mártires.</p>
           </div>
         </div>
 
         <div class="accar-color-canon-item">
           <span class="canon-swatch leg-verde"></span>
           <div>
-            <strong>Verde Litúrgico</strong>
-            <p>Virtud teologal de la esperanza, vida nueva en la gracia y crecimiento constante de la Iglesia durante el Tiempo Ordinario.</p>
+            <strong data-es="Verde Litúrgico" data-en="Liturgical Green">Verde Litúrgico</strong>
+            <p data-es="Virtud teologal de la esperanza, vida nueva en la gracia y crecimiento constante de la Iglesia durante el Tiempo Ordinario." data-en="The theological virtue of hope, new life in sanctifying grace, and the steady growth of the Church throughout Ordinary Time.">Virtud teologal de la esperanza, vida nueva en la gracia y crecimiento constante de la Iglesia durante el Tiempo Ordinario.</p>
           </div>
         </div>
 
         <div class="accar-color-canon-item">
           <span class="canon-swatch leg-morado"></span>
           <div>
-            <strong>Morado Penitencial</strong>
-            <p>Conversión del corazón, humildad, vigilancia y súplica expectante propios del Adviento, la Cuaresma y la liturgia exequial.</p>
+            <strong data-es="Morado Penitencial" data-en="Penitential Violet">Morado Penitencial</strong>
+            <p data-es="Conversión del corazón, humildad, vigilancia y súplica expectante propios del Adviento, la Cuaresma y la liturgia exequial." data-en="Conversion of heart, humility, watchfulness, and expectant supplication proper to Advent, Lent, and Masses for the dead.">Conversión del corazón, humildad, vigilancia y súplica expectante propios del Adviento, la Cuaresma y la liturgia exequial.</p>
           </div>
         </div>
 
         <div class="accar-color-canon-item">
           <span class="canon-swatch leg-rojo"></span>
           <div>
-            <strong>Rojo Carmesí</strong>
-            <p>Amor supremo de la Sangre de Cristo y fuego del Espíritu Santo en Ramos, Viernes Santo, Pentecostés, Apóstoles y Mártires.</p>
+            <strong data-es="Rojo Carmesí" data-en="Crimson Red">Rojo Carmesí</strong>
+            <p data-es="Amor supremo de la Sangre de Cristo y fuego del Espíritu Santo en Ramos, Viernes Santo, Pentecostés, Apóstoles y Mártires." data-en="The supreme love of Christ’s Blood and the fire of the Holy Spirit on Palm Sunday, Good Friday, Pentecost, Apostles, and Martyrs.">Amor supremo de la Sangre de Cristo y fuego del Espíritu Santo en Ramos, Viernes Santo, Pentecostés, Apóstoles y Mártires.</p>
           </div>
         </div>
 
         <div class="accar-color-canon-item">
           <span class="canon-swatch leg-rosado"></span>
           <div>
-            <strong>Rosado (Gaudete y Laetare)</strong>
-            <p>Destello anticipado de gozo en mitad de la penitencia durante el III Domingo de Adviento y el IV Domingo de Cuaresma.</p>
+            <strong data-es="Rosado (Gaudete y Laetare)" data-en="Rose (Gaudete &amp; Laetare)">Rosado (Gaudete y Laetare)</strong>
+            <p data-es="Destello anticipado de gozo en mitad de la penitencia durante el III Domingo de Adviento y el IV Domingo de Cuaresma." data-en="A bright foretaste of joy in the midst of penance on the Third Sunday of Advent and the Fourth Sunday of Lent.">Destello anticipado de gozo en mitad de la penitencia durante el III Domingo de Adviento y el IV Domingo de Cuaresma.</p>
           </div>
         </div>
 
         <div class="accar-color-canon-item">
           <span class="canon-swatch leg-celeste"></span>
           <div>
-            <strong>Celeste Mariano y Negro de Luto</strong>
-            <p>El celeste es privilegio histórico hispano para la Inmaculada; el negro riguroso expresa el duelo sagrado del Sepulcro y de los Fieles Difuntos.</p>
+            <strong data-es="Celeste Mariano y Negro de Luto" data-en="Marian Blue &amp; Liturgical Black">Celeste Mariano y Negro de Luto</strong>
+            <p data-es="El celeste es privilegio histórico hispano para la Inmaculada; el negro riguroso expresa el duelo sagrado del Sepulcro y de los Fieles Difuntos." data-en="Marian blue is a historic Hispanic privilege for the Immaculate Conception; liturgical black expresses sacred mourning at the Tomb and on All Souls’ Day.">El celeste es privilegio histórico hispano para la Inmaculada; el negro riguroso expresa el duelo sagrado del Sepulcro y de los Fieles Difuntos.</p>
           </div>
         </div>
       </div>
