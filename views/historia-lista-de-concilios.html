@@ -1618,6 +1618,17 @@
   const root = document.getElementById('accar-dir-concilios-root');
   if (!root) return;
 
+  if (typeof window.__accarConciliosCleanup === 'function') {
+    window.__accarConciliosCleanup();
+  }
+
+  function obtenerIdiomaConcilios() {
+    if (typeof window.getAccarLang === 'function') {
+      return window.getAccarLang() === 'en' ? 'en' : 'es';
+    }
+    return (document.documentElement.lang || '').toLowerCase().startsWith('en') ? 'en' : 'es';
+  }
+
   function sinAcentos(str) {
     return String(str || '')
       .normalize('NFD')
@@ -1626,17 +1637,40 @@
       .trim();
   }
 
+  function construirIndiceBilingue(card) {
+    const fragmentos = [card.textContent || ''];
+    card.querySelectorAll('[data-es], [data-en]').forEach((el) => {
+      const es = el.getAttribute('data-es');
+      const en = el.getAttribute('data-en');
+      if (es) fragmentos.push(es);
+      if (en) fragmentos.push(en);
+    });
+    return sinAcentos(fragmentos.join(' '));
+  }
+
+  function sincronizarAtributosConcilios() {
+    const lang = obtenerIdiomaConcilios();
+    root.querySelectorAll('[data-placeholder-es], [data-placeholder-en]').forEach((el) => {
+      const val = el.getAttribute(lang === 'en' ? 'data-placeholder-en' : 'data-placeholder-es');
+      if (val) el.setAttribute('placeholder', val);
+    });
+    root.querySelectorAll('[data-aria-es], [data-aria-en]').forEach((el) => {
+      const val = el.getAttribute(lang === 'en' ? 'data-aria-en' : 'data-aria-es');
+      if (val) el.setAttribute('aria-label', val);
+    });
+  }
+
   const acordeones = Array.from(root.querySelectorAll('.accar-conc-acc'));
   const tarjetas = Array.from(root.querySelectorAll('.accar-conc-card'));
 
-  // 1. Indexar las 42 tarjetas y activar rutas seguras SPA
+  // 1. Indexar las 42 tarjetas (ES + EN) y activar rutas seguras SPA
   tarjetas.forEach((card) => {
     const vistaActiva = card.getAttribute('data-vista');
     const btn = card.querySelector('.accar-conc-btn');
     const accPadre = card.closest('.accar-conc-acc');
     const idxPadre = accPadre ? Number(accPadre.dataset.accIdx) : 0;
 
-    card.dataset.searchIndex = sinAcentos(card.textContent || '');
+    card.dataset.searchIndex = construirIndiceBilingue(card);
 
     if (vistaActiva) {
       card.classList.add('accar-conc-card--disponible');
@@ -1753,5 +1787,11 @@
       aplicarFiltros();
     });
   });
+
+  sincronizarAtributosConcilios();
+  window.addEventListener('accar:langchange', sincronizarAtributosConcilios);
+  window.__accarConciliosCleanup = function() {
+    window.removeEventListener('accar:langchange', sincronizarAtributosConcilios);
+  };
 })();
 </script>
