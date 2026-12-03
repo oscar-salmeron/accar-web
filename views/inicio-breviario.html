@@ -1,4 +1,4 @@
-<!-- ===== ACCAR | SALA LITÚRGICA: LITURGIA DE LAS HORAS ===== -->
+<!-- ===== ACCAR | SALA LITÚRGICA: LITURGIA DE LAS HORAS (BILINGÜE ES | EN) ===== -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
@@ -8,12 +8,12 @@
   <div class="accar-sala-inner">
 
     <!-- MIGAS DE PAN DISCRETAS -->
-    <nav class="accar-sala-breadcrumb" aria-label="Ruta de navegación">
-      <a href="#" onclick="event.preventDefault(); loadView('views/inicio.html');">Inicio</a>
+    <nav class="accar-sala-breadcrumb" aria-label="Ruta de navegación" data-aria-es="Ruta de navegación" data-aria-en="Breadcrumb navigation">
+      <a href="#" onclick="event.preventDefault(); loadView('views/inicio.html');" data-es="Inicio" data-en="Home">Inicio</a>
       <span aria-hidden="true">›</span>
-      <span>Vivir la Liturgia</span>
+      <span data-es="Vivir la Liturgia" data-en="Living the Liturgy">Vivir la Liturgia</span>
       <span aria-hidden="true">›</span>
-      <strong>Liturgia de las Horas</strong>
+      <strong data-es="Liturgia de las Horas" data-en="Liturgy of the Hours">Liturgia de las Horas</strong>
     </nav>
 
     <div class="accar-sala-grid">
@@ -25,98 +25,98 @@
 
         <!-- CAJA 1: FECHA Y CALENDARIO -->
         <div class="accar-sala-box">
-          <h2 class="accar-box-title">Oficio Divino</h2>
+          <h2 class="accar-box-title" data-es="Oficio Divino" data-en="Divine Office">Oficio Divino</h2>
           <div class="accar-box-rule" aria-hidden="true"></div>
 
-          <label for="brev-date-picker" class="accar-date-label">Seleccionar fecha</label>
+          <label for="brev-date-picker" class="accar-date-label" data-es="Seleccionar fecha" data-en="Select date">Seleccionar fecha</label>
           <input type="date" id="brev-date-picker" class="accar-date-input">
 
-          <div class="accar-date-badge" id="brev-fecha-actual">Cargando fecha...</div>
+          <div class="accar-date-badge" id="brev-fecha-actual" data-es="Cargando fecha..." data-en="Loading date...">Cargando fecha...</div>
         </div>
 
         <!-- CAJA 2: CELEBRAMOS (3 CASILLAS SIMÉTRICAS EN 2 LÍNEAS) -->
         <div class="accar-sala-box">
-          <h2 class="accar-box-title">Celebramos</h2>
+          <h2 class="accar-box-title" data-es="Celebramos" data-en="Today We Celebrate">Celebramos</h2>
           <div class="accar-box-rule" aria-hidden="true"></div>
 
-          <div class="accar-meta-grid" aria-label="Datos litúrgicos del día">
+          <div class="accar-meta-grid" aria-label="Datos litúrgicos del día" data-aria-es="Datos litúrgicos del día" data-aria-en="Liturgical data of the day">
             <div class="accar-meta-cell">
-              <span class="accar-meta-k">Tomo</span>
+              <span class="accar-meta-k" data-es="Tomo" data-en="Volume">Tomo</span>
               <span class="accar-meta-v" id="brev-badge-tomo">—</span>
             </div>
             <div class="accar-meta-cell">
-              <span class="accar-meta-k">Salterio</span>
+              <span class="accar-meta-k" data-es="Salterio" data-en="Psalter">Salterio</span>
               <span class="accar-meta-v" id="brev-badge-salterio">—</span>
             </div>
             <div class="accar-meta-cell">
-              <span class="accar-meta-k">Color</span>
+              <span class="accar-meta-k" data-es="Color" data-en="Color">Color</span>
               <span class="accar-meta-v accar-tiempo-dot" id="brev-color-badge">Verde</span>
             </div>
           </div>
 
-          <p class="accar-celebramos-tipo">Liturgia de las Horas · Rito Romano</p>
-          <p id="brev-semana-texto" class="accar-celebramos-semana">Cargando tiempo litúrgico...</p>
+          <p class="accar-celebramos-tipo" data-es="Liturgia de las Horas · Rito Romano" data-en="Liturgy of the Hours · Roman Rite">Liturgia de las Horas · Rito Romano</p>
+          <p id="brev-semana-texto" class="accar-celebramos-semana" data-es="Cargando tiempo litúrgico..." data-en="Loading liturgical season...">Cargando tiempo litúrgico...</p>
           <a href="#" id="brev-santo-link" class="accar-celebramos-santo" style="display: none;"></a>
         </div>
 
         <!-- CAJA 3: ¿QUÉ QUIERES LEER? -->
         <div class="accar-sala-box accar-box-menu-desktop">
-          <h2 class="accar-box-title">¿Qué quieres leer?</h2>
+          <h2 class="accar-box-title" data-es="¿Qué quieres leer?" data-en="What would you like to pray?">¿Qué quieres leer?</h2>
           <div class="accar-box-rule" aria-hidden="true"></div>
 
           <!-- CONMUTADOR DE UN SOLO CLIC: LECTURAS ⇄ OFICIO DIVINO -->
-          <div class="accar-modo-switch" role="navigation" aria-label="Alternar entre Lecturas y Oficio Divino">
-            <button type="button" class="accar-modo-tab" onclick="window.irALecturasDesdeBreviario()">
+          <div class="accar-modo-switch" role="navigation" aria-label="Alternar entre Lecturas y Oficio Divino" data-aria-es="Alternar entre Lecturas y Oficio Divino" data-aria-en="Switch between Mass Readings and Divine Office">
+            <button type="button" class="accar-modo-tab" onclick="window.irALecturasDesdeBreviario()" data-es="Lecturas" data-en="Readings">
               Lecturas
             </button>
-            <button type="button" class="accar-modo-tab activa" aria-current="page">
+            <button type="button" class="accar-modo-tab activa" aria-current="page" data-es="Oficio Divino" data-en="Divine Office">
               Oficio Divino
             </button>
           </div>
 
-          <nav class="accar-horas-menu" aria-label="Horas Canónicas">
+          <nav class="accar-horas-menu" aria-label="Horas Canónicas" data-aria-es="Horas Canónicas" data-aria-en="Canonical Hours">
             <button type="button" class="accar-brev-btn" data-hora="ufficio" data-titulo="Oficio de lectura">
-              <span>Oficio de lectura</span>
-              <span class="accar-hora-tag">Vigilia</span>
+              <span data-es="Oficio de lectura" data-en="Office of Readings">Oficio de lectura</span>
+              <span class="accar-hora-tag" data-es="Vigilia" data-en="Vigils">Vigilia</span>
             </button>
 
             <button type="button" class="accar-brev-btn" data-hora="laudi" data-titulo="Laudes">
-              <span>Laudes</span>
-              <span class="accar-hora-tag">Mañana</span>
+              <span data-es="Laudes" data-en="Lauds">Laudes</span>
+              <span class="accar-hora-tag" data-es="Mañana" data-en="Morning">Mañana</span>
             </button>
 
             <!-- HORA INTERMEDIA COMPACTA EN 3 COLUMNAS -->
-            <div class="accar-horas-menores-label">Hora Intermedia</div>
+            <div class="accar-horas-menores-label" data-es="Hora Intermedia" data-en="Daytime Prayer">Hora Intermedia</div>
             <div class="accar-horas-menores-row">
-              <button type="button" class="accar-brev-btn accar-brev-btn--menor" data-hora="tercia" data-titulo="Hora Intermedia · Tercia">
+              <button type="button" class="accar-brev-btn accar-brev-btn--menor" data-hora="tercia" data-titulo="Hora Intermedia · Tercia" data-es="Tercia" data-en="Terce">
                 Tercia
               </button>
-              <button type="button" class="accar-brev-btn accar-brev-btn--menor" data-hora="sexta" data-titulo="Hora Intermedia · Sexta">
+              <button type="button" class="accar-brev-btn accar-brev-btn--menor" data-hora="sexta" data-titulo="Hora Intermedia · Sexta" data-es="Sexta" data-en="Sext">
                 Sexta
               </button>
-              <button type="button" class="accar-brev-btn accar-brev-btn--menor" data-hora="nona" data-titulo="Hora Intermedia · Nona">
+              <button type="button" class="accar-brev-btn accar-brev-btn--menor" data-hora="nona" data-titulo="Hora Intermedia · Nona" data-es="Nona" data-en="None">
                 Nona
               </button>
             </div>
 
             <button type="button" class="accar-brev-btn" data-hora="vespri" data-titulo="Vísperas">
-              <span>Vísperas</span>
-              <span class="accar-hora-tag">Tarde</span>
+              <span data-es="Vísperas" data-en="Vespers">Vísperas</span>
+              <span class="accar-hora-tag" data-es="Tarde" data-en="Evening">Tarde</span>
             </button>
 
             <button type="button" class="accar-brev-btn" data-hora="compieta" data-titulo="Completas">
-              <span>Completas</span>
-              <span class="accar-hora-tag">Noche</span>
+              <span data-es="Completas" data-en="Compline">Completas</span>
+              <span class="accar-hora-tag" data-es="Noche" data-en="Night">Noche</span>
             </button>
           </nav>
         </div>
 
         <!-- CONMUTADOR VISIBLE EN MÓVIL ARRIBA DEL PLIEGO -->
-        <div class="accar-modo-switch accar-modo-switch-mobile" role="navigation" aria-label="Alternar entre Lecturas y Oficio Divino">
-          <button type="button" class="accar-modo-tab" onclick="window.irALecturasDesdeBreviario()">
+        <div class="accar-modo-switch accar-modo-switch-mobile" role="navigation" aria-label="Alternar entre Lecturas y Oficio Divino" data-aria-es="Alternar entre Lecturas y Oficio Divino" data-aria-en="Switch between Mass Readings and Divine Office">
+          <button type="button" class="accar-modo-tab" onclick="window.irALecturasDesdeBreviario()" data-es="Lecturas" data-en="Readings">
             Lecturas
           </button>
-          <button type="button" class="accar-modo-tab activa" aria-current="page">
+          <button type="button" class="accar-modo-tab activa" aria-current="page" data-es="Oficio Divino" data-en="Divine Office">
             Oficio Divino
           </button>
         </div>
@@ -130,15 +130,15 @@
 
         <!-- BARRA SUPERIOR DE LECTURA -->
         <div class="accar-pliego-toolbar" id="brev-text-controls" style="display: none;">
-          <button type="button" class="accar-tool-btn accar-tool-theme" id="brev-btn-theme" title="Alternar entre modo pergamino y modo oscuro">
+          <button type="button" class="accar-tool-btn accar-tool-theme" id="brev-btn-theme" title="Alternar entre modo pergamino y modo oscuro" data-title-es="Alternar entre modo pergamino y modo oscuro" data-title-en="Toggle between parchment mode and dark mode">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
             </svg>
             <span id="brev-label-theme">Modo Oscuro</span>
           </button>
 
-          <div class="accar-tool-sizes" role="group" aria-label="Tamaño de letra">
-            <span class="accar-tool-label">Tamaño</span>
+          <div class="accar-tool-sizes" role="group" aria-label="Tamaño de letra" data-aria-es="Tamaño de letra" data-aria-en="Font size">
+            <span class="accar-tool-label" data-es="Tamaño" data-en="Size">Tamaño</span>
             <button type="button" class="accar-tool-btn btn-size" data-size-key="sm" data-size="18.5px">A-</button>
             <button type="button" class="accar-tool-btn btn-size active" data-size-key="md" data-size="21px">A</button>
             <button type="button" class="accar-tool-btn btn-size" data-size-key="lg" data-size="24px">A+</button>
@@ -160,7 +160,7 @@
                   <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
                   <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
                 </svg>
-                <span>Compartir liturgia</span>
+                <span data-es="Compartir liturgia" data-en="Share liturgy">Compartir liturgia</span>
               </button>
             </div>
           </header>
@@ -170,7 +170,7 @@
             <div id="brev-text" class="accar-brev-render"></div>
           </div>
 
-          <button type="button" id="brev-btn-top" class="accar-btn-subir" style="display: none;">
+          <button type="button" id="brev-btn-top" class="accar-btn-subir" style="display: none;" data-es="↑ Volver arriba" data-en="↑ Back to top">
             ↑ Volver arriba
           </button>
         </div>
@@ -184,16 +184,16 @@
   <!-- BARRA INFERIOR MÓVIL -->
   <div class="accar-sala-mobile-bar">
     <button type="button" class="accar-mobile-share-strip" onclick="window.shareBreviarioACCAR(this)">
-      <span>✠ Lleva esta liturgia a más almas · Compartir</span>
+      <span data-es="✠ Lleva esta liturgia a más almas · Compartir" data-en="✠ Share this liturgy with more souls · Share">✠ Lleva esta liturgia a más almas · Compartir</span>
     </button>
     <div class="accar-mobile-pills-scroll" id="brev-menu-mobile">
-      <button type="button" class="accar-brev-btn" data-hora="ufficio" data-titulo="Oficio de lectura">Oficio</button>
-      <button type="button" class="accar-brev-btn" data-hora="laudi" data-titulo="Laudes">Laudes</button>
-      <button type="button" class="accar-brev-btn" data-hora="tercia" data-titulo="Hora Intermedia · Tercia">Tercia</button>
-      <button type="button" class="accar-brev-btn" data-hora="sexta" data-titulo="Hora Intermedia · Sexta">Sexta</button>
-      <button type="button" class="accar-brev-btn" data-hora="nona" data-titulo="Hora Intermedia · Nona">Nona</button>
-      <button type="button" class="accar-brev-btn" data-hora="vespri" data-titulo="Vísperas">Vísperas</button>
-      <button type="button" class="accar-brev-btn" data-hora="compieta" data-titulo="Completas">Completas</button>
+      <button type="button" class="accar-brev-btn" data-hora="ufficio" data-titulo="Oficio de lectura" data-es="Oficio" data-en="Readings">Oficio</button>
+      <button type="button" class="accar-brev-btn" data-hora="laudi" data-titulo="Laudes" data-es="Laudes" data-en="Lauds">Laudes</button>
+      <button type="button" class="accar-brev-btn" data-hora="tercia" data-titulo="Hora Intermedia · Tercia" data-es="Tercia" data-en="Terce">Tercia</button>
+      <button type="button" class="accar-brev-btn" data-hora="sexta" data-titulo="Hora Intermedia · Sexta" data-es="Sexta" data-en="Sext">Sexta</button>
+      <button type="button" class="accar-brev-btn" data-hora="nona" data-titulo="Hora Intermedia · Nona" data-es="Nona" data-en="None">Nona</button>
+      <button type="button" class="accar-brev-btn" data-hora="vespri" data-titulo="Vísperas" data-es="Vísperas" data-en="Vespers">Vísperas</button>
+      <button type="button" class="accar-brev-btn" data-hora="compieta" data-titulo="Completas" data-es="Completas" data-en="Compline">Completas</button>
     </div>
   </div>
 
@@ -1121,6 +1121,11 @@ const fbApp = getApps().some(a => a.name === appName)
   : initializeApp(firebaseConfig, appName);
 const db = getFirestore(fbApp);
 
+function esEn() {
+  if (typeof window.getAccarLang === 'function') return window.getAccarLang() === 'en';
+  return (document.documentElement.lang || '').toLowerCase().startsWith('en');
+}
+
 const root = document.getElementById('accar-breviario-root');
 const mainArea = document.getElementById('brev-main-area');
 const datePicker = document.getElementById('brev-date-picker');
@@ -1146,15 +1151,93 @@ const btnTop = document.getElementById('brev-btn-top');
 const opcionesFecha = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
 const MAPA_TAMANOS = { sm: '18.5px', md: '21px', lg: '24px' };
 
-const NOMBRES_HORAS = {
-  ufficio: { kicker: '✠ Oficio de lectura de hoy', titulo: 'Oficio de lectura', sub: 'Liturgia de las Horas · Meditación bíblica y patrística' },
-  laudi: { kicker: '✠ Laudes de hoy', titulo: 'Laudes', sub: 'Liturgia de las Horas · Oración de la mañana' },
-  tercia: { kicker: '✠ Hora Intermedia · Tercia', titulo: 'Tercia', sub: 'Liturgia de las Horas · Oración de media mañana' },
-  sexta: { kicker: '✠ Hora Intermedia · Sexta', titulo: 'Sexta', sub: 'Liturgia de las Horas · Oración del mediodía' },
-  nona: { kicker: '✠ Hora Intermedia · Nona', titulo: 'Nona', sub: 'Liturgia de las Horas · Oración de media tarde' },
-  vespri: { kicker: '✠ Vísperas de hoy', titulo: 'Vísperas', sub: 'Liturgia de las Horas · Oración vespertina de acción de gracias' },
-  compieta: { kicker: '✠ Completas de hoy', titulo: 'Completas', sub: 'Liturgia de las Horas · Oración antes del descanso nocturno' }
+const COLORES_TRAD = {
+  verde:   { es: 'Verde', en: 'Green' },
+  morado:  { es: 'Morado', en: 'Violet' },
+  blanco:  { es: 'Blanco', en: 'White' },
+  rojo:    { es: 'Rojo', en: 'Red' },
+  rosado:  { es: 'Rosado', en: 'Rose' },
+  celeste: { es: 'Celeste', en: 'Marian Blue' },
+  negro:   { es: 'Negro', en: 'Black' }
 };
+
+const NOMBRES_HORAS = {
+  ufficio: {
+    es: { kicker: '✠ Oficio de lectura de hoy', titulo: 'Oficio de lectura', sub: 'Liturgia de las Horas · Meditación bíblica y patrística' },
+    en: { kicker: '✠ Today’s Office of Readings', titulo: 'Office of Readings', sub: 'Liturgy of the Hours · Biblical and Patristic Meditation' }
+  },
+  laudi: {
+    es: { kicker: '✠ Laudes de hoy', titulo: 'Laudes', sub: 'Liturgia de las Horas · Oración de la mañana' },
+    en: { kicker: '✠ Today’s Morning Prayer · Lauds', titulo: 'Lauds', sub: 'Liturgy of the Hours · Morning Prayer' }
+  },
+  tercia: {
+    es: { kicker: '✠ Hora Intermedia · Tercia', titulo: 'Tercia', sub: 'Liturgia de las Horas · Oración de media mañana' },
+    en: { kicker: '✠ Daytime Prayer · Terce', titulo: 'Terce', sub: 'Liturgy of the Hours · Midmorning Prayer' }
+  },
+  sexta: {
+    es: { kicker: '✠ Hora Intermedia · Sexta', titulo: 'Sexta', sub: 'Liturgia de las Horas · Oración del mediodía' },
+    en: { kicker: '✠ Daytime Prayer · Sext', titulo: 'Sext', sub: 'Liturgy of the Hours · Midday Prayer' }
+  },
+  nona: {
+    es: { kicker: '✠ Hora Intermedia · Nona', titulo: 'Nona', sub: 'Liturgia de las Horas · Oración de media tarde' },
+    en: { kicker: '✠ Daytime Prayer · None', titulo: 'None', sub: 'Liturgy of the Hours · Midafternoon Prayer' }
+  },
+  vespri: {
+    es: { kicker: '✠ Vísperas de hoy', titulo: 'Vísperas', sub: 'Liturgia de las Horas · Oración vespertina de acción de gracias' },
+    en: { kicker: '✠ Today’s Evening Prayer · Vespers', titulo: 'Vespers', sub: 'Liturgy of the Hours · Evening Prayer of Thanksgiving' }
+  },
+  compieta: {
+    es: { kicker: '✠ Completas de hoy', titulo: 'Completas', sub: 'Liturgia de las Horas · Oración antes del descanso nocturno' },
+    en: { kicker: '✠ Today’s Night Prayer · Compline', titulo: 'Compline', sub: 'Liturgy of the Hours · Night Prayer before Rest' }
+  }
+};
+
+function traducirSemanaLiturgica(raw) {
+  const txt = String(raw || '').trim();
+  if (!txt) return esEn() ? 'Liturgical Season' : 'Tiempo Litúrgico';
+  if (!esEn()) return txt;
+
+  const exactos = {
+    'Tiempo Litúrgico': 'Liturgical Season',
+    'Tiempo Ordinario': 'Ordinary Time',
+    'Tiempo de Adviento': 'Season of Advent',
+    'Adviento': 'Advent',
+    'Tiempo de Navidad': 'Christmas Time',
+    'Navidad': 'Christmas Time',
+    'Octava de Navidad': 'Octave of Christmas',
+    'Tiempo de Cuaresma': 'Season of Lent',
+    'Cuaresma': 'Lent',
+    'Semana Santa': 'Holy Week',
+    'Sagrado Triduo Pascual': 'Sacred Paschal Triduum',
+    'Triduo Pascual': 'Paschal Triduum',
+    'Octava de Pascua': 'Octave of Easter',
+    'Tiempo Pascual': 'Easter Time',
+    'Tiempo de Pascua': 'Easter Time'
+  };
+  if (exactos[txt]) return exactos[txt];
+
+  return txt
+    .replace(/^([IVXLCDM]+|\d+ª?)\s+Semana\s+del\s+Tiempo\s+Ordinario$/i, (_, n) => `Week ${n.replace('ª', '')} in Ordinary Time`)
+    .replace(/^([IVXLCDM]+|\d+ª?)\s+Semana\s+de\s+Adviento$/i, (_, n) => `Week ${n.replace('ª', '')} of Advent`)
+    .replace(/^([IVXLCDM]+|\d+ª?)\s+Semana\s+de\s+Cuaresma$/i, (_, n) => `Week ${n.replace('ª', '')} of Lent`)
+    .replace(/^([IVXLCDM]+|\d+ª?)\s+Semana\s+de\s+Pascua$/i, (_, n) => `Week ${n.replace('ª', '')} of Easter`)
+    .replace(/del Tiempo Ordinario/gi, 'in Ordinary Time')
+    .replace(/de Adviento/gi, 'of Advent')
+    .replace(/de Cuaresma/gi, 'of Lent')
+    .replace(/de Pascua/gi, 'of Easter')
+    .replace(/de Navidad/gi, 'of Christmas')
+    .replace(/\bSemana\b/gi, 'Week')
+    .replace(/\bDomingo\b/gi, 'Sunday');
+}
+
+function formatearSalterioBilingue(rawSalterio) {
+  const limpio = String(rawSalterio || '').replace(/^SALTERIO\s*/i, '').trim();
+  if (!limpio) return '—';
+  if (esEn()) {
+    return limpio.replace(/SEMANA/gi, 'Week');
+  }
+  return limpio.replace(/SEMANA/gi, 'Semana');
+}
 
 function detectarHoraCanonicaActual() {
   const h = new Date().getHours();
@@ -1177,7 +1260,6 @@ function sinAcentos(str) {
     .trim();
 }
 
-// Formateador editorial de las Horas Canónicas estilo Breviario impreso
 function embellecerHtmlBreviario(htmlCrudo) {
   const temp = document.createElement('div');
   temp.innerHTML = htmlCrudo || '';
@@ -1192,7 +1274,6 @@ function embellecerHtmlBreviario(htmlCrudo) {
       return;
     }
 
-    // 1. Eliminar título duplicado inicial (ej. HORA NONA, LAUDES, VÍSPERAS...)
     if (!primerElementoVisto) {
       primerElementoVisto = true;
       if (/^(HORA\s+(TERCIA|SEXTA|NONA|INTERMEDIA)|OFICIO\s+DE\s+LECTURA|LAUDES|V[ÍI]SPERAS|COMPLETAS)$/i.test(txt)) {
@@ -1201,13 +1282,11 @@ function embellecerHtmlBreviario(htmlCrudo) {
       }
     }
 
-    // 2. Secciones litúrgicas mayores
     if (/^(INVOCACI[ÓO]N\s+INICIAL|HIMNO|SALMODIA|LECTURA\s+BREVE|RESPONSORIO(\s+BREVE)?|C[ÁA]NTICO\s+EVANG[ÉE]LICO|PRECES|ORACI[ÓO]N(\s+FINAL)?|CONCLUSI[ÓO]N|PRIMERA\s+LECTURA|SEGUNDA\s+LECTURA|TE\s+DEUM|EXAMEN\s+DE\s+CONCIENCIA)$/i.test(txt)) {
       p.classList.add('accar-brev-seccion');
       return;
     }
 
-    // 3. Encabezados de Himnos, Salmos y Cánticos
     const brCount = p.querySelectorAll('br').length;
     if (brCount === 0 && txt.length < 130 && /^(Himno:|Salmo\s+\d+|C[áa]ntico\b)/i.test(txt)) {
       p.classList.add('accar-brev-pieza');
@@ -1219,13 +1298,11 @@ function embellecerHtmlBreviario(htmlCrudo) {
       return;
     }
 
-    // 4. Antífonas
     if (/^Ant\.?\s*\d*\.?\s+/i.test(txt)) {
       p.classList.add('accar-brev-antifona');
       return;
     }
 
-    // 5. Estrofas poéticas (Himnos, Salmos y Cánticos)
     if (brCount >= 2 && !/^(V\.|R\.|℣|℟|Ant\.?\s)/i.test(txt)) {
       p.classList.add('accar-brev-estrofa');
     }
@@ -1264,9 +1341,9 @@ async function obtenerSantoPorFecha(fechaISO) {
     if (!snap.exists()) return null;
 
     const data = snap.data();
-    const nombreCompleto = data.nombre_completo || '';
-    const nombreCorto = nombreCompleto.split(',')[0].trim();
-    return { id: idSanto, nombre: nombreCorto || nombreCompleto };
+    const nombreEs = (data.nombre_completo || '').split(',')[0].trim() || data.nombre_completo || '';
+    const nombreEn = (data.nombre_en || '').split(',')[0].trim() || nombreEs;
+    return { id: idSanto, nombreEs, nombreEn };
   } catch (_) {
     return null;
   }
@@ -1280,7 +1357,6 @@ function obtenerFechaLocalDispositivo() {
   return `${anio}-${mes}-${dia}`;
 }
 
-// Estado compartido entre Lecturas y Oficio Divino (sincronizado a la medianoche local del visitante)
 const estadoGuardado = window.__accarSalaLiturgica || {};
 let hoyLocal = obtenerFechaLocalDispositivo();
 let currentDate = (estadoGuardado.keepDateOnce && estadoGuardado.fecha) ? estadoGuardado.fecha : hoyLocal;
@@ -1305,15 +1381,33 @@ window.__accarBreviarioMidnightTimer = setInterval(() => {
     }
   }
 }, 30000);
+
 let currentSizeKey = MAPA_TAMANOS[estadoGuardado.sizeKey] ? estadoGuardado.sizeKey : 'md';
 let isLightMode = typeof estadoGuardado.isLightMode === 'boolean' ? estadoGuardado.isLightMode : true;
 let currentHora = detectarHoraCanonicaActual();
+let ultimoMetaCache = null;
+let ultimoEstadoHora = 'ok';
 
 if (estadoGuardado.keepDateOnce) {
   estadoGuardado.keepDateOnce = false;
 }
 
 if (datePicker) datePicker.value = currentDate;
+
+function actualizarBadgeFechaUI() {
+  if (!badgeFecha || !currentDate) return;
+  const fechaObj = new Date(`${currentDate}T12:00:00`);
+  const fechaTexto = fechaObj.toLocaleDateString(esEn() ? 'en-US' : 'es-ES', opcionesFecha);
+  badgeFecha.textContent = fechaTexto.charAt(0).toUpperCase() + fechaTexto.slice(1);
+}
+
+function actualizarCabeceraHoraUI() {
+  const grupo = NOMBRES_HORAS[currentHora] || NOMBRES_HORAS.laudi;
+  const infoHora = esEn() ? grupo.en : grupo.es;
+  if (kickerTarget) kickerTarget.textContent = infoHora.kicker.toUpperCase();
+  if (tituloTarget) tituloTarget.textContent = infoHora.titulo;
+  if (subtituloTarget) subtituloTarget.textContent = infoHora.sub;
+}
 
 function aplicarPreferenciasBreviario() {
   if (!mainArea || !textContainer) return;
@@ -1322,18 +1416,75 @@ function aplicarPreferenciasBreviario() {
     b.classList.toggle('active', b.getAttribute('data-size-key') === currentSizeKey);
   });
 
+  const en = esEn();
   if (isLightMode) {
     mainArea.classList.add('theme-light');
-    if (labelTheme) labelTheme.textContent = 'Modo Oscuro';
+    if (labelTheme) labelTheme.textContent = en ? 'Dark Mode' : 'Modo Oscuro';
   } else {
     mainArea.classList.remove('theme-light');
-    if (labelTheme) labelTheme.textContent = 'Modo Pergamino';
+    if (labelTheme) labelTheme.textContent = en ? 'Parchment Mode' : 'Modo Pergamino';
+  }
+}
+
+function renderizarMetadatosDesdeCache() {
+  if (!ultimoMetaCache) return;
+  const en = esEn();
+  const { colorClave, colorRaw, tomoRaw, salterioRaw, semanaRaw, santoFirestore, fiestaSanto } = ultimoMetaCache;
+
+  root.setAttribute('data-tiempo', colorClave);
+
+  if (badgeTomo) {
+    badgeTomo.textContent = String(tomoRaw || '').replace(/^TOMO\s*/i, '').trim() || '—';
+  }
+  if (badgeSalterio) {
+    badgeSalterio.textContent = formatearSalterioBilingue(salterioRaw);
+  }
+  if (badgeColor) {
+    const tradCol = COLORES_TRAD[colorClave];
+    if (tradCol) {
+      badgeColor.textContent = en ? tradCol.en : tradCol.es;
+    } else {
+      const limpioColor = String(colorRaw).toLowerCase().trim();
+      badgeColor.textContent = limpioColor ? limpioColor.charAt(0).toUpperCase() + limpioColor.slice(1) : (en ? 'Green' : 'Verde');
+    }
+  }
+  if (semanaTarget) {
+    semanaTarget.textContent = traducirSemanaLiturgica(semanaRaw);
+  }
+
+  let nombreSantoMostrar = '';
+  let idSantoEnlace = null;
+
+  if (santoFirestore) {
+    nombreSantoMostrar = en ? (santoFirestore.nombreEn || santoFirestore.nombreEs) : santoFirestore.nombreEs;
+    idSantoEnlace = santoFirestore.id;
+  } else if (fiestaSanto && fiestaSanto.toUpperCase() !== 'FERIA') {
+    nombreSantoMostrar = fiestaSanto;
+  }
+
+  if (santoLinkTarget) {
+    if (nombreSantoMostrar) {
+      santoLinkTarget.textContent = `✠ ${nombreSantoMostrar}`;
+      santoLinkTarget.style.display = 'block';
+      if (idSantoEnlace) {
+        santoLinkTarget.style.cursor = 'pointer';
+        santoLinkTarget.onclick = (e) => {
+          e.preventDefault();
+          window.santoID = idSantoEnlace;
+          loadView('views/santos/santo.html');
+        };
+      } else {
+        santoLinkTarget.style.cursor = 'default';
+        santoLinkTarget.onclick = (e) => e.preventDefault();
+      }
+    } else {
+      santoLinkTarget.style.display = 'none';
+    }
   }
 }
 
 aplicarPreferenciasBreviario();
 
-// Puente de un solo clic hacia Lecturas de la Misa
 window.irALecturasDesdeBreviario = function() {
   window.__accarSalaLiturgica = {
     fecha: currentDate,
@@ -1345,7 +1496,8 @@ window.irALecturasDesdeBreviario = function() {
 };
 
 window.shareBreviarioACCAR = function(btnEl) {
-  const title = tituloTarget?.textContent || 'Liturgia de las Horas';
+  const en = esEn();
+  const title = tituloTarget?.textContent || (en ? 'Liturgy of the Hours' : 'Liturgia de las Horas');
   const tempDiv = document.createElement('div');
   tempDiv.innerHTML = textContainer?.innerHTML || '';
   let textBody = (tempDiv.textContent || tempDiv.innerText || '').replace(/\s+/g, ' ').trim();
@@ -1353,7 +1505,9 @@ window.shareBreviarioACCAR = function(btnEl) {
 
   const shareData = {
     title: `ACCAR - ${title}`,
-    text: `*Liturgia de las Horas · ${title}*\n\n${textBody}\n\nReza completa en:`,
+    text: en
+      ? `*Liturgy of the Hours · ${title}*\n\n${textBody}\n\nPray in full at:`
+      : `*Liturgia de las Horas · ${title}*\n\n${textBody}\n\nReza completa en:`,
     url: window.location.href
   };
 
@@ -1364,7 +1518,7 @@ window.shareBreviarioACCAR = function(btnEl) {
       const span = btnEl?.querySelector('span');
       if (span) {
         const previo = span.textContent;
-        span.textContent = '✓ Liturgia copiada';
+        span.textContent = en ? '✓ Liturgy copied' : '✓ Liturgia copiada';
         setTimeout(() => { span.textContent = previo; }, 2600);
       }
     });
@@ -1377,12 +1531,7 @@ let horaToken = 0;
 async function cargarMetadatosDia(fechaYYYYMMDD) {
   const miToken = ++metaToken;
   currentDate = fechaYYYYMMDD;
-
-  const fechaObj = new Date(`${fechaYYYYMMDD}T12:00:00`);
-  const fechaTexto = fechaObj.toLocaleDateString('es-ES', opcionesFecha);
-  if (badgeFecha) {
-    badgeFecha.textContent = fechaTexto.charAt(0).toUpperCase() + fechaTexto.slice(1);
-  }
+  actualizarBadgeFechaUI();
 
   try {
     const [resMeta, santoFirestore] = await Promise.all([
@@ -1394,57 +1543,35 @@ async function cargarMetadatosDia(fechaYYYYMMDD) {
 
     const dataMeta = await resMeta.json();
     const fiesta = dataMeta.fiestas?.[0] || {};
+    const colorRaw = fiesta.colorTiempo || fiesta.color || 'VERDE';
 
-    const colorTiempoRaw = fiesta.colorTiempo || fiesta.color || 'VERDE';
-    const colorTiempoClave = sinAcentos(colorTiempoRaw);
-    root.setAttribute('data-tiempo', colorTiempoClave);
+    ultimoMetaCache = {
+      colorRaw,
+      colorClave: sinAcentos(colorRaw),
+      tomoRaw: fiesta.tomo || '',
+      salterioRaw: fiesta.salterio || '',
+      semanaRaw: fiesta.semana || '',
+      fiestaSanto: fiesta.santo || '',
+      santoFirestore
+    };
 
-    if (badgeTomo) {
-      badgeTomo.textContent = String(fiesta.tomo || '').replace(/^TOMO\s*/i, '').trim() || '—';
-    }
-    if (badgeSalterio) {
-      badgeSalterio.textContent = String(fiesta.salterio || '')
-        .replace(/^SALTERIO\s*/i, '')
-        .replace(/SEMANA/i, 'Semana')
-        .trim() || '—';
-    }
-    if (badgeColor) {
-      const limpioColor = String(colorTiempoRaw).toLowerCase().trim();
-      badgeColor.textContent = limpioColor ? limpioColor.charAt(0).toUpperCase() + limpioColor.slice(1) : 'Verde';
-    }
-    if (semanaTarget) semanaTarget.textContent = fiesta.semana || 'Tiempo Litúrgico';
-
-    let nombreSantoMostrar = '';
-    let idSantoEnlace = null;
-
-    if (santoFirestore) {
-      nombreSantoMostrar = santoFirestore.nombre;
-      idSantoEnlace = santoFirestore.id;
-    } else if (fiesta.santo && fiesta.santo.toUpperCase() !== 'FERIA') {
-      nombreSantoMostrar = fiesta.santo;
-    }
-
-    if (santoLinkTarget) {
-      if (nombreSantoMostrar) {
-        santoLinkTarget.textContent = `✠ ${nombreSantoMostrar}`;
-        santoLinkTarget.style.display = 'block';
-        if (idSantoEnlace) {
-          santoLinkTarget.style.cursor = 'pointer';
-          santoLinkTarget.onclick = (e) => {
-            e.preventDefault();
-            window.santoID = idSantoEnlace;
-            loadView('views/santos/santo.html');
-          };
-        } else {
-          santoLinkTarget.style.cursor = 'default';
-          santoLinkTarget.onclick = (e) => e.preventDefault();
-        }
-      } else {
-        santoLinkTarget.style.display = 'none';
-      }
-    }
+    renderizarMetadatosDesdeCache();
   } catch (err) {
     console.error('Error al cargar metadatos del breviario:', err);
+  }
+}
+
+function pintarMensajeEstadoHora() {
+  if (!textContainer) return;
+  const en = esEn();
+  if (ultimoEstadoHora === 'empty') {
+    textContainer.innerHTML = en
+      ? '<p>The text for this Canonical Hour is not yet available from the liturgical source for the selected date.</p>'
+      : '<p>El texto de esta Hora Canónica aún no se encuentra disponible en la fuente para la fecha seleccionada.</p>';
+  } else if (ultimoEstadoHora === 'error') {
+    textContainer.innerHTML = en
+      ? '<p>Unable to download this Canonical Hour right now. Please check the date or try again shortly.</p>'
+      : '<p>No fue posible descargar esta Hora Canónica en este momento. Verifica la fecha o intenta nuevamente.</p>';
   }
 }
 
@@ -1456,10 +1583,7 @@ async function cargarHora(horaParam) {
     b.classList.toggle('active', b.getAttribute('data-hora') === horaParam);
   });
 
-  const infoHora = NOMBRES_HORAS[horaParam] || NOMBRES_HORAS.laudi;
-  if (kickerTarget) kickerTarget.textContent = infoHora.kicker.toUpperCase();
-  if (tituloTarget) tituloTarget.textContent = infoHora.titulo;
-  if (subtituloTarget) subtituloTarget.textContent = infoHora.sub;
+  actualizarCabeceraHoraUI();
 
   if (spinner) spinner.style.display = 'block';
   if (textContainer) textContainer.innerHTML = '';
@@ -1473,20 +1597,58 @@ async function cargarHora(horaParam) {
 
     const data = await response.json();
     if (data.html && data.html.length > 50) {
+      ultimoEstadoHora = 'ok';
       textContainer.innerHTML = embellecerHtmlBreviario(data.html);
       barraControles.style.display = 'flex';
       btnTop.style.display = 'block';
     } else {
-      textContainer.innerHTML = '<p>El texto de esta Hora Canónica aún no se encuentra disponible en la fuente para la fecha seleccionada.</p>';
+      ultimoEstadoHora = 'empty';
+      pintarMensajeEstadoHora();
     }
   } catch (_) {
     if (miToken === horaToken && textContainer) {
-      textContainer.innerHTML = '<p>No fue posible descargar esta Hora Canónica en este momento. Verifica la fecha o intenta nuevamente.</p>';
+      ultimoEstadoHora = 'error';
+      pintarMensajeEstadoHora();
     }
   } finally {
     if (miToken === horaToken && spinner) spinner.style.display = 'none';
   }
 }
+
+function sincronizarAtributosBreviario() {
+  if (!root || !document.body.contains(root)) return;
+  const en = esEn();
+  root.querySelectorAll('[data-aria-es], [data-aria-en]').forEach(el => {
+    const v = el.getAttribute(en ? 'data-aria-en' : 'data-aria-es');
+    if (v) el.setAttribute('aria-label', v);
+  });
+  root.querySelectorAll('[data-title-es], [data-title-en]').forEach(el => {
+    const v = el.getAttribute(en ? 'data-title-en' : 'data-title-es');
+    if (v) el.setAttribute('title', v);
+  });
+}
+
+function alCambiarIdiomaBreviario() {
+  if (!document.getElementById('accar-breviario-root')) {
+    if (window.__accarBreviarioLangListener) {
+      window.removeEventListener('accar:langchange', window.__accarBreviarioLangListener);
+      window.__accarBreviarioLangListener = null;
+    }
+    return;
+  }
+  sincronizarAtributosBreviario();
+  actualizarBadgeFechaUI();
+  aplicarPreferenciasBreviario();
+  actualizarCabeceraHoraUI();
+  renderizarMetadatosDesdeCache();
+  if (ultimoEstadoHora !== 'ok') pintarMensajeEstadoHora();
+}
+
+if (window.__accarBreviarioLangListener) {
+  window.removeEventListener('accar:langchange', window.__accarBreviarioLangListener);
+}
+window.__accarBreviarioLangListener = alCambiarIdiomaBreviario;
+window.addEventListener('accar:langchange', window.__accarBreviarioLangListener);
 
 botonesMenu.forEach(btn => {
   btn.addEventListener('click', () => {
@@ -1528,6 +1690,7 @@ if (datePicker) {
   });
 }
 
+sincronizarAtributosBreviario();
 cargarMetadatosDia(currentDate);
 cargarHora(currentHora);
 </script>
