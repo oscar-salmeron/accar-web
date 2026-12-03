@@ -67,15 +67,15 @@
       </div>
     </div>
 
-    <h2>Adoración al Santísimo</h2>
+    <h2 data-es="Adoración al Santísimo" data-en="Adoration of the Blessed Sacrament">Adoración al Santísimo</h2>
 
     <p class="accar-ador-desc">
-      <span class="accar-ador-line-1">Permanece en presencia de Nuestro Señor Jesucristo en el Santísimo Sacramento del altar.</span>
-      <span class="accar-ador-line-2">Une tu oración a la adoración perpetua de la Iglesia.</span>
+      <span class="accar-ador-line-1" data-es="Permanece en presencia de Nuestro Señor Jesucristo en el Santísimo Sacramento del altar." data-en="Remain in the presence of Our Lord Jesus Christ in the Blessed Sacrament of the Altar.">Permanece en presencia de Nuestro Señor Jesucristo en el Santísimo Sacramento del altar.</span>
+      <span class="accar-ador-line-2" data-es="Une tu oración a la adoración perpetua de la Iglesia." data-en="Unite your prayer to the perpetual adoration of the Church.">Une tu oración a la adoración perpetua de la Iglesia.</span>
     </p>
 
     <a href="/ver/adoracion" onclick="event.preventDefault(); loadView('views/adoracion.html');" class="accar-btn-adoracion">
-      <span>Entrar a la Adoración</span>
+      <span data-es="Entrar a la Adoración" data-en="Enter Eucharistic Adoration">Entrar a la Adoración</span>
       <span class="accar-ador-btn-arrow" aria-hidden="true">→</span>
     </a>
 
@@ -576,7 +576,7 @@ body {
 
 
 <!-- ===== INICIO BLOQUE: BOLETÍN PONTIFICIO DE ÚLTIMA HORA ===== -->
-<section class="accar-boletin-urgente" id="accarBoletinUrgente" aria-label="Comunicado urgente de la Santa Sede">
+<section class="accar-boletin-urgente" id="accarBoletinUrgente" aria-label="Comunicado urgente de la Santa Sede" data-aria-es="Comunicado urgente de la Santa Sede" data-aria-en="Urgent communiqué from the Holy See">
   <div class="accar-boletin-inner">
     <div class="accar-boletin-plaque" role="button" tabindex="0" onclick="window.abrirModalBoletinAccar();" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.abrirModalBoletinAccar();}">
       <span class="accar-bol-crown" aria-hidden="true"></span>
@@ -585,23 +585,23 @@ body {
       <div class="accar-bol-badge-col">
         <span class="accar-bol-live-pill">
           <span class="accar-bol-live-dot" aria-hidden="true"></span>
-          <span>✠ Última Hora · Santa Sede</span>
+          <span data-es="✠ Última Hora · Santa Sede" data-en="✠ Breaking News · Holy See">✠ Última Hora · Santa Sede</span>
         </span>
-        <span class="accar-bol-doc-ref">Documento «Gravis Vulneris»</span>
+        <span class="accar-bol-doc-ref" data-es="Documento «Gravis Vulneris»" data-en="Document “Gravis Vulneris”">Documento «Gravis Vulneris»</span>
       </div>
 
       <div class="accar-bol-copy-col">
-        <h3 class="accar-bol-headline">
+        <h3 class="accar-bol-headline" data-es="El Papa León XIV confirma que la Fraternidad San Pío X incurrió en un nuevo acto cismático" data-en="Pope Leo XIV confirms that the Society of Saint Pius X incurred a new schismatic act">
           El Papa León XIV confirma que la Fraternidad San Pío X incurrió en un nuevo acto cismático
         </h3>
-        <p class="accar-bol-subline">
+        <p class="accar-bol-subline" data-es="Declaración aprobada el 25 de noviembre de 2026 tras las ordenaciones episcopales realizadas el 1 de julio en Écône sin mandato pontificio." data-en="Declaration approved on November 25, 2026 following the episcopal ordinations held on July 1 in Écône without pontifical mandate.">
           Declaración aprobada el 25 de noviembre de 2026 tras las ordenaciones episcopales realizadas el 1 de julio en Écône sin mandato pontificio.
         </p>
       </div>
 
       <div class="accar-bol-cta-col">
         <span class="accar-bol-cta-btn">
-          <span>Leer comunicado</span>
+          <span data-es="Leer comunicado" data-en="Read Statement">Leer comunicado</span>
           <span class="accar-bol-arrow" aria-hidden="true">→</span>
         </span>
       </div>
@@ -619,22 +619,22 @@ body {
     <header class="accar-bol-modal-header">
       <div class="accar-bol-modal-head-copy">
         <div class="accar-bol-modal-pills">
-          <span class="accar-bol-kicker-crimson">✠ Comunicado de la Santa Sede</span>
-          <span class="accar-bol-kicker-gold">Diciembre 2026</span>
+          <span class="accar-bol-kicker-crimson" data-es="✠ Comunicado de la Santa Sede" data-en="✠ Holy See Communiqué">✠ Comunicado de la Santa Sede</span>
+          <span class="accar-bol-kicker-gold" data-es="Diciembre 2026" data-en="December 2026">Diciembre 2026</span>
         </div>
-        <h2 class="accar-bol-modal-title" id="accarBoletinModalTitle">
+        <h2 class="accar-bol-modal-title" id="accarBoletinModalTitle" data-es="Documento «Gravis Vulneris» sobre la situación canónica de la Fraternidad San Pío X" data-en="Document “Gravis Vulneris” on the Canonical Status of the Society of Saint Pius X">
           Documento «Gravis Vulneris» sobre la situación canónica de la Fraternidad San Pío X
         </h2>
-        <p class="accar-bol-modal-meta">
+        <p class="accar-bol-modal-meta" data-es="Aprobado por Su Santidad el Papa León XIV el 25 de noviembre de 2026 · Publicado a inicios de diciembre de 2026" data-en="Approved by His Holiness Pope Leo XIV on November 25, 2026 · Published in early December 2026">
           Aprobado por Su Santidad el Papa León XIV el 25 de noviembre de 2026 · Publicado a inicios de diciembre de 2026
         </p>
       </div>
 
-      <button type="button" class="accar-bol-modal-close" id="accarBoletinClose" aria-label="Cerrar comunicado">✕</button>
+      <button type="button" class="accar-bol-modal-close" id="accarBoletinClose" aria-label="Cerrar comunicado" data-aria-es="Cerrar comunicado" data-aria-en="Close statement">✕</button>
     </header>
 
     <div class="accar-bol-modal-toolbar">
-      <span class="accar-bol-toolbar-note">✠ Expediente Doctrinal y Canónico ACCAR</span>
+      <span class="accar-bol-toolbar-note" data-es="✠ Expediente Doctrinal y Canónico ACCAR" data-en="✠ ACCAR Doctrinal &amp; Canonical Dossier">✠ Expediente Doctrinal y Canónico ACCAR</span>
       <div class="accar-bol-reader-btns">
         <button type="button" class="accar-bol-tool-btn" id="accarBoletinThemeBtn">Modo Pergamino</button>
         <button type="button" class="accar-bol-tool-btn active" data-bscale="1">A</button>
@@ -645,41 +645,74 @@ body {
     <div class="accar-bol-modal-body">
 
       <div class="accar-bol-section">
-        <div class="accar-bol-sec-label">I. Determinación Oficial de la Sede Apostólica</div>
+        <div class="accar-bol-sec-label" data-es="I. Determinación Oficial de la Sede Apostólica" data-en="I. Official Determination of the Apostolic See">I. Determinación Oficial de la Sede Apostólica</div>
         <div class="accar-bol-box">
-          <p>
-            Mediante el documento <strong><em>Gravis Vulneris</em></strong> («De la grave herida»), aprobado por el <strong>Papa León XIV</strong> el 25 de noviembre de 2026 y hecho público a inicios de diciembre, la Santa Sede ha confirmado oficialmente que la <strong>Fraternidad Sacerdotal San Pío X (FSSPX)</strong> incurrió en un <strong>nuevo acto cismático</strong>.
-          </p>
-          <p>
-            La declaración pontificia responde de modo directo a la <strong>ordenación episcopal realizada el 1 de julio de 2026 en Écône (Suiza) sin mandato pontificio</strong>, acto que quebranta objetivamente el vínculo de comunión jerárquica con el Romano Pontífice y con el Colegio Episcopal.
-          </p>
+          <div data-only-lang="es">
+            <p>
+              Mediante el documento <strong><em>Gravis Vulneris</em></strong> («De la grave herida»), aprobado por el <strong>Papa León XIV</strong> el 25 de noviembre de 2026 y hecho público a inicios de diciembre, la Santa Sede ha confirmado oficialmente que la <strong>Fraternidad Sacerdotal San Pío X (FSSPX)</strong> incurrió en un <strong>nuevo acto cismático</strong>.
+            </p>
+            <p>
+              La declaración pontificia responde de modo directo a la <strong>ordenación episcopal realizada el 1 de julio de 2026 en Écône (Suiza) sin mandato pontificio</strong>, acto que quebranta objetivamente el vínculo de comunión jerárquica con el Romano Pontífice y con el Colegio Episcopal.
+            </p>
+          </div>
+          <div data-only-lang="en">
+            <p>
+              Through the document <strong><em>Gravis Vulneris</em></strong> (“Of the Grave Wound”), approved by <strong>Pope Leo XIV</strong> on November 25, 2026 and made public in early December, the Holy See has officially confirmed that the <strong>Society of Saint Pius X (SSPX)</strong> incurred a <strong>new schismatic act</strong>.
+            </p>
+            <p>
+              The pontifical declaration responds directly to the <strong>episcopal ordination performed on July 1, 2026 in Écône (Switzerland) without a pontifical mandate</strong>, an act that objectively severs the bond of hierarchical communion with the Roman Pontiff and the College of Bishops.
+            </p>
+          </div>
         </div>
       </div>
 
       <div class="accar-bol-section">
-        <div class="accar-bol-sec-label">II. Fundamento en el Derecho Canónico y el Magisterio</div>
+        <div class="accar-bol-sec-label" data-es="II. Fundamento en el Derecho Canónico y el Magisterio" data-en="II. Foundation in Canon Law and the Magisterium">II. Fundamento en el Derecho Canónico y el Magisterio</div>
         <div class="accar-bol-box">
-          <p>
-            <strong>Código de Derecho Canónico (can. 751):</strong> Define el cisma como «el rechazo de la sujeción al Sumo Pontífice o de la comunión con los miembros de la Iglesia a él sometidos».
-          </p>
-          <p>
-            <strong>Mandato Apostólico (can. 1013 y can. 1387 CIC):</strong> Ningún obispo puede conferir la consagración episcopal a nadie sin que conste previamente el mandato pontificio. Tanto el obispo consagrante como quienes reciben de él la ordenación sin dicho mandato incurren <em>latae sententiae</em> (de modo automático por la comisión misma del delito) en excomunión reservada a la Sede Apostólica.
-          </p>
-          <p>
-            <strong>Catecismo de la Iglesia Católica (CEC 882 y 2089; <em>Lumen Gentium</em> 22):</strong> El Romano Pontífice, como sucesor de San Pedro, «es el principio y fundamento perpetuo y visible de unidad, tanto de los obispos como de la muchedumbre de los fieles», y el orden de los obispos no tiene autoridad sino unido con el Romano Pontífice como cabeza suya.
-          </p>
+          <div data-only-lang="es">
+            <p>
+              <strong>Código de Derecho Canónico (can. 751):</strong> Define el cisma como «el rechazo de la sujeción al Sumo Pontífice o de la comunión con los miembros de la Iglesia a él sometidos».
+            </p>
+            <p>
+              <strong>Mandato Apostólico (can. 1013 y can. 1387 CIC):</strong> Ningún obispo puede conferir la consagración episcopal a nadie sin que conste previamente el mandato pontificio. Tanto el obispo consagrante como quienes reciben de él la ordenación sin dicho mandato incurren <em>latae sententiae</em> (de modo automático por la comisión misma del delito) en excomunión reservada a la Sede Apostólica.
+            </p>
+            <p>
+              <strong>Catecismo de la Iglesia Católica (CEC 882 y 2089; <em>Lumen Gentium</em> 22):</strong> El Romano Pontífice, como sucesor de San Pedro, «es el principio y fundamento perpetuo y visible de unidad, tanto de los obispos como de la muchedumbre de los fieles», y el orden de los obispos no tiene autoridad sino unido con el Romano Pontífice como cabeza suya.
+            </p>
+          </div>
+          <div data-only-lang="en">
+            <p>
+              <strong>Code of Canon Law (can. 751):</strong> Defines schism as “the refusal of submission to the Supreme Pontiff or of communion with the members of the Church subject to him.”
+            </p>
+            <p>
+              <strong>Apostolic Mandate (can. 1013 &amp; can. 1387 CIC):</strong> No bishop is permitted to consecrate anyone a bishop unless it is first evident that there is a pontifical mandate. Both the consecrating bishop and those who receive ordination from him without such mandate incur a <em>latae sententiae</em> (automatic upon commission of the offense) excommunication reserved to the Apostolic See.
+            </p>
+            <p>
+              <strong>Catechism of the Catholic Church (CCC 882 &amp; 2089; <em>Lumen Gentium</em> 22):</strong> The Roman Pontiff, as Successor of Saint Peter, “is the perpetual and visible source and foundation of the unity both of the bishops and of the whole company of the faithful,” and the college of bishops has no authority unless united with the Roman Pontiff as its head.
+            </p>
+          </div>
         </div>
       </div>
 
       <div class="accar-bol-section">
-        <div class="accar-bol-sec-label">III. Síntesis Apologética ACCAR · Ubi Petrus, ibi Ecclesia</div>
+        <div class="accar-bol-sec-label" data-es="III. Síntesis Apologética ACCAR · Ubi Petrus, ibi Ecclesia" data-en="III. ACCAR Apologetics Synthesis · Ubi Petrus, ibi Ecclesia">III. Síntesis Apologética ACCAR · Ubi Petrus, ibi Ecclesia</div>
         <div class="accar-bol-box accar-bol-box--apologetica">
-          <p>
-            Desde la apologética católica la regla de la fe es inequívoca: <strong>nadie puede custodiar ni defender la Tradición Apostólica rompiendo la obediencia visible a la Cátedra de San Pedro</strong>. Pretender transmitir válidamente la misión episcopal contra la voluntad expresa del Vicario de Cristo contradice la constitución divina misma de la Iglesia (Mt 16, 18-19; Jn 21, 15-17).
-          </p>
-          <p>
-            Así como San Ignacio de Antioquía y San Ireneo de Lyon enseñaron frente a toda ruptura antigua que toda Iglesia debe concordar necesariamente con la Iglesia de Roma, el fiel católico rechaza tanto el relativismo doctrinal como cualquier intento de separar la Tradición viva del Magisterio vivo, orando al mismo tiempo por el arrepentimiento y el retorno de quienes se han apartado a la plena unidad de la única grey de Cristo.
-          </p>
+          <div data-only-lang="es">
+            <p>
+              Desde la apologética católica la regla de la fe es inequívoca: <strong>nadie puede custodiar ni defender la Tradición Apostólica rompiendo la obediencia visible a la Cátedra de San Pedro</strong>. Pretender transmitir válidamente la misión episcopal contra la voluntad expresa del Vicario de Cristo contradice la constitución divina misma de la Iglesia (Mt 16, 18-19; Jn 21, 15-17).
+            </p>
+            <p>
+              Así como San Ignacio de Antioquía y San Ireneo de Lyon enseñaron frente a toda ruptura antigua que toda Iglesia debe concordar necesariamente con la Iglesia de Roma, el fiel católico rechaza tanto el relativismo doctrinal como cualquier intento de separar la Tradición viva del Magisterio vivo, orando al mismo tiempo por el arrepentimiento y el retorno de quienes se han apartado a la plena unidad de la única grey de Cristo.
+            </p>
+          </div>
+          <div data-only-lang="en">
+            <p>
+              From the standpoint of Catholic apologetics, the rule of faith is unmistakable: <strong>no one can guard or defend Sacred Tradition by breaking visible obedience to the Chair of Saint Peter</strong>. Claiming to transmit episcopal mission against the express will of the Vicar of Christ contradicts the very divine constitution of the Church (Matt 16:18–19; John 21:15–17).
+            </p>
+            <p>
+              Just as Saint Ignatius of Antioch and Saint Irenaeus of Lyons taught against every ancient rupture that every Church must necessarily agree with the Church of Rome, the faithful Catholic rejects both doctrinal relativism and every attempt to sever living Tradition from the living Magisterium, while praying earnestly for the repentance and return of those separated to the full unity of Christ’s one flock.
+            </p>
+          </div>
         </div>
       </div>
 
@@ -687,10 +720,10 @@ body {
 
     <footer class="accar-bol-modal-footer">
       <button type="button" class="accar-bol-foot-btn accar-bol-foot-btn--gold" id="accarBoletinGoActualidad">
-        <span>Ver expediente en Sala de Actualidad</span>
+        <span data-es="Ver expediente en Sala de Actualidad" data-en="View Dossier in Church News">Ver expediente en Sala de Actualidad</span>
         <span aria-hidden="true">→</span>
       </button>
-      <button type="button" class="accar-bol-foot-btn" id="accarBoletinFootClose">
+      <button type="button" class="accar-bol-foot-btn" id="accarBoletinFootClose" data-es="Cerrar ventana" data-en="Close Window">
         Cerrar ventana
       </button>
     </footer>
@@ -1272,6 +1305,9 @@ body {
   if (modal.parentNode !== document.body) {
     document.body.appendChild(modal);
   }
+  if (typeof window.applyAccarTranslations === "function") {
+    window.applyAccarTranslations(modal);
+  }
 
   const btnClose = modal.querySelector("#accarBoletinClose");
   const btnFootClose = modal.querySelector("#accarBoletinFootClose");
@@ -1280,7 +1316,18 @@ body {
   const btnTheme = modal.querySelector("#accarBoletinThemeBtn");
   const scaleBtns = Array.from(modal.querySelectorAll("[data-bscale]"));
 
+  function syncThemeBtnText() {
+    if (!btnTheme) return;
+    const claro = modal.classList.contains("theme-light");
+    const esEn = typeof window.getAccarLang === "function" && window.getAccarLang() === "en";
+    btnTheme.textContent = claro
+      ? (esEn ? "Codex Mode" : "Modo Códice")
+      : (esEn ? "Parchment Mode" : "Modo Pergamino");
+  }
+  syncThemeBtnText();
+
   window.abrirModalBoletinAccar = function () {
+    syncThemeBtnText();
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
@@ -1305,8 +1352,8 @@ body {
   });
 
   btnTheme?.addEventListener("click", function () {
-    const claro = modal.classList.toggle("theme-light");
-    btnTheme.textContent = claro ? "Modo Códice" : "Modo Pergamino";
+    modal.classList.toggle("theme-light");
+    syncThemeBtnText();
   });
 
   scaleBtns.forEach(function (b) {
@@ -1322,9 +1369,11 @@ body {
     }
   }
   document.addEventListener("keydown", onKeyBol);
+  window.addEventListener("accar:langchange", syncThemeBtnText);
 
   window.__accarBoletinCleanup = function () {
     document.removeEventListener("keydown", onKeyBol);
+    window.removeEventListener("accar:langchange", syncThemeBtnText);
     document.body.style.overflow = "";
     if (modal && modal.parentNode) {
       modal.remove();
@@ -1349,7 +1398,7 @@ body {
       </div>
 
       <div class="accar-home-title-wrap">
-        <h2 class="accar-home-title">Vivir la Liturgia</h2>
+        <h2 class="accar-home-title" data-es="Vivir la Liturgia" data-en="Living the Liturgy">Vivir la Liturgia</h2>
       </div>
 
       <p id="fecha-liturgia" class="accar-lit-fecha-hoy"></p>
@@ -1363,7 +1412,7 @@ body {
         <span class="accar-card-crown" aria-hidden="true"></span>
         <span class="accar-card-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 
-        <span class="accar-card-rubric">✠ Misal Romano ✠</span>
+        <span class="accar-card-rubric" data-es="✠ Misal Romano ✠" data-en="✠ Roman Missal ✠">✠ Misal Romano ✠</span>
 
         <div class="accar-medallon-stage">
           <div class="accar-medallon-halo">
@@ -1372,37 +1421,37 @@ body {
         </div>
 
         <div class="accar-lit-meta">
-          <span id="lit-ciclo">Ciclo</span>
-          <span id="lit-anio">Año</span>
-          <span class="dot-color dot-verde" id="lit-color">Verde</span>
+          <span id="lit-ciclo" data-es="Ciclo" data-en="Cycle">Ciclo</span>
+          <span id="lit-anio" data-es="Año" data-en="Year">Año</span>
+          <span class="dot-color dot-verde" id="lit-color" data-es="Verde" data-en="Green">Verde</span>
         </div>
 
-        <span class="accar-lit-subtitle" id="lit-semana">Cargando celebración...</span>
-        <h3>Evangelio y Lecturas</h3>
+        <span class="accar-lit-subtitle" id="lit-semana" data-es="Cargando celebración..." data-en="Loading celebration...">Cargando celebración...</span>
+        <h3 data-es="Evangelio y Lecturas" data-en="Gospel &amp; Readings">Evangelio y Lecturas</h3>
         <div class="accar-lit-ornament" aria-hidden="true"><span>✠</span></div>
 
         <div class="accar-lecturas-lista">
           <div id="item-evangelio" class="accar-lectura-item" style="display: none;">
-            <strong>Evangelio</strong>
+            <strong data-es="Evangelio" data-en="Gospel">Evangelio</strong>
             <span id="lit-evangelio"></span>
           </div>
           <div id="item-primera" class="accar-lectura-item" style="display: none;">
-            <strong>1ª Lectura</strong>
+            <strong data-es="1ª Lectura" data-en="1st Reading">1ª Lectura</strong>
             <span id="lit-primera"></span>
           </div>
           <div id="item-salmo" class="accar-lectura-item" style="display: none;">
-            <strong>Salmo</strong>
+            <strong data-es="Salmo" data-en="Psalm">Salmo</strong>
             <span id="lit-salmo"></span>
           </div>
           <div id="item-segunda" class="accar-lectura-item" style="display: none;">
-            <strong>2ª Lectura</strong>
+            <strong data-es="2ª Lectura" data-en="2nd Reading">2ª Lectura</strong>
             <span id="lit-segunda"></span>
           </div>
-          <p id="lit-mensaje-fallback" class="accar-lit-fallback">Conectando con el leccionario...</p>
+          <p id="lit-mensaje-fallback" class="accar-lit-fallback" data-es="Conectando con el leccionario..." data-en="Connecting to the lectionary...">Conectando con el leccionario...</p>
         </div>
 
         <span class="accar-monumental-cta">
-          <span>Proclamar la Palabra</span>
+          <span data-es="Proclamar la Palabra" data-en="Proclaim the Word">Proclamar la Palabra</span>
           <span class="accar-cta-arrow" aria-hidden="true">→</span>
         </span>
       </a>
@@ -1412,7 +1461,7 @@ body {
         <span class="accar-card-crown" aria-hidden="true"></span>
         <span class="accar-card-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 
-        <span class="accar-card-rubric">✠ Oficio Divino ✠</span>
+        <span class="accar-card-rubric" data-es="✠ Oficio Divino ✠" data-en="✠ Divine Office ✠">✠ Oficio Divino ✠</span>
 
         <div class="accar-medallon-stage">
           <div class="accar-medallon-halo">
@@ -1421,28 +1470,28 @@ body {
         </div>
 
         <div class="accar-lit-meta">
-          <span id="brev-tomo">Tomo IV</span>
-          <span id="brev-salterio">Salterio</span>
-          <span class="dot-color dot-verde" id="brev-color">Verde</span>
+          <span id="brev-tomo" data-es="Tomo IV" data-en="Vol. IV">Tomo IV</span>
+          <span id="brev-salterio" data-es="Salterio" data-en="Psalter">Salterio</span>
+          <span class="dot-color dot-verde" id="brev-color" data-es="Verde" data-en="Green">Verde</span>
         </div>
 
-        <span class="accar-lit-subtitle" id="brev-semana">Oficio Divino</span>
-        <h3>Liturgia de las Horas</h3>
+        <span class="accar-lit-subtitle" id="brev-semana" data-es="Oficio Divino" data-en="Divine Office">Oficio Divino</span>
+        <h3 data-es="Liturgia de las Horas" data-en="Liturgy of the Hours">Liturgia de las Horas</h3>
         <div class="accar-lit-ornament" aria-hidden="true"><span>✠</span></div>
 
         <div class="accar-brev-body">
           <div class="accar-lectura-item accar-hora-viva-item">
-            <strong><i class="accar-votive-dot" aria-hidden="true"></i>Hora Actual</strong>
+            <strong><i class="accar-votive-dot" aria-hidden="true"></i><b data-es="Hora Actual" data-en="Current Hour">Hora Actual</b></strong>
             <span id="brev-hora-actual-home">Oficio del día</span>
           </div>
 
-          <blockquote class="accar-brev-quote">
+          <blockquote class="accar-brev-quote" data-html-es="«La Liturgia de las Horas es verdaderamente la voz de la Esposa misma que habla al Esposo... es la oración de Cristo, con su Cuerpo, al Padre.» <span>(SC 84)</span>" data-html-en="“Truly it is the voice of the very Bride herself addressed to her Bridegroom; it is the very prayer which Christ Himself, together with His Body, addresses to the Father.” <span>(SC 84)</span>">
             «La Liturgia de las Horas es verdaderamente la voz de la Esposa misma que habla al Esposo... es la oración de Cristo, con su Cuerpo, al Padre.» <span>(SC 84)</span>
           </blockquote>
         </div>
 
         <span class="accar-monumental-cta">
-          <span>Rezar Oficio Divino</span>
+          <span data-es="Rezar Oficio Divino" data-en="Pray the Divine Office">Rezar Oficio Divino</span>
           <span class="accar-cta-arrow" aria-hidden="true">→</span>
         </span>
       </a>
@@ -1461,39 +1510,39 @@ body {
         </div>
 
         <div class="accar-lit-meta">
-          <span id="cal-tiempo-badge">Ciclo Litúrgico</span>
-          <span id="cal-anio-badge">Rito Romano</span>
+          <span id="cal-tiempo-badge" data-es="Ciclo Litúrgico" data-en="Liturgical Cycle">Ciclo Litúrgico</span>
+          <span id="cal-anio-badge" data-es="Rito Romano" data-en="Roman Rite">Rito Romano</span>
         </div>
 
-        <span class="accar-lit-subtitle" id="cal-subtitulo">Año Eclesial Perpetuo</span>
-        <h3>Calendario Litúrgico</h3>
+        <span class="accar-lit-subtitle" id="cal-subtitulo" data-es="Año Eclesial Perpetuo" data-en="Perpetual Liturgical Year">Año Eclesial Perpetuo</span>
+        <h3 data-es="Calendario Litúrgico" data-en="Liturgical Calendar">Calendario Litúrgico</h3>
         <div class="accar-lit-ornament" aria-hidden="true"><span>✠</span></div>
 
         <div class="accar-cal-body">
           <div class="accar-lecturas-lista accar-cal-lista">
             <div class="accar-lectura-item">
-              <strong>Tiempo</strong>
-              <span id="cal-semana-detalle">Año de Gracia</span>
+              <strong data-es="Tiempo" data-en="Season">Tiempo</strong>
+              <span id="cal-semana-detalle" data-es="Año de Gracia" data-en="Year of Grace">Año de Gracia</span>
             </div>
             <div class="accar-lectura-item">
-              <strong>Leccionario</strong>
-              <span id="cal-ciclo-detalle">Dominical y Ferial</span>
+              <strong data-es="Leccionario" data-en="Lectionary">Leccionario</strong>
+              <span id="cal-ciclo-detalle" data-es="Dominical y Ferial" data-en="Sunday &amp; Weekday">Dominical y Ferial</span>
             </div>
           </div>
 
-          <p class="accar-cal-desc">
+          <p class="accar-cal-desc" data-es="Explora perpetuamente los tiempos fuertes, colores, solemnidades y lecturas de cada día." data-en="Perpetually explore the liturgical seasons, colors, solemnities, and readings of each day.">
             Explora perpetuamente los tiempos fuertes, colores, solemnidades y lecturas de cada día.
           </p>
         </div>
 
         <span class="accar-monumental-cta">
-          <span>Explorar Año Litúrgico</span>
+          <span data-es="Explorar Año Litúrgico" data-en="Explore Liturgical Year">Explorar Año Litúrgico</span>
           <span class="accar-cta-arrow" aria-hidden="true">→</span>
         </span>
       </a>
 
       <!-- GRAN RETABLO MAYOR INFERIOR: SANTO DEL DÍA -->
-      <a href="#" onclick="event.preventDefault(); if(window.santoDelDiaID) { window.santoID = window.santoDelDiaID; loadView('views/santos/santo.html'); } else { alert('Buscando información del santo...'); }" class="accar-lit-card accar-lit-card--santo accar-lit-card--blanco" id="tarjeta-santo-dia">
+      <a href="#" onclick="event.preventDefault(); if(window.santoDelDiaID) { window.santoID = window.santoDelDiaID; loadView('views/santos/santo.html'); } else { alert((window.getAccarLang && window.getAccarLang() === 'en') ? 'Loading saint information...' : 'Buscando información del santo...'); }" class="accar-lit-card accar-lit-card--santo accar-lit-card--blanco" id="tarjeta-santo-dia">
         <span class="accar-card-crown" aria-hidden="true"></span>
         <span class="accar-card-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 
@@ -1506,21 +1555,21 @@ body {
 
         <div class="accar-santo-data">
           <div class="accar-santo-top-bar">
-            <span class="accar-badge-santo">✠ Martirologio Romano · Santo del Día ✠</span>
-            <span class="accar-santo-rango-pill" id="tarjeta-santo-rango">Cargando rango...</span>
+            <span class="accar-badge-santo" data-es="✠ Martirologio Romano · Santo del Día ✠" data-en="✠ Roman Martyrology · Saint of the Day ✠">✠ Martirologio Romano · Santo del Día ✠</span>
+            <span class="accar-santo-rango-pill" id="tarjeta-santo-rango" data-es="Cargando rango..." data-en="Loading rank...">Cargando rango...</span>
           </div>
 
-          <h3 id="tarjeta-santo-nombre">Buscando Santo...</h3>
+          <h3 id="tarjeta-santo-nombre" data-es="Buscando Santo..." data-en="Loading Saint...">Buscando Santo...</h3>
           <p id="tarjeta-santo-patronazgo" class="accar-santo-patronazgo" style="display: none;"></p>
 
           <div class="accar-santo-rule" aria-hidden="true">
             <span>✠</span>
           </div>
 
-          <p id="tarjeta-santo-texto">Cargando martirologio...</p>
+          <p id="tarjeta-santo-texto" data-es="Cargando martirologio..." data-en="Loading martyrology...">Cargando martirologio...</p>
 
           <span class="accar-monumental-cta accar-monumental-cta--santo">
-            <span>Leer Biografía y Oración</span>
+            <span data-es="Leer Biografía y Oración" data-en="Read Biography &amp; Prayer">Leer Biografía y Oración</span>
             <span class="accar-cta-arrow" aria-hidden="true">→</span>
           </span>
         </div>
@@ -1548,10 +1597,10 @@ body {
       </div>
 
       <div class="accar-home-title-wrap">
-        <h2 class="accar-home-title">Actualidad de la Iglesia</h2>
+        <h2 class="accar-home-title" data-es="Actualidad de la Iglesia" data-en="Church News">Actualidad de la Iglesia</h2>
       </div>
 
-      <p class="accar-home-desc">
+      <p class="accar-home-desc" data-html-es="Sigue la actualidad eclesial desde fuentes oficiales y confiables, con acceso directo a Vatican News,<br class=&quot;accar-salto-editorial&quot;> la actividad del Santo Padre y la programación informativa del Vaticano." data-html-en="Follow current Church affairs from official and trusted sources, with direct access to Vatican News,<br class=&quot;accar-salto-editorial&quot;> the activity of the Holy Father, and official Vatican broadcasts.">
         Sigue la actualidad eclesial desde fuentes oficiales y confiables, con acceso directo a Vatican News,<br class="accar-salto-editorial">
         la actividad del Santo Padre y la programación informativa del Vaticano.
       </p>
@@ -1564,11 +1613,11 @@ body {
         <div class="accar-noticias-live-head">
           <span class="accar-home-live-badge">
             <span class="accar-home-live-dot" aria-hidden="true"></span>
-            <span>En vivo</span>
+            <span data-es="En vivo" data-en="Live">En vivo</span>
           </span>
 
-          <div class="accar-home-live-clock" aria-label="Hora oficial en Roma">
-            <span class="accar-home-clock-label">Roma</span>
+          <div class="accar-home-live-clock" aria-label="Hora oficial en Roma" data-aria-es="Hora oficial en Roma" data-aria-en="Official time in Rome">
+            <span class="accar-home-clock-label" data-es="Roma" data-en="Rome">Roma</span>
             <span id="vatican-time" class="accar-home-clock-time">--:--:--</span>
           </div>
         </div>
@@ -1584,18 +1633,18 @@ body {
           </iframe>
         </div>
 
-        <p class="accar-live-texto">
+        <p class="accar-live-texto" data-es="Señal oficial de la Santa Sede para seguir transmisiones litúrgicas, audiencias y coberturas del Vaticano." data-en="Official Holy See broadcast to follow liturgical celebrations, general audiences, and Vatican coverage.">
           Señal oficial de la Santa Sede para seguir transmisiones litúrgicas, audiencias y coberturas del Vaticano.
         </p>
       </div>
 
       <!-- COLUMNA DERECHA: DIRECTORIO Y CALENDARIO PONTIFICIO -->
       <div class="accar-noticias-feed">
-        <div class="accar-feed-tabs" role="tablist" aria-label="Secciones de Actualidad Vaticana">
-          <button type="button" id="tab-home-actualidad" class="accar-feed-tab active" role="tab" aria-selected="true" onclick="window.cambiarTabInicioNoticias('actualidad')">
+        <div class="accar-feed-tabs" role="tablist" aria-label="Secciones de Actualidad Vaticana" data-aria-es="Secciones de Actualidad Vaticana" data-aria-en="Vatican News Sections">
+          <button type="button" id="tab-home-actualidad" class="accar-feed-tab active" role="tab" aria-selected="true" onclick="window.cambiarTabInicioNoticias('actualidad')" data-es="✠ Actualidad" data-en="✠ News">
             ✠ Actualidad
           </button>
-          <button type="button" id="tab-home-calendario" class="accar-feed-tab" role="tab" aria-selected="false" onclick="window.cambiarTabInicioNoticias('calendario')">
+          <button type="button" id="tab-home-calendario" class="accar-feed-tab" role="tab" aria-selected="false" onclick="window.cambiarTabInicioNoticias('calendario')" data-es="✠ Calendario" data-en="✠ Schedule">
             ✠ Calendario
           </button>
         </div>
@@ -1603,71 +1652,71 @@ body {
         <!-- LISTA 1: ACTUALIDAD DEL SANTO PADRE Y SANTA SEDE -->
         <div id="home-feed-actualidad" class="accar-feed-scroll">
           <a href="#gravis-vulneris" onclick="event.preventDefault(); window.abrirModalBoletinAccar();" class="accar-feed-item accar-feed-item--urgente">
-            <span class="accar-feed-date">✠ Última Hora · Gravis Vulneris</span>
-            <span class="accar-feed-title">El Papa León XIV confirma nuevo acto cismático de la Fraternidad San Pío X tras Écône</span>
+            <span class="accar-feed-date" data-es="✠ Última Hora · Gravis Vulneris" data-en="✠ Breaking · Gravis Vulneris">✠ Última Hora · Gravis Vulneris</span>
+            <span class="accar-feed-title" data-es="El Papa León XIV confirma nuevo acto cismático de la Fraternidad San Pío X tras Écône" data-en="Pope Leo XIV confirms new schismatic act by the Society of Saint Pius X after Écône">El Papa León XIV confirma nuevo acto cismático de la Fraternidad San Pío X tras Écône</span>
           </a>
 
-          <a href="https://www.vatican.va/content/leo-xiv/es.html" target="_blank" rel="noopener noreferrer" class="accar-feed-item">
-            <span class="accar-feed-date">Papa León XIV</span>
-            <span class="accar-feed-title">Acceso al portal oficial del Santo Padre en vatican.va</span>
+          <a href="https://www.vatican.va/content/leo-xiv/es.html" data-href-es="https://www.vatican.va/content/leo-xiv/es.html" data-href-en="https://www.vatican.va/content/leo-xiv/en.html" target="_blank" rel="noopener noreferrer" class="accar-feed-item">
+            <span class="accar-feed-date" data-es="Papa León XIV" data-en="Pope Leo XIV">Papa León XIV</span>
+            <span class="accar-feed-title" data-es="Acceso al portal oficial del Santo Padre en vatican.va" data-en="Access the Holy Father's official portal on vatican.va">Acceso al portal oficial del Santo Padre en vatican.va</span>
           </a>
 
-          <a href="https://www.vatican.va/content/leo-xiv/es/homilies.html" target="_blank" rel="noopener noreferrer" class="accar-feed-item">
-            <span class="accar-feed-date">Homilías</span>
-            <span class="accar-feed-title">Predicaciones y celebraciones litúrgicas del Papa</span>
+          <a href="https://www.vatican.va/content/leo-xiv/es/homilies.html" data-href-es="https://www.vatican.va/content/leo-xiv/es/homilies.html" data-href-en="https://www.vatican.va/content/leo-xiv/en/homilies.html" target="_blank" rel="noopener noreferrer" class="accar-feed-item">
+            <span class="accar-feed-date" data-es="Homilías" data-en="Homilies">Homilías</span>
+            <span class="accar-feed-title" data-es="Predicaciones y celebraciones litúrgicas del Papa" data-en="Liturgical sermons and celebrations of the Pope">Predicaciones y celebraciones litúrgicas del Papa</span>
           </a>
 
-          <a href="https://www.vatican.va/content/leo-xiv/es/angelus.html" target="_blank" rel="noopener noreferrer" class="accar-feed-item">
-            <span class="accar-feed-date">Ángelus</span>
-            <span class="accar-feed-title">Reflexiones dominicales y mensajes recientes</span>
+          <a href="https://www.vatican.va/content/leo-xiv/es/angelus.html" data-href-es="https://www.vatican.va/content/leo-xiv/es/angelus.html" data-href-en="https://www.vatican.va/content/leo-xiv/en/angelus.html" target="_blank" rel="noopener noreferrer" class="accar-feed-item">
+            <span class="accar-feed-date" data-es="Ángelus" data-en="Angelus">Ángelus</span>
+            <span class="accar-feed-title" data-es="Reflexiones dominicales y mensajes recientes" data-en="Sunday reflections and recent Marian addresses">Reflexiones dominicales y mensajes recientes</span>
           </a>
 
-          <a href="https://www.vatican.va/content/leo-xiv/es/messages.html" target="_blank" rel="noopener noreferrer" class="accar-feed-item">
-            <span class="accar-feed-date">Mensajes</span>
-            <span class="accar-feed-title">Textos y mensajes oficiales del Santo Padre</span>
+          <a href="https://www.vatican.va/content/leo-xiv/es/messages.html" data-href-es="https://www.vatican.va/content/leo-xiv/es/messages.html" data-href-en="https://www.vatican.va/content/leo-xiv/en/messages.html" target="_blank" rel="noopener noreferrer" class="accar-feed-item">
+            <span class="accar-feed-date" data-es="Mensajes" data-en="Messages">Mensajes</span>
+            <span class="accar-feed-title" data-es="Textos y mensajes oficiales del Santo Padre" data-en="Official texts and messages of the Holy Father">Textos y mensajes oficiales del Santo Padre</span>
           </a>
 
-          <a href="https://www.vatican.va/content/leo-xiv/es/speeches.html" target="_blank" rel="noopener noreferrer" class="accar-feed-item">
-            <span class="accar-feed-date">Discursos</span>
-            <span class="accar-feed-title">Intervenciones y alocuciones del Papa León XIV</span>
+          <a href="https://www.vatican.va/content/leo-xiv/es/speeches.html" data-href-es="https://www.vatican.va/content/leo-xiv/es/speeches.html" data-href-en="https://www.vatican.va/content/leo-xiv/en/speeches.html" target="_blank" rel="noopener noreferrer" class="accar-feed-item">
+            <span class="accar-feed-date" data-es="Discursos" data-en="Speeches">Discursos</span>
+            <span class="accar-feed-title" data-es="Intervenciones y alocuciones del Papa León XIV" data-en="Addresses and interventions of Pope Leo XIV">Intervenciones y alocuciones del Papa León XIV</span>
           </a>
 
-          <a href="https://www.vatican.va/content/vatican/es.html" target="_blank" rel="noopener noreferrer" class="accar-feed-item">
-            <span class="accar-feed-date">Santa Sede</span>
-            <span class="accar-feed-title">Información institucional y acceso al sitio oficial del Vaticano</span>
+          <a href="https://www.vatican.va/content/vatican/es.html" data-href-es="https://www.vatican.va/content/vatican/es.html" data-href-en="https://www.vatican.va/content/vatican/en.html" target="_blank" rel="noopener noreferrer" class="accar-feed-item">
+            <span class="accar-feed-date" data-es="Santa Sede" data-en="Holy See">Santa Sede</span>
+            <span class="accar-feed-title" data-es="Información institucional y acceso al sitio oficial del Vaticano" data-en="Institutional information and official Vatican website">Información institucional y acceso al sitio oficial del Vaticano</span>
           </a>
 
-          <a href="https://www.vaticannews.va/es.html" target="_blank" rel="noopener noreferrer" class="accar-feed-item">
-            <span class="accar-feed-date">Vatican News</span>
-            <span class="accar-feed-title">Cobertura informativa diaria de la Iglesia y del Vaticano</span>
+          <a href="https://www.vaticannews.va/es.html" data-href-es="https://www.vaticannews.va/es.html" data-href-en="https://www.vaticannews.va/en.html" target="_blank" rel="noopener noreferrer" class="accar-feed-item">
+            <span class="accar-feed-date" data-es="Vatican News" data-en="Vatican News">Vatican News</span>
+            <span class="accar-feed-title" data-es="Cobertura informativa diaria de la Iglesia y del Vaticano" data-en="Daily news coverage of the Catholic Church and the Vatican">Cobertura informativa diaria de la Iglesia y del Vaticano</span>
           </a>
         </div>
 
         <!-- LISTA 2: CALENDARIO Y AGENDA PONTIFICIA -->
         <div id="home-feed-calendario" class="accar-feed-scroll" style="display: none;">
           <a id="home-link-agenda-papa" href="https://www.vatican.va/content/leo-xiv/es/events/month.dir.html/2026/11.html" target="_blank" rel="noopener noreferrer" class="accar-feed-item">
-            <span class="accar-feed-date">Agenda del Mes</span>
-            <span class="accar-feed-title">Actividades, audiencias y programación mensual del Papa León XIV</span>
+            <span class="accar-feed-date" data-es="Agenda del Mes" data-en="Monthly Schedule">Agenda del Mes</span>
+            <span class="accar-feed-title" data-es="Actividades, audiencias y programación mensual del Papa León XIV" data-en="Activities, audiences, and monthly schedule of Pope Leo XIV">Actividades, audiencias y programación mensual del Papa León XIV</span>
           </a>
 
-          <a href="https://www.vatican.va/news_services/liturgy/index_sp.htm" target="_blank" rel="noopener noreferrer" class="accar-feed-item">
-            <span class="accar-feed-date">Celebraciones Pontificias</span>
-            <span class="accar-feed-title">Oficina de las Celebraciones Litúrgicas del Sumo Pontífice</span>
+          <a href="https://www.vatican.va/news_services/liturgy/index_sp.htm" data-href-es="https://www.vatican.va/news_services/liturgy/index_sp.htm" data-href-en="https://www.vatican.va/news_services/liturgy/index.htm" target="_blank" rel="noopener noreferrer" class="accar-feed-item">
+            <span class="accar-feed-date" data-es="Celebraciones Pontificias" data-en="Papal Celebrations">Celebraciones Pontificias</span>
+            <span class="accar-feed-title" data-es="Oficina de las Celebraciones Litúrgicas del Sumo Pontífice" data-en="Office for the Liturgical Celebrations of the Supreme Pontiff">Oficina de las Celebraciones Litúrgicas del Sumo Pontífice</span>
           </a>
 
-          <a href="https://www.vatican.va/content/leo-xiv/es/audiences.html" target="_blank" rel="noopener noreferrer" class="accar-feed-item">
-            <span class="accar-feed-date">Audiencias Generales</span>
-            <span class="accar-feed-title">Catequesis semanales de los miércoles en el Vaticano</span>
+          <a href="https://www.vatican.va/content/leo-xiv/es/audiences.html" data-href-es="https://www.vatican.va/content/leo-xiv/es/audiences.html" data-href-en="https://www.vatican.va/content/leo-xiv/en/audiences.html" target="_blank" rel="noopener noreferrer" class="accar-feed-item">
+            <span class="accar-feed-date" data-es="Audiencias Generales" data-en="General Audiences">Audiencias Generales</span>
+            <span class="accar-feed-title" data-es="Catequesis semanales de los miércoles en el Vaticano" data-en="Weekly Wednesday catecheses at the Vatican">Catequesis semanales de los miércoles en el Vaticano</span>
           </a>
 
-          <a href="https://www.vatican.va/various/prefettura/index_sp.html" target="_blank" rel="noopener noreferrer" class="accar-feed-item">
-            <span class="accar-feed-date">Casa Pontificia</span>
-            <span class="accar-feed-title">Calendario oficial de encuentros y solicitud de audiencias</span>
+          <a href="https://www.vatican.va/various/prefettura/index_sp.html" data-href-es="https://www.vatican.va/various/prefettura/index_sp.html" data-href-en="https://www.vatican.va/various/prefettura/index_en.html" target="_blank" rel="noopener noreferrer" class="accar-feed-item">
+            <span class="accar-feed-date" data-es="Casa Pontificia" data-en="Papal Household">Casa Pontificia</span>
+            <span class="accar-feed-title" data-es="Calendario oficial de encuentros y solicitud de audiencias" data-en="Official calendar of meetings and audience requests">Calendario oficial de encuentros y solicitud de audiencias</span>
           </a>
 
-          <a href="https://www.vaticannews.va/es/epg.html" target="_blank" rel="noopener noreferrer" class="accar-feed-item">
-            <span class="accar-feed-date">Horarios Radio Vaticana</span>
-            <span class="accar-feed-title">Programación diaria de la Santa Misa en latín, Ángelus y Rosario</span>
+          <a href="https://www.vaticannews.va/es/epg.html" data-href-es="https://www.vaticannews.va/es/epg.html" data-href-en="https://www.vaticannews.va/en/epg.html" target="_blank" rel="noopener noreferrer" class="accar-feed-item">
+            <span class="accar-feed-date" data-es="Horarios Radio Vaticana" data-en="Vatican Radio Schedule">Horarios Radio Vaticana</span>
+            <span class="accar-feed-title" data-es="Programación diaria de la Santa Misa en latín, Ángelus y Rosario" data-en="Daily schedule of the Latin Mass, Angelus, and Holy Rosary">Programación diaria de la Santa Misa en latín, Ángelus y Rosario</span>
           </a>
         </div>
       </div>
@@ -1675,7 +1724,7 @@ body {
     </div>
 
     <a href="#" onclick="event.preventDefault(); loadView('views/actualidad.html');" class="accar-btn-home-gold">
-      <span>Ver más noticias</span>
+      <span data-es="Ver más noticias" data-en="More Church News">Ver más noticias</span>
       <span class="accar-cta-arrow" aria-hidden="true">→</span>
     </a>
 
@@ -1697,10 +1746,10 @@ body {
     </div>
 
     <div class="accar-home-title-wrap accar-reflexion-title-wrap">
-      <h2 class="accar-reflexion-title">Permanece en la verdad</h2>
+      <h2 class="accar-reflexion-title" data-es="Permanece en la verdad" data-en="Remain in the Truth">Permanece en la verdad</h2>
     </div>
 
-    <p class="accar-reflexion-texto">
+    <p class="accar-reflexion-texto" data-es="La fe católica no es una opinión entre muchas, sino el depósito sagrado de la verdad revelada por Nuestro Señor Jesucristo y custodiada por su Iglesia. Persevera en la doctrina, en la oración y en la comunión con la Iglesia fundada sobre Pedro." data-en="The Catholic faith is not one opinion among many, but the sacred deposit of truth revealed by Our Lord Jesus Christ and guarded by His Church. Persevere in doctrine, in prayer, and in communion with the Church founded upon Peter.">
       La fe católica no es una opinión entre muchas, sino el depósito sagrado de la verdad revelada
       por Nuestro Señor Jesucristo y custodiada por su Iglesia. Persevera en la doctrina, en la oración
       y en la comunión con la Iglesia fundada sobre Pedro.
@@ -1708,10 +1757,10 @@ body {
 
     <div class="accar-reflexion-cita-box">
       <div class="accar-reflexion-ornamento" aria-hidden="true"><span>✠</span></div>
-      <p class="accar-reflexion-cita">
+      <p class="accar-reflexion-cita" data-es="«Señor, ¿a quién iremos? Tú tienes palabras de vida eterna.»" data-en="“Lord, to whom shall we go? Thou hast the words of eternal life.”">
         «Señor, ¿a quién iremos? Tú tienes palabras de vida eterna.»
       </p>
-      <span class="accar-reflexion-ref">San Juan 6, 68</span>
+      <span class="accar-reflexion-ref" data-es="San Juan 6, 68" data-en="John 6:68">San Juan 6, 68</span>
     </div>
 
   </div>
@@ -3238,17 +3287,24 @@ body {
 </style>
 
 
-<!-- ===== SCRIPTS DE PORTADA (LITURGIA, SANTO DEL DÍA Y ACTUALIDAD) ===== -->
+<!-- ===== SCRIPTS DE PORTADA (LITURGIA, SANTO DEL DÍA Y ACTUALIDAD BILINGÜE) ===== -->
 <script>
 (function() {
-  // 1. Fecha litúrgica principal en español
-  const nodoFecha = document.getElementById('fecha-liturgia');
-  if (nodoFecha) {
+  function esInglesInicio() {
+    return typeof window.getAccarLang === 'function' && window.getAccarLang() === 'en';
+  }
+
+  // 1. Fecha litúrgica principal en español / inglés
+  function actualizarFechaLiturgiaInicio() {
+    const nodoFecha = document.getElementById('fecha-liturgia');
+    if (!nodoFecha) return;
     const opciones = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
-    let fechaHoy = new Date().toLocaleDateString('es-ES', opciones);
+    const locale = esInglesInicio() ? 'en-US' : 'es-ES';
+    let fechaHoy = new Date().toLocaleDateString(locale, opciones);
     fechaHoy = fechaHoy.charAt(0).toUpperCase() + fechaHoy.slice(1);
     nodoFecha.textContent = fechaHoy;
   }
+  actualizarFechaLiturgiaInicio();
 
   // 2. Reloj de Roma con limpieza automática en navegación SPA
   if (window.__accarHomeClockTimer) {
@@ -3298,34 +3354,45 @@ body {
     }
   };
 
-  // 4. Enlace dinámico a la Agenda mensual del Papa León XIV
-  const linkAgenda = document.getElementById('home-link-agenda-papa');
-  if (linkAgenda) {
-    try {
-      const partes = new Intl.DateTimeFormat('en-CA', {
-        timeZone: 'Europe/Rome',
-        year: 'numeric',
-        month: 'numeric'
-      }).formatToParts(new Date());
-      const anio = partes.find(p => p.type === 'year')?.value;
-      const mes = partes.find(p => p.type === 'month')?.value;
-      if (anio && mes) {
-        linkAgenda.href = `https://www.vatican.va/content/leo-xiv/es/events/month.dir.html/${anio}/${parseInt(mes, 10)}.html`;
-      }
-    } catch (_) {}
-  }
+  // 4. Enlaces oficiales del Vaticano sincronizados al idioma activo (ES / EN)
+  function actualizarEnlacesVaticanosInicio() {
+    const en = esInglesInicio();
+    document.querySelectorAll('.accar-noticias [data-href-es][data-href-en]').forEach(a => {
+      const url = a.getAttribute(en ? 'data-href-en' : 'data-href-es');
+      if (url) a.href = url;
+    });
 
-  // 5. Hora Canónica viva según el reloj local del visitante
+    const linkAgenda = document.getElementById('home-link-agenda-papa');
+    if (linkAgenda) {
+      try {
+        const partes = new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'Europe/Rome',
+          year: 'numeric',
+          month: 'numeric'
+        }).formatToParts(new Date());
+        const anio = partes.find(p => p.type === 'year')?.value;
+        const mes = partes.find(p => p.type === 'month')?.value;
+        const prefIdioma = en ? 'en' : 'es';
+        if (anio && mes) {
+          linkAgenda.href = `https://www.vatican.va/content/leo-xiv/${prefIdioma}/events/month.dir.html/${anio}/${parseInt(mes, 10)}.html`;
+        }
+      } catch (_) {}
+    }
+  }
+  actualizarEnlacesVaticanosInicio();
+
+  // 5. Hora Canónica viva según el reloj local del visitante (ES / EN)
   function obtenerHoraCanonicaInicio() {
+    const en = esInglesInicio();
     const ahora = new Date();
     const minTotales = ahora.getHours() * 60 + ahora.getMinutes();
-    if (minTotales < 300) return 'Oficio de Lectura · Vigilia';
-    if (minTotales < 540) return 'Laudes · Mañana';
-    if (minTotales < 720) return 'Tercia · Media mañana';
-    if (minTotales < 900) return 'Sexta · Mediodía';
-    if (minTotales < 1050) return 'Nona · Media tarde';
-    if (minTotales < 1260) return 'Vísperas · Tarde';
-    return 'Completas · Noche';
+    if (minTotales < 300) return en ? 'Office of Readings · Vigil' : 'Oficio de Lectura · Vigilia';
+    if (minTotales < 540) return en ? 'Lauds · Morning' : 'Laudes · Mañana';
+    if (minTotales < 720) return en ? 'Terce · Midmorning' : 'Tercia · Media mañana';
+    if (minTotales < 900) return en ? 'Sext · Midday' : 'Sexta · Mediodía';
+    if (minTotales < 1050) return en ? 'None · Midafternoon' : 'Nona · Media tarde';
+    if (minTotales < 1260) return en ? 'Vespers · Evening' : 'Vísperas · Tarde';
+    return en ? 'Compline · Night' : 'Completas · Noche';
   }
 
   function actualizarHoraCanonicaCard() {
@@ -3344,9 +3411,11 @@ body {
   actualizarHoraCanonicaCard();
   window.__accarHomeHoraTimer = setInterval(actualizarHoraCanonicaCard, 30000);
 
-  // 6. Conexión al Leccionario Diario (/api/evangelizo) sincronizada al reloj local del visitante
+  // 6. Conexión al Leccionario Diario (/api/evangelizo) con traducción litúrgica instantánea
   window.__accarNombreSantoHoy = null;
   window.__accarEsDiaSupremoHoy = false;
+  let datosLiturgiaCache = null;
+  let errorLiturgiaCache = false;
 
   function limpiarClaveColor(str) {
     return String(str || 'verde')
@@ -3354,6 +3423,37 @@ body {
       .replace(/[\u0300-\u036f]/g, '')
       .toLowerCase()
       .trim();
+  }
+
+  function traducirColorLiturgico(colorNorm, en) {
+    const mapa = {
+      verde: en ? 'GREEN' : 'VERDE',
+      morado: en ? 'VIOLET' : 'MORADO',
+      violeta: en ? 'VIOLET' : 'VIOLETA',
+      rojo: en ? 'RED' : 'ROJO',
+      blanco: en ? 'WHITE' : 'BLANCO',
+      dorado: en ? 'GOLD' : 'DORADO',
+      rosa: en ? 'ROSE' : 'ROSA',
+      rosado: en ? 'ROSE' : 'ROSADO',
+      celeste: en ? 'MARIAN BLUE' : 'CELESTE',
+      azul: en ? 'MARIAN BLUE' : 'AZUL',
+      negro: en ? 'BLACK' : 'NEGRO'
+    };
+    return mapa[colorNorm] || colorNorm.toUpperCase();
+  }
+
+  function traducirTiempoLiturgico(tiempo, en) {
+    const raw = String(tiempo || '').trim();
+    if (!raw || !en) return raw.toUpperCase();
+    const clave = limpiarClaveColor(raw);
+    if (clave.includes('adviento')) return 'ADVENT';
+    if (clave.includes('navidad')) return 'CHRISTMAS';
+    if (clave.includes('cuaresma')) return 'LENT';
+    if (clave.includes('semana santa')) return 'HOLY WEEK';
+    if (clave.includes('triduo')) return 'PASCHAL TRIDUUM';
+    if (clave.includes('pascua')) return 'EASTER';
+    if (clave.includes('ordinario')) return 'ORDINARY TIME';
+    return raw.toUpperCase();
   }
 
   function capitalizarFraseLiturgica(texto) {
@@ -3366,6 +3466,208 @@ body {
     return `${primero} ${restoCap}`.trim();
   }
 
+  function traducirSemanaLiturgica(fraseEs, en) {
+    const base = capitalizarFraseLiturgica(fraseEs);
+    if (!base || !en) return base;
+    let t = base
+      .replace(/^([IVXLCDM]+)\s+Semana\b/i, 'Week $1')
+      .replace(/^([IVXLCDM]+)\s+Domingo\b/i, 'Sunday $1')
+      .replace(/\bDomingo de Ramos\b/i, 'Palm Sunday')
+      .replace(/\bDomingo de Pascua\b/i, 'Easter Sunday')
+      .replace(/\bMiércoles de Ceniza\b/i, 'Ash Wednesday')
+      .replace(/\bJueves Santo\b/i, 'Holy Thursday')
+      .replace(/\bViernes Santo\b/i, 'Good Friday')
+      .replace(/\bSábado Santo\b/i, 'Holy Saturday')
+      .replace(/\bde la ([IVXLCDM]+) semana\b/i, 'of Week $1')
+      .replace(/\bde Adviento\b/i, 'of Advent')
+      .replace(/\bde Navidad\b/i, 'of Christmas')
+      .replace(/\bde Cuaresma\b/i, 'of Lent')
+      .replace(/\bde Pascua\b/i, 'of Easter')
+      .replace(/\bdel Tiempo Pascual\b/i, 'of Easter')
+      .replace(/\bdel Tiempo Ordinario\b/i, 'in Ordinary Time')
+      .replace(/\bTiempo Ordinario\b/i, 'Ordinary Time')
+      .replace(/\bFeria\b/i, 'Weekday');
+    return t;
+  }
+
+  function formatearReferenciaBiblica(ref, en) {
+    const limpia = String(ref || '').trim();
+    if (!limpia || !en) return limpia;
+    const libros = [
+      [/^Gn\b/i, 'Gen'], [/^Gén\b/i, 'Gen'], [/^Ex\b/i, 'Exod'], [/^Éx\b/i, 'Exod'],
+      [/^Lv\b/i, 'Lev'], [/^Nm\b/i, 'Num'], [/^Dt\b/i, 'Deut'], [/^Jos\b/i, 'Josh'],
+      [/^Jc\b/i, 'Judg'], [/^Jue\b/i, 'Judg'], [/^Rt\b/i, 'Ruth'],
+      [/^1\s*S(am)?\b/i, '1 Sam'], [/^2\s*S(am)?\b/i, '2 Sam'],
+      [/^1\s*R(ey)?\b/i, '1 Kgs'], [/^2\s*R(ey)?\b/i, '2 Kgs'],
+      [/^1\s*Cro\b/i, '1 Chr'], [/^2\s*Cro\b/i, '2 Chr'],
+      [/^Esd\b/i, 'Ezra'], [/^Neh\b/i, 'Neh'], [/^Tob\b/i, 'Tob'], [/^Jdt\b/i, 'Jdt'],
+      [/^Est\b/i, 'Esth'], [/^1\s*Mac\b/i, '1 Macc'], [/^2\s*Mac\b/i, '2 Macc'],
+      [/^Jb\b/i, 'Job'], [/^Sal(mo)?\b/i, 'Ps'], [/^Pr(ov)?\b/i, 'Prov'],
+      [/^Qo\b/i, 'Eccl'], [/^Ecl\b/i, 'Eccl'], [/^Ct\b/i, 'Song'], [/^Cant\b/i, 'Song'],
+      [/^Sab\b/i, 'Wis'], [/^Eclo\b/i, 'Sir'], [/^Sir\b/i, 'Sir'],
+      [/^Is\b/i, 'Isa'], [/^Jr\b/i, 'Jer'], [/^Jer\b/i, 'Jer'], [/^Lm\b/i, 'Lam'],
+      [/^Bar\b/i, 'Bar'], [/^Ez\b/i, 'Ezek'], [/^Dn\b/i, 'Dan'], [/^Os\b/i, 'Hos'],
+      [/^Jl\b/i, 'Joel'], [/^Am\b/i, 'Amos'], [/^Abd\b/i, 'Obad'], [/^Jon\b/i, 'Jonah'],
+      [/^Miq\b/i, 'Mic'], [/^Nah\b/i, 'Nah'], [/^Hab\b/i, 'Hab'], [/^Sof\b/i, 'Zeph'],
+      [/^Ag\b/i, 'Hag'], [/^Zac\b/i, 'Zech'], [/^Mal\b/i, 'Mal'],
+      [/^Mt\b/i, 'Matt'], [/^Mc\b/i, 'Mark'], [/^Lc\b/i, 'Luke'], [/^Jn\b/i, 'John'],
+      [/^Hch\b/i, 'Acts'], [/^Hech\b/i, 'Acts'], [/^Rm\b/i, 'Rom'], [/^Rom\b/i, 'Rom'],
+      [/^1\s*Co(r)?\b/i, '1 Cor'], [/^2\s*Co(r)?\b/i, '2 Cor'], [/^Ga\b/i, 'Gal'], [/^Gál\b/i, 'Gal'],
+      [/^Ef\b/i, 'Eph'], [/^Flp\b/i, 'Phil'], [/^Col\b/i, 'Col'],
+      [/^1\s*Ts\b/i, '1 Thess'], [/^2\s*Ts\b/i, '2 Thess'],
+      [/^1\s*Tm\b/i, '1 Tim'], [/^2\s*Tm\b/i, '2 Tim'], [/^Tt\b/i, 'Titus'], [/^Flm\b/i, 'Phlm'],
+      [/^Hb\b/i, 'Heb'], [/^Heb\b/i, 'Heb'], [/^St(go)?\b/i, 'Jas'],
+      [/^1\s*P(e)?\b/i, '1 Pet'], [/^2\s*P(e)?\b/i, '2 Pet'],
+      [/^1\s*Jn\b/i, '1 John'], [/^2\s*Jn\b/i, '2 John'], [/^3\s*Jn\b/i, '3 John'],
+      [/^Jds\b/i, 'Jude'], [/^Ap\b/i, 'Rev']
+    ];
+    let out = limpia;
+    for (const [rx, rep] of libros) {
+      if (rx.test(out)) {
+        out = out.replace(rx, rep);
+        break;
+      }
+    }
+    return out.replace(/^([1-3]?\s*[A-Za-z.]+\s+\d+)\s*,\s*/, '$1:');
+  }
+
+  window.__accarRenderLiturgiaInicio = function() {
+    if (!document.getElementById('tarjeta-evangelio')) return;
+    const en = esInglesInicio();
+    const year = new Date().getFullYear();
+
+    const calAnioEl = document.getElementById('cal-anio-badge');
+    if (calAnioEl) calAnioEl.textContent = en ? `YEAR ${year}` : `AÑO ${year}`;
+
+    if (errorLiturgiaCache) {
+      const litSemanaEl = document.getElementById('lit-semana');
+      if (litSemanaEl && !window.__accarNombreSantoHoy) {
+        litSemanaEl.textContent = en ? 'Daily Readings' : 'Lectura del día';
+      }
+      const fallbackMsg = document.getElementById('lit-mensaje-fallback');
+      if (fallbackMsg) {
+        fallbackMsg.textContent = en ? 'Readings temporarily unavailable.' : 'Lectura no disponible temporalmente.';
+        fallbackMsg.style.display = 'block';
+      }
+      return;
+    }
+
+    if (!datosLiturgiaCache) return;
+    const data = datosLiturgiaCache;
+
+    if (data.fiestas && data.fiestas.length > 0) {
+      const fiesta = data.fiestas[0];
+      window.__accarEsDiaSupremoHoy = Boolean(fiesta.esDiaSupremo);
+
+      const colorMostrar = fiesta.esDiaSupremo ? (fiesta.colorTiempo || fiesta.color || 'verde') : (fiesta.color || 'verde');
+      const colorNorm = limpiarClaveColor(colorMostrar);
+      const colorTexto = traducirColorLiturgico(colorNorm, en);
+
+      if (fiesta.ciclo) {
+        document.getElementById('lit-ciclo').textContent = en
+          ? String(fiesta.ciclo).replace(/CICLO/i, 'CYCLE')
+          : fiesta.ciclo;
+      }
+      if (fiesta.anio) {
+        document.getElementById('lit-anio').textContent = en
+          ? String(fiesta.anio).replace(/A[ÑN]O/i, 'YEAR')
+          : fiesta.anio;
+      }
+      const colorElement = document.getElementById('lit-color');
+      if (colorElement) {
+        colorElement.textContent = colorTexto;
+        colorElement.className = `dot-color dot-${colorNorm}`;
+      }
+
+      const cardEvangelio = document.getElementById('tarjeta-evangelio');
+      if (cardEvangelio) cardEvangelio.className = `accar-lit-card accar-lit-card--${colorNorm}`;
+
+      const cardBreviario = document.getElementById('tarjeta-breviario');
+      if (cardBreviario) cardBreviario.className = `accar-lit-card accar-lit-card--${colorNorm}`;
+
+      const brevColorEl = document.getElementById('brev-color');
+      if (brevColorEl) {
+        brevColorEl.textContent = colorTexto;
+        brevColorEl.className = `dot-color dot-${colorNorm}`;
+      }
+
+      const semanaTraducida = traducirSemanaLiturgica(fiesta.semana || '', en);
+      if (semanaTraducida) {
+        const semanaEl = document.getElementById('semana-liturgia');
+        if (semanaEl) {
+          semanaEl.textContent = `✠ ${semanaTraducida} ✠`;
+          semanaEl.style.display = 'inline-block';
+        }
+        const calSemanaDet = document.getElementById('cal-semana-detalle');
+        if (calSemanaDet) calSemanaDet.textContent = semanaTraducida;
+      }
+
+      const calTiempoBadge = document.getElementById('cal-tiempo-badge');
+      if (calTiempoBadge && fiesta.tiempo) {
+        calTiempoBadge.textContent = traducirTiempoLiturgico(fiesta.tiempo, en);
+      }
+
+      const calCicloDet = document.getElementById('cal-ciclo-detalle');
+      if (calCicloDet && (fiesta.ciclo || fiesta.anio)) {
+        const cTxt = String(fiesta.ciclo || '').replace(/^CICLO\s*/i, en ? 'Cycle ' : 'Ciclo ');
+        const aTxt = String(fiesta.anio || '').replace(/^A[ÑN]O\s*/i, en ? 'Year ' : 'Año ');
+        calCicloDet.textContent = [cTxt, aTxt].filter(Boolean).join(' · ');
+      }
+
+      const textoSupremo = en
+        ? traducirSemanaLiturgica(fiesta.semana || fiesta.tiempo || 'Sunday', true).toUpperCase()
+        : (fiesta.semana || fiesta.tiempo || 'DOMINGO').toUpperCase();
+
+      const textoCelebracion = fiesta.esDiaSupremo
+        ? textoSupremo
+        : (window.__accarNombreSantoHoy || (fiesta.santo ? fiesta.santo.toUpperCase() : (en ? 'WEEKDAY' : 'FERIA')));
+
+      const litSemanaEl = document.getElementById('lit-semana');
+      const brevSemanaEl = document.getElementById('brev-semana');
+      if (litSemanaEl) litSemanaEl.textContent = textoCelebracion;
+      if (brevSemanaEl) brevSemanaEl.textContent = textoCelebracion;
+
+      const brevSalterioEl = document.getElementById('brev-salterio');
+      const brevTomoEl = document.getElementById('brev-tomo');
+      if (brevSalterioEl && fiesta.salterio) {
+        brevSalterioEl.textContent = en
+          ? String(fiesta.salterio).replace(/SEMANA/i, 'WEEK')
+          : String(fiesta.salterio).replace(/SEMANA/i, 'SEM.');
+      }
+      if (brevTomoEl && fiesta.tomo) {
+        brevTomoEl.textContent = en
+          ? String(fiesta.tomo).replace(/TOMO/i, 'VOL.')
+          : fiesta.tomo;
+      }
+    }
+
+    const fallbackMsg = document.getElementById('lit-mensaje-fallback');
+    if (fallbackMsg) fallbackMsg.style.display = 'none';
+
+    if (data.readings && data.readings.length > 0) {
+      data.readings.forEach(reading => {
+        let refLimpia = reading.referencia || reading.title || '';
+        if (refLimpia.endsWith(':')) refLimpia = refLimpia.slice(0, -1).trim();
+
+        if (reading.type === 'GSP') {
+          document.getElementById('lit-evangelio').textContent = formatearReferenciaBiblica(refLimpia, en);
+          document.getElementById('item-evangelio').style.display = 'flex';
+        } else if (reading.type === 'FR') {
+          document.getElementById('lit-primera').textContent = formatearReferenciaBiblica(refLimpia, en);
+          document.getElementById('item-primera').style.display = 'flex';
+        } else if (reading.type === 'PS') {
+          const refSalmo = refLimpia.replace(/^(Salmo|Sal|Ps)\s*/i, '').trim();
+          const refSalmoFmt = en ? refSalmo.replace(/^(\d+)\s*,\s*/, '$1:') : refSalmo;
+          document.getElementById('lit-salmo').textContent = `Responsorial ${refSalmoFmt}`;
+          document.getElementById('item-salmo').style.display = 'flex';
+        } else if (reading.type === 'SR') {
+          document.getElementById('lit-segunda').textContent = formatearReferenciaBiblica(refLimpia, en);
+          document.getElementById('item-segunda').style.display = 'flex';
+        }
+      });
+    }
+  };
+
   setTimeout(async () => {
     try {
       const today = new Date();
@@ -3374,119 +3676,36 @@ body {
       const day = String(today.getDate()).padStart(2, '0');
       const formattedDate = `${year}-${month}-${day}`;
 
-      const calAnioEl = document.getElementById('cal-anio-badge');
-      if (calAnioEl) calAnioEl.textContent = `AÑO ${year}`;
+      window.__accarRenderLiturgiaInicio();
 
       const response = await fetch(`/api/evangelizo?date=${formattedDate}`);
       if (!response.ok) throw new Error('Error en la conexión con la API');
 
-      const data = await response.json();
-      if (!document.getElementById('tarjeta-evangelio')) return;
-
-      if (data.fiestas && data.fiestas.length > 0) {
-        const fiesta = data.fiestas[0];
-        window.__accarEsDiaSupremoHoy = Boolean(fiesta.esDiaSupremo);
-
-        const colorMostrar = fiesta.esDiaSupremo ? (fiesta.colorTiempo || fiesta.color || 'verde') : (fiesta.color || 'verde');
-        const colorNorm = limpiarClaveColor(colorMostrar);
-
-        if (fiesta.ciclo) document.getElementById('lit-ciclo').textContent = fiesta.ciclo;
-        if (fiesta.anio) document.getElementById('lit-anio').textContent = fiesta.anio;
-        if (colorMostrar) document.getElementById('lit-color').textContent = colorMostrar.toUpperCase();
-
-        const colorElement = document.getElementById('lit-color');
-        if (colorElement) colorElement.className = `dot-color dot-${colorNorm}`;
-
-        const cardEvangelio = document.getElementById('tarjeta-evangelio');
-        if (cardEvangelio) cardEvangelio.className = `accar-lit-card accar-lit-card--${colorNorm}`;
-
-        // Sincronizar también el Oficio Divino con el color litúrgico propio del día
-        const cardBreviario = document.getElementById('tarjeta-breviario');
-        if (cardBreviario) cardBreviario.className = `accar-lit-card accar-lit-card--${colorNorm}`;
-
-        const brevColorEl = document.getElementById('brev-color');
-        if (brevColorEl) {
-          brevColorEl.textContent = colorMostrar.toUpperCase();
-          brevColorEl.className = `dot-color dot-${colorNorm}`;
-        }
-
-        // Semana litúrgica limpia bajo la fecha principal y en la tarjeta de Calendario
-        const semanaFormateada = capitalizarFraseLiturgica(fiesta.semana || '');
-        if (semanaFormateada) {
-          const semanaEl = document.getElementById('semana-liturgia');
-          if (semanaEl) {
-            semanaEl.textContent = `✠ ${semanaFormateada} ✠`;
-            semanaEl.style.display = 'inline-block';
-          }
-          const calSemanaDet = document.getElementById('cal-semana-detalle');
-          if (calSemanaDet) calSemanaDet.textContent = semanaFormateada;
-        }
-
-        const calTiempoBadge = document.getElementById('cal-tiempo-badge');
-        if (calTiempoBadge && fiesta.tiempo) {
-          calTiempoBadge.textContent = fiesta.tiempo.toUpperCase();
-        }
-
-        const calCicloDet = document.getElementById('cal-ciclo-detalle');
-        if (calCicloDet && (fiesta.ciclo || fiesta.anio)) {
-          const cTxt = String(fiesta.ciclo || '').replace(/^CICLO\s*/i, 'Ciclo ');
-          const aTxt = String(fiesta.anio || '').replace(/^A[ÑN]O\s*/i, 'Año ');
-          calCicloDet.textContent = [cTxt, aTxt].filter(Boolean).join(' · ');
-        }
-
-        // En domingos de tiempos fuertes y solemnidades del Señor prevalece el día litúrgico
-        const textoCelebracion = fiesta.esDiaSupremo
-          ? (fiesta.semana || fiesta.tiempo || 'DOMINGO').toUpperCase()
-          : (window.__accarNombreSantoHoy || (fiesta.santo ? fiesta.santo.toUpperCase() : 'FERIA'));
-
-        const litSemanaEl = document.getElementById('lit-semana');
-        const brevSemanaEl = document.getElementById('brev-semana');
-        if (litSemanaEl) litSemanaEl.textContent = textoCelebracion;
-        if (brevSemanaEl) brevSemanaEl.textContent = textoCelebracion;
-
-        const brevSalterioEl = document.getElementById('brev-salterio');
-        const brevTomoEl = document.getElementById('brev-tomo');
-        if (brevSalterioEl && fiesta.salterio) {
-          brevSalterioEl.textContent = String(fiesta.salterio).replace(/SEMANA/i, 'SEM.');
-        }
-        if (brevTomoEl && fiesta.tomo) brevTomoEl.textContent = fiesta.tomo;
-      }
-
-      const fallbackMsg = document.getElementById('lit-mensaje-fallback');
-      if (fallbackMsg) fallbackMsg.style.display = 'none';
-
-      if (data.readings && data.readings.length > 0) {
-        data.readings.forEach(reading => {
-          let refLimpia = reading.referencia || reading.title || '';
-          if (refLimpia.endsWith(':')) refLimpia = refLimpia.slice(0, -1).trim();
-
-          if (reading.type === 'GSP') {
-            document.getElementById('lit-evangelio').textContent = refLimpia;
-            document.getElementById('item-evangelio').style.display = 'flex';
-          } else if (reading.type === 'FR') {
-            document.getElementById('lit-primera').textContent = refLimpia;
-            document.getElementById('item-primera').style.display = 'flex';
-          } else if (reading.type === 'PS') {
-            const refSalmo = refLimpia.replace(/Salmo\s*/i, '').trim();
-            document.getElementById('lit-salmo').textContent = `Responsorial ${refSalmo}`;
-            document.getElementById('item-salmo').style.display = 'flex';
-          } else if (reading.type === 'SR') {
-            document.getElementById('lit-segunda').textContent = refLimpia;
-            document.getElementById('item-segunda').style.display = 'flex';
-          }
-        });
-      }
+      datosLiturgiaCache = await response.json();
+      errorLiturgiaCache = false;
+      window.__accarRenderLiturgiaInicio();
     } catch (error) {
       console.error('Error al cargar la liturgia:', error);
-      const litSemanaEl = document.getElementById('lit-semana');
-      if (litSemanaEl && !window.__accarNombreSantoHoy) litSemanaEl.textContent = 'Lectura del día';
-      const fallbackMsg = document.getElementById('lit-mensaje-fallback');
-      if (fallbackMsg) {
-        fallbackMsg.textContent = 'Lectura no disponible temporalmente.';
-        fallbackMsg.style.display = 'block';
-      }
+      errorLiturgiaCache = true;
+      window.__accarRenderLiturgiaInicio();
     }
   }, 350);
+
+  if (window.__accarInicioLangListener) {
+    window.removeEventListener('accar:langchange', window.__accarInicioLangListener);
+  }
+  window.__accarInicioLangListener = function() {
+    actualizarFechaLiturgiaInicio();
+    actualizarEnlacesVaticanosInicio();
+    actualizarHoraCanonicaCard();
+    if (typeof window.__accarRenderSantoInicio === 'function') {
+      window.__accarRenderSantoInicio();
+    }
+    if (typeof window.__accarRenderLiturgiaInicio === 'function') {
+      window.__accarRenderLiturgiaInicio();
+    }
+  };
+  window.addEventListener('accar:langchange', window.__accarInicioLangListener);
 })();
 </script>
 
@@ -3534,6 +3753,20 @@ function extraerResumenMartirologio(texto) {
   return dosOraciones.length <= 360 ? dosOraciones : oraciones[0].trim();
 }
 
+function traducirRangoSanto(rango, en) {
+  const r = String(rango || '').trim();
+  if (!r || !en) return r;
+  const clave = sinAcentos(r);
+  if (clave.includes('solemnidad')) return 'Solemnity';
+  if (clave.includes('fiesta')) return 'Feast';
+  if (clave.includes('memoria obligatoria')) return 'Obligatory Memorial';
+  if (clave.includes('memoria libre') || clave.includes('memoria opcional')) return 'Optional Memorial';
+  if (clave.includes('memoria')) return 'Memorial';
+  if (clave.includes('conmemoracion')) return 'Commemoration';
+  if (clave.includes('feria')) return 'Weekday';
+  return r;
+}
+
 function normalizeDateStr(date) {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate());
 }
@@ -3564,6 +3797,90 @@ function verificarFiestaMovilHoy() {
   return null;
 }
 
+let cacheSantoInicio = null;
+let cacheRangoInicio = "";
+let cacheErrorSanto = false;
+
+window.__accarRenderSantoInicio = function() {
+  const nodoRango = document.getElementById('tarjeta-santo-rango');
+  if (!nodoRango) return;
+  const en = typeof window.getAccarLang === 'function' && window.getAccarLang() === 'en';
+
+  if (cacheErrorSanto) {
+    const nodoNombre = document.getElementById('tarjeta-santo-nombre');
+    const nodoTexto = document.getElementById('tarjeta-santo-texto');
+    if (nodoNombre) nodoNombre.textContent = en ? "Saint of the Day" : "Santo del Día";
+    if (nodoTexto) nodoTexto.textContent = en ? "Entry in preparation." : "Ficha en preparación.";
+    return;
+  }
+
+  if (cacheRangoInicio) {
+    nodoRango.textContent = traducirRangoSanto(cacheRangoInicio, en);
+  }
+
+  if (!cacheSantoInicio) return;
+  const data = cacheSantoInicio;
+
+  let imgPath = String(data.imagen || '').replace(/^(\.\.\/)+/, '');
+  if (imgPath && !imgPath.startsWith('http') && !imgPath.startsWith('/')) {
+    imgPath = '/' + imgPath;
+  }
+  const nodoImg = document.getElementById('tarjeta-santo-img');
+  if (nodoImg && imgPath) nodoImg.src = imgPath;
+
+  const nombreBaseEs = data.nombre_completo || "Santo del Día";
+  const nombreMostrar = (en && data.nombre_completo_en)
+    ? data.nombre_completo_en
+    : (data.nombre_completo || (en ? "Saint of the Day" : "Santo del Día"));
+  const nombreCorto = nombreMostrar.split(',')[0].trim();
+  window.__accarNombreSantoHoy = nombreCorto.toUpperCase();
+
+  const nodoNombre = document.getElementById('tarjeta-santo-nombre');
+  if (nodoNombre) nodoNombre.textContent = nombreMostrar;
+
+  const nodoPatronazgo = document.getElementById('tarjeta-santo-patronazgo');
+  const patronazgoRaw = (en && data.patronazgo_en) ? data.patronazgo_en : data.patronazgo;
+  const patronazgoLimpio = limpiarTextoPlano(patronazgoRaw);
+  if (nodoPatronazgo) {
+    if (patronazgoLimpio) {
+      nodoPatronazgo.textContent = patronazgoLimpio;
+      nodoPatronazgo.style.display = 'block';
+    } else {
+      nodoPatronazgo.style.display = 'none';
+    }
+  }
+
+  if (!window.__accarEsDiaSupremoHoy) {
+    const litSemanaEl = document.getElementById('lit-semana');
+    const brevSemanaEl = document.getElementById('brev-semana');
+    if (litSemanaEl) litSemanaEl.textContent = window.__accarNombreSantoHoy;
+    if (brevSemanaEl) brevSemanaEl.textContent = window.__accarNombreSantoHoy;
+  }
+
+  let colorLiturgico = sinAcentos(data.color || 'blanco').trim();
+  const nombreClave = sinAcentos(nombreBaseEs);
+  if (colorLiturgico === 'blanco' && /\b(virgen maria|santisima virgen|nuestra senora|madre de dios|inmaculada concepcion|asuncion de la|bienaventurada virgen|corazon inmaculado|dulce nombre de maria|virgen de|virgen del)\b/.test(nombreClave)) {
+    colorLiturgico = 'celeste';
+  }
+
+  const tarjeta = document.getElementById('tarjeta-santo-dia');
+  if (tarjeta) {
+    tarjeta.className = `accar-lit-card accar-lit-card--santo accar-lit-card--${colorLiturgico}`;
+  }
+
+  const nodoTexto = document.getElementById('tarjeta-santo-texto');
+  const biografiaRaw = (en && data.biografia_en) ? data.biografia_en : data.biografia;
+  if (nodoTexto) {
+    if (biografiaRaw) {
+      nodoTexto.textContent = extraerResumenMartirologio(biografiaRaw);
+    } else {
+      nodoTexto.textContent = patronazgoLimpio || (en
+        ? "Discover the life, apologetics lessons, and prayer of this saint."
+        : "Conoce la vida, lecciones apologéticas y oración de este santo.");
+    }
+  }
+};
+
 setTimeout(async () => {
   try {
     let idDelDia = verificarFiestaMovilHoy();
@@ -3587,75 +3904,21 @@ setTimeout(async () => {
     }
 
     window.santoDelDiaID = idDelDia;
-    const nodoRango = document.getElementById('tarjeta-santo-rango');
-    if (!nodoRango) return;
-    nodoRango.textContent = rangoDelDia;
+    cacheRangoInicio = rangoDelDia;
+    cacheErrorSanto = false;
+    window.__accarRenderSantoInicio();
 
     const docRef = doc(tempDb, "santos", idDelDia);
     const docSnap = await getDoc(docRef);
 
     if (docSnap.exists()) {
-      const data = docSnap.data();
-      let imgPath = String(data.imagen || '').replace(/^(\.\.\/)+/, '');
-      if (imgPath && !imgPath.startsWith('http') && !imgPath.startsWith('/')) {
-        imgPath = '/' + imgPath;
-      }
-
-      const nodoImg = document.getElementById('tarjeta-santo-img');
-      if (nodoImg && imgPath) nodoImg.src = imgPath;
-
-      const nombreCompleto = data.nombre_completo || "Santo del Día";
-      const nombreCorto = nombreCompleto.split(',')[0].trim();
-      window.__accarNombreSantoHoy = nombreCorto.toUpperCase();
-
-      const nodoNombre = document.getElementById('tarjeta-santo-nombre');
-      if (nodoNombre) nodoNombre.textContent = nombreCompleto;
-
-      const nodoPatronazgo = document.getElementById('tarjeta-santo-patronazgo');
-      const patronazgoLimpio = limpiarTextoPlano(data.patronazgo);
-      if (nodoPatronazgo) {
-        if (patronazgoLimpio) {
-          nodoPatronazgo.textContent = patronazgoLimpio;
-          nodoPatronazgo.style.display = 'block';
-        } else {
-          nodoPatronazgo.style.display = 'none';
-        }
-      }
-
-      if (!window.__accarEsDiaSupremoHoy) {
-        const litSemanaEl = document.getElementById('lit-semana');
-        const brevSemanaEl = document.getElementById('brev-semana');
-        if (litSemanaEl) litSemanaEl.textContent = window.__accarNombreSantoHoy;
-        if (brevSemanaEl) brevSemanaEl.textContent = window.__accarNombreSantoHoy;
-      }
-
-      // Color litúrgico sincronizado con la dignidad de la celebración
-      let colorLiturgico = sinAcentos(data.color || 'blanco').trim();
-      const nombreClave = sinAcentos(nombreCompleto);
-      if (colorLiturgico === 'blanco' && /\b(virgen maria|santisima virgen|nuestra senora|madre de dios|inmaculada concepcion|asuncion de la|bienaventurada virgen|corazon inmaculado|dulce nombre de maria|virgen de|virgen del)\b/.test(nombreClave)) {
-        colorLiturgico = 'celeste';
-      }
-
-      const tarjeta = document.getElementById('tarjeta-santo-dia');
-      if (tarjeta) {
-        tarjeta.className = `accar-lit-card accar-lit-card--santo accar-lit-card--${colorLiturgico}`;
-      }
-
-      const nodoTexto = document.getElementById('tarjeta-santo-texto');
-      if (nodoTexto) {
-        if (data.biografia) {
-          nodoTexto.textContent = extraerResumenMartirologio(data.biografia);
-        } else {
-          nodoTexto.textContent = patronazgoLimpio || "Conoce la vida, lecciones apologéticas y oración de este santo.";
-        }
-      }
+      cacheSantoInicio = docSnap.data();
+      window.__accarRenderSantoInicio();
     }
   } catch (e) {
     console.error("Error cargando santo para la tarjeta de inicio", e);
-    const nodoNombre = document.getElementById('tarjeta-santo-nombre');
-    const nodoTexto = document.getElementById('tarjeta-santo-texto');
-    if (nodoNombre) nodoNombre.textContent = "Santo del Día";
-    if (nodoTexto) nodoTexto.textContent = "Ficha en preparación.";
+    cacheErrorSanto = true;
+    window.__accarRenderSantoInicio();
   }
 }, 500);
 </script>
