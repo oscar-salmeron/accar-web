@@ -1,107 +1,60 @@
-import http from 'node:http';
-import https from 'node:https';
-import zlib from 'node:zlib';
 import * as cheerio from 'cheerio';
 
 const CACHE_ANTIFONAS = new Map();
 const DAY_MS = 86400000;
 
-function descargarTextoRemoto(urlStr, timeoutMs = 3800, redirectCount = 0) {
-  return new Promise((resolve) => {
-    if (!urlStr || redirectCount > 3) return resolve('');
-    let settled = false;
-    const finalizar = (val) => {
-      if (!settled) {
-        settled = true;
-        resolve(val || '');
+async function descargarTextoSeguro(urlStr, timeoutMs = 3200, langHeader = 'es-ES,es;q=0.9,en-US;q=0.8,en;q=0.7') {
+  if (!urlStr) return '';
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const resp = await fetch(urlStr, {
+      method: 'GET',
+      redirect: 'follow',
+      signal: controller.signal,
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+        'Accept': 'text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8',
+        'Accept-Language': langHeader
       }
-    };
-
-    try {
-      const u = new URL(urlStr);
-      const mod = u.protocol === 'https:' ? https : http;
-      const req = mod.get(
-        urlStr,
-        {
-          rejectUnauthorized: false,
-          headers: {
-            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
-            'Accept': 'text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8',
-            'Accept-Language': 'es-ES,es;q=0.9,en-US;q=0.8,en;q=0.7',
-            'Accept-Encoding': 'gzip, deflate'
-          }
-        },
-        (res) => {
-          res.on('error', () => finalizar(''));
-          const code = res.statusCode || 0;
-          if ([301, 302, 303, 307, 308].includes(code) && res.headers.location) {
-            res.resume();
-            const nextUrl = new URL(res.headers.location, urlStr).toString();
-            descargarTextoRemoto(nextUrl, timeoutMs, redirectCount + 1).then(finalizar);
-            return;
-          }
-          if (code < 200 || code >= 300) {
-            res.resume();
-            return finalizar('');
-          }
-
-          const encoding = String(res.headers['content-encoding'] || '').toLowerCase();
-          let stream = res;
-          if (encoding.includes('gzip')) {
-            stream = res.pipe(zlib.createGunzip());
-          } else if (encoding.includes('deflate')) {
-            stream = res.pipe(zlib.createInflate());
-          }
-
-          const chunks = [];
-          stream.on('data', (chunk) => chunks.push(chunk));
-          stream.on('end', () => {
-            try {
-              const buf = Buffer.concat(chunks);
-              const ctype = String(res.headers['content-type'] || '').toLowerCase();
-              let texto = ctype.includes('iso-8859-1') || ctype.includes('latin1')
-                ? buf.toString('latin1')
-                : buf.toString('utf8');
-              if (texto.includes('\uFFFD')) {
-                texto = buf.toString('latin1');
-              }
-              finalizar(texto);
-            } catch (_) {
-              finalizar('');
-            }
-          });
-          stream.on('error', () => finalizar(''));
-        }
-      );
-
-      req.setTimeout(timeoutMs, () => {
-        req.destroy();
-        finalizar('');
-      });
-      req.on('error', () => finalizar(''));
-    } catch (_) {
-      finalizar('');
+    });
+    if (!resp.ok) return '';
+    const ctype = String(resp.headers.get('content-type') || '').toLowerCase();
+    const ab = await resp.arrayBuffer();
+    const buf = Buffer.from(ab);
+    let texto = ctype.includes('iso-8859-1') || ctype.includes('latin1') || ctype.includes('windows-1252')
+      ? buf.toString('latin1')
+      : buf.toString('utf8');
+    if (texto.includes('\uFFFD')) {
+      texto = buf.toString('latin1');
     }
-  });
+    return texto;
+  } catch (_) {
+    return '';
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 function limpiarCandidatoAntifona(raw) {
   if (!raw) return '';
   let s = String(raw)
+    .replace(/^\[\[|\]\]$/g, '')
     .replace(/\s+/g, ' ')
-    .replace(/^(?:R\s*\/\.?|R\.|R:|℟\.?|Respuesta:?)\s*/i, '')
+    .replace(/^(?:R\s*\/\.?|R\.|R:|℟\.?|Respuesta:?|Response:?)\s*/i, '')
     .replace(/^\((?:cf\.?\s*)?[0-9A-Za-zÁÉÍÓÚÜÑáéíóúüñ.,:\-\s]{1,48}\)\s*/, '')
+    .replace(/^[0-9]{1,3}[a-d]?\s+/, '')
     .replace(/\s*(?:R\s*\/\.?|R\.|℟\.?)\s*$/i, '')
     .trim();
 
-  if (s.length < 5 || s.length > 210) return '';
-  if (/^(?:te alabamos|gloria a ti|demos gracias|alabanza a ti|palabra de|lectura de|salmo\s*\d|salmo\s+responsorial|sal\.?\s*\d|responsorial\s+psalm|\d)/i.test(s)) {
+  if (s.length < 5 || s.length > 220) return '';
+  if (/^(?:te alabamos|gloria a ti|demos gracias|alabanza a ti|thanks be to god|praise to you|palabra de|lectura de|a reading from|salmo\s*\d|salmo\s+responsorial|responsorial\s+psalm|psalm\s*\d|sal\.?\s*\d|\d+$)/i.test(s)) {
     return '';
   }
-  if (/extra[íi]do de|copyright|derechos reservados|evangelizo|conferencia episcopal|libro del pueblo de dios/i.test(s)) {
+  if (/extra[íi]do de|copyright|derechos reservados|evangelizo|conferencia episcopal|libro del pueblo de dios|all rights reserved/i.test(s)) {
     return '';
   }
-  if (!/[.!?»”]$/.test(s)) {
+  if (!/[.!?»”'"]$/.test(s)) {
     s += '.';
   }
   return s;
@@ -109,6 +62,14 @@ function limpiarCandidatoAntifona(raw) {
 
 function extraerAntifonaDeSalmoPuro(htmlCrudo) {
   if (!htmlCrudo) return '';
+
+  // 0. Revisar si Evangelizo incluye el estribillo entre [[...]]
+  const mCorchetes = String(htmlCrudo).match(/\[\[([^\]]{6,200})\]\]/);
+  if (mCorchetes && mCorchetes[1]) {
+    const candCorchetes = limpiarCandidatoAntifona(mCorchetes[1]);
+    if (candCorchetes) return candCorchetes;
+  }
+
   const normalizado = String(htmlCrudo)
     .replace(/<br\s*\/?>/gi, '\n')
     .replace(/<\/(p|div|li|h\d|tr)>/gi, '\n');
@@ -117,7 +78,7 @@ function extraerAntifonaDeSalmoPuro(htmlCrudo) {
   const lineas = $.root().text()
     .split('\n')
     .map((l) => l.replace(/\s+/g, ' ').trim())
-    .filter((l) => l && !/extra[íi]do de|copyright|evangelizo|libro del pueblo de dios|todos los derechos/i.test(l));
+    .filter((l) => l && !/extra[íi]do de|copyright|evangelizo|libro del pueblo de dios|todos los derechos|all rights reserved/i.test(l));
 
   for (const linea of lineas) {
     const m = linea.match(/^(?:R\s*\/\.?|R\.|R:|℟\.?)\s*(.+)$/i);
@@ -174,10 +135,10 @@ function extraerAntifonaDePaginaCompleta(htmlPagina) {
 
   for (let i = 0; i < lineas.length; i++) {
     const lin = lineas[i];
-    if (lin.length < 95 && /^(?:salmo(?:\s+responsorial)?\b|sal\.?\s*\d+)/i.test(lin)) {
+    if (lin.length < 95 && /^(?:salmo(?:\s+responsorial)?\b|sal\.?\s*\d+|responsorial\s+psalm\b)/i.test(lin)) {
       const bloqueSalmo = [];
       for (let j = i; j < Math.min(lineas.length, i + 45); j++) {
-        if (j > i && /^(?:segunda\s+lectura|2[ªa]\s+lectura|evangelio\b|lectura\s+del\s+santo\s+evangelio|aclamaci[óo]n\s+antes)/i.test(lineas[j])) {
+        if (j > i && /^(?:segunda\s+lectura|2[ªa]\s+lectura|reading\s*2|reading\s*ii|evangelio\b|gospel\b|alleluia\b|lectura\s+del\s+santo\s+evangelio|aclamaci[óo]n\s+antes)/i.test(lineas[j])) {
           break;
         }
         bloqueSalmo.push(lineas[j]);
@@ -225,8 +186,9 @@ async function resolverAntifonaSalmo(dateParam, dataEWTN) {
     if (candLocal) return candLocal;
   }
 
-  if (CACHE_ANTIFONAS.has(dateParam)) {
-    return CACHE_ANTIFONAS.get(dateParam);
+  const cacheKey = `es:${dateParam}`;
+  if (CACHE_ANTIFONAS.has(cacheKey)) {
+    return CACHE_ANTIFONAS.get(cacheKey);
   }
 
   const exigirNoVacio = async (fn) => {
@@ -241,43 +203,42 @@ async function resolverAntifonaSalmo(dateParam, dataEWTN) {
   const mNum = parseInt(mm, 10);
 
   try {
-    const antifona = await Promise.any([
-      exigirNoVacio(async () => {
-        const html = await descargarTextoRemoto(`https://www.ciudadredonda.org/calendario-lecturas/evangelio-del-dia/?f=${dateParam}`, 3400);
-        return extraerAntifonaDePaginaCompleta(html);
-      }),
-      exigirNoVacio(async () => {
-        const rawJson = await descargarTextoRemoto(`https://publication.evangelizo.ws/SP/days/${dateParam}`, 3400);
-        if (!rawJson) return '';
-        const parsed = JSON.parse(rawJson);
-        const lecturas = parsed?.data?.readings || parsed?.readings || [];
-        const ps = lecturas.find((r) =>
-          r?.type === 'psalm' ||
-          /salmo|c[áa]ntico/i.test(String(r?.title || r?.liturgic_title || ''))
-        );
-        if (!ps) return '';
-        return (
-          limpiarCandidatoAntifona(ps.chorus || ps.refrain || ps.antiphon || '') ||
-          (/^R\b/i.test(String(ps.liturgic_title || '').trim()) ? limpiarCandidatoAntifona(ps.liturgic_title) : '') ||
-          extraerAntifonaDeSalmoPuro(ps.text || '')
-        );
-      }),
-      exigirNoVacio(async () => {
-        const html = await descargarTextoRemoto(`http://feed.evangelizo.org/v2/reader.php?date=${ymd}&type=reading&lang=SP&content=PS`, 3400);
-        return extraerAntifonaDeSalmoPuro(html);
-      }),
-      exigirNoVacio(async () => {
-        const html = await descargarTextoRemoto(`https://www.dominicos.org/predicacion/evangelio-del-dia/${dNum}-${mNum}-${yyyy}/`, 3400);
-        return extraerAntifonaDePaginaCompleta(html);
-      }),
-      exigirNoVacio(async () => {
-        const html = await descargarTextoRemoto(`https://bible.usccb.org/es/bible/lecturas/${mm}${dd}${yyyy.slice(-2)}.cfm`, 3400);
-        return extraerAntifonaDePaginaCompleta(html);
-      })
+    const antifona = await Promise.race([
+      Promise.any([
+        exigirNoVacio(async () => {
+          const rawJson = await descargarTextoSeguro(`https://publication.evangelizo.ws/SP/days/${dateParam}`, 2600);
+          if (!rawJson) return '';
+          const parsed = JSON.parse(rawJson);
+          const lecturas = parsed?.data?.readings || parsed?.readings || [];
+          const ps = lecturas.find((r) =>
+            r?.type === 'psalm' ||
+            /salmo|c[áa]ntico/i.test(String(r?.title || r?.liturgic_title || ''))
+          );
+          if (!ps) return '';
+          return (
+            limpiarCandidatoAntifona(ps.chorus || ps.refrain || ps.antiphon || '') ||
+            (/^R\b/i.test(String(ps.liturgic_title || '').trim()) ? limpiarCandidatoAntifona(ps.liturgic_title) : '') ||
+            extraerAntifonaDeSalmoPuro(ps.text || '')
+          );
+        }),
+        exigirNoVacio(async () => {
+          const html = await descargarTextoSeguro(`https://www.ciudadredonda.org/calendario-lecturas/evangelio-del-dia/?f=${dateParam}`, 2600);
+          return extraerAntifonaDePaginaCompleta(html);
+        }),
+        exigirNoVacio(async () => {
+          const html = await descargarTextoSeguro(`https://feed.evangelizo.org/v2/reader.php?date=${ymd}&type=reading&lang=SP&content=PS`, 2600);
+          return extraerAntifonaDeSalmoPuro(html);
+        }),
+        exigirNoVacio(async () => {
+          const html = await descargarTextoSeguro(`https://www.dominicos.org/predicacion/evangelio-del-dia/${dNum}-${mNum}-${yyyy}/`, 2600);
+          return extraerAntifonaDePaginaCompleta(html);
+        })
+      ]),
+      new Promise((resolve) => setTimeout(() => resolve(''), 2800))
     ]);
 
     if (antifona) {
-      CACHE_ANTIFONAS.set(dateParam, antifona);
+      CACHE_ANTIFONAS.set(cacheKey, antifona);
       return antifona;
     }
   } catch (_) {}
@@ -483,27 +444,21 @@ function inferirColorCelebracion(fiestaStr, colorEwtn, colorTiempoBase) {
   if (!f || f === 'FERIA' || /\bWEEKDAY\b/.test(f)) {
     return { colorMisa: colorTiempoBase, colorSanto: colorTiempoBase };
   }
-
   if (/\b(GAUDETE|LAETARE)\b/.test(f)) {
     return { colorMisa: 'ROSADO', colorSanto: 'ROSADO' };
   }
-
   if (/\b(MARTIR|MARTIRES|MARTYR|MARTYRS|APOSTOL|APOSTOLES|APOSTLE|APOSTLES|EVANGELISTA|EVANGELIST|EXALTACION DE LA SANTA CRUZ|EXALTATION OF THE HOLY CROSS|PRECIOSISIMA SANGRE|PENTECOSTES|PENTECOST|DOMINGO DE RAMOS|PALM SUNDAY|VIERNES SANTO|GOOD FRIDAY)\b/.test(f)) {
     return { colorMisa: 'ROJO', colorSanto: 'ROJO' };
   }
-
   if (/\b(VIRGEN MARIA|BLESSED VIRGIN MARY|SANTISIMA VIRGEN|NUESTRA SENORA|OUR LADY|MADRE DE DIOS|MOTHER OF GOD|INMACULADA CONCEPCION|IMMACULATE CONCEPTION|ASUNCION|ASSUMPTION|GUADALUPE|LOURDES|FATIMA|CARMEN|CARMEL|MEDALLA MILAGROSA|PRESENTACION DE LA VIRGEN|NATIVIDAD DE LA VIRGEN|VISITACION|VISITATION|SANTA MARIA)\b/.test(f)) {
     return { colorMisa: 'BLANCO', colorSanto: 'CELESTE' };
   }
-
   if (/\b(FIELES DIFUNTOS|FAITHFUL DEPARTED|ALL SOULS)\b/.test(f)) {
     return { colorMisa: 'MORADO', colorSanto: 'MORADO' };
   }
-
   if (/\b(ADVIENTO|ADVENT|CUARESMA|LENT|CENIZA|ASH WEDNESDAY)\b/.test(f)) {
     return { colorMisa: colorTiempoBase, colorSanto: colorTiempoBase };
   }
-
   if (/\b(VIRGEN|VIRGIN|OBISPO|BISHOP|PAPA|POPE|PRESBITERO|PRIEST|SACERDOTE|ABAD|ABBOT|RELIGIOSO|RELIGIOUS|DOCTOR|CONFESOR|ANGEL|ARCANGEL|ARCHANGEL|SENOR|LORD|JESUCRISTO|CHRIST|SANTISIMA TRINIDAD|HOLY TRINITY|CORPUS CHRISTI|BAUTISMO|BAPTISM|TRANSFIGURACION|TRANSFIGURATION|ASCENSION|TODOS LOS SANTOS|ALL SAINTS|DEDICACION|DEDICATION|SAGRADO CORAZON|SACRED HEART|SAGRADA FAMILIA|HOLY FAMILY|NATIVIDAD|NATIVITY|EPIFANIA|EPIPHANY|SAN |SANTA |SANTOS |SANTAS |SAINT |SAINTS |ST\. )\b/.test(f)) {
     return { colorMisa: 'BLANCO', colorSanto: 'BLANCO' };
   }
@@ -527,13 +482,162 @@ function limpiarTextoEvangelizoEn(htmlRaw) {
     .trim();
 }
 
+function embellecerCitaIngles(rawRef) {
+  let s = String(rawRef || '').replace(/\s+/g, ' ').replace(/\.$/, '').trim();
+  if (!s) return '';
+
+  const mapaAbrev = [
+    [/^Gn\b|^Gen\b/i, 'Genesis'],
+    [/^Ex\b/i, 'Exodus'],
+    [/^Lv\b|^Lev\b/i, 'Leviticus'],
+    [/^Nm\b|^Num\b/i, 'Numbers'],
+    [/^Dt\b|^Deut\b/i, 'Deuteronomy'],
+    [/^Jos\b/i, 'Joshua'],
+    [/^Jgs\b|^Judg\b/i, 'Judges'],
+    [/^1\s*Sm\b|^1\s*Sam\b/i, '1 Samuel'],
+    [/^2\s*Sm\b|^2\s*Sam\b/i, '2 Samuel'],
+    [/^1\s*Kgs\b|^1\s*Ki\b/i, '1 Kings'],
+    [/^2\s*Kgs\b|^2\s*Ki\b/i, '2 Kings'],
+    [/^Is\b|^Isa\b/i, 'Isaiah'],
+    [/^Jer\b|^Jr\b/i, 'Jeremiah'],
+    [/^Ez\b|^Ezek\b/i, 'Ezekiel'],
+    [/^Dn\b|^Dan\b/i, 'Daniel'],
+    [/^Hos\b/i, 'Hosea'],
+    [/^Am\b/i, 'Amos'],
+    [/^Mi\b|^Mic\b/i, 'Micah'],
+    [/^Zep\b|^Zeph\b/i, 'Zephaniah'],
+    [/^Zec\b|^Zech\b/i, 'Zechariah'],
+    [/^Mal\b/i, 'Malachi'],
+    [/^Wis\b/i, 'Wisdom'],
+    [/^Sir\b/i, 'Sirach'],
+    [/^Ps\b|^Pss\b/i, 'Psalm'],
+    [/^Mt\b|^Matt\b/i, 'Matthew'],
+    [/^Mk\b|^Mrk\b/i, 'Mark'],
+    [/^Lk\b|^Luk\b/i, 'Luke'],
+    [/^Jn\b|^Jhn\b/i, 'John'],
+    [/^Rom\b|^Rm\b/i, 'Romans'],
+    [/^1\s*Cor\b/i, '1 Corinthians'],
+    [/^2\s*Cor\b/i, '2 Corinthians'],
+    [/^Gal\b/i, 'Galatians'],
+    [/^Eph\b/i, 'Ephesians'],
+    [/^Phil\b/i, 'Philippians'],
+    [/^Col\b/i, 'Colossians'],
+    [/^1\s*Thes\b|^1\s*Th\b/i, '1 Thessalonians'],
+    [/^2\s*Thes\b|^2\s*Th\b/i, '2 Thessalonians'],
+    [/^1\s*Tm\b|^1\s*Tim\b/i, '1 Timothy'],
+    [/^2\s*Tm\b|^2\s*Tim\b/i, '2 Timothy'],
+    [/^Heb\b/i, 'Hebrews'],
+    [/^Jas\b|^Jm\b/i, 'James'],
+    [/^1\s*Pt\b|^1\s*Pet\b/i, '1 Peter'],
+    [/^2\s*Pt\b|^2\s*Pet\b/i, '2 Peter'],
+    [/^1\s*Jn\b/i, '1 John'],
+    [/^Rv\b|^Rev\b|^Apoc\b/i, 'Revelation']
+  ];
+
+  for (const [rx, full] of mapaAbrev) {
+    if (rx.test(s)) {
+      s = s.replace(rx, full);
+      break;
+    }
+  }
+  return s.replace(/,(\S)/g, ', $1');
+}
+
+function traducirCitaEspanolAIngles(refEs) {
+  if (!refEs) return '';
+  let s = String(refEs).trim();
+  const reemplazos = [
+    [/\bGénesis\b/gi, 'Genesis'],
+    [/\bÉxodo\b/gi, 'Exodus'],
+    [/\bLevítico\b/gi, 'Leviticus'],
+    [/\bNúmeros\b/gi, 'Numbers'],
+    [/\bDeuteronomio\b/gi, 'Deuteronomy'],
+    [/\bJosué\b/gi, 'Joshua'],
+    [/\bJueces\b/gi, 'Judges'],
+    [/\bReyes\b/gi, 'Kings'],
+    [/\bCrónicas\b/gi, 'Chronicles'],
+    [/\bSabiduría\b/gi, 'Wisdom'],
+    [/\bEclesiástico\b|\bSirácida\b/gi, 'Sirach'],
+    [/\bIsaías\b/gi, 'Isaiah'],
+    [/\bJeremías\b/gi, 'Jeremiah'],
+    [/\bEzequiel\b/gi, 'Ezekiel'],
+    [/\bOseas\b/gi, 'Hosea'],
+    [/\bAmós\b/gi, 'Amos'],
+    [/\bJonás\b/gi, 'Jonah'],
+    [/\bMiqueas\b/gi, 'Micah'],
+    [/\bSofonías\b/gi, 'Zephaniah'],
+    [/\bAgeo\b/gi, 'Haggai'],
+    [/\bZacarías\b/gi, 'Zechariah'],
+    [/\bMalaquías\b/gi, 'Malachi'],
+    [/\bSalmo\b|\bSalmos\b|\bSal\b/gi, 'Psalm'],
+    [/\bMateo\b/gi, 'Matthew'],
+    [/\bMarcos\b/gi, 'Mark'],
+    [/\bLucas\b/gi, 'Luke'],
+    [/\bJuan\b/gi, 'John'],
+    [/\bHechos(?:\s+de\s+los\s+Apóstoles)?\b/gi, 'Acts'],
+    [/\bRomanos\b/gi, 'Romans'],
+    [/\bCorintios\b/gi, 'Corinthians'],
+    [/\bGálatas\b/gi, 'Galatians'],
+    [/\bEfesios\b/gi, 'Ephesians'],
+    [/\bFilipenses\b/gi, 'Philippians'],
+    [/\bColosenses\b/gi, 'Colossians'],
+    [/\bTesalonicenses\b/gi, 'Thessalonians'],
+    [/\bTimoteo\b/gi, 'Timothy'],
+    [/\bTito\b/gi, 'Titus'],
+    [/\bFilemón\b/gi, 'Philemon'],
+    [/\bHebreos\b/gi, 'Hebrews'],
+    [/\bSantiago\b/gi, 'James'],
+    [/\bPedro\b/gi, 'Peter'],
+    [/\bJudas\b/gi, 'Jude'],
+    [/\bApocalipsis\b/gi, 'Revelation']
+  ];
+  for (const [rx, enBook] of reemplazos) {
+    s = s.replace(rx, enBook);
+  }
+  s = s.replace(/(\d+)\s*,\s*(\d+)/g, '$1:$2').replace(/\.\s*(\d+)/g, ', $1');
+  return s;
+}
+
+function extraerTextoSeguroJson(val) {
+  if (!val) return '';
+  if (typeof val === 'string') {
+    return val.replace(/\[object Object\]\s*[-·–—:]*\s*/gi, '').trim();
+  }
+  if (typeof val === 'object') {
+    const candidatos = [val.name, val.full_name, val.author, val.title, val.source, val.label, val.text];
+    for (const c of candidatos) {
+      if (typeof c === 'string' && c.trim() && !/\[object Object\]/i.test(c)) {
+        return c.trim();
+      }
+    }
+    for (const v of Object.values(val)) {
+      if (typeof v === 'string' && v.trim().length > 2 && v.trim().length < 160 && !/\[object Object\]|^https?:/i.test(v)) {
+        return v.trim();
+      }
+    }
+  }
+  return '';
+}
+
+function extraerCitaDeObjetoLectura(r) {
+  if (!r || typeof r !== 'object') return '';
+  const directos = [r.reference, r.ref, r.short_title, r.citation, r.verses];
+  for (const c of directos) {
+    if (typeof c === 'string' && /\d/.test(c)) return embellecerCitaIngles(c);
+  }
+  if (typeof r.liturgic_title === 'string' && /\d/.test(r.liturgic_title)) {
+    return embellecerCitaIngles(r.liturgic_title);
+  }
+  return '';
+}
+
 function parsearPaginaUSCCB(htmlUsccb) {
   if (!htmlUsccb) return null;
   const $ = cheerio.load(htmlUsccb);
-  const bloques = $('.b-verse, .innerblock');
+  const bloques = $('.b-verse, .innerblock, .wr-block');
   if (bloques.length === 0) return null;
 
-  const fiestaEn = $('.b-lectionary h2, h1').first().text().replace(/\s+/g, ' ').trim();
+  const fiestaEn = $('.b-lectionary h2, main h1, h1').first().text().replace(/\s+/g, ' ').trim();
   const mapa = {};
 
   const extraerProsaUSCCB = (bodyEl) => {
@@ -547,7 +651,7 @@ function parsearPaginaUSCCB(htmlUsccb) {
   };
 
   bloques.each((_, el) => {
-    const nombre = $(el).find('.content-header .name, h3.name').first().text().replace(/\s+/g, ' ').trim();
+    const nombre = $(el).find('.content-header .name, h3.name, h2.name, h3').first().text().replace(/\s+/g, ' ').trim();
     const ref = $(el).find('.content-header .address, .address').first().text().replace(/\s+/g, ' ').trim();
     const bodyEl = $(el).find('.content-body').first();
     if (!nombre || bodyEl.length === 0) return;
@@ -637,27 +741,57 @@ export default async function handler(req, res) {
       : hoyVisitante;
 
     const cal = calcularCalendarioLiturgico(dateParam);
+    const targetUrlEs = `https://raw.githubusercontent.com/oscar-salmeron/accar-leccionario-script/refs/heads/main/datos/${dateParam}.json`;
 
-    // 1. Modo Inglés (USCCB + Evangelizo AM)
+    // =========================================================
+    // 1. MODO INGLÉS (USCCB + EVANGELIZO AM + CITAS COMPLETAS)
+    // =========================================================
     if (langParam === 'en') {
       try {
         const [yyyy, mm, dd] = dateParam.split('-');
         const yy = yyyy.slice(-2);
         const ymd = `${yyyy}${mm}${dd}`;
 
-        const [usccbRes, evJsonRes] = await Promise.allSettled([
+        const limpiarTagSimple = (raw) =>
+          cheerio.load(raw || '').root().text().replace(/\s+/g, ' ').trim();
+
+        const [usccbRes, evJsonRes, esJsonRes, feedMetaRes] = await Promise.allSettled([
           (async () => {
-            let html = await descargarTextoRemoto(`https://bible.usccb.org/bible/readings/${mm}${dd}${yy}.cfm`, 3800);
+            let html = await descargarTextoSeguro(`https://bible.usccb.org/bible/readings/${mm}${dd}${yy}.cfm`, 3400, 'en-US,en;q=0.9');
             let parsed = parsearPaginaUSCCB(html);
             if (!parsed) {
-              html = await descargarTextoRemoto(`https://bible.usccb.org/bible/readings/${mm}${dd}${yy}-day.cfm`, 3200);
+              html = await descargarTextoSeguro(`https://bible.usccb.org/bible/readings/${mm}${dd}${yy}-day.cfm`, 2800, 'en-US,en;q=0.9');
               parsed = parsearPaginaUSCCB(html);
             }
             return parsed;
           })(),
           (async () => {
-            const raw = await descargarTextoRemoto(`https://publication.evangelizo.ws/AM/days/${dateParam}`, 3800);
+            const raw = await descargarTextoSeguro(`https://publication.evangelizo.ws/AM/days/${dateParam}`, 3500, 'en-US,en;q=0.9');
             return raw ? JSON.parse(raw) : null;
+          })(),
+          (async () => {
+            const rawEs = await descargarTextoSeguro(targetUrlEs, 2500);
+            return rawEs ? JSON.parse(rawEs) : null;
+          })(),
+          (async () => {
+            const [refFR, refPS, refSR, refGSP, psHtmlFeed, commA, commS] = await Promise.all([
+              descargarTextoSeguro(`https://feed.evangelizo.org/v2/reader.php?date=${ymd}&type=reading_st&lang=AM&content=FR`, 2600, 'en-US,en;q=0.9'),
+              descargarTextoSeguro(`https://feed.evangelizo.org/v2/reader.php?date=${ymd}&type=reading_st&lang=AM&content=PS`, 2600, 'en-US,en;q=0.9'),
+              descargarTextoSeguro(`https://feed.evangelizo.org/v2/reader.php?date=${ymd}&type=reading_st&lang=AM&content=SR`, 2600, 'en-US,en;q=0.9'),
+              descargarTextoSeguro(`https://feed.evangelizo.org/v2/reader.php?date=${ymd}&type=reading_st&lang=AM&content=GSP`, 2600, 'en-US,en;q=0.9'),
+              descargarTextoSeguro(`https://feed.evangelizo.org/v2/reader.php?date=${ymd}&type=reading&lang=AM&content=PS`, 2600, 'en-US,en;q=0.9'),
+              descargarTextoSeguro(`https://feed.evangelizo.org/v2/reader.php?date=${ymd}&type=comment_a&lang=AM`, 2600, 'en-US,en;q=0.9'),
+              descargarTextoSeguro(`https://feed.evangelizo.org/v2/reader.php?date=${ymd}&type=comment_s&lang=AM`, 2600, 'en-US,en;q=0.9')
+            ]);
+            return {
+              FR: embellecerCitaIngles(limpiarTagSimple(refFR)),
+              PS: embellecerCitaIngles(limpiarTagSimple(refPS)),
+              SR: embellecerCitaIngles(limpiarTagSimple(refSR)),
+              GSP: embellecerCitaIngles(limpiarTagSimple(refGSP)),
+              antifonaFeed: extraerAntifonaDeSalmoPuro(psHtmlFeed),
+              commAuthor: limpiarTagSimple(commA),
+              commSource: limpiarTagSimple(commS)
+            };
           })()
         ]);
 
@@ -665,78 +799,116 @@ export default async function handler(req, res) {
         const evPayload = evJsonRes.status === 'fulfilled' && evJsonRes.value
           ? (evJsonRes.value.data || evJsonRes.value)
           : null;
+        const dataEs = esJsonRes.status === 'fulfilled' ? esJsonRes.value : null;
+        const feedMeta = feedMetaRes.status === 'fulfilled' && feedMetaRes.value ? feedMetaRes.value : {};
+
+        const lecEs = dataEs?.lecturas || {};
+        const citasRespaldoEs = {
+          FR: traducirCitaEspanolAIngles(lecEs.primera?.referencia || ''),
+          PS: traducirCitaEspanolAIngles(lecEs.salmo?.referencia || ''),
+          SR: traducirCitaEspanolAIngles(lecEs.segunda?.referencia || ''),
+          GSP: traducirCitaEspanolAIngles(lecEs.evangelio?.referencia || '')
+        };
 
         const mapaFinal = { ...(usccbData?.mapa || {}) };
-        const fiestaNombreEn = usccbData?.fiestaEn || String(evPayload?.liturgic_title || '').trim();
+        const fiestaNombreEn = usccbData?.fiestaEn || extraerTextoSeguroJson(evPayload?.liturgic_title) || '';
 
-        if (evPayload) {
-          const evReadings = Array.isArray(evPayload.readings) ? evPayload.readings : [];
-          evReadings.forEach((r) => {
+        // Clasificar todas las lecturas de Evangelizo AM respetando First Reading ("reading"), Second Reading, Psalm y Gospel
+        if (evPayload && Array.isArray(evPayload.readings)) {
+          evPayload.readings.forEach((r) => {
             const tipoRaw = String(r?.type || '').toLowerCase();
-            const titRaw = String(r?.title || r?.liturgic_title || '');
-            const refLimpia = String(r?.reference || r?.title || '').trim();
+            const titRaw = extraerTextoSeguroJson(r?.title || r?.liturgic_title);
+            const refObj = extraerCitaDeObjetoLectura(r);
 
-            if ((tipoRaw.includes('reading_1') || tipoRaw === 'first_reading' || /first\s+reading/i.test(titRaw)) && !mapaFinal.FR) {
-              mapaFinal.FR = { type: 'FR', title: 'First Reading', referencia: refLimpia, text: limpiarTextoEvangelizoEn(r.text) };
-            } else if ((tipoRaw === 'psalm' || /psalm|canticle/i.test(titRaw)) && !mapaFinal.PS) {
-              const ant =
-                limpiarCandidatoAntifona(r.chorus || r.refrain || r.antiphon || '') ||
-                extraerAntifonaDeSalmoPuro(r.text || '');
-              const estrofasEv = String(r.text || '')
-                .replace(/\[\[[^\]]*\]\]/g, '')
-                .split(/<br\s*\/?>\s*<br\s*\/?>|\n\s*\n/i)
-                .map((b) => b.replace(/\r?\n/g, '<br>').trim())
-                .filter(Boolean)
-                .join('\n\n');
-              mapaFinal.PS = { type: 'PS', title: 'Responsorial Psalm', referencia: refLimpia, antifona: ant, text: estrofasEv };
-            } else if ((tipoRaw.includes('reading_2') || tipoRaw === 'second_reading' || /second\s+reading/i.test(titRaw)) && !mapaFinal.SR) {
-              mapaFinal.SR = { type: 'SR', title: 'Second Reading', referencia: refLimpia, text: limpiarTextoEvangelizoEn(r.text) };
-            } else if ((tipoRaw === 'gospel' || /gospel/i.test(titRaw)) && !mapaFinal.GSP) {
-              mapaFinal.GSP = { type: 'GSP', title: 'Gospel', referencia: refLimpia, text: limpiarTextoEvangelizoEn(r.text) };
-            }
-          });
+            if (tipoRaw === 'gospel' || /\bgospel\b/i.test(titRaw)) {
+              if (!mapaFinal.GSP) {
+                mapaFinal.GSP = {
+                  type: 'GSP',
+                  title: 'Gospel',
+                  referencia: refObj || feedMeta.GSP || citasRespaldoEs.GSP || titRaw,
+                  text: limpiarTextoEvangelizoEn(r.text)
+                };
+              }
+            } else if (tipoRaw === 'psalm' || tipoRaw === 'canticle' || /\bpsalm|\bcanticle/i.test(titRaw)) {
+              if (!mapaFinal.PS) {
+                const ant =
+                  limpiarCandidatoAntifona(extraerTextoSeguroJson(r.chorus || r.refrain || r.antiphon)) ||
+                  extraerAntifonaDeSalmoPuro(r.text || '') ||
+                  feedMeta.antifonaFeed ||
+                  '';
+                const estrofasEv = String(r.text || '')
+                  .replace(/\[\[[^\]]*\]\]/g, '')
+                  .split(/<br\s*\/?>\s*<br\s*\/?>|\n\s*\n/i)
+                  .map((b) =>
+                    b
+                      .replace(/\r?\n/g, '<br>')
+                      .split('<br>')
+                      .map((lin) => lin.replace(/\s+/g, ' ').trim())
+                      .filter((lin) => lin && !/^R\.?\s+/i.test(lin))
+                      .join('<br>')
+                  )
+                  .filter(Boolean)
+                  .join('\n\n');
 
-          const comm = evPayload.commentary;
-          if (comm && (comm.description || comm.text)) {
-            const autorFuente = [comm.author, comm.source].filter(Boolean).join(' · ');
-            mapaFinal.RE = {
-              type: 'RE',
-              title: comm.title || 'Reflection',
-              referencia: autorFuente || comm.title || 'Patristic Commentary',
-              text: limpiarTextoEvangelizoEn(comm.description || comm.text)
-            };
-          }
-        }
-
-        if (!mapaFinal.GSP && !mapaFinal.FR) {
-          const tiposFeed = ['FR', 'PS', 'SR', 'GSP'];
-          await Promise.all(
-            tiposFeed.map(async (cod) => {
-              const [txtHtml, refHtml] = await Promise.all([
-                descargarTextoRemoto(`http://feed.evangelizo.org/v2/reader.php?date=${ymd}&type=reading&lang=AM&content=${cod}`, 3200),
-                descargarTextoRemoto(`http://feed.evangelizo.org/v2/reader.php?date=${ymd}&type=reading_st&lang=AM&content=${cod}`, 3200)
-              ]);
-              const limpio = limpiarTextoEvangelizoEn(txtHtml);
-              if (!limpio || limpio.length < 25) return;
-              const refLimpia = cheerio.load(refHtml || '').root().text().replace(/\s+/g, ' ').trim();
-              if (cod === 'PS') {
                 mapaFinal.PS = {
                   type: 'PS',
                   title: 'Responsorial Psalm',
-                  referencia: refLimpia,
-                  antifona: extraerAntifonaDeSalmoPuro(txtHtml),
-                  text: limpio
-                };
-              } else {
-                mapaFinal[cod] = {
-                  type: cod,
-                  title: cod === 'FR' ? 'First Reading' : (cod === 'SR' ? 'Second Reading' : 'Gospel'),
-                  referencia: refLimpia,
-                  text: limpio
+                  referencia: refObj || feedMeta.PS || citasRespaldoEs.PS || 'Responsorial Psalm',
+                  antifona: ant,
+                  text: estrofasEv
                 };
               }
-            })
-          );
+            } else {
+              // Primera lectura (y Segunda lectura cuando es domingo o solemnidad)
+              const textoLimpio = limpiarTextoEvangelizoEn(r.text);
+              if (!textoLimpio) return;
+
+              if (!mapaFinal.FR && !/second\s+reading|reading\s*2|reading\s*ii/i.test(tipoRaw + ' ' + titRaw)) {
+                mapaFinal.FR = {
+                  type: 'FR',
+                  title: 'First Reading',
+                  referencia: refObj || feedMeta.FR || citasRespaldoEs.FR || titRaw,
+                  text: textoLimpio
+                };
+              } else if (!mapaFinal.SR) {
+                mapaFinal.SR = {
+                  type: 'SR',
+                  title: 'Second Reading',
+                  referencia: refObj || feedMeta.SR || citasRespaldoEs.SR || titRaw,
+                  text: textoLimpio
+                };
+              }
+            }
+          });
+        }
+
+        // Asegurar citas completas con capítulo y versículo y antífona del Salmo
+        ['FR', 'PS', 'SR', 'GSP'].forEach((cod) => {
+          if (mapaFinal[cod]) {
+            if (!/\d/.test(String(mapaFinal[cod].referencia || ''))) {
+              mapaFinal[cod].referencia = feedMeta[cod] || citasRespaldoEs[cod] || mapaFinal[cod].referencia;
+            }
+          }
+        });
+
+        if (mapaFinal.PS && !mapaFinal.PS.antifona && feedMeta.antifonaFeed) {
+          mapaFinal.PS.antifona = feedMeta.antifonaFeed;
+        }
+
+        // Comentario / Reflexión patrística sin "[object Object]"
+        const comm = evPayload?.commentary;
+        if (comm && (comm.description || comm.text)) {
+          const autorLimpio = feedMeta.commAuthor || extraerTextoSeguroJson(comm.author);
+          const fuenteLimpia = feedMeta.commSource || extraerTextoSeguroJson(comm.source);
+          const tituloComm = extraerTextoSeguroJson(comm.title);
+          const refComentario = [autorLimpio, fuenteLimpia].filter(Boolean).join(' · ') || tituloComm || 'Patristic Commentary';
+
+          mapaFinal.RE = {
+            type: 'RE',
+            title: tituloComm || 'Reflection',
+            referencia: refComentario.replace(/\[object Object\]\s*[-·–—:]*\s*/gi, '').trim(),
+            text: limpiarTextoEvangelizoEn(comm.description || comm.text)
+          };
         }
 
         const readingsEn = ['FR', 'PS', 'SR', 'GSP', 'RE']
@@ -744,7 +916,7 @@ export default async function handler(req, res) {
           .filter((item) => item && item.text);
 
         if (readingsEn.length > 0) {
-          const inferidoEn = inferirColorCelebracion(fiestaNombreEn, '', cal.colorTiempo);
+          const inferidoEn = inferirColorCelebracion(fiestaNombreEn || dataEs?.fiesta || '', dataEs?.color || '', cal.colorTiempo);
           const colorMisaEn = cal.esDiaSupremo ? cal.colorTiempo : inferidoEn.colorMisa;
           return res.status(200).json({
             fiestas: [{
@@ -769,11 +941,11 @@ export default async function handler(req, res) {
       }
     }
 
-    // 2. Modo Español (y respaldo automático)
-    const targetUrl = `https://raw.githubusercontent.com/oscar-salmeron/accar-leccionario-script/refs/heads/main/datos/${dateParam}.json`;
-    const response = await fetch(targetUrl);
-
-    if (!response.ok) {
+    // =========================================================
+    // 2. MODO ESPAÑOL (Y RESPALDO AUTOMÁTICO)
+    // =========================================================
+    const rawEs = await descargarTextoSeguro(targetUrlEs, 4000);
+    if (!rawEs) {
       return res.status(200).json({
         fiestas: [{
           tiempo: cal.tiempo,
@@ -793,7 +965,7 @@ export default async function handler(req, res) {
       });
     }
 
-    const dataEWTN = await response.json();
+    const dataEWTN = JSON.parse(rawEs);
     const fiestaRaw = String(dataEWTN.fiesta || '').trim();
     const inferido = inferirColorCelebracion(fiestaRaw, dataEWTN.color, cal.colorTiempo);
     const colorMisa = cal.esDiaSupremo ? cal.colorTiempo : inferido.colorMisa;
