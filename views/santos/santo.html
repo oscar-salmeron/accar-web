@@ -663,6 +663,8 @@ const mainSantoral = document.getElementById("app-santoral");
 const container = document.getElementById("santo-container");
 const loading = document.getElementById("loading");
 
+window.__accarSantosEnCache = window.__accarSantosEnCache || {};
+
 // Limpiar cualquier clase heredada en body para no teñir otras vistas
 document.body.classList.remove("theme-rojo", "theme-blanco", "theme-verde", "theme-morado", "theme-celeste", "theme-negro", "theme-realeza", "theme-gloria");
 
@@ -738,8 +740,49 @@ function parsearFechaLiturgica(fechaRawEs, fechaRawEn) {
   };
 }
 
+async function asegurarTraduccionIngles(id, dataObj) {
+  if (!id || !dataObj) return dataObj;
+  if (dataObj.biografia_en) return dataObj;
+
+  if (window.__accarSantosEnCache[id]) {
+    Object.assign(dataObj, window.__accarSantosEnCache[id]);
+    return dataObj;
+  }
+
+  try {
+    const guardado = sessionStorage.getItem("accar_santo_en_" + id);
+    if (guardado) {
+      const parsed = JSON.parse(guardado);
+      if (parsed && parsed.biografia_en) {
+        window.__accarSantosEnCache[id] = parsed;
+        Object.assign(dataObj, parsed);
+        return dataObj;
+      }
+    }
+  } catch (_) {}
+
+  try {
+    const resp = await fetch(`/api/santo?id=${encodeURIComponent(id)}&format=json&lang=en`);
+    if (resp.ok) {
+      const tr = await resp.json();
+      if (tr && !tr.error) {
+        window.__accarSantosEnCache[id] = tr;
+        Object.assign(dataObj, tr);
+        try {
+          sessionStorage.setItem("accar_santo_en_" + id, JSON.stringify(tr));
+        } catch (_) {}
+      }
+    }
+  } catch (err) {
+    console.warn("No se pudo obtener traducción automática del santo:", err);
+  }
+
+  return dataObj;
+}
+
 let cachedSantoData = null;
 let estadoCargaSanto = "loading";
+let renderToken = 0;
 
 function renderizarFichaSanto(data) {
   if (!container || !data) return;
@@ -859,7 +902,7 @@ function renderizarFichaSanto(data) {
   `;
 }
 
-function alCambiarIdiomaSanto() {
+async function alCambiarIdiomaSanto() {
   if (!document.getElementById("app-santoral")) {
     if (window.__accarSantoLangListener) {
       window.removeEventListener("accar:langchange", window.__accarSantoLangListener);
@@ -869,7 +912,22 @@ function alCambiarIdiomaSanto() {
   }
 
   const en = esEn();
+  const miToken = ++renderToken;
+
   if (estadoCargaSanto === "ok" && cachedSantoData) {
+    if (en && !cachedSantoData.biografia_en) {
+      if (loading && container) {
+        loading.innerHTML = "✠ Opening the Roman Martyrology...";
+        loading.style.display = "block";
+        container.style.display = "none";
+      }
+      await asegurarTraduccionIngles(santoID, cachedSantoData);
+      if (miToken !== renderToken || !document.getElementById("app-santoral")) return;
+      if (loading && container) {
+        loading.style.display = "none";
+        container.style.display = "block";
+      }
+    }
     renderizarFichaSanto(cachedSantoData);
   } else if (loading) {
     if (estadoCargaSanto === "notfound") {
@@ -942,6 +1000,10 @@ if (santoID) {
         if (temasClaros.includes(temaElegido)) {
           mainSantoral.classList.add("santo-lienzo-claro");
         }
+      }
+
+      if (esEn()) {
+        await asegurarTraduccionIngles(santoID, data);
       }
 
       renderizarFichaSanto(data);
