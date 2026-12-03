@@ -23,6 +23,10 @@
       </p>
 
       <nav class="accar-actualidad-nav" aria-label="Accesos rápidos de Actualidad">
+        <a href="#bloque-boletin-pontificio" onclick="event.preventDefault(); window.irABloqueActualidad('bloque-boletin-pontificio');" class="accar-actualidad-pill">
+          <span class="accar-pill-cruz" aria-hidden="true">✠</span>
+          <span>Comunicado Pontificio</span>
+        </a>
         <a href="#bloque-transmision" onclick="event.preventDefault(); window.irABloqueActualidad('bloque-transmision');" class="accar-actualidad-pill">
           <span class="accar-pill-cruz" aria-hidden="true">✠</span>
           <span>Transmisión en vivo</span>
@@ -37,6 +41,72 @@
         </a>
       </nav>
     </header>
+
+    <!-- =====================================================
+         EXPEDIENTE DESTACADO: COMUNICADO PONTIFICIO GRAVIS VULNERIS
+    ====================================================== -->
+    <div id="bloque-boletin-pontificio" class="accar-act-bloque">
+      <article class="accar-edict-card" id="accarEdictGravisVulneris">
+        <span class="accar-edict-crown" aria-hidden="true"></span>
+
+        <div class="accar-edict-top-meta">
+          <span class="accar-edict-badge-urgent">
+            <span class="accar-live-dot" aria-hidden="true"></span>
+            <span>✠ Comunicado de la Santa Sede</span>
+          </span>
+          <span class="accar-edict-date-pill">Aprobado: 25 nov. 2026 · Publicado: dic. 2026</span>
+        </div>
+
+        <h2 class="accar-edict-title">
+          «Gravis Vulneris»: El Papa León XIV confirma que la Fraternidad San Pío X incurrió en un nuevo acto cismático
+        </h2>
+
+        <div class="accar-live-rule" aria-hidden="true"></div>
+
+        <p class="accar-edict-lead">
+          Mediante el documento <strong><em>Gravis Vulneris</em></strong>, aprobado por Su Santidad el <strong>Papa León XIV</strong> el 25 de noviembre de 2026 y publicado a inicios de diciembre, la Sede Apostólica declara que la Fraternidad Sacerdotal San Pío X incurrió en un nuevo acto cismático tras la ordenación episcopal celebrada el <strong>1 de julio de 2026 en Écône</strong> sin mandato pontificio.
+        </p>
+
+        <div class="accar-edict-expand" id="accarEdictExpandBody">
+          <div class="accar-edict-grid">
+            <div class="accar-edict-col">
+              <h3>1. Hecho y Calificación Canónica</h3>
+              <p>
+                Conforme a los cánones <strong>751</strong>, <strong>1013</strong> y <strong>1387</strong> del Código de Derecho Canónico, conferir o recibir la consagración episcopal sin mandato apostólico lesiona directamente la unidad del Colegio Episcopal e implica el rechazo práctico de la sujeción debida al Romano Pontífice, incurriendo en pena de excomunión reservada a la Sede Apostólica.
+              </p>
+            </div>
+
+            <div class="accar-edict-col">
+              <h3>2. Principio de Unidad Visible</h3>
+              <p>
+                Como enseña el Catecismo de la Iglesia Católica (<strong>CEC 882 y 2089</strong>) junto con la constitución dogmática <em>Lumen Gentium</em> (n. 22), el Sucesor de San Pedro es el principio y fundamento perpetuo y visible de unidad tanto de los obispos como de todos los fieles; ningún grupo posee potestad legítima para constituir pastores al margen de Pedro.
+              </p>
+            </div>
+
+            <div class="accar-edict-col">
+              <h3>3. Criterio Apologético ACCAR</h3>
+              <p>
+                <em>Ubi Petrus, ibi Ecclesia</em>: jamás puede invocarse la Tradición Apostólica para justificar la ruptura con la Cátedra Romana. La fidelidad católica íntegra guarda en un solo haz indisoluble la Sagrada Escritura, la Tradición y el Magisterio vivo, elevando a la vez su oración por el retorno de los separados a la plena comunión eclesial.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="accar-edict-actions">
+          <button type="button" class="accar-act-btn accar-act-btn--gold" id="accarEdictToggleBtn" onclick="window.toggleExpedienteActualidad();">
+            <span id="accarEdictToggleText">Desplegar análisis canónico y apologético</span>
+            <span class="accar-btn-arrow" aria-hidden="true">▾</span>
+          </button>
+
+          <a href="https://press.vatican.va/" target="_blank" rel="noopener noreferrer" class="accar-act-btn accar-act-btn--navy">
+            <span>Oficina de Prensa de la Santa Sede</span>
+            <span class="accar-btn-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </article>
+    </div>
+
+    <div class="accar-act-separador" aria-hidden="true"><span>✠</span></div>
 
     <!-- =====================================================
          BLOQUE 2: TRANSMISIÓN EN VIVO (SANTA SEDE)
@@ -1286,6 +1356,175 @@
   }
 }
 
+/* ===== EXPEDIENTE PONTIFICIO DESTACADO EN ACTUALIDAD ===== */
+.accar-edict-card {
+  position: relative;
+  overflow: hidden;
+  padding: 36px 38px 34px;
+  border-radius: 24px;
+  border: 1px solid rgba(212, 175, 55, 0.60);
+  background:
+    radial-gradient(ellipse at 16% 0%, rgba(138, 18, 34, 0.45) 0%, transparent 56%),
+    linear-gradient(180deg, rgba(8, 20, 44, 0.94) 0%, rgba(3, 8, 22, 0.98) 100%);
+  box-shadow:
+    0 26px 56px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 240, 195, 0.18);
+  text-align: left;
+}
+
+.accar-edict-card::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(212, 175, 55, 0.18);
+  border-radius: 17px;
+  pointer-events: none;
+}
+
+.accar-edict-crown {
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 4%, #b91c1c 26%, #fff1ba 50%, #b91c1c 74%, transparent 96%);
+  box-shadow: 0 2px 14px rgba(212, 175, 55, 0.45);
+  pointer-events: none;
+}
+
+.accar-edict-top-meta {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.accar-edict-badge-urgent {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #a61424 0%, #6e0b16 100%);
+  border: 1px solid rgba(248, 214, 130, 0.62);
+  color: #fff9ec;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.accar-edict-date-pill {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.40);
+  background: rgba(3, 8, 26, 0.82);
+  color: #eed076;
+  font-size: 0.72rem;
+  font-style: italic;
+}
+
+.accar-edict-title {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  font-size: 1.92rem;
+  font-weight: 700;
+  line-height: 1.22;
+  color: #fff9ec;
+}
+
+.accar-edict-lead {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 22px;
+  font-size: 1.02rem;
+  line-height: 1.74;
+  color: #efe5cc;
+}
+
+.accar-edict-expand {
+  position: relative;
+  z-index: 2;
+  display: none;
+  margin-bottom: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(212, 175, 55, 0.24);
+}
+
+.accar-edict-expand.is-open {
+  display: block;
+}
+
+.accar-edict-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.accar-edict-col {
+  padding: 18px 20px;
+  border-radius: 15px;
+  border: 1px solid rgba(212, 175, 55, 0.24);
+  border-left: 3px solid #d4af37;
+  background: rgba(3, 9, 24, 0.78);
+}
+
+.accar-edict-col h3 {
+  margin: 0 0 8px;
+  font-size: 0.96rem;
+  color: #eed076;
+}
+
+.accar-edict-col p {
+  margin: 0;
+  font-size: 0.91rem;
+  line-height: 1.66;
+  color: #e8dec4;
+}
+
+.accar-edict-actions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.accar-edict-actions button.accar-act-btn {
+  appearance: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 980px) {
+  .accar-edict-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .accar-edict-card {
+    padding: 24px 18px;
+  }
+
+  .accar-edict-title {
+    font-size: 1.48rem;
+  }
+
+  .accar-edict-actions {
+    flex-direction: column;
+  }
+
+  .accar-edict-actions .accar-act-btn {
+    width: 100%;
+  }
+}
+
 @media (max-width: 380px) {
   .accar-world-actions {
     grid-template-columns: 1fr;
@@ -1343,7 +1582,32 @@
     } catch (_) {}
   }
 
-  // 4. Carga segura y única del visor oficial de Vatican News
+  // 4. Despliegue del expediente pontificio y salto automático desde Inicio
+  window.toggleExpedienteActualidad = function(forzarAbrir) {
+    const panel = document.getElementById('accarEdictExpandBody');
+    const txt = document.getElementById('accarEdictToggleText');
+    if (!panel) return;
+    const abrir = typeof forzarAbrir === 'boolean' ? forzarAbrir : !panel.classList.contains('is-open');
+    panel.classList.toggle('is-open', abrir);
+    if (txt) {
+      txt.textContent = abrir
+        ? 'Contraer análisis canónico y apologético'
+        : 'Desplegar análisis canónico y apologético';
+    }
+  };
+
+  if (window.__accarActualidadTarget) {
+    const destinoId = window.__accarActualidadTarget;
+    window.__accarActualidadTarget = null;
+    setTimeout(function() {
+      if (destinoId === 'bloque-boletin-pontificio') {
+        window.toggleExpedienteActualidad(true);
+      }
+      window.irABloqueActualidad(destinoId);
+    }, 160);
+  }
+
+  // 5. Carga segura y única del visor oficial de Vatican News
   if (!window.customElements || !window.customElements.get('vaticannews-widget')) {
     if (!document.querySelector('script[src*="vaticannews.va/widget.js"]')) {
       const s = document.createElement('script');
