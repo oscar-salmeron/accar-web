@@ -2525,11 +2525,14 @@ body {
   background: transparent;
 }
 
-/* Marco de museo exacto en proporción 3:4 sin recortes */
+/* Marco de museo adaptable al retrato completo sin recortar los pies */
 .accar-santo-frame {
   position: relative;
-  width: 100%;
-  aspect-ratio: 3 / 4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  max-width: 100%;
   border-radius: 18px;
   overflow: hidden;
   border: 1.5px solid rgba(212, 175, 55, 0.68);
@@ -2552,16 +2555,17 @@ body {
 .accar-santo-glow {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 68%, rgba(3, 8, 20, 0.45) 100%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 76%, rgba(3, 8, 20, 0.32) 100%);
   z-index: 2;
   pointer-events: none;
 }
 
 .accar-espiritualidad .accar-santo-img-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 390px;
+  object-fit: contain;
   display: block;
   position: relative;
   z-index: 1;
@@ -3263,14 +3267,14 @@ body {
 
   .accar-lit-card--santo {
     flex-direction: column;
-    padding: 0;
+    padding: 28px 20px 26px;
   }
 
   .accar-santo-img-wrap {
-    width: 100%;
-    height: 360px;
+    width: min(100%, 236px);
+    height: auto;
     border-right: none;
-    border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+    border-bottom: none;
   }
 
   .accar-santo-data {
@@ -3754,6 +3758,13 @@ const tempApp = getApps().some(a => a.name === appName)
   : initializeApp(firebaseConfig, appName);
 const tempDb = getFirestore(tempApp);
 
+window.__accarSantosEnCache = window.__accarSantosEnCache || {};
+
+function esEnInicio() {
+  if (typeof window.getAccarLang === 'function') return window.getAccarLang() === 'en';
+  return (document.documentElement.lang || '').toLowerCase().startsWith('en');
+}
+
 function sinAcentos(str) {
   return String(str || '')
     .normalize('NFD')
@@ -3823,14 +3834,55 @@ function verificarFiestaMovilHoy() {
   return null;
 }
 
+async function asegurarTraduccionSantoInicio(id, dataObj) {
+  if (!id || !dataObj) return dataObj;
+  if (dataObj.biografia_en && dataObj.nombre_completo_en) return dataObj;
+
+  if (window.__accarSantosEnCache[id]) {
+    Object.assign(dataObj, window.__accarSantosEnCache[id]);
+    return dataObj;
+  }
+
+  try {
+    const guardado = sessionStorage.getItem("accar_santo_en_" + id);
+    if (guardado) {
+      const parsed = JSON.parse(guardado);
+      if (parsed && parsed.biografia_en) {
+        window.__accarSantosEnCache[id] = parsed;
+        Object.assign(dataObj, parsed);
+        return dataObj;
+      }
+    }
+  } catch (_) {}
+
+  try {
+    const resp = await fetch(`/api/santo?id=${encodeURIComponent(id)}&format=json&lang=en`);
+    if (resp.ok) {
+      const tr = await resp.json();
+      if (tr && !tr.error) {
+        window.__accarSantosEnCache[id] = tr;
+        Object.assign(dataObj, tr);
+        try {
+          sessionStorage.setItem("accar_santo_en_" + id, JSON.stringify(tr));
+        } catch (_) {}
+      }
+    }
+  } catch (err) {
+    console.warn("No se pudo traducir la tarjeta del santo en inicio:", err);
+  }
+
+  return dataObj;
+}
+
 let cacheSantoInicio = null;
 let cacheRangoInicio = "";
 let cacheErrorSanto = false;
+let traduciendoSantoInicio = false;
 
 window.__accarRenderSantoInicio = function() {
   const nodoRango = document.getElementById('tarjeta-santo-rango');
   if (!nodoRango) return;
-  const en = typeof window.getAccarLang === 'function' && window.getAccarLang() === 'en';
+  const en = esEnInicio();
 
   if (cacheErrorSanto) {
     const nodoNombre = document.getElementById('tarjeta-santo-nombre');
@@ -3853,6 +3905,23 @@ window.__accarRenderSantoInicio = function() {
   }
   const nodoImg = document.getElementById('tarjeta-santo-img');
   if (nodoImg && imgPath) nodoImg.src = imgPath;
+
+  // Si el usuario alterna a EN y aún no se ha descargado la traducción en memoria, obtenerla y re-renderizar
+  if (en && !data.biografia_en && window.santoDelDiaID && !traduciendoSantoInicio) {
+    traduciendoSantoInicio = true;
+    const nodoTextoTemp = document.getElementById('tarjeta-santo-texto');
+    if (nodoTextoTemp) nodoTextoTemp.textContent = "Loading martyrology...";
+
+    asegurarTraduccionSantoInicio(window.santoDelDiaID, data).finally(() => {
+      traduciendoSantoInicio = false;
+      if (document.getElementById('tarjeta-santo-rango')) {
+        window.__accarRenderSantoInicio();
+        if (typeof window.__accarRenderLiturgiaInicio === 'function') {
+          window.__accarRenderLiturgiaInicio();
+        }
+      }
+    });
+  }
 
   const nombreBaseEs = data.nombre_completo || "Santo del Día";
   const nombreMostrar = (en && data.nombre_completo_en)
@@ -3895,10 +3964,15 @@ window.__accarRenderSantoInicio = function() {
   }
 
   const nodoTexto = document.getElementById('tarjeta-santo-texto');
-  const biografiaRaw = (en && data.biografia_en) ? data.biografia_en : data.biografia;
+  const biografiaRaw = en
+    ? (data.biografia_en || (traduciendoSantoInicio ? '' : data.biografia))
+    : data.biografia;
+
   if (nodoTexto) {
     if (biografiaRaw) {
       nodoTexto.textContent = extraerResumenMartirologio(biografiaRaw);
+    } else if (traduciendoSantoInicio && en) {
+      nodoTexto.textContent = "Loading martyrology...";
     } else {
       nodoTexto.textContent = patronazgoLimpio || (en
         ? "Discover the life, apologetics lessons, and prayer of this saint."
@@ -3939,7 +4013,13 @@ setTimeout(async () => {
 
     if (docSnap.exists()) {
       cacheSantoInicio = docSnap.data();
+      if (esEnInicio()) {
+        await asegurarTraduccionSantoInicio(idDelDia, cacheSantoInicio);
+      }
       window.__accarRenderSantoInicio();
+      if (typeof window.__accarRenderLiturgiaInicio === 'function') {
+        window.__accarRenderLiturgiaInicio();
+      }
     }
   } catch (e) {
     console.error("Error cargando santo para la tarjeta de inicio", e);
