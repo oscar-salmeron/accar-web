@@ -1980,6 +1980,11 @@
   const root = document.getElementById('accar-ficha-papa');
   if (!root) return;
 
+  function esEn() {
+    if (typeof window.getAccarLang === 'function') return window.getAccarLang() === 'en';
+    return (document.documentElement.lang || '').toLowerCase().startsWith('en');
+  }
+
   const codex = document.getElementById('accar-papa-codex');
   const sectionTag = document.getElementById('accar-codex-section-tag');
   const themeBtn = document.getElementById('accar-papa-theme-btn');
@@ -1990,34 +1995,39 @@
 
   const prefs = window.__accarPapaCodexPrefs || { isLight: true, scale: '1' };
 
+  function actualizarEtiquetaSeccion() {
+    const tabActiva = tabs.find(t => t.classList.contains('active')) || tabs[0];
+    if (!tabActiva || !sectionTag) return;
+    const en = esEn();
+    const lbl = en
+      ? (tabActiva.dataset.labelEn || tabActiva.dataset.label || '')
+      : (tabActiva.dataset.labelEs || tabActiva.dataset.label || '');
+    sectionTag.textContent = (en ? '✠ Papal Codex · ' : '✠ Códice Pontificio · ') + lbl;
+  }
+
   function aplicarPrefs() {
+    const en = esEn();
     root.style.setProperty('--codex-scale', prefs.scale);
     sizeBtns.forEach(b => b.classList.toggle('active', b.dataset.size === prefs.scale));
 
     if (prefs.isLight) {
       codex.classList.add('theme-light');
-      if (themeLbl) themeLbl.textContent = 'Modo Oscuro';
+      if (themeLbl) themeLbl.textContent = en ? 'Dark Mode' : 'Modo Oscuro';
     } else {
       codex.classList.remove('theme-light');
-      if (themeLbl) themeLbl.textContent = 'Modo Pergamino';
+      if (themeLbl) themeLbl.textContent = en ? 'Parchment Mode' : 'Modo Pergamino';
     }
     window.__accarPapaCodexPrefs = prefs;
   }
-
-  aplicarPrefs();
 
   window.accarShowPapaPanel = function(targetName) {
     panels.forEach(p => {
       p.classList.toggle('active', p.id === 'panel-' + targetName);
     });
-
     tabs.forEach(t => {
-      const esActivo = t.dataset.target === targetName;
-      t.classList.toggle('active', esActivo);
-      if (esActivo && sectionTag && t.dataset.label) {
-        sectionTag.textContent = '✠ Códice Pontificio · ' + t.dataset.label;
-      }
+      t.classList.toggle('active', t.dataset.target === targetName);
     });
+    actualizarEtiquetaSeccion();
 
     const tabsBar = document.getElementById('accar-papa-tabs-bar');
     const globalHeader = document.getElementById('accarGlobalHeader');
@@ -2029,9 +2039,7 @@
   };
 
   tabs.forEach(t => {
-    t.addEventListener('click', () => {
-      window.accarShowPapaPanel(t.dataset.target);
-    });
+    t.addEventListener('click', () => window.accarShowPapaPanel(t.dataset.target));
   });
 
   if (themeBtn) {
@@ -2066,5 +2074,345 @@
       }
     });
   });
+
+  // =====================================================================
+  // CORPUS PONTIFICIO EN INGLÉS (6 CAPÍTULOS · CARGA INSTANTÁNEA)
+  // =====================================================================
+  const CODEX_EN = {
+    'inicio': {
+      kicker: 'Historical Synthesis',
+      h2: 'Overview of the Pontificate',
+      intro: [
+        '<span class="accar-capitular">T</span>he pontificate of Pope Francis opened the Church’s horizon toward missionary proclamation in the twenty-first century, uniting an intense promotion of holiness across all states of life with far-reaching institutional reforms and four encyclicals spanning faith, creation, human fraternity, and devotion to the Sacred Heart of Jesus.'
+      ],
+      stats: [
+        ['942', 'Saints canonized during his pontificate'],
+        ['1,541', 'Servants of God beatified in his ministry'],
+        ['4', 'Encyclical letters promulgated'],
+        ['2013–2025', 'Twelve years in the Chair of Saint Peter']
+      ],
+      h3: 'Highlights and quick reference',
+      registries: [
+        {
+          head: 'Notable canonizations of the pontificate',
+          items: [
+            ['St. John XXIII &amp; St. John Paul II', 'April 27, 2014 · Divine Mercy Sunday'],
+            ['St. Teresa of Calcutta', 'September 4, 2016 · Jubilee of Mercy'],
+            ['St. Francisco &amp; St. Jacinta Marto', 'May 13, 2017 · Centenary of Fatima'],
+            ['St. Paul VI &amp; St. Óscar Arnulfo Romero', 'October 14, 2018 · St. Peter’s Square'],
+            ['St. John Henry Newman', 'October 13, 2019 · Theologian and Cardinal'],
+            ['St. María Francesca Rubatto', 'May 15, 2022 · First canonized saint of Uruguay'],
+            ['St. Artémides Zatti &amp; St. John Baptist Scalabrini', 'October 9, 2022 · Charity and missionary care']
+          ]
+        },
+        {
+          head: 'Historical milestones of the pontificate',
+          items: [
+            ['Extraordinary Jubilee of Mercy', 'December 8, 2015 – November 20, 2016'],
+            ['Joint Declaration in Havana (Patriarchate of Moscow)', 'February 12, 2016 · First historic meeting'],
+            ['Extraordinary Prayer and Urbi et Orbi Blessing', 'March 27, 2020 · St. Peter’s Square during the pandemic'],
+            ['Institution of the Lay Ministry of Catechist', 'May 10, 2021 · Motu proprio Antiquum ministerium'],
+            ['Promulgation of Praedicate Evangelium', 'March 19, 2022 · Comprehensive reform of the Roman Curia'],
+            ['Opening of the Holy Door of the 2025 Jubilee', 'December 24, 2024 · St. Peter’s Basilica']
+          ]
+        }
+      ],
+      cards: [
+        ['✠ Pastoral Synthesis', 'Major pillars of the pontificate', 'Missionary evangelization, centrality of mercy, preferential care for the poor and discarded, reform of the Curia, culture of encounter, human fraternity, integral ecology, universal call to holiness, and development of the synodal path.'],
+        ['✠ Magisterial Corpus', 'Major documents to remember', 'The four encyclicals <em>Lumen fidei</em>, <em>Laudato si’</em>, <em>Fratelli tutti</em>, and <em>Dilexit nos</em>, alongside the exhortations <em>Evangelii gaudium</em>, <em>Amoris laetitia</em>, <em>Gaudete et exsultate</em>, <em>Christus vivit</em>, and the apostolic constitution <em>Praedicate Evangelium</em>.']
+      ],
+      footer: ['← Back to Papal Directory', 'Continue to Biography →']
+    },
+
+    'biografia': {
+      kicker: 'Iter Vitae',
+      h2: 'Biography',
+      intro: [
+        '<span class="accar-capitular">J</span>orge Mario Bergoglio was born in Buenos Aires on December 17, 1936. He entered the novitiate of the Society of Jesus on March 11, 1958, pursued humanities in Chile, earned his licentiate in Philosophy at the Colegio Máximo de San José (San Miguel), and completed theological studies before receiving priestly ordination on December 13, 1969.',
+        'He made his perpetual profession as a Jesuit in 1973 and exercised weighty responsibilities in formation and governance, including Provincial Superior of the Jesuits in Argentina. He subsequently served as Auxiliary Bishop of Buenos Aires, Coadjutor Archbishop, Metropolitan Archbishop of Buenos Aires, Primate of Argentina, and Cardinal of the Holy Roman Church, until his election to the Chair of Peter on March 13, 2013.'
+      ],
+      h3: 'Essential chronology',
+      timeline: [
+        ['1936', 'Birth in Buenos Aires', 'Born in Buenos Aires, Argentina, on December 17, 1936, into a Catholic family of Piedmontese heritage.'],
+        ['1958', 'Entry into the Jesuit novitiate', 'Entered the novitiate of the Society of Jesus on March 11, 1958, the decisive beginning of the Ignatian spiritual imprint that marked his entire ministry.'],
+        ['1969', 'Priestly ordination', 'Ordained to the priesthood on December 13, 1969 after completing his humanistic, philosophical, and theological formation.'],
+        ['1973', 'Perpetual profession and provincial governance', 'Made his solemn perpetual vows in the Society of Jesus and was appointed Provincial of the Jesuits in Argentina (1973–1979).'],
+        ['1992', 'Episcopal consecration', 'Saint John Paul II appointed him Titular Bishop of Auca and Auxiliary of Buenos Aires on May 20, 1992.'],
+        ['1998', 'Archbishop of Buenos Aires and Primate', 'Succeeded Cardinal Antonio Quarracino as Metropolitan Archbishop of Buenos Aires on February 28, 1998.'],
+        ['2001', 'Creation as Cardinal', 'Saint John Paul II created him Cardinal Priest of the Title of St. Robert Bellarmine in the consistory of February 21, 2001.'],
+        ['2013', 'Election as Roman Pontiff', 'Elected Pope on March 13, 2013, taking the name Francis in honor of Saint Francis of Assisi as the 266th Successor of Peter.'],
+        ['2025', 'Conclusion of his pontificate', 'Returned his soul to God in Rome on Easter Monday, April 21, 2025, the day after imparting the Easter <em>Urbi et Orbi</em> blessing.']
+      ],
+      footer: ['← Back to Papal Directory', 'Continue to Context →']
+    },
+
+    'contexto': {
+      kicker: 'Ecclesial &amp; Historical Framework',
+      h2: 'Context of the Pontificate',
+      intro: [
+        '<span class="accar-capitular">T</span>he pontificate of Francis is understood through the union of doctrinal continuity with urgent pastoral accents for a world wounded by individualism and indifference: evangelization, mercy, closeness to existential peripheries, ecclesial reform, spiritual discernment, and priority care for human suffering.',
+        'His moral and social teaching stands organically within the tradition of Saint John Paul II and Benedict XVI. Major texts such as <em>Laudato si’</em> and <em>Fratelli tutti</em> unfold the perennial principles of Catholic Social Doctrine amid contemporary crises, rejecting secularist ideologies and reaffirming the sacred dignity of every human life and of the family.'
+      ],
+      h3: 'Keys to understanding his ministry',
+      cards: [
+        ['✠ Key I', 'Evangelization', 'The joyful and direct proclamation of Jesus Christ formed the programmatic thread of his entire Petrine ministry beginning with <em>Evangelii gaudium</em>.'],
+        ['✠ Key II', 'Mercy', 'Presented the Church as a field hospital after battle, crowning this emphasis with the Extraordinary Jubilee of Mercy.'],
+        ['✠ Key III', 'Peripheries and Closeness', 'Fostered an active pastoral presence alongside the poor, the sick, and all who suffer far from centers of power or comfort.'],
+        ['✠ Key IV', 'Synodality', 'Promoted a practice of listening, communion, and ecclesial discernment at the service of missionary evangelization under the guidance of the Church’s pastors.'],
+        ['✠ Key V', 'Integral Ecology', 'With <em>Laudato si’</em> he united care for creation, social justice, moral responsibility, and defense of the unborn within a single coherent ethical vision.'],
+        ['✠ Key VI', 'Fraternity and Peace', 'Amid multiplying armed conflicts (“a third world war fought piecemeal”), he tirelessly summoned nations to social friendship and peace.']
+      ],
+      footer: ['← Back to Papal Directory', 'Continue to Pontificate →']
+    },
+
+    'pontificado': {
+      kicker: 'Petrine Ministry · 2013 – 2025',
+      h2: 'Governance and Magisterium',
+      intro: [
+        '<span class="accar-capitular">F</span>rom March 13, 2013 to April 21, 2025, his teachings and juridical decisions shaped a pontificate at once pastoral, doctrinal, and reforming, carrying the voice of Peter to more than sixty nations across 47 international apostolic journeys.',
+        'The Holy See highlights at the summit of his Magisterium four encyclicals: <em>Lumen fidei</em>, <em>Laudato si’</em>, <em>Fratelli tutti</em>, and <em>Dilexit nos</em>. Alongside them, his programmatic exhortation <em>Evangelii gaudium</em> and the apostolic constitution <em>Praedicate Evangelium</em> stand as cornerstones of his governance.'
+      ],
+      h3: 'Principal lines of his governance',
+      cards: [
+        ['✠ Pillar I', 'A Church Going Forth', 'Called for reordering all pastoral structures toward apostolic mission, overcoming every self-referential retreat.'],
+        ['✠ Pillar II', 'Reform of the Roman Curia', '<em>Praedicate Evangelium</em> gave definitive canonical form to curial reform, placing every dicastery at the direct service of evangelization.'],
+        ['✠ Pillar III', 'Social Magisterium', 'Addressed poverty, the throwaway economy, integral ecology, wartime crises, and the inalienable dignity of human labor and the human person.'],
+        ['✠ Pillar IV', 'Family and Pastoral Accompaniment', 'In <em>Amoris laetitia</em> he set forth the beauty of Christian marriage and fostered pastoral care to accompany, discern, and integrate.'],
+        ['✠ Pillar V', 'Everyday Holiness and Youth', 'In <em>Gaudete et exsultate</em> and <em>Christus vivit</em> he highlighted the saints “next door” and revitalized youthful vocational commitment.'],
+        ['✠ Pillar VI', 'Devotion to the Heart of Jesus', 'Crowned his Magisterium with the encyclical <em>Dilexit nos</em> (2024), devoted to the human and divine love of the Sacred Heart of Jesus Christ.']
+      ],
+      banner: {
+        kicker: '✠ Overall Assessment ✠',
+        p: 'Viewed in its entirety, the pontificate of Francis bequeathed to the Church a fruitful magisterial corpus, enduring juridical reforms, and a deep spiritual imprint grounded in mercy, missionary zeal, and love for the Heart of Christ.'
+      },
+      footer: ['← Back to Papal Directory', 'Continue to Documents →']
+    },
+
+    'documentos': {
+      kicker: 'Magisterial Archive',
+      h2: 'Major Documents',
+      intro: [
+        '<span class="accar-capitular">T</span>he Holy See records as pillars of Pope Francis’s Magisterium his four encyclicals—<em>Lumen fidei</em> (2013), <em>Laudato si’</em> (2015), <em>Fratelli tutti</em> (2020), and <em>Dilexit nos</em> (2024)—accompanied by apostolic exhortations, bulls, and constitutions articulating the doctrinal and pastoral core of his pontificate.'
+      ],
+      h3: 'Annotated study selection',
+      docs: [
+        {
+          title: 'Evangelii gaudium · November 24, 2013',
+          tags: ['Read on Vatican.va ↗', 'Apostolic Exhortation · Program of the Pontificate'],
+          p: 'Programmatic text of the pontificate. Presents the joy of the Gospel, missionary conversion, pastoral reform, and the urgent call for a Church going forth to proclaim Jesus Christ.'
+        },
+        {
+          title: 'Lumen fidei · June 29, 2013',
+          tags: ['Read on Vatican.va ↗', 'Encyclical Letter · The Light of Faith'],
+          p: 'First encyclical of the pontificate—written in continuity with the draft begun by Benedict XVI during the Year of Faith—, setting forth the luminous and objective character of Christian faith.'
+        },
+        {
+          title: 'Misericordiae vultus · April 11, 2015',
+          tags: ['Read on Vatican.va ↗', 'Bull of Indiction · Jubilee of Mercy'],
+          p: 'Convoked the Extraordinary Jubilee of Mercy contemplating Jesus Christ as the visible face of the Father’s mercy.'
+        },
+        {
+          title: 'Laudato si’ · May 24, 2015',
+          tags: ['Read on Vatican.va ↗', 'Encyclical Letter · Integral Ecology'],
+          p: 'Encyclical on care for our common home. Integrates creation, social justice, Christian anthropology, critique of technocracy, and defense of the most vulnerable.'
+        },
+        {
+          title: 'Amoris laetitia · March 19, 2016',
+          tags: ['Read on Vatican.va ↗', 'Post-Synodal Exhortation · The Family'],
+          p: 'Comprehensive theological and pastoral reflection on conjugal and family love, with special emphasis on accompanying, discerning, and integrating human frailty.'
+        },
+        {
+          title: 'Gaudete et exsultate · March 19, 2018',
+          tags: ['Read on Vatican.va ↗', 'Apostolic Exhortation · Call to Holiness'],
+          p: 'Teaches on the universal call to holiness in the contemporary world, warning against the twin temptations of modern Gnosticism and Neo-Pelagianism.'
+        },
+        {
+          title: 'Christus vivit · March 25, 2019',
+          tags: ['Read on Vatican.va ↗', 'Post-Synodal Exhortation · Youth'],
+          p: 'Addressed to young people and to the entire People of God, proclaiming that Christ is alive and is the eternal youth of the Church, with strong vocational and missionary impetus.'
+        },
+        {
+          title: 'Fratelli tutti · October 3, 2020',
+          tags: ['Read on Vatican.va ↗', 'Encyclical Letter · Fraternity &amp; Social Friendship'],
+          p: 'Signed in Assisi, meditating on the parable of the Good Samaritan to propose a culture of encounter against radical individualism and the throwaway culture.'
+        },
+        {
+          title: 'Antiquum ministerium · May 10, 2021',
+          tags: ['Read on Vatican.va ↗', 'Motu Proprio · Ministry of Catechist'],
+          p: 'Stably instituted the lay ministry of catechist—a text of prime importance for every work of doctrinal formation and Catholic apologetics.'
+        },
+        {
+          title: 'Praedicate Evangelium · March 19, 2022',
+          tags: ['Read on Vatican.va ↗', 'Apostolic Constitution · Roman Curia'],
+          p: 'Supreme law governing the reform of the Roman Curia, structuring its service to the Roman Pontiff and particular Churches in an explicitly missionary key.'
+        },
+        {
+          title: 'Dilexit nos · October 24, 2024',
+          tags: ['Read on Vatican.va ↗', 'Encyclical Letter · Sacred Heart of Jesus'],
+          p: 'Fourth and final encyclical of his pontificate, devoted to the human and divine love of the Heart of Jesus Christ as the living fountain of reparation and charity.'
+        }
+      ],
+      footer: ['← Back to Papal Directory', 'Continue to Apologetics →']
+    },
+
+    'apologetica': {
+      kicker: 'Defense of the Faith',
+      h2: 'Contribution to Apologetics and Tradition',
+      intro: [
+        '<span class="accar-capitular">A</span>gainst reductive media narratives that sought to portray him in rupture with preceding Magisterium, Pope Francis’s firm teachings stand as unmistakable bulwarks against modern ideological colonizations, the culture of death, and secularist dilution of the Gospel.'
+      ],
+      h3: 'Doctrinal bastions',
+      cards: [
+        ['✠ Bastion I', 'Against “Ideological Colonization”', 'Constant, categorical denunciation of the imposition of gender ideology in education and international aid policies, defending the biblical anthropology of complementarity between man and woman.'],
+        ['✠ Bastion II', 'Defense of Inviolable Human Life', 'Uncompromising, unvarnished condemnation of procured abortion—starkly characterizing it as “hiring a hitman to solve a problem”—alongside absolute rejection of euthanasia and the discarding of the elderly.'],
+        ['✠ Bastion III', 'Institution of the Ministry of Catechist', 'Through <em>Antiquum ministerium</em> he conferred stable institutional rank upon the vocation of the catechist, an indispensable pillar for apologetic formation and the integral transmission of the Faith.'],
+        ['✠ Bastion IV', 'Fidelity to the Deposit of Faith', 'Unceasing reaffirmation of the Apostles’ Creed, the personal reality of the devil and spiritual warfare, the divinity of Jesus Christ, and the irreplaceable necessity of sacramental grace.']
+      ],
+      footer: ['← Back to Papal Directory', '↑ Return to Initial Overview']
+    }
+  };
+
+  function limpiarMdEs(html) {
+    return String(html || '')
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/(?<!\*)\*([^*\n<]+)\*(?!\*)/g, '<em>$1</em>')
+      .replace(/`([^`]+)`/g, '$1')
+      .trim();
+  }
+
+  function setPar(el, valEn, en) {
+    if (!el) return;
+    if (el.dataset.esOrig === undefined) {
+      el.innerHTML = limpiarMdEs(el.innerHTML);
+      el.dataset.esOrig = el.innerHTML;
+    }
+    el.innerHTML = en ? valEn : el.dataset.esOrig;
+  }
+
+  function aplicarIdiomaPaneles(en) {
+    root.querySelectorAll('a[href*="vatican.va"]').forEach(a => {
+      if (!a.dataset.hrefEsOrig) a.dataset.hrefEsOrig = a.getAttribute('href');
+      const esUrl = a.dataset.hrefEsOrig;
+      const enUrl = esUrl.replace('/es/', '/en/');
+      a.setAttribute('href', en ? enUrl : esUrl);
+    });
+
+    Object.keys(CODEX_EN).forEach(key => {
+      const panel = document.getElementById('panel-' + key);
+      const d = CODEX_EN[key];
+      if (!panel || !d) return;
+
+      setPar(panel.querySelector('.accar-codex-kicker'), d.kicker, en);
+      setPar(panel.querySelector('.accar-codex-h2'), d.h2, en);
+      setPar(panel.querySelector('.accar-codex-h3'), d.h3, en);
+
+      if (d.intro) {
+        const ps = panel.querySelectorAll('.accar-codex-intro > p');
+        d.intro.forEach((txt, i) => setPar(ps[i], txt, en));
+      }
+
+      if (d.stats) {
+        const plaques = panel.querySelectorAll('.accar-stat-plaque');
+        d.stats.forEach((st, i) => {
+          if (!plaques[i]) return;
+          setPar(plaques[i].querySelector('.accar-stat-num'), st[0], en);
+          setPar(plaques[i].querySelector('.accar-stat-lbl'), st[1], en);
+        });
+      }
+
+      if (d.registries) {
+        const boxes = panel.querySelectorAll('.accar-registry-box');
+        d.registries.forEach((reg, bIdx) => {
+          const box = boxes[bIdx];
+          if (!box) return;
+          setPar(box.querySelector('.accar-registry-head h4'), reg.head, en);
+          const lis = box.querySelectorAll('.accar-registry-list > li');
+          reg.items.forEach((it, i) => {
+            if (!lis[i]) return;
+            setPar(lis[i].querySelector('strong'), it[0], en);
+            setPar(lis[i].querySelector('span'), it[1], en);
+          });
+        });
+      }
+
+      if (d.cards) {
+        const cards = panel.querySelectorAll('.accar-codex-card');
+        d.cards.forEach((c, i) => {
+          if (!cards[i]) return;
+          setPar(cards[i].querySelector('.accar-card-num'), c[0], en);
+          setPar(cards[i].querySelector('h4'), c[1], en);
+          setPar(cards[i].querySelector('p'), c[2], en);
+        });
+      }
+
+      if (d.timeline) {
+        const items = panel.querySelectorAll('.accar-tl-item');
+        d.timeline.forEach((tl, i) => {
+          if (!items[i]) return;
+          setPar(items[i].querySelector('.accar-tl-year'), tl[0], en);
+          setPar(items[i].querySelector('.accar-tl-card h4'), tl[1], en);
+          setPar(items[i].querySelector('.accar-tl-card p'), tl[2], en);
+        });
+      }
+
+      if (d.docs) {
+        const docItems = panel.querySelectorAll('.accar-doc-item');
+        d.docs.forEach((dc, i) => {
+          if (!docItems[i]) return;
+          setPar(docItems[i].querySelector('.accar-doc-title'), dc.title, en);
+          const tags = docItems[i].querySelectorAll('.accar-doc-tag');
+          (dc.tags || []).forEach((tg, j) => setPar(tags[j], tg, en));
+          setPar(docItems[i].querySelector('.accar-doc-content > p'), dc.p, en);
+        });
+      }
+
+      if (d.banner) {
+        const bn = panel.querySelector('.accar-synthesis-banner');
+        if (bn) {
+          setPar(bn.querySelector('.accar-synthesis-kicker'), d.banner.kicker, en);
+          setPar(bn.querySelector('p'), d.banner.p, en);
+        }
+      }
+
+      if (d.footer) {
+        setPar(panel.querySelector('.accar-codex-btn-sec'), d.footer[0], en);
+        setPar(panel.querySelector('.accar-codex-btn-pri'), d.footer[1], en);
+      }
+    });
+  }
+
+  function actualizarTituloNavegador(en) {
+    const h1El = root.querySelector('.accar-papa-name');
+    if (!h1El) return;
+    const nom = en ? (h1El.getAttribute('data-en') || h1El.textContent) : (h1El.getAttribute('data-es') || h1El.textContent);
+    document.title = `${nom.trim()} | ACCAR`;
+  }
+
+  function sincronizarIdiomaPapa() {
+    if (!document.body.contains(root)) {
+      if (window.__accarPapaLangListener) {
+        window.removeEventListener('accar:langchange', window.__accarPapaLangListener);
+        window.__accarPapaLangListener = null;
+      }
+      return;
+    }
+
+    const en = esEn();
+    aplicarPrefs();
+    actualizarEtiquetaSeccion();
+    aplicarIdiomaPaneles(en);
+    actualizarTituloNavegador(en);
+  }
+
+  if (window.__accarPapaLangListener) {
+    window.removeEventListener('accar:langchange', window.__accarPapaLangListener);
+  }
+  window.__accarPapaLangListener = sincronizarIdiomaPapa;
+  window.addEventListener('accar:langchange', window.__accarPapaLangListener);
+
+  sincronizarIdiomaPapa();
+  setTimeout(() => {
+    if (document.body.contains(root)) actualizarTituloNavegador(esEn());
+  }, 60);
 })();
 </script>
