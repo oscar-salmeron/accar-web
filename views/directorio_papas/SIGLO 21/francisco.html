@@ -1,29 +1,29 @@
-<!-- ===== ACCAR | CÓDICE PONTIFICIO: PAPA FRANCISCO ===== -->
+<!-- ===== ACCAR | CÓDICE PONTIFICIO: PAPA FRANCISCO (BILINGÜE ES | EN) ===== -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
 
-<section id="accar-ficha-papa" class="accar-papa-page">
+<section id="accar-ficha-papa" class="accar-papa-page" data-rango="pontifice" data-papa-id="francisco">
 
   <div class="accar-papa-inner">
 
     <!-- BARRA SUPERIOR: MIGAS DE PAN Y PASO RÁPIDO ENTRE PONTÍFICES -->
     <div class="accar-papa-topbar">
-      <nav class="accar-papa-breadcrumb" aria-label="Ruta de navegación">
-        <a href="#" onclick="event.preventDefault(); loadView('views/inicio.html');">Inicio</a>
+      <nav class="accar-papa-breadcrumb" aria-label="Ruta de navegación" data-aria-es="Ruta de navegación" data-aria-en="Breadcrumb navigation">
+        <a href="#" onclick="event.preventDefault(); loadView('views/inicio.html');" data-es="Inicio" data-en="Home">Inicio</a>
         <span aria-hidden="true">›</span>
-        <a href="#" onclick="event.preventDefault(); loadView('views/historia.html');">Historia</a>
+        <a href="#" onclick="event.preventDefault(); loadView('views/historia.html');" data-es="Historia" data-en="History">Historia</a>
         <span aria-hidden="true">›</span>
-        <a href="#" onclick="event.preventDefault(); loadView('views/historia-lista-de-papas.html');">Directorio Pontificio</a>
+        <a href="#" onclick="event.preventDefault(); loadView('views/historia-lista-de-papas.html');" data-es="Directorio Pontificio" data-en="Papal Directory">Directorio Pontificio</a>
         <span aria-hidden="true">›</span>
-        <strong>Papa Francisco</strong>
+        <strong data-es="Papa Francisco" data-en="Pope Francis">Papa Francisco</strong>
       </nav>
 
       <div class="accar-papa-Peers">
-        <button type="button" class="accar-peer-btn" onclick="loadView('views/historia-lista-de-papas.html')">
+        <button type="button" class="accar-peer-btn" onclick="loadView('views/historia-lista-de-papas.html')" data-es="← Directorio" data-en="← Directory">
           ← Directorio
         </button>
-        <button type="button" class="accar-peer-btn" onclick="loadView('views/directorio_papas/SIGLO 21/benedicto16.html')">
+        <button type="button" class="accar-peer-btn" onclick="loadView('views/directorio_papas/SIGLO 21/benedicto16.html')" data-es="Predecesor: Benedicto XVI →" data-en="Predecessor: Benedict XVI →">
           Predecesor: Benedicto XVI →
         </button>
       </div>
@@ -41,39 +41,39 @@
           <div class="accar-papa-camafeo">
             <img src="/assets/img/266_francesco.png" alt="Papa Francisco">
           </div>
-          <div class="accar-papa-sucesor-seal">✠ Sucesor de San Pedro n.º 266 ✠</div>
+          <div class="accar-papa-sucesor-seal" data-es="✠ Sucesor de San Pedro n.º 266 ✠" data-en="✠ 266th Successor of St. Peter ✠">✠ Sucesor de San Pedro n.º 266 ✠</div>
           <span class="accar-papa-secular-plate">Jorge Mario Bergoglio · 1936 – 2025</span>
         </div>
 
         <!-- Síntesis y Pilares del Pontificado -->
         <div class="accar-papa-copy-col">
-          <div class="accar-papa-kicker">✠ Sumo Pontífice · Siglo XXI ✠</div>
-          <h1 class="accar-papa-name">Papa Francisco</h1>
+          <div class="accar-papa-kicker" data-es="✠ Sumo Pontífice · Siglo XXI ✠" data-en="✠ Supreme Pontiff · 21st Century ✠">✠ Sumo Pontífice · Siglo XXI ✠</div>
+          <h1 class="accar-papa-name" data-es="Papa Francisco" data-en="Pope Francis">Papa Francisco</h1>
           <p class="accar-papa-latin-sub">Episcopus Romanus · Vicarius Jesu Christi (2013 – 2025)</p>
 
-          <p class="accar-papa-lead">
+          <p class="accar-papa-lead" data-es="Jorge Mario Bergoglio fue elegido Sumo Pontífice el 13 de marzo de 2013. Su pontificado quedó marcado por el impulso evangelizador, la centralidad de la misericordia, la cercanía pastoral a los descartados, la reforma misionera de la Curia Romana, el camino sinodal y un vasto cuerpo magisterial." data-en="Jorge Mario Bergoglio was elected Supreme Pontiff on March 13, 2013. His pontificate was marked by missionary evangelization, the centrality of divine mercy, pastoral closeness to the marginalized, the missionary reform of the Roman Curia, the synodal path, and an extensive magisterial corpus.">
             Jorge Mario Bergoglio fue elegido Sumo Pontífice el 13 de marzo de 2013. Su pontificado quedó marcado por el impulso evangelizador, la centralidad de la misericordia, la cercanía pastoral a los descartados, la reforma misionera de la Curia Romana, el camino sinodal y un vasto cuerpo magisterial.
           </p>
 
           <div class="accar-papa-meta-grid">
             <div class="accar-papa-meta-card">
-              <span class="accar-meta-label">Pontificado</span>
-              <span class="accar-meta-val">13 de marzo de 2013 – 21 de abril de 2025 · Falleció en el Vaticano a los 88 años.</span>
+              <span class="accar-meta-label" data-es="Pontificado" data-en="Pontificate">Pontificado</span>
+              <span class="accar-meta-val" data-es="13 de marzo de 2013 – 21 de abril de 2025 · Falleció en el Vaticano a los 88 años." data-en="March 13, 2013 – April 21, 2025 · Died at the Vatican at age 88.">13 de marzo de 2013 – 21 de abril de 2025 · Falleció en el Vaticano a los 88 años.</span>
             </div>
 
             <div class="accar-papa-meta-card">
-              <span class="accar-meta-label">Elección Pontificia</span>
-              <span class="accar-meta-val">Cónclave de 2013 · Primer Papa jesuita y primero procedente de América.</span>
+              <span class="accar-meta-label" data-es="Elección Pontificia" data-en="Papal Election">Elección Pontificia</span>
+              <span class="accar-meta-val" data-es="Cónclave de 2013 · Primer Papa jesuita y primero procedente de América." data-en="2013 Conclave · First Jesuit Pope and first Pontiff from the Americas.">Cónclave de 2013 · Primer Papa jesuita y primero procedente de América.</span>
             </div>
 
             <div class="accar-papa-meta-card">
-              <span class="accar-meta-label">Lema Pontificio</span>
-              <span class="accar-meta-val"><em>«Miserando atque eligendo»</em> · Lo miró con misericordia y lo eligió.</span>
+              <span class="accar-meta-label" data-es="Lema Pontificio" data-en="Papal Motto">Lema Pontificio</span>
+              <span class="accar-meta-val" data-html-es="<em>«Miserando atque eligendo»</em> · Lo miró con misericordia y lo eligió." data-html-en="<em>“Miserando atque eligendo”</em> · By having mercy and by choosing him."><em>«Miserando atque eligendo»</em> · Lo miró con misericordia y lo eligió.</span>
             </div>
 
             <div class="accar-papa-meta-card">
-              <span class="accar-meta-label">Ejes del Ministerio</span>
-              <span class="accar-meta-val">Iglesia en salida, misericordia, fraternidad, ecología integral, vida y misión.</span>
+              <span class="accar-meta-label" data-es="Ejes del Ministerio" data-en="Pillars of Ministry">Ejes del Ministerio</span>
+              <span class="accar-meta-val" data-es="Iglesia en salida, misericordia, fraternidad, ecología integral, vida y misión." data-en="A Church going forth, mercy, human fraternity, integral ecology, life, and mission.">Iglesia en salida, misericordia, fraternidad, ecología integral, vida y misión.</span>
             </div>
           </div>
         </div>
@@ -81,24 +81,24 @@
       </div>
 
       <!-- Navegación Magisterial de 6 Pestañas -->
-      <nav class="accar-papa-tabs" id="accar-papa-tabs-bar" aria-label="Secciones de la ficha pontificia">
-        <button type="button" class="accar-papa-tab active" data-target="inicio" data-label="Panorama del Pontificado">
-          <span>I. Panorama</span>
+      <nav class="accar-papa-tabs" id="accar-papa-tabs-bar" aria-label="Secciones de la ficha pontificia" data-aria-es="Secciones de la ficha pontificia" data-aria-en="Sections of the papal profile">
+        <button type="button" class="accar-papa-tab active" data-target="inicio" data-label="Panorama del Pontificado" data-label-es="Panorama del Pontificado" data-label-en="Overview of the Pontificate">
+          <span data-es="I. Panorama" data-en="I. Overview">I. Panorama</span>
         </button>
-        <button type="button" class="accar-papa-tab" data-target="biografia" data-label="Biografía y Cronología">
-          <span>II. Biografía</span>
+        <button type="button" class="accar-papa-tab" data-target="biografia" data-label="Biografía y Cronología" data-label-es="Biografía y Cronología" data-label-en="Biography &amp; Chronology">
+          <span data-es="II. Biografía" data-en="II. Biography">II. Biografía</span>
         </button>
-        <button type="button" class="accar-papa-tab" data-target="contexto" data-label="Contexto Eclesial">
-          <span>III. Contexto</span>
+        <button type="button" class="accar-papa-tab" data-target="contexto" data-label="Contexto Eclesial" data-label-es="Contexto Eclesial" data-label-en="Ecclesial Context">
+          <span data-es="III. Contexto" data-en="III. Context">III. Contexto</span>
         </button>
-        <button type="button" class="accar-papa-tab" data-target="pontificado" data-label="Gobierno y Magisterio">
-          <span>IV. Pontificado</span>
+        <button type="button" class="accar-papa-tab" data-target="pontificado" data-label="Gobierno y Magisterio" data-label-es="Gobierno y Magisterio" data-label-en="Governance &amp; Magisterium">
+          <span data-es="IV. Pontificado" data-en="IV. Pontificate">IV. Pontificado</span>
         </button>
-        <button type="button" class="accar-papa-tab" data-target="documentos" data-label="Documentos Principales">
-          <span>V. Documentos</span>
+        <button type="button" class="accar-papa-tab" data-target="documentos" data-label="Documentos Principales" data-label-es="Documentos Principales" data-label-en="Major Documents">
+          <span data-es="V. Documentos" data-en="V. Documents">V. Documentos</span>
         </button>
-        <button type="button" class="accar-papa-tab" data-target="apologetica" data-label="Aporte a la Apologética">
-          <span>VI. Apologética</span>
+        <button type="button" class="accar-papa-tab" data-target="apologetica" data-label="Aporte a la Apologética" data-label-es="Aporte a la Apologética" data-label-en="Contribution to Apologetics">
+          <span data-es="VI. Apologética" data-en="VI. Apologetics">VI. Apologética</span>
         </button>
       </nav>
 
@@ -114,15 +114,15 @@
         <span class="accar-codex-section-tag" id="accar-codex-section-tag">✠ Códice Pontificio · Panorama del Pontificado</span>
 
         <div class="accar-codex-controls">
-          <button type="button" class="accar-codex-tool-btn" id="accar-papa-theme-btn" title="Alternar entre modo pergamino y modo noche">
+          <button type="button" class="accar-codex-tool-btn" id="accar-papa-theme-btn" title="Alternar entre modo pergamino y modo noche" data-title-es="Alternar entre modo pergamino y modo noche" data-title-en="Switch between parchment mode and dark mode">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
             </svg>
             <span id="accar-papa-theme-label">Modo Oscuro</span>
           </button>
 
-          <div class="accar-codex-sizes" role="group" aria-label="Tamaño de lectura">
-            <span class="accar-codex-size-lbl">Letra</span>
+          <div class="accar-codex-sizes" role="group" aria-label="Tamaño de lectura" data-aria-es="Tamaño de lectura" data-aria-en="Reading font size">
+            <span class="accar-codex-size-lbl" data-es="Letra" data-en="Size">Letra</span>
             <button type="button" class="accar-codex-tool-btn btn-papa-size" data-size="0.94">A-</button>
             <button type="button" class="accar-codex-tool-btn btn-papa-size active" data-size="1">A</button>
             <button type="button" class="accar-codex-tool-btn btn-papa-size" data-size="1.12">A+</button>
