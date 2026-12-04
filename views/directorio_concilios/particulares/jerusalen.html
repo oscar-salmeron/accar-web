@@ -2270,7 +2270,16 @@
   const root = document.getElementById('accar-ficha-concilio');
   if (!root) return;
 
+  const concilioId = root.getAttribute('data-concilio-id') || 'jerusalen';
+  const STORAGE_KEY = 'accar_concilio_en_v1_' + concilioId;
+
+  function esEn() {
+    if (typeof window.getAccarLang === 'function') return window.getAccarLang() === 'en';
+    return (document.documentElement.lang || '').toLowerCase().startsWith('en');
+  }
+
   const codex = document.getElementById('accar-concilio-codex');
+  const codexBody = root.querySelector('.accar-codex-body');
   const sectionTag = document.getElementById('accar-codex-section-tag');
   const themeBtn = document.getElementById('accar-concilio-theme-btn');
   const themeLbl = document.getElementById('accar-concilio-theme-label');
@@ -2280,34 +2289,39 @@
 
   const prefs = window.__accarPapaCodexPrefs || { isLight: true, scale: '1' };
 
+  function actualizarEtiquetaSeccion() {
+    const tabActiva = tabs.find(t => t.classList.contains('active')) || tabs[0];
+    if (!tabActiva || !sectionTag) return;
+    const en = esEn();
+    const lbl = en
+      ? (tabActiva.dataset.labelEn || tabActiva.dataset.label || '')
+      : (tabActiva.dataset.labelEs || tabActiva.dataset.label || '');
+    sectionTag.textContent = (en ? '✠ Conciliar Codex · ' : '✠ Códice Conciliar · ') + lbl;
+  }
+
   function aplicarPrefs() {
+    const en = esEn();
     root.style.setProperty('--codex-scale', prefs.scale);
     sizeBtns.forEach(b => b.classList.toggle('active', b.dataset.size === prefs.scale));
 
     if (prefs.isLight) {
       codex.classList.add('theme-light');
-      if (themeLbl) themeLbl.textContent = 'Modo Oscuro';
+      if (themeLbl) themeLbl.textContent = en ? 'Dark Mode' : 'Modo Oscuro';
     } else {
       codex.classList.remove('theme-light');
-      if (themeLbl) themeLbl.textContent = 'Modo Pergamino';
+      if (themeLbl) themeLbl.textContent = en ? 'Parchment Mode' : 'Modo Pergamino';
     }
     window.__accarPapaCodexPrefs = prefs;
   }
-
-  aplicarPrefs();
 
   window.accarShowConcilioPanel = function(targetName) {
     panels.forEach(p => {
       p.classList.toggle('active', p.id === 'panel-' + targetName);
     });
-
     tabs.forEach(t => {
-      const esActivo = t.dataset.target === targetName;
-      t.classList.toggle('active', esActivo);
-      if (esActivo && sectionTag && t.dataset.label) {
-        sectionTag.textContent = '✠ Códice Conciliar · ' + t.dataset.label;
-      }
+      t.classList.toggle('active', t.dataset.target === targetName);
     });
+    actualizarEtiquetaSeccion();
 
     const tabsBar = document.getElementById('accar-concilio-tabs-bar');
     const globalHeader = document.getElementById('accarGlobalHeader');
@@ -2319,9 +2333,7 @@
   };
 
   tabs.forEach(t => {
-    t.addEventListener('click', () => {
-      window.accarShowConcilioPanel(t.dataset.target);
-    });
+    t.addEventListener('click', () => window.accarShowConcilioPanel(t.dataset.target));
   });
 
   if (themeBtn) {
@@ -2356,5 +2368,160 @@
       }
     });
   });
+
+  // ===== MOTOR DE TRADUCCIÓN CONCILIAR EN CACHÉ PARA LOS 10 CAPÍTULOS =====
+  const SELECTOR_NODOS = [
+    '.accar-codex-kicker', '.accar-codex-h2', '.accar-codex-h3',
+    '.accar-dropcap-p', '.accar-codex-intro > p:not(.accar-dropcap-p)',
+    '.accar-stat-num', '.accar-stat-lbl',
+    '.accar-registry-head h4', '.accar-registry-list li > strong', '.accar-registry-list li > span',
+    '.accar-callout-kicker', '.accar-callout-dogmatico h4', '.accar-callout-dogmatico p',
+    '.accar-card-num', '.accar-codex-card h4', '.accar-codex-card p',
+    '.accar-tl-year', '.accar-tl-card h4', '.accar-tl-card p',
+    '.accar-doc-title', '.accar-doc-tag', '.accar-doc-content > p', '.accar-credo-quote',
+    '.accar-synthesis-kicker', '.accar-synthesis-banner p',
+    '.accar-codex-btn-sec', '.accar-codex-btn-pri'
+  ].join(', ');
+
+  let cacheMapEn = {};
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) cacheMapEn = JSON.parse(saved) || {};
+  } catch (_) {}
+
+  const todosLosNodos = codexBody ? Array.from(codexBody.querySelectorAll(SELECTOR_NODOS)) : [];
+
+  todosLosNodos.forEach(el => {
+    const limpioMd = el.innerHTML
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/(?<!\*)\*([^*\n<]+)\*(?!\*)/g, '<em>$1</em>')
+      .replace(/`([^`]+)`/g, '$1')
+      .trim();
+    el.innerHTML = limpioMd;
+    el.dataset.origHtmlEs = limpioMd;
+  });
+
+  function prepararFuenteParaTraducir(el) {
+    let src = el.dataset.origHtmlEs || '';
+    if (!/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/.test(el.textContent || '')) return '';
+    if (el.classList.contains('accar-dropcap-p')) {
+      src = src.replace(/<span class="accar-capitular">([\s\S]*?)<\/span>/i, '$1');
+    }
+    return src.replace(/\s+/g, ' ').trim();
+  }
+
+  function envolverCapitular(htmlStr) {
+    return String(htmlStr || '').replace(
+      /^(\s*(?:<[^>]+>\s*)*["“«'‘]?\s*)([A-Za-zÁÉÍÓÚÜÑ])/,
+      '$1<span class="accar-capitular">$2</span>'
+    );
+  }
+
+  function pintarNodoSegunIdioma(el, en) {
+    if (!en) {
+      if (el.dataset.origHtmlEs !== undefined) el.innerHTML = el.dataset.origHtmlEs;
+      return;
+    }
+    const clave = prepararFuenteParaTraducir(el);
+    if (!clave) return;
+    const trad = cacheMapEn[clave];
+    if (trad) {
+      el.innerHTML = el.classList.contains('accar-dropcap-p') ? envolverCapitular(trad) : trad;
+    }
+  }
+
+  async function traducirSubconjuntoNodos(nodos) {
+    const faltantes = [];
+    nodos.forEach(el => {
+      const clave = prepararFuenteParaTraducir(el);
+      if (clave && !cacheMapEn[clave]) faltantes.push(clave);
+    });
+    const unicos = Array.from(new Set(faltantes));
+    if (unicos.length === 0) return;
+
+    for (let i = 0; i < unicos.length; i += 45) {
+      const lote = unicos.slice(i, i + 45);
+      try {
+        const resp = await fetch('/api/santo?format=translate&lang=en', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ texts: lote })
+        });
+        if (resp.ok) {
+          const data = await resp.json();
+          if (Array.isArray(data.translations)) {
+            lote.forEach((orig, idx) => {
+              if (data.translations[idx]) cacheMapEn[orig] = data.translations[idx];
+            });
+          }
+        }
+      } catch (err) {
+        console.warn('Aviso traduciendo códice conciliar:', err);
+      }
+    }
+
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cacheMapEn));
+    } catch (_) {}
+  }
+
+  let syncToken = 0;
+
+  async function sincronizarIdiomaConcilio() {
+    if (!document.body.contains(root)) {
+      if (window.__accarConcilioLangListener) {
+        window.removeEventListener('accar:langchange', window.__accarConcilioLangListener);
+        window.__accarConcilioLangListener = null;
+      }
+      return;
+    }
+
+    const miToken = ++syncToken;
+    const en = esEn();
+
+    aplicarPrefs();
+    actualizarEtiquetaSeccion();
+
+    const h1El = root.querySelector('.accar-concilio-name');
+    if (h1El) {
+      const nom = en ? (h1El.getAttribute('data-en') || h1El.textContent) : (h1El.getAttribute('data-es') || h1El.textContent);
+      document.title = `${nom.trim()} | ACCAR`;
+    }
+
+    root.querySelectorAll('a[data-href-es][data-href-en]').forEach(a => {
+      const url = a.getAttribute(en ? 'data-href-en' : 'data-href-es');
+      if (url) a.href = url;
+    });
+
+    if (!en) {
+      todosLosNodos.forEach(el => pintarNodoSegunIdioma(el, false));
+      return;
+    }
+
+    // Pintar de inmediato lo que ya esté en caché
+    todosLosNodos.forEach(el => pintarNodoSegunIdioma(el, true));
+
+    // 1. Priorizar el panel visible actual para respuesta casi instantánea
+    const panelActivo = root.querySelector('.accar-concilio-panel.active');
+    if (panelActivo) {
+      const nodosActivos = Array.from(panelActivo.querySelectorAll(SELECTOR_NODOS));
+      await traducirSubconjuntoNodos(nodosActivos);
+      if (miToken !== syncToken || !document.body.contains(root)) return;
+      nodosActivos.forEach(el => pintarNodoSegunIdioma(el, esEn()));
+    }
+
+    // 2. Completar en segundo plano los otros 9 capítulos
+    await traducirSubconjuntoNodos(todosLosNodos);
+    if (miToken !== syncToken || !document.body.contains(root)) return;
+    todosLosNodos.forEach(el => pintarNodoSegunIdioma(el, esEn()));
+  }
+
+  if (window.__accarConcilioLangListener) {
+    window.removeEventListener('accar:langchange', window.__accarConcilioLangListener);
+  }
+  window.__accarConcilioLangListener = sincronizarIdiomaConcilio;
+  window.addEventListener('accar:langchange', window.__accarConcilioLangListener);
+
+  sincronizarIdiomaConcilio();
 })();
 </script>
