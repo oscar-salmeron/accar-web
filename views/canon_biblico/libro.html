@@ -259,7 +259,7 @@
     <div class="container">
         
         <div class="nav-back">
-            <a href="#" onclick="event.preventDefault(); loadView('views/canon_biblico/canon.html');">
+            <a href="#" onclick="event.preventDefault(); loadView('views/canon_biblico/canon.html');" data-es="⮜ Volver al Canon Bíblico" data-en="⮜ Back to Biblical Canon">
                 ⮜ Volver al Canon Bíblico
             </a>
         </div>
@@ -267,22 +267,22 @@
         <header class="hero-section">
             <div class="hero-image">
                 <!-- Imagen dinámica del libro -->
-                <img id="img-portada" src="" alt="Portada del Libro" onerror="this.src='https://placehold.co/250x380/050b1a/d4af37?text=Libro+Sagrado'">
+                <img id="img-portada" src="" alt="Portada del Libro" onerror="this.src='https://placehold.co/250x380/050b1a/d4af37?text=Sacred+Book'">
             </div>
             <div class="hero-text">
-                <h1 id="titulo-libro">Cargando...</h1>
+                <h1 id="titulo-libro"><span data-es="Cargando..." data-en="Loading...">Cargando...</span></h1>
                 <div class="subtitle" id="subtitulo-libro"></div>
             </div>
         </header>
 
         <main id="main-content">
-            <p class="loading-msg">Conectando con el archivo magisterial...</p>
+            <p class="loading-msg" data-es="Conectando con el archivo magisterial..." data-en="Connecting to the magisterial archive...">Conectando con el archivo magisterial...</p>
         </main>
 
         <div class="cta-invitation" id="cta-test" style="display: none;">
-            <h3>¿Profundizaste en la lectura?</h3>
-            <p>Evalúa tu comprensión teológica y exegética sobre este libro sagrado.</p>
-            <button class="btn-elegant" onclick="abrirModal()">Realizar Test Interactivo</button>
+            <h3 data-es="¿Profundizaste en la lectura?" data-en="Did you delve into the reading?">¿Profundizaste en la lectura?</h3>
+            <p data-es="Evalúa tu comprensión teológica y exegética sobre este libro sagrado." data-en="Test your theological and exegetical understanding of this sacred book.">Evalúa tu comprensión teológica y exegética sobre este libro sagrado.</p>
+            <button class="btn-elegant" onclick="abrirModal()" data-es="Realizar Test Interactivo" data-en="Take Interactive Quiz">Realizar Test Interactivo</button>
         </div>
 
     </div>
@@ -290,23 +290,23 @@
     <!-- MODAL DEL TEST -->
     <div class="modal-overlay" id="quizModal">
         <div class="modal-card">
-            <span class="close-btn" onclick="cerrarModal()">&times;</span>
+            <span class="close-btn" onclick="cerrarModal()" aria-label="Cerrar evaluación" data-aria-es="Cerrar evaluación" data-aria-en="Close quiz">&times;</span>
             
             <div id="quiz-view">
-                <div class="quiz-status">Pregunta <span id="q-num">1</span> de <span id="q-total-ui">3</span></div>
+                <div class="quiz-status"><span data-es="Pregunta" data-en="Question">Pregunta</span> <span id="q-num">1</span> <span data-es="de" data-en="of">de</span> <span id="q-total-ui">3</span></div>
                 <div class="question-text" id="q-text"></div>
                 <div class="options-container" id="options-box"></div>
                 <div class="justification-box" id="just-box">
-                    <strong>Hermenéutica Católica:</strong> <span id="just-text"></span>
+                    <strong data-es="Hermenéutica Católica:" data-en="Catholic Hermeneutics:">Hermenéutica Católica:</strong> <span id="just-text"></span>
                 </div>
-                <button class="next-btn" id="next-btn" onclick="siguientePregunta()">Siguiente Pregunta</button>
+                <button class="next-btn" id="next-btn" onclick="siguientePregunta()" data-es="Siguiente Pregunta" data-en="Next Question">Siguiente Pregunta</button>
             </div>
 
             <div class="results-view" id="results-view">
-                <h2>Evaluación Finalizada</h2>
+                <h2 data-es="Evaluación Finalizada" data-en="Quiz Completed">Evaluación Finalizada</h2>
                 <div class="score-circle"><span id="final-score">0</span>/<span id="total-q">3</span></div>
                 <p id="result-msg" style="font-size: 1.2em; margin-bottom: 40px; color: #cbd5e1; line-height: 1.6;"></p>
-                <button class="btn-elegant" style="width: 100%;" onclick="cerrarModal()">Volver a la Lectura</button>
+                <button class="btn-elegant" style="width: 100%;" onclick="cerrarModal()" data-es="Volver a la Lectura" data-en="Back to Reading">Volver a la Lectura</button>
             </div>
         </div>
     </div>
