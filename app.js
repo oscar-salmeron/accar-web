@@ -197,68 +197,112 @@ window.volverInicio = function() {
 };
 
 // ==========================================
-// 4. SISTEMA UNIVERSAL DEL TEST INTERACTIVO
+// 4. SISTEMA UNIVERSAL DEL TEST INTERACTIVO (BILINGÜE ES | EN)
 // ==========================================
 let quizData = [];
+let quizBancoActual = { es: [], en: [] };
 let quizIndex = 0;
 let quizScore = 0;
+let quizSeleccionActual = null;
+
+function esEnApp() {
+    return typeof window.getAccarLang === 'function' && window.getAccarLang() === 'en';
+}
+
+function sincronizarDatosQuizIdioma() {
+    const en = esEnApp();
+    if (en && Array.isArray(quizBancoActual.en) && quizBancoActual.en.length > 0) {
+        quizData = quizBancoActual.en;
+    } else {
+        quizData = Array.isArray(quizBancoActual.es) ? quizBancoActual.es : [];
+    }
+}
 
 window.abrirModal = function() {
-    if(quizData.length === 0) { alert("Test no disponible."); return; }
-    quizIndex = 0; quizScore = 0;
+    sincronizarDatosQuizIdioma();
+    if (quizData.length === 0) {
+        alert(esEnApp() ? "Quiz not available." : "Test no disponible.");
+        return;
+    }
+    quizIndex = 0;
+    quizScore = 0;
+    quizSeleccionActual = null;
     document.getElementById('quiz-view').style.display = 'block';
     document.getElementById('results-view').style.display = 'none';
     document.getElementById('quizModal').classList.add('active');
     window.cargarPregunta();
 };
 
-window.cerrarModal = function() { 
-    document.getElementById('quizModal').classList.remove('active'); 
+window.cerrarModal = function() {
+    const modal = document.getElementById('quizModal');
+    if (modal) modal.classList.remove('active');
 };
 
 window.cargarPregunta = function() {
+    sincronizarDatosQuizIdioma();
     const q = quizData[quizIndex];
-    document.getElementById('q-num').innerText = quizIndex + 1;
-    const qTotalEl = document.getElementById('q-total-ui');
-    if(qTotalEl) qTotalEl.innerText = quizData.length;
-    
-    document.getElementById('q-text').innerText = q.pregunta || q.question;
-    
-    const optionsBox = document.getElementById('options-box');
-    optionsBox.innerHTML = '';
-    document.getElementById('just-box').style.display = 'none';
-    document.getElementById('next-btn').style.display = 'none';
+    if (!q) return;
 
-    const opciones = q.opciones || q.options;
+    quizSeleccionActual = null;
+    const qNumEl = document.getElementById('q-num');
+    if (qNumEl) qNumEl.innerText = quizIndex + 1;
+
+    const qTotalEl = document.getElementById('q-total-ui');
+    if (qTotalEl) qTotalEl.innerText = quizData.length;
+
+    const qTextEl = document.getElementById('q-text');
+    if (qTextEl) qTextEl.innerText = q.pregunta || q.question || '';
+
+    const optionsBox = document.getElementById('options-box');
+    if (!optionsBox) return;
+    optionsBox.innerHTML = '';
+
+    const justBox = document.getElementById('just-box');
+    const nextBtn = document.getElementById('next-btn');
+    if (justBox) justBox.style.display = 'none';
+    if (nextBtn) nextBtn.style.display = 'none';
+
+    const opciones = q.opciones || q.options || [];
     opciones.forEach((opt, i) => {
         const btn = document.createElement('button');
-        btn.className = 'option-btn'; 
+        btn.className = 'option-btn';
         btn.innerText = opt;
         btn.onclick = () => window.seleccionarRespuesta(i, btn);
         optionsBox.appendChild(btn);
     });
 };
 
-window.seleccionarRespuesta = function(seleccionado, btnEl) {
+window.seleccionarRespuesta = function(seleccionado, btnEl, sinSumarPuntaje = false) {
+    const en = esEnApp();
     const q = quizData[quizIndex];
+    if (!q) return;
+
+    quizSeleccionActual = seleccionado;
     const correcta = q.correcta !== undefined ? q.correcta : q.correct;
     const botones = document.querySelectorAll('.option-btn');
-    botones.forEach(b => b.disabled = true);
+    botones.forEach(b => { b.disabled = true; });
 
     if (seleccionado === correcta) {
-        btnEl.classList.add('correct-ans'); 
-        quizScore++;
+        if (btnEl) btnEl.classList.add('correct-ans');
+        if (!sinSumarPuntaje) quizScore++;
     } else {
-        btnEl.classList.add('wrong-ans');
-        botones[correcta].classList.add('correct-ans');
+        if (btnEl) btnEl.classList.add('wrong-ans');
+        if (botones[correcta]) botones[correcta].classList.add('correct-ans');
     }
 
-    document.getElementById('just-text').innerText = q.justificacion;
-    document.getElementById('just-box').style.display = 'block';
-    
+    const justText = document.getElementById('just-text');
+    const justBox = document.getElementById('just-box');
+    if (justText) justText.innerText = q.justificacion || '';
+    if (justBox) justBox.style.display = 'block';
+
     const btnNext = document.getElementById('next-btn');
-    btnNext.innerText = (quizIndex === quizData.length - 1) ? "Ver Calificación Final" : "Siguiente Pregunta";
-    btnNext.style.display = 'block';
+    if (btnNext) {
+        const esUltima = (quizIndex === quizData.length - 1);
+        btnNext.innerText = esUltima
+            ? (en ? "View Final Score →" : "Ver Calificación Final →")
+            : (en ? "Next Question →" : "Siguiente Pregunta →");
+        btnNext.style.display = 'block';
+    }
 };
 
 window.siguientePregunta = function() {
@@ -271,28 +315,57 @@ window.siguientePregunta = function() {
 };
 
 window.mostrarResultados = function() {
+    const en = esEnApp();
     document.getElementById('quiz-view').style.display = 'none';
     document.getElementById('results-view').style.display = 'block';
     document.getElementById('final-score').innerText = quizScore;
     document.getElementById('total-q').innerText = quizData.length;
-    
+
     const msg = document.getElementById('result-msg');
-    if (quizScore === quizData.length) { 
-        msg.innerHTML = "<strong>¡Excelente!</strong><br>Has demostrado una profunda asimilación de la doctrina."; 
-        msg.style.color = "var(--success)"; 
-    }
-    else if (quizScore > 0) { 
-        msg.innerHTML = "<strong>¡Buen esfuerzo!</strong><br>Te invitamos a repasar la lectura para consolidar los detalles teológicos."; 
-        msg.style.color = "var(--primary-light)"; 
-    }
-    else { 
-        msg.innerHTML = "Te sugerimos releer el documento con detenimiento para captar la verdad salvífica del texto."; 
-        msg.style.color = "var(--error)"; 
+    if (!msg) return;
+
+    if (quizScore === quizData.length) {
+        msg.innerHTML = en
+            ? "<strong>Excellent!</strong><br>You have demonstrated a deep assimilation of Catholic doctrine."
+            : "<strong>¡Excelente!</strong><br>Has demostrado una profunda asimilación de la doctrina.";
+        msg.style.color = "var(--success)";
+    } else if (quizScore > 0) {
+        msg.innerHTML = en
+            ? "<strong>Good effort!</strong><br>We invite you to review the reading to consolidate the theological details."
+            : "<strong>¡Buen esfuerzo!</strong><br>Te invitamos a repasar la lectura para consolidar los detalles teológicos.";
+        msg.style.color = "var(--primary-light)";
+    } else {
+        msg.innerHTML = en
+            ? "We encourage you to re-read the document carefully to grasp the saving truth of the text."
+            : "Te sugerimos releer el documento con detenimiento para captar la verdad salvífica del texto.";
+        msg.style.color = "var(--error)";
     }
 };
 
+function refrescarModalQuizAbierto() {
+    const modal = document.getElementById('quizModal');
+    if (!modal || !modal.classList.contains('active')) return;
+    sincronizarDatosQuizIdioma();
+    if (!quizData.length) return;
+
+    const resultsView = document.getElementById('results-view');
+    if (resultsView && resultsView.style.display === 'block') {
+        window.mostrarResultados();
+        return;
+    }
+
+    const prevSeleccion = quizSeleccionActual;
+    window.cargarPregunta();
+    if (prevSeleccion !== null) {
+        const botones = document.querySelectorAll('.option-btn');
+        if (botones[prevSeleccion]) {
+            window.seleccionarRespuesta(prevSeleccion, botones[prevSeleccion], true);
+        }
+    }
+}
+
 // ==========================================
-// 5. CONTROLADORES DE VISTA (CANON)
+// 5. CONTROLADORES DE VISTA (CANON BILINGÜE)
 // ==========================================
 const ordenCanonico = [
     "genesis", "exodo", "levitico", "numeros", "deuteronomio",
@@ -302,8 +375,148 @@ const ordenCanonico = [
     "eclesiastes", "cantares", "sabiduria", "eclesiastico", "isaias",
     "jeremias", "lamentaciones", "baruc", "ezequiel", "daniel", "oseas",
     "joel", "amos", "abdias", "jonas", "miqueas", "nahum", "habacuc",
-    "sofonias", "ageo", "zacarias", "malaquias"
+    "sofonias", "ageo", "zacarias", "malaquias",
+    "mateo", "marcos", "lucas", "juan", "hechos",
+    "romanos", "1corintios", "2corintios", "galatas", "efesios",
+    "filipenses", "colosenses", "1tesalonicenses", "2tesalonicenses",
+    "1timoteo", "2timoteo", "tito", "filemon", "hebreos",
+    "santiago", "1pedro", "2pedro", "1juan", "2juan", "3juan", "judas", "apocalipsis"
 ];
+
+const NOMBRES_LIBROS_CANON_EN = {
+    genesis: "Genesis", exodo: "Exodus", levitico: "Leviticus", numeros: "Numbers", deuteronomio: "Deuteronomy",
+    josue: "Joshua", jueces: "Judges", rut: "Ruth", "1samuel": "1 Samuel", "2samuel": "2 Samuel",
+    "1reyes": "1 Kings", "2reyes": "2 Kings", "1cronicas": "1 Chronicles", "2cronicas": "2 Chronicles",
+    esdras: "Ezra", nehemias: "Nehemiah", tobias: "Tobit", judit: "Judith", ester: "Esther",
+    "1macabeos": "1 Maccabees", "2macabeos": "2 Maccabees", job: "Job", salmos: "Psalms",
+    proverbios: "Proverbs", eclesiastes: "Ecclesiastes", cantares: "Song of Songs", cantar: "Song of Songs",
+    sabiduria: "Wisdom", eclesiastico: "Sirach", isaias: "Isaiah", jeremias: "Jeremiah",
+    lamentaciones: "Lamentations", baruc: "Baruch", ezequiel: "Ezekiel", daniel: "Daniel",
+    oseas: "Hosea", joel: "Joel", amos: "Amos", abdias: "Obadiah", jonas: "Jonah",
+    miqueas: "Micah", nahum: "Nahum", habacuc: "Habakkuk", sofonias: "Zephaniah",
+    ageo: "Haggai", zacarias: "Zechariah", malaquias: "Malachi",
+    mateo: "Matthew", marcos: "Mark", lucas: "Luke", juan: "John", hechos: "Acts of the Apostles",
+    romanos: "Romans", "1corintios": "1 Corinthians", "2corintios": "2 Corinthians", galatas: "Galatians",
+    efesios: "Ephesians", filipenses: "Philippians", colosenses: "Colossians",
+    "1tesalonicenses": "1 Thessalonians", "2tesalonicenses": "2 Thessalonians",
+    "1timoteo": "1 Timothy", "2timoteo": "2 Timothy", tito: "Titus", filemon: "Philemon",
+    hebreos: "Hebrews", santiago: "James", "1pedro": "1 Peter", "2pedro": "2 Peter",
+    "1juan": "1 John", "2juan": "2 John", "3juan": "3 John", judas: "Jude", apocalipsis: "Revelation"
+};
+
+const NOMBRES_PERSONAJES_EN = {
+    adan: "Adam", eva: "Eve", cain: "Cain", abel: "Abel", set: "Seth", enoc: "Enoch", noe: "Noah",
+    sem: "Shem", cam: "Ham", jafet: "Japheth", abraham: "Abraham", sara: "Sarah", lot: "Lot",
+    melquisedec: "Melchizedek", agar: "Hagar", ismael: "Ishmael", isaac: "Isaac", rebeca: "Rebekah",
+    esau: "Esau", jacob: "Jacob", raquel: "Rachel", lia: "Leah", jose: "Joseph", juda: "Judah",
+    tamar: "Tamar", moises: "Moses", aaron: "Aaron", maria: "Miriam", miriam: "Miriam",
+    josue: "Joshua", caleb: "Caleb", nadab: "Nadab", abiu: "Abihu", eleazar: "Eleazar",
+    itamar: "Ithamar", finees: "Phinehas", balaam: "Balaam", rahab: "Rahab", otoniel: "Othniel",
+    debora: "Deborah", gedeon: "Gideon", jefte: "Jephthah", sanson: "Samson", dalila: "Delilah",
+    rut: "Ruth", noemi: "Naomi", booz: "Boaz", ana: "Hannah", eli: "Eli", samuel: "Samuel",
+    saul: "Saul", jonatan: "Jonathan", david: "David", david_rey: "King David", betsabe: "Bathsheba",
+    natan: "Nathan", absalon: "Absalom", salomon: "Solomon", roboam: "Rehoboam", jeroboam: "Jeroboam",
+    acab: "Ahab", jezabel: "Jezebel", elias: "Elijah", eliseo: "Elisha", naaman: "Naaman",
+    ezequias: "Hezekiah", josias: "Josiah", esdras: "Ezra", nehemias: "Nehemiah", zorobabel: "Zerubbabel",
+    tobias: "Tobit", rafael: "Archangel Raphael", judit: "Judith", holofernes: "Holofernes",
+    ester: "Esther", mardoqueo: "Mordecai", asuero: "Ahasuerus", matatias: "Mattathias",
+    judas_macabeo: "Judas Maccabeus", eleazar_macabeo: "Eleazar Avaran", job: "Job",
+    isaias: "Isaiah", jeremias: "Jeremiah", baruc: "Baruch", ezequiel: "Ezekiel", daniel: "Daniel",
+    oseas: "Hosea", joel: "Joel", amos: "Amos", abdias: "Obadiah", jonas: "Jonah", miqueas: "Micah",
+    nahum: "Nahum", habacuc: "Habakkuk", sofonias: "Zephaniah", ageo: "Haggai", zacarias: "Zechariah",
+    malaquias: "Malachi", jesus: "Jesus Christ", virgen_maria: "Blessed Virgin Mary", san_jose: "Saint Joseph",
+    juan_bautista: "John the Baptist", isabel: "Elizabeth", simeon: "Simeon", ana_profetisa: "Anna the Prophetess",
+    pedro: "Saint Peter", andres: "Saint Andrew", santiago: "Saint James", santiago_mayor: "Saint James the Greater",
+    santiago_menor: "Saint James the Less", juan: "Saint John", felipe: "Saint Philip", bartolome: "Saint Bartholomew",
+    mateo: "Saint Matthew", tomas: "Saint Thomas", judas_tadeo: "Saint Jude Thaddeus", simon_zelote: "Saint Simon",
+    matias: "Saint Matthias", pablo: "Saint Paul", lucas: "Saint Luke", marcos: "Saint Mark",
+    esteban: "Saint Stephen", bernabe: "Saint Barnabas", timoteo: "Saint Timothy", tito: "Saint Titus",
+    filemon: "Philemon", maria_magdalena: "Mary Magdalene", marta: "Martha", lazaro: "Lazarus",
+    nicodemo: "Nicodemus", jose_arimatea: "Joseph of Arimathea", cornelio: "Cornelius", priscila: "Priscilla",
+    aquila: "Aquila", lidia: "Lydia", apolo: "Apollos"
+};
+
+let cacheTextosCortosEn = {};
+try {
+    const guardadoCortos = sessionStorage.getItem('accar_i18n_short_v1');
+    if (guardadoCortos) cacheTextosCortosEn = JSON.parse(guardadoCortos) || {};
+} catch (_) {}
+
+const cacheLibrosLista = { cargada: false, items: [] };
+const cacheLibrosDetalleEs = {};
+const cacheLibrosDetalleEn = {};
+
+const cachePersonajesLista = { cargada: false, items: [] };
+const cachePersonajesDetalleEs = {};
+const cachePersonajesDetalleEn = {};
+
+async function traducirLoteTextosApp(listaTextos) {
+    const unicos = Array.from(new Set(
+        (listaTextos || []).map(t => String(t || '').trim()).filter(t => t && !cacheTextosCortosEn[t])
+    ));
+    if (unicos.length === 0) return cacheTextosCortosEn;
+
+    try {
+        for (let i = 0; i < unicos.length; i += 120) {
+            const grupo = unicos.slice(i, i + 120);
+            const resp = await fetch('/api/santo?format=translate&lang=en', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ texts: grupo })
+            });
+            if (resp.ok) {
+                const json = await resp.json();
+                if (Array.isArray(json.translations)) {
+                    grupo.forEach((orig, idx) => {
+                        if (json.translations[idx]) {
+                            cacheTextosCortosEn[orig] = json.translations[idx];
+                        }
+                    });
+                }
+            }
+        }
+        try {
+            sessionStorage.setItem('accar_i18n_short_v1', JSON.stringify(cacheTextosCortosEn));
+        } catch (_) {}
+    } catch (err) {
+        console.warn('Aviso traduciendo textos cortos:', err);
+    }
+    return cacheTextosCortosEn;
+}
+
+async function obtenerTraduccionDocRemoto(tipo, id) {
+    const mapaMem = tipo === 'libro' ? cacheLibrosDetalleEn : cachePersonajesDetalleEn;
+    if (mapaMem[id]) return mapaMem[id];
+
+    const storageKey = `accar_${tipo}_en_${id}`;
+    try {
+        const guardado = sessionStorage.getItem(storageKey);
+        if (guardado) {
+            const parsed = JSON.parse(guardado);
+            if (parsed && !parsed.error) {
+                mapaMem[id] = parsed;
+                return parsed;
+            }
+        }
+    } catch (_) {}
+
+    try {
+        const resp = await fetch(`/api/santo?tipo=${encodeURIComponent(tipo)}&id=${encodeURIComponent(id)}&format=json&lang=en`);
+        if (resp.ok) {
+            const tr = await resp.json();
+            if (tr && !tr.error) {
+                mapaMem[id] = tr;
+                try {
+                    sessionStorage.setItem(storageKey, JSON.stringify(tr));
+                } catch (_) {}
+                return tr;
+            }
+        }
+    } catch (err) {
+        console.warn(`No se pudo traducir ${tipo} (${id}):`, err);
+    }
+    return null;
+}
 
 const formatearTexto = (texto) => {
     if (!texto) return "";
@@ -314,11 +527,13 @@ const formatearTexto = (texto) => {
 const formatearTextoPersonaje = (texto) => {
     if (!texto) return "";
     if (texto.includes('\n')) return `<p>${texto.replace(/\n\n/g, '</p><p>').replace(/\n/g, '<br>')}</p>`;
-    const oraciones = texto.split(/\.\s+(?=[A-ZÁÉÍÓÚ¿¡])/);
+    const protegido = String(texto)
+        .replace(/\b(St|cf|vs|ch|no|vol|vv)\.\s+/gi, '$1\u00A0');
+    const oraciones = protegido.split(/\.\s+(?=[A-ZÁÉÍÓÚ¿¡"“«])/);
     let html = "";
     let bloque = "";
     for (let i = 0; i < oraciones.length; i++) {
-        bloque += oraciones[i] + ". ";
+        bloque += oraciones[i].replace(/\u00A0/g, '. ') + ". ";
         if ((i + 1) % 2 === 0 || i === oraciones.length - 1) {
             html += `<p>${bloque.trim()}</p>`;
             bloque = "";
@@ -327,9 +542,11 @@ const formatearTextoPersonaje = (texto) => {
     return html.replace(/\.\.<\/p>/g, '.</p>');
 };
 
-async function initCanonView() {
-    const testamentoGuardado = localStorage.getItem('testamentoActivo');
-    if (testamentoGuardado) showTestament(testamentoGuardado);
+let canonRenderToken = 0;
+
+async function renderizarCuadriculaCanon(librosArray) {
+    const miToken = ++canonRenderToken;
+    const en = esEnApp();
 
     const grids = {
         "Pentateuco": document.getElementById('grid-pentateuco'),
@@ -345,108 +562,224 @@ async function initCanonView() {
         "Catolicas": document.getElementById('grid-catolicas')
     };
 
+    if (!grids["Pentateuco"]) return;
+
+    if (en && librosArray.length > 0) {
+        const aTraducir = [];
+        librosArray.forEach(({ id, data }) => {
+            if (data.subtitulo_corto) aTraducir.push(data.subtitulo_corto);
+            if (!NOMBRES_LIBROS_CANON_EN[String(id || '').toLowerCase()] && data.titulo) {
+                aTraducir.push(data.titulo);
+            }
+        });
+        await traducirLoteTextosApp(aTraducir);
+        if (miToken !== canonRenderToken || !document.getElementById('grid-pentateuco')) return;
+    }
+
     for (let key in grids) if (grids[key]) grids[key].innerHTML = "";
+
+    if (librosArray.length === 0) {
+        grids["Pentateuco"].innerHTML = `<p class="empty-text">${en ? 'No books have been uploaded to the canon yet.' : 'Aún no se han subido libros al canon.'}</p>`;
+        return;
+    }
+
+    librosArray.forEach((libroObj) => {
+        const data = libroObj.data;
+        const idLibro = libroObj.id;
+        const claveId = String(idLibro || '').toLowerCase();
+        const imagen = `/assets/img/libro_${idLibro}.png`;
+        const categoriaDestino = data.categoria || "Pentateuco";
+
+        const tituloEs = data.titulo || 'Libro';
+        const subEs = data.subtitulo_corto || '';
+
+        const tituloMostrar = en
+            ? (NOMBRES_LIBROS_CANON_EN[claveId] || cacheTextosCortosEn[tituloEs] || tituloEs)
+            : tituloEs;
+        const subMostrar = en
+            ? (cacheTextosCortosEn[subEs] || subEs)
+            : subEs;
+        const phText = en ? 'Sacred+Book' : 'Libro+Sagrado';
+
+        const tarjetaHTML = `
+            <a href="#" onclick="event.preventDefault(); localStorage.setItem('libroSeleccionado', '${idLibro}'); loadView('/views/canon_biblico/libro.html');" class="book-card">
+                <div class="book-cover"><img src="${imagen}" alt="${tituloMostrar}" onerror="this.src='https://placehold.co/120x180/09172d/d4af37?text=${phText}'"></div>
+                <h2 class="book-title">${tituloMostrar}</h2>
+                <div class="book-subtitle">${subMostrar}</div>
+            </a>`;
+
+        if (grids[categoriaDestino]) grids[categoriaDestino].innerHTML += tarjetaHTML;
+        else if (grids["Pentateuco"]) grids["Pentateuco"].innerHTML += tarjetaHTML;
+    });
+
+    const msgVacio = en
+        ? 'Books will be added to this section soon.'
+        : 'Próximamente se añadirán libros a esta sección.';
+
+    for (let key in grids) {
+        if (grids[key] && grids[key].innerHTML.trim() === "") {
+            grids[key].innerHTML = `<p class="empty-text">${msgVacio}</p>`;
+        }
+    }
+}
+
+async function initCanonView() {
+    const testamentoGuardado = localStorage.getItem('testamentoActivo');
+    if (testamentoGuardado) showTestament(testamentoGuardado);
+
+    if (cacheLibrosLista.cargada) {
+        await renderizarCuadriculaCanon(cacheLibrosLista.items);
+        return;
+    }
 
     try {
         const querySnapshot = await getDocs(collection(db, "canon_biblico", "libros", "registros"));
-        if (querySnapshot.empty) {
-            if(grids["Pentateuco"]) grids["Pentateuco"].innerHTML = `<p class="empty-text">Aún no se han subido libros al canon.</p>`;
-        } else {
-            const librosArray = [];
-            querySnapshot.forEach((doc) => librosArray.push({ id: doc.id, data: doc.data() }));
+        const librosArray = [];
+        querySnapshot.forEach((docSnap) => librosArray.push({ id: docSnap.id, data: docSnap.data() }));
 
-            librosArray.sort((a, b) => {
-                const indexA = ordenCanonico.indexOf(a.id);
-                const indexB = ordenCanonico.indexOf(b.id);
-                return (indexA === -1 ? 999 : indexA) - (indexB === -1 ? 999 : indexB);
-            });
+        librosArray.sort((a, b) => {
+            const indexA = ordenCanonico.indexOf(a.id);
+            const indexB = ordenCanonico.indexOf(b.id);
+            return (indexA === -1 ? 999 : indexA) - (indexB === -1 ? 999 : indexB);
+        });
 
-            librosArray.forEach((libroObj) => {
-                const data = libroObj.data;
-                const idLibro = libroObj.id;
-                const imagen = `/assets/img/libro_${idLibro}.png`;
-                const categoriaDestino = data.categoria || "Pentateuco";
-
-                const tarjetaHTML = `
-                    <a href="#" onclick="event.preventDefault(); localStorage.setItem('libroSeleccionado', '${idLibro}'); loadView('/views/canon_biblico/libro.html');" class="book-card">
-                        <div class="book-cover"><img src="${imagen}" alt="Portada" onerror="this.src='https://placehold.co/120x180/09172d/d4af37?text=Libro+Sagrado'"></div>
-                        <h2 class="book-title">${data.titulo || 'Libro'}</h2>
-                        <div class="book-subtitle">${data.subtitulo_corto || ''}</div>
-                    </a>`;
-
-                if (grids[categoriaDestino]) grids[categoriaDestino].innerHTML += tarjetaHTML;
-                else if (grids["Pentateuco"]) grids["Pentateuco"].innerHTML += tarjetaHTML;
-            });
-
-            for (let key in grids) {
-                if (grids[key] && grids[key].innerHTML.trim() === "") {
-                    grids[key].innerHTML = `<p class="empty-text">Próximamente se añadirán libros a esta sección.</p>`;
-                }
-            }
-        }
+        cacheLibrosLista.items = librosArray;
+        cacheLibrosLista.cargada = true;
+        await renderizarCuadriculaCanon(librosArray);
     } catch (error) {
         console.error("Error obteniendo libros: ", error);
-        if(grids["Pentateuco"]) grids["Pentateuco"].innerHTML = `<p class="loading-text" style="color: #f87171;">Error de conexión con la base de datos.</p>`;
+        const gridP = document.getElementById('grid-pentateuco');
+        if (gridP) {
+            gridP.innerHTML = `<p class="loading-text" style="color: #f87171;">${esEnApp() ? 'Database connection error.' : 'Error de conexión con la base de datos.'}</p>`;
+        }
     }
 }
 
+let libroRenderToken = 0;
+
 async function initLibroView() {
-    const libroId = localStorage.getItem('libroSeleccionado') || 'genesis'; 
+    const miToken = ++libroRenderToken;
+    const libroId = localStorage.getItem('libroSeleccionado') || 'genesis';
+    const en = esEnApp();
+
     try {
-        const docRef = doc(db, "canon_biblico", "libros", "registros", libroId);
-        const docSnap = await getDoc(docRef);
-
-        if (docSnap.exists()) {
-            const l = docSnap.data();
-            const tituloEl = document.getElementById('titulo-libro');
-            const subEl = document.getElementById('subtitulo-libro');
-            const imgEl = document.getElementById('img-portada');
-            
-            if(tituloEl) tituloEl.innerText = l.titulo || "Libro Sagrado";
-            if(subEl) subEl.innerText = l.subtitulo_corto || "";
-            if(imgEl) imgEl.src = `/assets/img/libro_${libroId}.png`;
-
-            const f_autoria = (l.ficha_tecnica && l.ficha_tecnica.autoria) ? l.ficha_tecnica.autoria : "No disponible";
-            const f_fecha = (l.ficha_tecnica && l.ficha_tecnica.fecha) ? l.ficha_tecnica.fecha : "No disponible";
-            const f_dest = (l.ficha_tecnica && l.ficha_tecnica.destinatarios) ? l.ficha_tecnica.destinatarios : "No disponible";
-            const f_generos = (l.ficha_tecnica && l.ficha_tecnica.generos) ? l.ficha_tecnica.generos : "No disponible";
-
-            let htmlContent = `
-                <h2>1. Ficha Técnica y Visión General</h2>
-                <div class="ficha-tecnica">
-                    <ul><li><strong>Autoría:</strong> ${f_autoria}</li><li><strong>Fecha:</strong> ${f_fecha}</li><li><strong>Destinatarios:</strong> ${f_dest}</li><li><strong>Géneros:</strong> ${f_generos}</li></ul>
-                </div>`;
-            if (l.contexto_proposito) htmlContent += `<h2>2. Contexto y Propósito Divino</h2>${formatearTexto(l.contexto_proposito)}`;
-            if (l.exegesis_hermeneutica) htmlContent += `<h2>3. Exégesis y Hermenéutica Católica</h2>${formatearTexto(l.exegesis_hermeneutica)}`;
-            if (l.sentido_tipologico) htmlContent += `<h2>4. Sentido Tipológico y Cristológico</h2>${formatearTexto(l.sentido_tipologico)}`;
-            if (l.uso_liturgico) htmlContent += `<h2>5. Uso Litúrgico y Fruto Espiritual</h2>${formatearTexto(l.uso_liturgico)}`;
-            if (l.versiculos_clave) htmlContent += `<h2>6. Versículos Clave</h2><div class="versiculos-box">${l.versiculos_clave}</div>`;
-
-            const mainContent = document.getElementById('main-content');
-            if(mainContent) mainContent.innerHTML = htmlContent;
-
-            if (l.test && l.test.length > 0) {
-                quizData = l.test;
-                const btnCta = document.getElementById('cta-test');
-                if(btnCta) btnCta.style.display = 'block';
+        let lEs = cacheLibrosDetalleEs[libroId];
+        if (!lEs) {
+            const docRef = doc(db, "canon_biblico", "libros", "registros", libroId);
+            const docSnap = await getDoc(docRef);
+            if (!docSnap.exists()) {
+                const mainContent = document.getElementById('main-content');
+                if (mainContent) {
+                    mainContent.innerHTML = `<p style="color: var(--error); text-align: center;">${en ? 'Document not found.' : 'Documento no encontrado.'}</p>`;
+                }
+                return;
             }
-        } else {
-            const mainContent = document.getElementById('main-content');
-            if(mainContent) mainContent.innerHTML = `<p style="color: var(--error); text-align: center;">Documento no encontrado.</p>`;
+            lEs = docSnap.data();
+            cacheLibrosDetalleEs[libroId] = lEs;
         }
+
+        let lEn = null;
+        if (en) {
+            const mainContentLoad = document.getElementById('main-content');
+            if (mainContentLoad && !cacheLibrosDetalleEn[libroId]) {
+                mainContentLoad.innerHTML = `<p class="loading-msg">Connecting to the magisterial archive...</p>`;
+            }
+            lEn = await obtenerTraduccionDocRemoto('libro', libroId);
+        }
+
+        if (miToken !== libroRenderToken || !document.getElementById('titulo-libro')) return;
+
+        const l = (en && lEn) ? lEn : lEs;
+        const claveId = String(libroId || '').toLowerCase();
+
+        const tituloEl = document.getElementById('titulo-libro');
+        const subEl = document.getElementById('subtitulo-libro');
+        const imgEl = document.getElementById('img-portada');
+
+        const tituloMostrar = en
+            ? (l.titulo || NOMBRES_LIBROS_CANON_EN[claveId] || lEs.titulo || "Sacred Book")
+            : (lEs.titulo || "Libro Sagrado");
+
+        if (tituloEl) tituloEl.innerText = tituloMostrar;
+        if (subEl) subEl.innerText = l.subtitulo_corto || "";
+        if (imgEl) imgEl.src = `/assets/img/libro_${libroId}.png`;
+
+        document.title = en
+            ? `${tituloMostrar} | Biblical Canon - ACCAR`
+            : `${tituloMostrar} | Canon Bíblico - ACCAR`;
+
+        const noDisp = en ? "Not available" : "No disponible";
+        const f_autoria = (l.ficha_tecnica && l.ficha_tecnica.autoria) ? l.ficha_tecnica.autoria : noDisp;
+        const f_fecha = (l.ficha_tecnica && l.ficha_tecnica.fecha) ? l.ficha_tecnica.fecha : noDisp;
+        const f_dest = (l.ficha_tecnica && l.ficha_tecnica.destinatarios) ? l.ficha_tecnica.destinatarios : noDisp;
+        const f_generos = (l.ficha_tecnica && l.ficha_tecnica.generos) ? l.ficha_tecnica.generos : noDisp;
+
+        let htmlContent = en
+            ? `<h2>1. Technical Profile &amp; Overview</h2>
+               <div class="ficha-tecnica">
+                   <ul>
+                       <li><strong>Authorship:</strong> ${f_autoria}</li>
+                       <li><strong>Date:</strong> ${f_fecha}</li>
+                       <li><strong>Audience:</strong> ${f_dest}</li>
+                       <li><strong>Genres:</strong> ${f_generos}</li>
+                   </ul>
+               </div>`
+            : `<h2>1. Ficha Técnica y Visión General</h2>
+               <div class="ficha-tecnica">
+                   <ul>
+                       <li><strong>Autoría:</strong> ${f_autoria}</li>
+                       <li><strong>Fecha:</strong> ${f_fecha}</li>
+                       <li><strong>Destinatarios:</strong> ${f_dest}</li>
+                       <li><strong>Géneros:</strong> ${f_generos}</li>
+                   </ul>
+               </div>`;
+
+        if (l.contexto_proposito) {
+            htmlContent += `<h2>${en ? '2. Context &amp; Divine Purpose' : '2. Contexto y Propósito Divino'}</h2>${formatearTexto(l.contexto_proposito)}`;
+        }
+        if (l.exegesis_hermeneutica) {
+            htmlContent += `<h2>${en ? '3. Catholic Exegesis &amp; Hermeneutics' : '3. Exégesis y Hermenéutica Católica'}</h2>${formatearTexto(l.exegesis_hermeneutica)}`;
+        }
+        if (l.sentido_tipologico) {
+            htmlContent += `<h2>${en ? '4. Typological &amp; Christological Sense' : '4. Sentido Tipológico y Cristológico'}</h2>${formatearTexto(l.sentido_tipologico)}`;
+        }
+        if (l.uso_liturgico) {
+            htmlContent += `<h2>${en ? '5. Liturgical Use &amp; Spiritual Fruit' : '5. Uso Litúrgico y Fruto Espiritual'}</h2>${formatearTexto(l.uso_liturgico)}`;
+        }
+        if (l.versiculos_clave) {
+            const versFmt = String(l.versiculos_clave).replace(/\n\n/g, '<br><br>').replace(/\n/g, '<br>');
+            htmlContent += `<h2>${en ? '6. Key Verses' : '6. Versículos Clave'}</h2><div class="versiculos-box">${versFmt}</div>`;
+        }
+
+        const mainContent = document.getElementById('main-content');
+        if (mainContent) mainContent.innerHTML = htmlContent;
+
+        quizBancoActual = {
+            es: Array.isArray(lEs.test) ? lEs.test : [],
+            en: (lEn && Array.isArray(lEn.test) && lEn.test.length) ? lEn.test : []
+        };
+        sincronizarDatosQuizIdioma();
+
+        const btnCta = document.getElementById('cta-test');
+        if (btnCta) btnCta.style.display = quizData.length > 0 ? 'block' : 'none';
+        refrescarModalQuizAbierto();
     } catch (error) {
         console.error("Error al cargar libro:", error);
         const mainContent = document.getElementById('main-content');
-        if(mainContent) mainContent.innerHTML = `<p style="color: var(--error); text-align: center;">Error de conexión.</p>`;
+        if (mainContent) {
+            mainContent.innerHTML = `<p style="color: var(--error); text-align: center;">${en ? 'Connection error.' : 'Error de conexión.'}</p>`;
+        }
     }
 }
 
 // ==========================================
-// 6. CONTROLADORES DE VISTA (PERSONAJES)
+// 6. CONTROLADORES DE VISTA (PERSONAJES BILINGÜE)
 // ==========================================
-async function initDirectorioPersonajesView() {
-    const testamentoGuardado = localStorage.getItem('testamentoActivo');
-    if (testamentoGuardado) showTestament(testamentoGuardado);
+let personajesDirToken = 0;
+
+async function renderizarCuadriculaPersonajes(personajesArray) {
+    const miToken = ++personajesDirToken;
+    const en = esEnApp();
 
     const grids = {
         "Genesis": document.getElementById('grid-genesis'), "Exodo": document.getElementById('grid-exodo'),
@@ -478,6 +811,8 @@ async function initDirectorioPersonajesView() {
         "Apocalipsis": document.getElementById('grid-apocalipsis')
     };
 
+    if (!grids["Genesis"]) return;
+
     const aparicionesExtra = {
         "moises": ["Levitico", "Numeros", "Deuteronomio"], "aaron": ["Levitico", "Numeros", "Deuteronomio"],
         "nadab": ["Levitico"], "abiu": ["Levitico"], "eleazar": ["Levitico", "Numeros", "Deuteronomio", "Josue"],
@@ -488,113 +823,226 @@ async function initDirectorioPersonajesView() {
         "natan": ["1 Reyes", "1 Cronicas"], "elias": ["2 Reyes"], "eliseo": ["1 Reyes"], "esdras": ["Nehemias"]
     };
 
-    for (let key in grids) if (grids[key]) grids[key].innerHTML = ""; 
+    if (en && personajesArray.length > 0) {
+        const nombresFaltantes = [];
+        personajesArray.forEach(({ id, data }) => {
+            const clave = String(id || '').toLowerCase();
+            const nomEs = data.nombre || data.titulo || '';
+            if (nomEs && !NOMBRES_PERSONAJES_EN[clave]) {
+                nombresFaltantes.push(nomEs);
+            }
+        });
+        if (nombresFaltantes.length > 0) {
+            await traducirLoteTextosApp(nombresFaltantes);
+            if (miToken !== personajesDirToken || !document.getElementById('grid-genesis')) return;
+        }
+    }
+
+    for (let key in grids) if (grids[key]) grids[key].innerHTML = "";
+
+    if (personajesArray.length === 0) {
+        grids["Genesis"].innerHTML = `<p class="empty-text">${en ? 'No records found.' : 'No se encontraron registros.'}</p>`;
+        return;
+    }
+
+    personajesArray.forEach(({ id: idPersonaje, data }) => {
+        const claveId = String(idPersonaje || '').toLowerCase();
+        const imagen = `/assets/img/${idPersonaje}.png`;
+        const libroDestino = data.libro ? data.libro : "Genesis";
+        const estiloExtra = idPersonaje === 'rafael' ? 'transform: scale(1.35) translateY(28px); transform-origin: bottom center;' : '';
+
+        const nombreEs = data.nombre || data.titulo || 'Desconocido';
+        const nombreMostrar = en
+            ? (NOMBRES_PERSONAJES_EN[claveId] || cacheTextosCortosEn[nombreEs] || nombreEs)
+            : nombreEs;
+        const phImg = en ? 'No+Image' : 'Sin+Imagen';
+
+        const tarjetaHTML = `
+            <a href="#" onclick="event.preventDefault(); localStorage.setItem('personajeSeleccionado', '${idPersonaje}'); loadView('/views/directorio_biblico/personaje.html');" class="accar-portrait-card">
+                <div class="portrait-frame">
+                    <img src="${imagen}" alt="${nombreMostrar}" style="${estiloExtra}" onerror="this.src='https://placehold.co/180x280/050b1a/d4af37?text=${phImg}'">
+                </div>
+                <h2 class="portrait-name">${nombreMostrar}</h2>
+            </a>`;
+
+        if (grids[libroDestino]) grids[libroDestino].innerHTML += tarjetaHTML;
+        else if (grids["Genesis"]) grids["Genesis"].innerHTML += tarjetaHTML;
+
+        if (aparicionesExtra[idPersonaje]) {
+            aparicionesExtra[idPersonaje].forEach(libroExtra => {
+                if (grids[libroExtra]) grids[libroExtra].innerHTML += tarjetaHTML;
+            });
+        }
+    });
+
+    const txtSeccionVacia = en
+        ? 'No entries available in this section yet.'
+        : 'No hay registros disponibles en esta sección por el momento.';
+
+    for (let key in grids) {
+        if (grids[key] && grids[key].innerHTML.trim() === "") {
+            grids[key].innerHTML = `<p class="empty-text">${txtSeccionVacia}</p>`;
+        }
+    }
+}
+
+async function initDirectorioPersonajesView() {
+    const testamentoGuardado = localStorage.getItem('testamentoActivo');
+    if (testamentoGuardado) showTestament(testamentoGuardado);
+
+    if (cachePersonajesLista.cargada) {
+        await renderizarCuadriculaPersonajes(cachePersonajesLista.items);
+        return;
+    }
 
     try {
         const querySnapshot = await getDocs(collection(db, "directorio_biblico", "personajes", "registros"));
+        const lista = [];
+        querySnapshot.forEach((docSnap) => lista.push({ id: docSnap.id, data: docSnap.data() }));
 
-        if (querySnapshot.empty) {
-            if(grids["Genesis"]) grids["Genesis"].innerHTML = `<p class="empty-text">No se encontraron registros.</p>`;
-        } else {
-            querySnapshot.forEach((doc) => {
-                const data = doc.data();
-                const idPersonaje = doc.id;
-                const imagen = `/assets/img/${idPersonaje}.png`;
-                const libroDestino = data.libro ? data.libro : "Genesis"; 
-                const estiloExtra = idPersonaje === 'rafael' ? 'transform: scale(1.35) translateY(28px); transform-origin: bottom center;' : '';
-
-                const tarjetaHTML = `
-                    <a href="#" onclick="event.preventDefault(); localStorage.setItem('personajeSeleccionado', '${idPersonaje}'); loadView('/views/directorio_biblico/personaje.html');" class="accar-portrait-card">
-                        <div class="portrait-frame">
-                            <img src="${imagen}" alt="${data.nombre || 'Personaje'}" style="${estiloExtra}" onerror="this.src='https://placehold.co/180x280/050b1a/d4af37?text=Sin+Imagen'">
-                        </div>
-                        <h2 class="portrait-name">${data.nombre || 'Desconocido'}</h2>
-                    </a>`;
-
-                if (grids[libroDestino]) grids[libroDestino].innerHTML += tarjetaHTML;
-                else if(grids["Genesis"]) grids["Genesis"].innerHTML += tarjetaHTML;
-
-                if (aparicionesExtra[idPersonaje]) {
-                    aparicionesExtra[idPersonaje].forEach(libroExtra => {
-                        if (grids[libroExtra]) grids[libroExtra].innerHTML += tarjetaHTML;
-                    });
-                }
-            });
-            
-            for (let key in grids) {
-                if (grids[key] && grids[key].innerHTML.trim() === "") {
-                    grids[key].innerHTML = `<p class="empty-text">No hay registros disponibles en esta sección por el momento.</p>`;
-                }
-            }
-        }
+        cachePersonajesLista.items = lista;
+        cachePersonajesLista.cargada = true;
+        await renderizarCuadriculaPersonajes(lista);
     } catch (error) {
         console.error("Error obteniendo personajes: ", error);
-        if(grids["Genesis"]) grids["Genesis"].innerHTML = `<p class="loading-text" style="color: #f87171;">Error de conexión.</p>`;
+        const gGen = document.getElementById('grid-genesis');
+        if (gGen) {
+            gGen.innerHTML = `<p class="loading-text" style="color: #f87171;">${esEnApp() ? 'Connection error.' : 'Error de conexión.'}</p>`;
+        }
     }
 }
 
+let personajeFichaToken = 0;
+
 async function initFichaPersonajeView() {
-    const personajeId = localStorage.getItem('personajeSeleccionado') || 'abraham'; 
+    const miToken = ++personajeFichaToken;
+    const personajeId = localStorage.getItem('personajeSeleccionado') || 'abraham';
+    const en = esEnApp();
+
     try {
-        const docRef = doc(db, "directorio_biblico", "personajes", "registros", personajeId);
-        const docSnap = await getDoc(docRef);
+        let pEs = cachePersonajesDetalleEs[personajeId];
+        if (!pEs) {
+            const docRef = doc(db, "directorio_biblico", "personajes", "registros", personajeId);
+            const docSnap = await getDoc(docRef);
 
-        if (docSnap.exists()) {
-            const p = docSnap.data();
-            const heroH1 = document.querySelector('.hero-text h1');
-            const heroSub = document.querySelector('.hero-text .subtitle');
-            const heroImg = document.querySelector('.hero-image img');
-
-            if(heroH1) heroH1.innerText = p.titulo || p.nombre || "Personaje";
-            if(heroSub) heroSub.innerText = p.subtitulo || '';
-            if(heroImg) heroImg.src = `/assets/img/${personajeId}.png`;
-
-            const f_nombre = (p.ficha_tecnica && p.ficha_tecnica.nombre) ? p.ficha_tecnica.nombre : (p.nombre || "No disponible");
-            const f_significado = (p.ficha_tecnica && p.ficha_tecnica.significado) ? p.ficha_tecnica.significado : "No disponible";
-            const f_linaje = (p.ficha_tecnica && p.ficha_tecnica.linaje) ? p.ficha_tecnica.linaje : "No disponible";
-            const f_referencia = (p.ficha_tecnica && p.ficha_tecnica.referencia) ? p.ficha_tecnica.referencia : "No disponible";
-            
-            const relato = p.relato_biblico || "Relato no disponible.";
-            let importancia = p.importancia_teologica || "Importancia no disponible.";
-
-            importancia = importancia.replace(/(Cristológicamente:)/g, '<span style="color: var(--primary);">$1</span>');
-            importancia = importancia.replace(/(Mariológicamente:)/g, '<span style="color: var(--primary);">$1</span>');
-            importancia = importancia.replace(/(Eclesiológicamente:)/g, '<span style="color: var(--primary);">$1</span>');
-
-            const mainContent = document.getElementById('main-content');
-            if(mainContent) {
-                mainContent.innerHTML = `
-                    <h2>1. Ficha Técnica</h2>
-                    <div class="ficha-tecnica">
-                        <ul>
-                            <li><strong>Nombre:</strong> ${f_nombre}</li>
-                            <li><strong>Significado Espiritual:</strong> ${f_significado}</li>
-                            <li><strong>Linaje:</strong> ${f_linaje}</li>
-                            <li><strong>Capítulos Claves:</strong> ${f_referencia}</li>
-                        </ul>
-                    </div>
-                    <h2>2. El Relato Bíblico (Hechos Históricos)</h2>
-                    ${formatearTextoPersonaje(relato)}
-                    <h2>3. Importancia en el Plan de Salvación</h2>
-                    ${formatearTextoPersonaje(importancia)}
-                `;
+            if (!docSnap.exists()) {
+                const mainContent = document.getElementById('main-content');
+                if (mainContent) {
+                    mainContent.innerHTML = `<p style="color: var(--error); text-align: center;">${en ? 'Document not found.' : 'No se encontró el documento.'}</p>`;
+                }
+                return;
             }
-
-            if (p.test && p.test.length > 0) {
-                quizData = p.test;
-                const ctaBtn = document.querySelector('.cta-invitation');
-                if(ctaBtn) ctaBtn.style.display = 'block';
-            }
-        } else {
-            const mainContent = document.getElementById('main-content');
-            if(mainContent) mainContent.innerHTML = `<p style="color: var(--error); text-align: center;">No se encontró el documento.</p>`;
+            pEs = docSnap.data();
+            cachePersonajesDetalleEs[personajeId] = pEs;
         }
+
+        let pEn = null;
+        if (en) {
+            const mainContentLoad = document.getElementById('main-content');
+            if (mainContentLoad && !cachePersonajesDetalleEn[personajeId]) {
+                mainContentLoad.innerHTML = `<p class="accar-ficha-loading">Connecting to the ecclesial archive...</p>`;
+            }
+            pEn = await obtenerTraduccionDocRemoto('personaje', personajeId);
+        }
+
+        if (miToken !== personajeFichaToken || !document.querySelector('.accar-ficha-personaje')) return;
+
+        const p = (en && pEn) ? pEn : pEs;
+        const claveId = String(personajeId || '').toLowerCase();
+
+        const heroH1 = document.querySelector('.hero-text h1');
+        const heroSub = document.querySelector('.hero-text .subtitle');
+        const heroImg = document.querySelector('.hero-image img');
+
+        const tituloMostrar = en
+            ? (NOMBRES_PERSONAJES_EN[claveId] || p.titulo || p.nombre || pEs.titulo || pEs.nombre || "Biblical Figure")
+            : (pEs.titulo || pEs.nombre || "Personaje");
+
+        if (heroH1) heroH1.innerText = tituloMostrar;
+        if (heroSub) heroSub.innerText = p.subtitulo || '';
+        if (heroImg) {
+            heroImg.src = `/assets/img/${personajeId}.png`;
+            heroImg.alt = tituloMostrar;
+        }
+
+        document.title = en
+            ? `${tituloMostrar} | Biblical Directory - ACCAR`
+            : `${tituloMostrar} | Directorio Bíblico - ACCAR`;
+
+        const noDisp = en ? "Not available" : "No disponible";
+        const f_nombre = (p.ficha_tecnica && p.ficha_tecnica.nombre) ? p.ficha_tecnica.nombre : (tituloMostrar || noDisp);
+        const f_significado = (p.ficha_tecnica && p.ficha_tecnica.significado) ? p.ficha_tecnica.significado : noDisp;
+        const f_linaje = (p.ficha_tecnica && p.ficha_tecnica.linaje) ? p.ficha_tecnica.linaje : noDisp;
+        const f_referencia = (p.ficha_tecnica && p.ficha_tecnica.referencia) ? p.ficha_tecnica.referencia : noDisp;
+
+        const relato = p.relato_biblico || (en ? "Account not available." : "Relato no disponible.");
+        let importancia = p.importancia_teologica || (en ? "Theological significance not available." : "Importancia no disponible.");
+
+        importancia = importancia
+            .replace(/(Cristológicamente:|Christologically:)/g, '<span style="color: #eed076; font-weight: 700;">$1</span>')
+            .replace(/(Mariológicamente:|Mariologically:)/g, '<span style="color: #eed076; font-weight: 700;">$1</span>')
+            .replace(/(Eclesiológicamente:|Ecclesiologically:)/g, '<span style="color: #eed076; font-weight: 700;">$1</span>');
+
+        const mainContent = document.getElementById('main-content');
+        if (mainContent) {
+            mainContent.innerHTML = en
+                ? `<h2>1. Technical Profile</h2>
+                   <div class="ficha-tecnica">
+                       <ul>
+                           <li><strong>Name:</strong> ${f_nombre}</li>
+                           <li><strong>Spiritual Meaning:</strong> ${f_significado}</li>
+                           <li><strong>Lineage:</strong> ${f_linaje}</li>
+                           <li><strong>Key Chapters:</strong> ${f_referencia}</li>
+                       </ul>
+                   </div>
+                   <h2>2. The Biblical Account (Historical Events)</h2>
+                   ${formatearTextoPersonaje(relato)}
+                   <h2>3. Significance in the Plan of Salvation</h2>
+                   ${formatearTextoPersonaje(importancia)}`
+                : `<h2>1. Ficha Técnica</h2>
+                   <div class="ficha-tecnica">
+                       <ul>
+                           <li><strong>Nombre:</strong> ${f_nombre}</li>
+                           <li><strong>Significado Espiritual:</strong> ${f_significado}</li>
+                           <li><strong>Linaje:</strong> ${f_linaje}</li>
+                           <li><strong>Capítulos Claves:</strong> ${f_referencia}</li>
+                       </ul>
+                   </div>
+                   <h2>2. El Relato Bíblico (Hechos Históricos)</h2>
+                   ${formatearTextoPersonaje(relato)}
+                   <h2>3. Importancia en el Plan de Salvación</h2>
+                   ${formatearTextoPersonaje(importancia)}`;
+        }
+
+        quizBancoActual = {
+            es: Array.isArray(pEs.test) ? pEs.test : [],
+            en: (pEn && Array.isArray(pEn.test) && pEn.test.length) ? pEn.test : []
+        };
+        sincronizarDatosQuizIdioma();
+
+        const ctaBtn = document.querySelector('.cta-invitation');
+        if (ctaBtn) ctaBtn.style.display = quizData.length > 0 ? 'block' : 'none';
+        refrescarModalQuizAbierto();
     } catch (error) {
         console.error("Error al cargar personaje:", error);
         const mainContent = document.getElementById('main-content');
-        if(mainContent) mainContent.innerHTML = `<p style="color: var(--error); text-align: center;">Error al conectar con la base de datos.</p>`;
+        if (mainContent) {
+            mainContent.innerHTML = `<p style="color: var(--error); text-align: center;">${en ? 'Error connecting to the database.' : 'Error al conectar con la base de datos.'}</p>`;
+        }
     }
 }
+
+window.addEventListener('accar:langchange', () => {
+    if (document.querySelector('.accar-canon-page') && document.getElementById('grid-pentateuco')) {
+        initCanonView();
+    } else if (document.getElementById('titulo-libro')) {
+        initLibroView();
+    } else if (document.querySelector('.accar-personajes-page') && document.getElementById('grid-genesis')) {
+        initDirectorioPersonajesView();
+    } else if (document.querySelector('.accar-ficha-personaje')) {
+        initFichaPersonajeView();
+    }
+});
 
 // ==========================================
 // 7. MOTOR DE RUTEO (Router SPA Universal)
