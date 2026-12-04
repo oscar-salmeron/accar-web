@@ -1,10 +1,10 @@
-<!-- ===== ACCAR | FICHA EXEGÉTICA DE PERSONAJE BÍBLICO ===== -->
+<!-- ===== ACCAR | FICHA EXEGÉTICA DE PERSONAJE BÍBLICO (BILINGÜE ES | EN) ===== -->
 <section class="accar-ficha-personaje">
 
   <div class="accar-ficha-inner">
 
     <div class="accar-ficha-topbar">
-      <a href="/ver/directorio-personajes" onclick="event.preventDefault(); loadView('/views/directorio_biblico/directorio_personajes.html');" class="accar-btn-volver">
+      <a href="/ver/directorio-personajes" onclick="event.preventDefault(); loadView('/views/directorio_biblico/directorio_personajes.html');" class="accar-btn-volver" data-es="← Volver al Directorio" data-en="← Back to Directory">
         ← Volver al Directorio
       </a>
     </div>
@@ -14,43 +14,43 @@
         <img src="" alt="Ilustración del Personaje">
       </div>
       <div class="hero-text">
-        <span class="accar-ficha-kicker">✠ Historia de la Salvación ✠</span>
-        <h1>Cargando...</h1>
+        <span class="accar-ficha-kicker" data-es="✠ Historia de la Salvación ✠" data-en="✠ Salvation History ✠">✠ Historia de la Salvación ✠</span>
+        <h1><span data-es="Cargando..." data-en="Loading...">Cargando...</span></h1>
         <div class="subtitle"></div>
       </div>
     </header>
 
     <main id="main-content" class="accar-ficha-article">
-      <p class="accar-ficha-loading">Conectando con el archivo eclesial...</p>
+      <p class="accar-ficha-loading" data-es="Conectando con el archivo eclesial..." data-en="Connecting to the ecclesial archive...">Conectando con el archivo eclesial...</p>
     </main>
 
     <div class="cta-invitation">
-      <h3>¿Profundizaste en la lectura?</h3>
-      <p>Evalúa tu comprensión bíblica, tipológica y doctrinal sobre esta figura de la Historia de la Salvación.</p>
-      <button type="button" class="btn-elegant" onclick="abrirModal()">Realizar Test Interactivo →</button>
+      <h3 data-es="¿Profundizaste en la lectura?" data-en="Did you delve into the reading?">¿Profundizaste en la lectura?</h3>
+      <p data-es="Evalúa tu comprensión bíblica, tipológica y doctrinal sobre esta figura de la Historia de la Salvación." data-en="Test your biblical, typological, and doctrinal understanding of this figure in Salvation History.">Evalúa tu comprensión bíblica, tipológica y doctrinal sobre esta figura de la Historia de la Salvación.</p>
+      <button type="button" class="btn-elegant" onclick="abrirModal()" data-es="Realizar Test Interactivo →" data-en="Take Interactive Quiz →">Realizar Test Interactivo →</button>
     </div>
 
   </div>
 
   <div class="modal-overlay" id="quizModal">
     <div class="modal-card">
-      <button type="button" class="close-btn" onclick="cerrarModal()" aria-label="Cerrar evaluación">&times;</button>
+      <button type="button" class="close-btn" onclick="cerrarModal()" aria-label="Cerrar evaluación" data-aria-es="Cerrar evaluación" data-aria-en="Close quiz">&times;</button>
 
       <div id="quiz-view">
-        <div class="quiz-status">✠ Pregunta <span id="q-num">1</span> de 3 ✠</div>
+        <div class="quiz-status">✠ <span data-es="Pregunta" data-en="Question">Pregunta</span> <span id="q-num">1</span> <span data-es="de" data-en="of">de</span> <span id="q-total-ui">3</span> ✠</div>
         <div class="question-text" id="q-text"></div>
         <div class="options-container" id="options-box"></div>
         <div class="justification-box" id="just-box">
-          <strong>Fundamento Teológico:</strong> <span id="just-text"></span>
+          <strong data-es="Fundamento Teológico:" data-en="Theological Foundation:">Fundamento Teológico:</strong> <span id="just-text"></span>
         </div>
-        <button type="button" class="next-btn" id="next-btn" onclick="siguientePregunta()">Siguiente Pregunta →</button>
+        <button type="button" class="next-btn" id="next-btn" onclick="siguientePregunta()" data-es="Siguiente Pregunta →" data-en="Next Question →">Siguiente Pregunta →</button>
       </div>
 
       <div class="results-view" id="results-view">
-        <h2>Evaluación Finalizada</h2>
+        <h2 data-es="Evaluación Finalizada" data-en="Quiz Completed">Evaluación Finalizada</h2>
         <div class="score-circle"><span id="final-score">0</span>/<span id="total-q">3</span></div>
         <p id="result-msg"></p>
-        <button type="button" class="btn-elegant accar-btn-full" onclick="cerrarModal()">Volver al Estudio</button>
+        <button type="button" class="btn-elegant accar-btn-full" onclick="cerrarModal()" data-es="Volver al Estudio" data-en="Back to Study">Volver al Estudio</button>
       </div>
     </div>
   </div>
