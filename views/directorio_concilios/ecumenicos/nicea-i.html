@@ -2285,6 +2285,13 @@
   const root = document.getElementById('accar-ficha-concilio');
   if (!root) return;
 
+  try { localStorage.removeItem('accar_concilio_en_v1_nicea_i'); } catch (_) {}
+
+  function esEn() {
+    if (typeof window.getAccarLang === 'function') return window.getAccarLang() === 'en';
+    return (document.documentElement.lang || '').toLowerCase().startsWith('en');
+  }
+
   const codex = document.getElementById('accar-concilio-codex');
   const sectionTag = document.getElementById('accar-codex-section-tag');
   const themeBtn = document.getElementById('accar-concilio-theme-btn');
@@ -2295,34 +2302,39 @@
 
   const prefs = window.__accarPapaCodexPrefs || { isLight: true, scale: '1' };
 
+  function actualizarEtiquetaSeccion() {
+    const tabActiva = tabs.find(t => t.classList.contains('active')) || tabs[0];
+    if (!tabActiva || !sectionTag) return;
+    const en = esEn();
+    const lbl = en
+      ? (tabActiva.dataset.labelEn || tabActiva.dataset.label || '')
+      : (tabActiva.dataset.labelEs || tabActiva.dataset.label || '');
+    sectionTag.textContent = (en ? '✠ Conciliar Codex · ' : '✠ Códice Conciliar · ') + lbl;
+  }
+
   function aplicarPrefs() {
+    const en = esEn();
     root.style.setProperty('--codex-scale', prefs.scale);
     sizeBtns.forEach(b => b.classList.toggle('active', b.dataset.size === prefs.scale));
 
     if (prefs.isLight) {
       codex.classList.add('theme-light');
-      if (themeLbl) themeLbl.textContent = 'Modo Oscuro';
+      if (themeLbl) themeLbl.textContent = en ? 'Dark Mode' : 'Modo Oscuro';
     } else {
       codex.classList.remove('theme-light');
-      if (themeLbl) themeLbl.textContent = 'Modo Pergamino';
+      if (themeLbl) themeLbl.textContent = en ? 'Parchment Mode' : 'Modo Pergamino';
     }
     window.__accarPapaCodexPrefs = prefs;
   }
-
-  aplicarPrefs();
 
   window.accarShowConcilioPanel = function(targetName) {
     panels.forEach(p => {
       p.classList.toggle('active', p.id === 'panel-' + targetName);
     });
-
     tabs.forEach(t => {
-      const esActivo = t.dataset.target === targetName;
-      t.classList.toggle('active', esActivo);
-      if (esActivo && sectionTag && t.dataset.label) {
-        sectionTag.textContent = '✠ Códice Conciliar · ' + t.dataset.label;
-      }
+      t.classList.toggle('active', t.dataset.target === targetName);
     });
+    actualizarEtiquetaSeccion();
 
     const tabsBar = document.getElementById('accar-concilio-tabs-bar');
     const globalHeader = document.getElementById('accarGlobalHeader');
@@ -2334,9 +2346,7 @@
   };
 
   tabs.forEach(t => {
-    t.addEventListener('click', () => {
-      window.accarShowConcilioPanel(t.dataset.target);
-    });
+    t.addEventListener('click', () => window.accarShowConcilioPanel(t.dataset.target));
   });
 
   if (themeBtn) {
@@ -2371,5 +2381,382 @@
       }
     });
   });
+
+  // =====================================================================
+  // CORPUS TEOLÓGICO ÍNTEGRO EN INGLÉS (10 CAPÍTULOS · CARGA INSTANTÁNEA)
+  // =====================================================================
+  const CODEX_EN = {
+    'inicio': {
+      kicker: 'Magisterial Synthesis',
+      h2: 'Overview of the First Council of Nicaea',
+      intro: [
+        '<span class="accar-capitular">A</span>s the first universal council of Christian antiquity and the enduring pattern for all subsequent ecumenical assemblies, the Fathers gathered in Bithynia barely twelve years after the close of the great imperial persecutions—many still bearing in their own flesh the scars of iron and fire inflicted by pagan executioners—and sealed with infallible apostolic authority the full and eternal divinity of Our Lord Jesus Christ against the Arian blasphemy.'
+      ],
+      stats: [
+        ['1', 'Universal Dogmatic Profession promulgated'],
+        ['20', 'Disciplinary canons enacted for the whole Church'],
+        ['318', 'Conciliar Fathers (traditional patristic count)'],
+        ['325 AD', 'Foundational year of ecumenical conciliar teaching']
+      ],
+      h3: 'Dogmatic and disciplinary work of the Assembly',
+      registry: {
+        head: 'Landmark decisions promulgated at Nicaea (May – July 325)',
+        items: [
+          ['Definition of “Homoousios” (DH 125)', 'The Son is coessential—sharing the very same divine essence and nature—with the Father.'],
+          ['First Ecumenical Dogmatic Anathema (DH 126)', 'Solemn excommunication against anyone claiming there was a time when the Word did not exist.'],
+          ['Universal Unification of the Easter Date', 'Fixing Easter on the Sunday following the vernal full moon, independent of rabbinical reckoning.'],
+          ['Resolution of the Meletian Schism in Egypt', 'Restoration of hierarchical unity under the legitimate authority of the Patriarch of Alexandria.'],
+          ['Discipline on the Lapsi, Cathari, and Paulianists', 'Penitential norms (cc. 8, 11–14, 19) and doctrinal discernment regarding valid Trinitarian baptism.'],
+          ['Clerical Ordination &amp; Patriarchal Sees (cc. 3–6)', 'Priestly continence, episcopal consecration by three bishops, and customary primacy of the Bishop of Rome.']
+        ]
+      },
+      cards: [
+        ['✠ Foundation I', 'The Dogma of Consubstantiality', 'The Council infallibly defined that the Son is <em>Homoousios</em> (coessential) with the Father, shattering the Arian error that reduced Him to an exalted creature brought forth from non-existence. Jesus Christ is truly God by nature.'],
+        ['✠ Foundation II', 'The Nicene Profession of Faith', 'For the first time the universal Church established in a confession binding upon every bishop the apostolic rule of faith—the dogmatic shield later completed at Constantinople I (381) for Eucharistic worship.'],
+        ['✠ Foundation III', 'The Paschal Question', 'Nicaea unified across all Christendom the annual celebration of the Lord’s Resurrection, overcoming Quartodeciman divergence and visibly manifesting the universal liturgical authority of the Catholic Church.'],
+        ['✠ Foundation IV', 'The Anathema as Maternal Safeguard', 'Far from compromising with ambiguity, Nicaea formally employed the canonical anathema to sever obstinate error and protect the salvation of the faithful from heretical corruption.']
+      ],
+      footer: ['← Back to Directory of Councils', 'Continue to II. History →']
+    },
+
+    'historia': {
+      kicker: 'Ecumenical Chronicle',
+      h2: 'History of the Council',
+      intro: [
+        '<span class="accar-capitular">S</span>carcely had the Church emerged from three centuries of bloody persecution after the Edict of Milan (313 AD) when an internal adversary more insidious than Diocletian’s edicts threatened to rend the apostolic faith. In Alexandria of Egypt, the presbyter Arius began publicly preaching that the Word of God was not eternal, but a creature produced out of nothing prior to time—emptying at its root the mystery of the Most Holy Trinity and the infinite efficacy of Redemption.',
+        'Gathered at Nicaea in May 325 under the ecclesiastical presidency of Hosius of Cordoba and the Roman presbyters Vitus and Vincentius—legates of the aged Pope Saint Sylvester I—the confessor bishops did not assemble to negotiate halfway formulas with error, but to proclaim intact the faith received from the Apostles.'
+      ],
+      h3: 'Chronology of the dogmatic defense',
+      timeline: [
+        ['313 AD', 'Peace of the Church after the persecutions', 'The Edict of Milan brings Roman imperial persecutions to an end, enabling bishops of East and West for the first time to assemble publicly in a universal synod.'],
+        ['~318 AD', 'Outbreak of heresy in Alexandria', 'Arius, presbyter of the church of Baucalis, spreads the blasphemous slogan claiming there was a moment when the Son did not exist (<em>ēn pote hote ouk ēn</em>), popularizing it among sailors and common folk through catchy verses in his work <em>Thalia</em>.'],
+        ['320–321', 'First local excommunication in Egypt', 'Patriarch Saint Alexander of Alexandria convokes a synod of nearly one hundred Egyptian and Libyan bishops that deposes and excommunicates Arius; yet court bishops such as Eusebius of Nicomedia shelter and spread the heresy across the East.'],
+        ['May 325', 'Solemn opening of the Assembly at Nicaea', 'Nearly three hundred bishops arrive in Bithynia (318 according to unanimous patristic tradition from St. Hilary and St. Athanasius), presided over by Hosius of Cordoba and the legates of Pope St. Sylvester I, Vitus and Vincentius.'],
+        ['June 325', 'Theological combat and the Creed (June 19)', 'Once Arian evasions are unmasked through the decisive intervention of the young deacon Athanasius, the Council promulgates the profession of faith on June 19 featuring the term <em>Homoousios</em>. Arius and the defiant bishops Theonas and Secundus refuse to sign and are anathematized.'],
+        ['July 25, 325', 'Canons, Synodal Letter, and Closing', 'Having enacted the 20 disciplinary canons, settled the Meletian case, and fixed the Easter rule, Hosius and the Roman legates head the signatures on the conciliar acts prior to closing on July 25, 325.']
+      ],
+      footer: ['← Back to Directory of Councils', 'Continue to III. Context →']
+    },
+
+    'contexto': {
+      kicker: 'Theological Diagnosis',
+      h2: 'Context of the Council',
+      intro: [
+        '<span class="accar-capitular">A</span>rianism was no Byzantine quarrel over Greek syllables, but an attempt to force biblical Revelation into the rigid mold of pagan Neoplatonism. Unable to conceive how the one God could possess within Himself an eternal, immaterial generation, Arius posited a solitary, incommunicable Deity who supposedly fashioned the Logos as an intermediate demiurge to produce the cosmos.',
+        'Saint Athanasius immediately grasped that such a thesis demolished Christian salvation altogether: if the incarnate Word is not true God by nature, He can neither genuinely reveal the Father to us nor divinize us nor redeem us by a sacrifice of infinite worth—and worshiping Him in the liturgy, as the Church had done since the Apostles, would be idolatry.'
+      ],
+      callout: {
+        kicker: '✠ Magisterial Analysis · Dogmatic Tradition ✠',
+        h4: 'The underlying error combated at Nicaea',
+        p: '<strong>Philosophical rationalism and ontological subordinationism.</strong> Nicaea established for all ages that the Mystery of the Most Holy Trinity is never mutilated to fit fashionable worldly philosophy: reason illumined by faith serves Divine Revelation (as it did through the term <em>Homoousios</em>), never correcting it or diminishing the divinity of the Redeemer.'
+      },
+      h3: 'Keys to an orthodox reading',
+      cards: [
+        ['✠ Key I', 'Root of Modern Anti-Trinitarian Sects', 'Arianism is the direct forebear of rationalist Unitarianism and present-day Jehovah’s Witnesses: the same prideful refusal to accept Christ’s divinity because it surpasses finite rationalist calculation.'],
+        ['✠ Key II', 'Historical Falsehood of the “Constantine Myth”', 'Constantine was then an unbaptized catechumen emperor whose primary concern was political cohesion across the Empire (even later favoring pro-Arian bishops). The dogmatic definition was exclusively the work of the Catholic bishops.'],
+        ['✠ Key III', 'Humanity’s Salvation at Stake', 'No creature, however exalted, can ever infinitely redeem or reconcile another creature with God. Nicaea defended the Son’s coessentiality because our entire Redemption rests upon it.'],
+        ['✠ Key IV', 'Lex Orandi, Lex Credendi', 'From the first century onward the Church baptized in the singular Name of the Father, Son, and Holy Spirit (Matt 28:19) and adored Christ in the Eucharist. Nicaea inscribed into dogmatic writing what the Church had always prayed and celebrated.'],
+        ['✠ Key V', 'Authority of the Confessor Bishops', 'In the seats of Nicaea sat pastors like Paphnutius of Thebes, Potamon of Heraclea, and Paul of Neocaesarea with gouged eyes and seared hands from persecution: never would they have endured martyrdom for a mere creature.'],
+        ['✠ Key VI', 'Homogeneous Development of Dogma', 'The Fathers did not invent a new faith in 325; rather, they guarded the same apostolic deposit while clothing it in irrefutable metaphysical precision against heretical distortions.']
+      ],
+      footer: ['← Back to Directory of Councils', 'Continue to IV. Proceedings →']
+    },
+
+    'desarrollo': {
+      kicker: 'Anatomy of the Definition',
+      h2: 'Proceedings of the Dogmatic Combat',
+      intro: [
+        '<span class="accar-capitular">S</span>aint Athanasius recounts as an eyewitness in his treatise <em>De Decretis Nicaenae Synodi</em> a telling scene: whenever the Fathers proposed defining Christ as “God,” “Image of the Father,” or “Power of God” using solely scriptural terms, the Arian bishops winked and nodded to one another, accepting them all because they secretly reinterpreted them in a figurative or adoptive sense (claiming humans too are called gods or sons).',
+        'That cunning exposed in real time the insufficiency of the principle that centuries later would be called <em>Sola Scriptura</em>: because every heretic twists the biblical letter, the Magisterium forged the ontological term <strong><em>Homoousios</em></strong> (“of the selfsame substance”), against which every Arian evasion shattered.'
+      ],
+      h3: 'Theological weapons forged in the conciliar hall',
+      cards: [
+        ['✠ Definition I', '“Homoousios” (Coessential with the Father)', 'By proclaiming that the Son is from the Father’s own essence (<em>ek tēs ousias tou Patros</em>) and coessential (<em>homoousios</em>) with Him, the Council sealed the numerical identity of the one divine nature possessed wholly by Father and Son.'],
+        ['✠ Definition II', ' Eternally Generated, Never Created (Genitum, non factum)', 'Marks the infinite chasm between Creator and creatures: the universe was freely made out of nothing in time, whereas the Son is eternally generated from the Father’s very essence, as Light coeternally radiating from Light.'],
+        ['✠ Definition III', 'Rejection of Eusebius’s Arian Draft', 'When Eusebius of Nicomedia read aloud in the hall an openly Arian confession calling the Word a creature, the Conciliar Fathers publicly tore the document to shreds in holy indignation to defend the honor of Christ.'],
+        ['✠ Definition IV', 'Excommunication of the Obstinate Rebels', 'Nearly every bishop present subscribed to the Nicene profession; only two Libyan bishops (Theonas of Marmarica and Secundus of Ptolemais) persisted alongside Arius in denial and were deposed and anathematized.'],
+        ['✠ Definition V', 'Liturgical Unity of the Christian Passover', 'The Council resolved the divergence of churches in Syria and Mesopotamia that followed the Jewish 14th of Nisan, establishing worldwide unanimous celebration on the Sunday after the vernal full moon.'],
+        ['✠ Definition VI', 'Primacy in the Synodal Subscriptions', 'In the official signature lists of Nicaea, Hosius of Cordoba together with Vitus and Vincentius, presbyters of the Church of Rome, always sign first—attesting universal recognition of the Chair of Peter.']
+      ],
+      footer: ['← Back to Directory of Councils', 'Continue to V. Figures →']
+    },
+
+    'personajes': {
+      kicker: 'Pillars and Adversaries',
+      h2: 'Key Figures and Orthodoxy',
+      intro: [
+        '<span class="accar-capitular">I</span>n the hall of Nicaea heroic holiness among confessors of the faith stood face to face with the courtly cunning of heresy. Studying its protagonists reveals how Divine Providence raises up doctrinal giants in the most decisive hours of Church history.'
+      ],
+      h3: 'Defenders of Tradition and leaders of the heresy',
+      cards: [
+        ['✠ Sword of Orthodoxy', 'Saint Athanasius of Alexandria', 'Young deacon and secretary to Patriarch Alexander whose biblical and metaphysical acuity dismantled Arian sophistry. Elected patriarch in 328, he endured five exiles spanning seventeen years without yielding a syllable of the Nicene faith (<em>Athanasius contra mundum</em>).'],
+        ['✠ Roman Pontiff (314–335)', 'Pope Saint Sylvester I and His Legates', 'Prevented by advanced age from traveling to Asia Minor, he exercised his primatial authority by sending the Roman presbyters Vitus and Vincentius, who presided alongside Hosius and ratified the acts first in the name of the Apostolic See.'],
+        ['✠ Conciliar President', 'Hosius of Cordoba', 'Venerable Hispanic bishop and confessor under Maximian. He presided over the conciliar deliberations and played a decisive role in incorporating the term <em>Homoousios</em> (matching the Western <em>unius substantiae</em> tradition).'],
+        ['✠ Patriarch of Alexandria', 'Saint Alexander of Alexandria', 'Vigilant shepherd who detected from the outset the mortal gravity of the theses of <span class="accar-heretic-name">Arius</span>, canonically excommunicating him in Egypt and spearheading the Eastern episcopal defense at Nicaea.'],
+        ['✠ Confessor Bearing Martyr’s Scars', 'Saint Paphnutius of the Thebaid', 'Egyptian bishop whose right eye was gouged out and left leg hamstrung during Maximinus Daia’s persecution before condemnation to the mines. He defended the apostolic discipline of continence for those already ordained to sacred orders.'],
+        ['✠ Patriarchs of the East', 'St. Eustathius of Antioch &amp; St. Macarius of Jerusalem', 'Illustrious bulwarks of Trinitarian faith: Eustathius shone in the opening debates against Arianism (later suffering unjust exile), while Macarius guarded orthodoxy in Palestine and assisted in identifying the True Cross.'],
+        ['✠ Confessor Bishop', 'Saint Nicholas of Myra', 'Renowned Bishop of Lycia and confessor of Roman prisons, remembered across Eastern and Western liturgical tradition for his ardent zeal defending the Word’s consubstantiality against Arius’s blasphemies.'],
+        ['✠ Historian and Theologian', 'Eusebius of Caesarea &amp; Marcellus of Ancyra', 'Marcellus vehemently combated the Arians (though years later drifting toward modalism); Eusebius, author of the <em>Ecclesiastical History</em>, presented Caesarea’s baptismal creed and ultimately subscribed to the Nicene formula.'],
+        ['✠ Anathematized Heresiarch', '<span class="accar-heretic-name">Arius of Alexandria</span>', 'Dialectical presbyter of ascetic bearing and seductive eloquence. Persisting obstinately in denying the eternity and divine consubstantiality of the Son of God, he was deposed and anathematized by the Council, dying suddenly in Constantinople in 336.'],
+        ['✠ Court Operator of Heresy', '<span class="accar-heretic-name">Eusebius of Nicomedia</span>', 'Politically connected bishop tied to the imperial court. He hypocritically signed the Creed at Nicaea while refusing the anathema, leading decades of palace intrigue to depose Saint Athanasius and faithful bishops.']
+      ],
+      footer: ['← Back to Directory of Councils', 'Continue to VI. Documents →']
+    },
+
+    'documentos': {
+      kicker: 'Primary Sources · Year 325',
+      h2: 'The Profession of Faith and Conciliar Documents',
+      intro: [
+        '<span class="accar-capitular">T</span>he teaching of Nicaea was concise, lapidary, and irrevocable. Preserved by direct witnesses such as Saint Athanasius, Eusebius of Caesarea, Socrates Scholasticus, and the canonical collections of Rome and the East, it comprises four monumental texts summarized below.'
+      ],
+      h3: 'Official texts promulgated by the Council',
+      docs: [
+        {
+          title: 'I. The Original Profession of Nicaea and Its Anathema · June 19, 325 (DH 125–126)',
+          tags: ['Infallible Dogmatic Definition · Doctrinal Text', 'Denzinger Ref. 125–126'],
+          p: 'Doctrinal structure and solemn anti-Arian condemnation promulgated on June 19, 325:',
+          quote: '<strong>Trinitarian &amp; Christological Profession (DH 125):</strong> The Fathers confess one God, the Father Almighty, Maker of all realities visible and invisible; and one Lord Jesus Christ, the Only-Begotten Son of God, generated from the Father—specifically <strong>from the very essence of the Father</strong> (<em>ek tēs ousias tou Patros</em>)—God from God, Light from Light, <strong>true God from true God, eternally generated and not created, sharing one identical substance with the Father</strong> (<em>homoousion tō Patri</em>), through whom everything in heaven and on earth came into being; who for humanity and its salvation descended, took flesh, became man, suffered, rose on the third day, ascended into heaven, and shall return to judge the living and the dead; and they confess the Holy Spirit.<br><br><strong>Solemn Conciliar Anathema (DH 126):</strong> Against those asserting that there was once a period when the Son did not exist, or that prior to His generation He was not, or that He came into being out of non-existence (<em>ex ouk onton</em>), or claiming that the Son of God derives from a different hypostasis or substance, or is a creature, mutable, or subject to alteration—upon all such propositions the Holy Catholic and Apostolic Church pronounces formal anathema.'
+        },
+        {
+          title: 'II. The 20 Disciplinary Canons of the Council of Nicaea',
+          tags: ['Universal Canon Law · 20 Canons'],
+          p: 'Disciplinary code enacted to unify governance across East and West: regulating integrity for sacred orders (cc. 1–2), clerical continence (c. 3), episcopal consecration by at least three bishops with metropolitan ratification (c. 4), biannual provincial synods (c. 5), supra-metropolitan jurisdiction of Alexandria and Antioch modeled upon the ancient custom of the Bishop of Rome along with the honor of Jerusalem (cc. 6–7), reconciliation of Novatianists (c. 8), penance for the lapsed and Eucharistic Viaticum for the dying (cc. 10–14), bans on ambitious clerical transfers and usury (cc. 15–17), liturgical subordination of deacons to presbyters who offer the Body of Christ (c. 18), rebaptism of anti-Trinitarian Paulianists (c. 19), and standing prayer on Sundays and Eastertide (c. 20).'
+        },
+        {
+          title: 'III. Synodal Epistle to the Church of Alexandria and Egypt',
+          tags: ['Official Epistle of the Conciliar Fathers'],
+          p: 'Preserved by Socrates Scholasticus and Theodoret of Cyrus, it officially notifies the faithful of Egypt, Libya, and Pentapolis of three determinations: 1) the unanimous anathema upon Arius’s blasphemies and the deposition of Theonas and Secundus; 2) the merciful yet strict terms imposed on Meletius of Lycopolis (barring him from ordaining and subjecting his clergy to confirmation by the Patriarch of Alexandria); and 3) the universal concord achieved regarding the most holy feast of Easter.'
+        },
+        {
+          title: 'IV. Synodal Ruling on the Universal Celebration of Easter',
+          tags: ['Ecumenical Liturgical Decree'],
+          p: 'Decreed that all Eastern Churches celebrate Easter Sunday on the same Lord’s Day already observed by Rome, Alexandria, and Spain—the Sunday following the first full moon after the vernal equinox—permanently freeing the Christian calendar from rabbinical computation and entrusting Alexandria with annually announcing the astronomical date in communion with Rome.'
+        }
+      ],
+      footer: ['← Back to Directory of Councils', 'Continue to VII. Heresies →']
+    },
+
+    'herejias': {
+      kicker: 'Doctrinal Combat',
+      h2: 'Refuted Heresies and Schisms',
+      intro: [
+        '<span class="accar-capitular">N</span>icaea stood as an apostolic bulwark both against Trinitarian heresies assaulting the divinity of Our Lord and against rigorist and disciplinary schisms tearing sacramental communion apart in the aftermath of persecution.'
+      ],
+      h3: 'Six errors condemned or corrected by the Council',
+      cards: [
+        ['✠ Heresy I', 'Arianism (“Created Out of Nothing”)', 'Promoted by <span class="accar-heretic-name">Arius</span>: claimed that the Son was created out of non-existence (<em>ex ouk onton</em>) and that there was a time when He did not exist, denying His coeternity with the Father. Solemnly anathematized in DH 126.'],
+        ['✠ Heresy II', 'Essential Subordinationism', 'championed by <span class="accar-heretic-name">Eusebius of Nicomedia</span> and his faction: taught that the Son possesses an essence or hypostasis inferior and subordinate to the Father’s. Refuted by defining the one consubstantial divine being (<em>Homoousios</em>).'],
+        ['✠ Heresy III', 'Moral Mutability Attributed to the Word', 'Arius went so far as to claim that the Logos was by nature mutable (<em>treptos</em>) and capable of sin, receiving sonship in foresight of future merits. Nicaea’s anathema expressly condemned calling the Son of God “mutable or subject to change.”'],
+        ['✠ Schism IV', 'The Meletian Schism in Egypt', 'Triggered by <span class="accar-heretic-name">Meletius of Lycopolis</span> during Diocletian’s persecution by usurping ordinations outside his diocese against the Patriarch of Alexandria under the pretext of rigor toward the lapsed. Nicaea suppressed all parallel jurisdiction.'],
+        ['✠ Heresy V', 'Novatianism (The “Pure Ones” or Katharoi)', 'Rigorist sect founded by the antipope <span class="accar-heretic-name">Novatian</span> denying the Church’s power to absolve grave sinners and repentant apostates. Canon 8 required them to pledge in writing full communion with reconciled penitents.'],
+        ['✠ Heresy VI', 'Anti-Trinitarian Paulianism', 'Followers of <span class="accar-heretic-name">Paul of Samosata</span>, who reduced Christ to a mere man indwelt by an impersonal power and corrupted the Trinitarian mystery. Canon 19 ordered them baptized anew because baptism lacking Trinitarian faith is invalid.']
+      ],
+      footer: ['← Back to Directory of Councils', 'Continue to VIII. Denzinger →']
+    },
+
+    'canones': {
+      kicker: 'Dogmatic Sources · DH 125–126 &amp; Canons',
+      h2: 'Dogmatic Definitions and Apologetic Canons',
+      intro: [
+        '<span class="accar-capitular">B</span>eyond sealing Trinitarian theology forever in DH 125–126, the twenty disciplinary canons of Nicaea preserve historical testimony of priceless value for Catholic apologetics: they prove that in 325 AD the universal Church already professed the referential primacy of the Bishop of Rome, priestly continence, the Eucharistic sacrifice offered by presbyters, and episcopal apostolic succession.'
+      ],
+      h3: 'Eight foundational pillars of Nicene dogma and canon law',
+      cards: [
+        ['✠ DH 125 · Dogmatic Profession', 'Divine Equality of the Son with the Father', 'Confesses the Son as true God generated from true God—eternally begotten rather than created, sharing one identical substance (<em>homoousion</em>) with the Father, and agent of all creation: an irreformable definition of divine and Catholic faith.'],
+        ['✠ DH 126 · Trinitarian Anathema', 'Condemnation of Temporal Origin or Creaturehood in the Word', 'Pronounces formal anathema upon anyone maintaining that the Son had a temporal beginning, came forth from non-existence, or belongs to a hypostasis or essence distinct from the Father’s one divine substance.'],
+        ['✠ Canon 6 · Early Ecclesiology', 'The Normative Custom of the Bishop of Rome', 'In confirming Alexandria’s supra-metropolitan jurisdiction over Egypt and Libya, Nicaea grounds its ruling in the precedent that such supra-provincial authority is likewise the ancient custom of the Bishop of Rome—recognizing the Roman See as the immemorial model of higher jurisdiction.'],
+        ['✠ Canon 18 · Eucharist and Priesthood', '“Offering the Body of Christ” in 325 AD', 'Forbids deacons from administering the Eucharist to presbyters because those who lack authority to offer the sacrifice must not hand the Body of Christ to those who do offer it—decisive fourth-century proof of both the Sacrifice of the Mass and the Real Presence.'],
+        ['✠ Canon 3 · Priestly Discipline', 'Immemorial Clerical Continence', 'Strictly forbids bishops, presbyters, and deacons from cohabiting with any woman (<em>syneisaktos</em>) other than a mother, sister, or aunt. Paired with the Council of Elvira (~306), it refutes the Protestant myth that clerical continence was invented in the Middle Ages.'],
+        ['✠ Canon 4 · Holy Orders', 'Apostolic Succession and Provincial Collegiality', 'Mandates that a bishop be instituted by all bishops of the province—or at least three with written consent of those absent—and ratified by the metropolitan, safeguarding the legitimate chain of Apostolic Succession.'],
+        ['✠ Canon 13 · Sacrament of the Dying', 'Sacred Eucharistic Viaticum', 'Commands observance of the ancient apostolic law never to deprive any repentant dying person of the final and most necessary Viaticum (the Holy Eucharist), attesting Eucharistic reservation for the sick.'],
+        ['✠ Canons 8 &amp; 19 · Sacraments and Penance', 'Power to Absolve and Validity of Baptism', 'Reaffirms against Novatianists the Church’s authority to reconcile fallen sinners (c. 8) and distinguishes between the valid baptism of Trinitarian schismatics and the invalid baptism of Paulianists who rejected the Trinity (c. 19).']
+      ],
+      footer: ['← Back to Directory of Councils', 'Continue to IX. Apologetics →']
+    },
+
+    'armadura': {
+      kicker: 'Militant Defense of the Faith',
+      h2: 'Apologetics Armor',
+      intro: [
+        '<span class="accar-capitular">T</span>he heresy of <span class="accar-heretic-name">Arius</span> reappears door-to-door today in the preaching of Jehovah’s Witnesses, while anti-Catholic novels and pamphlets repeat the fable that Constantine “invented Jesus’ divinity and chose the books of the Bible at Nicaea.” Here are eight historical and exegetical swords to dismantle both deceptions.'
+      ],
+      h3: 'Eight direct refutations to defend the Nicene faith',
+      cards: [
+        ['✠ Sword I · Against the Myth of Constantine and the Bible', 'A twofold historical fabrication', '<strong>Answer:</strong> First, Constantine neither voted on definitions nor was yet baptized, and Nicaea never debated or voted on the biblical canon (promulgated at Rome 382, Hippo 393, and Carthage 397). Second, of the ~300 bishops, nearly all freely signed the faith their churches had professed since the martyrs.'],
+        ['✠ Sword II · Pre-Nicene Witness (1st–2nd Centuries)', 'Christ proclaimed God two centuries before 325', '<strong>Answer:</strong> Alongside John 1:1, John 20:28 (Thomas’s confession of Jesus as Lord and God), Titus 2:13, and Romans 9:5, already around 107 AD Saint Ignatius of Antioch repeatedly called Jesus Christ “our God” (<em>Ephesians</em> praef., 7, 18; <em>Romans</em> 3)—two hundred years before Constantine.'],
+        ['✠ Sword III · Answering John 14:28 (“The Father is greater than I”)', 'Distinction of the two natures in Christ', '<strong>Answer:</strong> According to His <em>divine nature</em>, Christ declares His unity with the Father (John 10:30). In John 14:28 He speaks insofar as sent in His <em>human nature</em> assumed in the form of a servant (Phil 2:6–7) and with respect to His eternal origin from the Father, without any inequality of essence.'],
+        ['✠ Sword IV · Answering Colossians 1:15 (“Firstborn of all creation”)', 'Biblical meaning of “Prototokos”', '<strong>Answer:</strong> Had Paul meant “first created,” he would have written the Greek <em>protoktistos</em>. Instead he used <em>prototokos</em> (“firstborn”), the Messianic title of sovereignty and preeminence over creation (Ps 89:27), as the very next verse explains that <em>all things</em> were created through Him and for Him (Col 1:16–17; John 1:3).'],
+        ['✠ Sword V · Answering Proverbs 8:22 (Arian proof-text)', 'Poetic Wisdom and the Hebrew verb “Qanah”', '<strong>Answer:</strong> Arius relied on the Greek Septuagint rendering of Proverbs 8:22. As Saint Athanasius demonstrated and the original Hebrew verb (<em>qanah</em>: “possessed / brought forth”) confirms, the passage poetically celebrates eternal Wisdom already abiding with God prior to every created work (Prov 8:23–30).'],
+        ['✠ Sword VI · Ontological Analogy of “Begetting” vs. “Creating”', 'Identity of nature', '<strong>Answer:</strong> A carpenter “makes or creates” a wooden table (of a nature different from his own); a father “begets” a son possessing his exact same human nature. God the Father eternally begets His Only-Begotten Son, communicating to Him His one identical divine nature.'],
+        ['✠ Sword VII · Against Protestant “Sola Scriptura”', 'Necessity of the living Magisterium and “Homoousios”', '<strong>Answer:</strong> Every Trinitarian Protestant accepts the Nicene faith; yet Nicaea defeated Arius—who cited dozens of Bible verses—by introducing a non-biblical word (<em>Homoousios</em>) through the infallible authority of a Catholic Council sixty years before the biblical canon was formally closed.'],
+        ['✠ Sword VIII · The Church of Nicaea Is Catholic, Not Evangelical', 'Sacrificial Mass, Viaticum, Continence, and Rome in 325', '<strong>Answer:</strong> The very same bishops who defended the Trinity in 325 legislated in their canons on presbyters who “offer the Body of Christ” (c. 18), Eucharistic Viaticum (c. 13), clerical continence (c. 3), and the normative custom of the Bishop of Rome (c. 6).']
+      ],
+      footer: ['← Back to Directory of Councils', 'Continue to X. Arian Crisis →']
+    },
+
+    'liturgia-cisma': {
+      kicker: 'Lessons of Catholic Resistance',
+      h2: 'The Arian Crisis: Athanasius Against the World',
+      intro: [
+        '<span class="accar-capitular">T</span>he fiercest tempest surrounding Nicaea was fought not inside the council hall, but across the half-century following its close (325–381). Backed by pro-Arian emperors such as Constantius II and Valens, the faction of <span class="accar-heretic-name">Eusebius of Nicomedia</span> banished faithful bishops—including Pope Liberius, Hosius, Saint Hilary of Poitiers, and five times Saint Athanasius—seized Eastern sees, and imposed ambiguous formulas at the councils of Arles, Milan, and Rimini-Seleucia (359).',
+        'Saint Jerome immortalized that dramatic hour in his famous epigram: <em>“Ingemuit totus orbis, et Arianum se esse miratus est”</em> (the whole world groaned and marveled to find itself Arian). The ultimate triumph of the Nicene faith holds six perennial lessons for every Catholic in times of confusion.'
+      ],
+      h3: 'Six enduring lessons from the orthodox resistance',
+      cards: [
+        ['✠ Lesson I', 'Jehovah’s Witnesses: Late Heirs of Arius', 'When Charles Taze Russell and the Watchtower taught in the nineteenth and twentieth centuries that Jesus Christ is a creature (identifying Him with the Archangel Michael), they uncovered no hidden biblical truth: they recycled point for point the heresy refuted and condemned by martyred Christians in 325 AD.'],
+        ['✠ Lesson II', 'The Deadly Trap of Ambiguous Formulas', 'At Rimini (359), court prelates deceived hundreds of weary bishops into dropping the word <em>Homoousios</em> in the name of “peace and unity” so as merely to say the Son was “like the Father according to the Scriptures.” Calculated ambiguity is always heresy’s Trojan horse.'],
+        ['✠ Lesson III', 'Caesar Is Never Lord over Dogma', 'When the Arian emperor <span class="accar-heretic-name">Constantius II</span> boasted before the bishops that his own will stood as canon law, confessors such as Saint Athanasius, Saint Hilary, and Saint Eusebius of Vercelli chose chains and exile rather than surrender the faith to secular political power.'],
+        ['✠ Lesson IV', 'The Battle over a Single Letter (“Iota”)', 'Semi-Arians proposed replacing <em>Homoousios</em> (of the same substance) with <em>Homo<strong>i</strong>ousios</em> (of similar substance). Worldly observers mocked the Church for suffering over a single Greek vowel <em>iota</em>; Saint Athanasius proved that upon that single letter hung whether Christ was true God or a created idol.'],
+        ['✠ Lesson V', 'The Sensus Fidei of the Faithful People and Saints', 'While numerous court bishops capitulated out of fear of the emperor, desert monks (such as Saint Anthony the Great), faithful Catholic laity, and holy doctors upheld the torch—as Saint Athanasius observed under persecution, noting that while heretics occupied the church buildings, the faithful possessed the apostolic Faith.'],
+        ['✠ Lesson VI', 'The Gates of Hell Did Not Prevail', 'Sustained solely by state coercion, Arianism splintered into irreconcilable factions (Homoeans, Homoiousians, Anomoeans), whereas through Athanasius, Hilary, the Cappadocian Fathers, and Pope Saint Damasus I, the immutable faith of Nicaea triumphed solemnly at Constantinople I (381).']
+      ],
+      banner: {
+        kicker: '✠ Immutable Confession of Nicaea ✠',
+        p: 'Jesus Christ, Only-Begotten Son of the Father: eternal Light from Light, true God by nature, eternally generated and never made, one in essence with the Father.'
+      },
+      footer: ['← Back to Directory of Councils', '↑ Return to I. Initial Overview']
+    }
+  };
+
+  function limpiarMdEs(html) {
+    return String(html || '')
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/(?<!\*)\*([^*\n<]+)\*(?!\*)/g, '<em>$1</em>')
+      .replace(/`([^`]+)`/g, '$1')
+      .trim();
+  }
+
+  function setPar(el, valEn, en) {
+    if (!el) return;
+    if (el.dataset.esOrig === undefined) {
+      el.innerHTML = limpiarMdEs(el.innerHTML);
+      el.dataset.esOrig = el.innerHTML;
+    }
+    el.innerHTML = en ? valEn : el.dataset.esOrig;
+  }
+
+  function aplicarIdiomaPaneles(en) {
+    Object.keys(CODEX_EN).forEach(key => {
+      const panel = document.getElementById('panel-' + key);
+      const d = CODEX_EN[key];
+      if (!panel || !d) return;
+
+      setPar(panel.querySelector('.accar-codex-kicker'), d.kicker, en);
+      setPar(panel.querySelector('.accar-codex-h2'), d.h2, en);
+      setPar(panel.querySelector('.accar-codex-h3'), d.h3, en);
+
+      if (d.intro) {
+        const ps = panel.querySelectorAll('.accar-codex-intro > p');
+        d.intro.forEach((txt, i) => setPar(ps[i], txt, en));
+      }
+
+      if (d.stats) {
+        const plaques = panel.querySelectorAll('.accar-stat-plaque');
+        d.stats.forEach((st, i) => {
+          if (!plaques[i]) return;
+          setPar(plaques[i].querySelector('.accar-stat-num'), st[0], en);
+          setPar(plaques[i].querySelector('.accar-stat-lbl'), st[1], en);
+        });
+      }
+
+      if (d.registry) {
+        const box = panel.querySelector('.accar-registry-box');
+        if (box) {
+          setPar(box.querySelector('.accar-registry-head h4'), d.registry.head, en);
+          const lis = box.querySelectorAll('.accar-registry-list > li');
+          d.registry.items.forEach((it, i) => {
+            if (!lis[i]) return;
+            setPar(lis[i].querySelector('strong'), it[0], en);
+            setPar(lis[i].querySelector('span'), it[1], en);
+          });
+        }
+      }
+
+      if (d.callout) {
+        const co = panel.querySelector('.accar-callout-dogmatico');
+        if (co) {
+          setPar(co.querySelector('.accar-callout-kicker'), d.callout.kicker, en);
+          setPar(co.querySelector('h4'), d.callout.h4, en);
+          setPar(co.querySelector('p'), d.callout.p, en);
+        }
+      }
+
+      if (d.cards) {
+        const cards = panel.querySelectorAll('.accar-codex-card');
+        d.cards.forEach((c, i) => {
+          if (!cards[i]) return;
+          setPar(cards[i].querySelector('.accar-card-num'), c[0], en);
+          setPar(cards[i].querySelector('h4'), c[1], en);
+          setPar(cards[i].querySelector('p'), c[2], en);
+        });
+      }
+
+      if (d.timeline) {
+        const items = panel.querySelectorAll('.accar-tl-item');
+        d.timeline.forEach((tl, i) => {
+          if (!items[i]) return;
+          setPar(items[i].querySelector('.accar-tl-year'), tl[0], en);
+          setPar(items[i].querySelector('.accar-tl-card h4'), tl[1], en);
+          setPar(items[i].querySelector('.accar-tl-card p'), tl[2], en);
+        });
+      }
+
+      if (d.docs) {
+        const docItems = panel.querySelectorAll('.accar-doc-item');
+        d.docs.forEach((dc, i) => {
+          if (!docItems[i]) return;
+          setPar(docItems[i].querySelector('.accar-doc-title'), dc.title, en);
+          const tags = docItems[i].querySelectorAll('.accar-doc-tag');
+          (dc.tags || []).forEach((tg, j) => setPar(tags[j], tg, en));
+          setPar(docItems[i].querySelector('.accar-doc-content > p'), dc.p, en);
+          if (dc.quote) {
+            setPar(docItems[i].querySelector('.accar-credo-quote'), dc.quote, en);
+          }
+        });
+      }
+
+      if (d.banner) {
+        const bn = panel.querySelector('.accar-synthesis-banner');
+        if (bn) {
+          setPar(bn.querySelector('.accar-synthesis-kicker'), d.banner.kicker, en);
+          setPar(bn.querySelector('p'), d.banner.p, en);
+        }
+      }
+
+      if (d.footer) {
+        setPar(panel.querySelector('.accar-codex-btn-sec'), d.footer[0], en);
+        setPar(panel.querySelector('.accar-codex-btn-pri'), d.footer[1], en);
+      }
+    });
+  }
+
+  function sincronizarIdiomaConcilio() {
+    if (!document.body.contains(root)) {
+      if (window.__accarConcilioLangListener) {
+        window.removeEventListener('accar:langchange', window.__accarConcilioLangListener);
+        window.__accarConcilioLangListener = null;
+      }
+      return;
+    }
+
+    const en = esEn();
+    aplicarPrefs();
+    actualizarEtiquetaSeccion();
+    aplicarIdiomaPaneles(en);
+
+    const h1El = root.querySelector('.accar-concilio-name');
+    if (h1El) {
+      const nom = en ? (h1El.getAttribute('data-en') || h1El.textContent) : (h1El.getAttribute('data-es') || h1El.textContent);
+      document.title = `${nom.trim()} | ACCAR`;
+    }
+  }
+
+  if (window.__accarConcilioLangListener) {
+    window.removeEventListener('accar:langchange', window.__accarConcilioLangListener);
+  }
+  window.__accarConcilioLangListener = sincronizarIdiomaConcilio;
+  window.addEventListener('accar:langchange', window.__accarConcilioLangListener);
+
+  sincronizarIdiomaConcilio();
 })();
 </script>
