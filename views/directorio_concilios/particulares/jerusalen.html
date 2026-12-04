@@ -2270,8 +2270,7 @@
   const root = document.getElementById('accar-ficha-concilio');
   if (!root) return;
 
-  const concilioId = root.getAttribute('data-concilio-id') || 'jerusalen';
-  const STORAGE_KEY = 'accar_concilio_en_v1_' + concilioId;
+  try { localStorage.removeItem('accar_concilio_en_v1_jerusalen'); } catch (_) {}
 
   function esEn() {
     if (typeof window.getAccarLang === 'function') return window.getAccarLang() === 'en';
@@ -2279,7 +2278,6 @@
   }
 
   const codex = document.getElementById('accar-concilio-codex');
-  const codexBody = root.querySelector('.accar-codex-body');
   const sectionTag = document.getElementById('accar-codex-section-tag');
   const themeBtn = document.getElementById('accar-concilio-theme-btn');
   const themeLbl = document.getElementById('accar-concilio-theme-label');
@@ -2369,105 +2367,354 @@
     });
   });
 
-  // ===== MOTOR DE TRADUCCIÓN CONCILIAR EN CACHÉ PARA LOS 10 CAPÍTULOS =====
-  const SELECTOR_NODOS = [
-    '.accar-codex-kicker', '.accar-codex-h2', '.accar-codex-h3',
-    '.accar-dropcap-p', '.accar-codex-intro > p:not(.accar-dropcap-p)',
-    '.accar-stat-num', '.accar-stat-lbl',
-    '.accar-registry-head h4', '.accar-registry-list li > strong', '.accar-registry-list li > span',
-    '.accar-callout-kicker', '.accar-callout-dogmatico h4', '.accar-callout-dogmatico p',
-    '.accar-card-num', '.accar-codex-card h4', '.accar-codex-card p',
-    '.accar-tl-year', '.accar-tl-card h4', '.accar-tl-card p',
-    '.accar-doc-title', '.accar-doc-tag', '.accar-doc-content > p', '.accar-credo-quote',
-    '.accar-synthesis-kicker', '.accar-synthesis-banner p',
-    '.accar-codex-btn-sec', '.accar-codex-btn-pri'
-  ].join(', ');
+  // =====================================================================
+  // CORPUS TEOLÓGICO ÍNTEGRO EN INGLÉS (10 CAPÍTULOS · CARGA INSTANTÁNEA)
+  // =====================================================================
+  const CODEX_EN = {
+    'inicio': {
+      kicker: 'Sacred Matrix of Synodality',
+      h2: 'Overview of the Council of Jerusalem',
+      intro: [
+        '<span class="accar-capitular">A</span>lthough in canonical numbering the list of the 21 Ecumenical Councils begins with Nicaea I (325 AD)—when the Church, already spread across the globe, was able to assemble the universal episcopate—the <strong>Apostolic Council of Jerusalem (~50 AD)</strong> holds a unique and unrepeatable rank in Salvation History: it is the <strong>divinely inspired prototype</strong> of how the Church founded by Christ resolves controversies of faith and discipline until the end of time.'
+      ],
+      stats: [
+        ['~50 AD', 'Approximate year of the Apostolic Assembly'],
+        ['Acts 15', 'Conciliar record inscribed in Sacred Scripture'],
+        ['1', 'Dogmatic and disciplinary Apostolic Decree'],
+        ['4', 'Practical clauses of fraternal communion']
+      ],
+      h3: 'The biblical mold of all Catholic councils',
+      registry: {
+        head: 'The 6 canonical stages born in Acts 15',
+        items: [
+          ['1. Local doctrinal controversy (Acts 15:1–2a)', 'Judaizing preachers trouble the faithful of Antioch by demanding circumcision in order to be saved.'],
+          ['2. Appeal to the Apostolic Hierarchy (Acts 15:2b–4)', 'The local church does not declare itself autonomous: it sends Paul and Barnabas up to the Apostles and presbyters.'],
+          ['3. Synodal deliberation (Acts 15:6–7a)', 'The ordained pastors (Apostles and presbyters) gather to examine the matter thoroughly (“after much debate”).'],
+          ['4. Dogmatic judgment of Peter (Acts 15:7b–12)', 'Peter rises, defines the faith (“we believe that we shall be saved through the grace of the Lord Jesus”), and the whole assembly falls silent.'],
+          ['5. Episcopal disciplinary proposal (Acts 15:13–21)', 'James confirms Simon Peter’s judgment and proposes four prudential norms for communal peace.'],
+          ['6. Synodal Letter and promulgation (Acts 15:22–29; 16:4)', 'A written decree is issued in the name of the Holy Spirit, and official legates are sent forth to promulgate the <em>dogmata</em>.']
+        ]
+      },
+      cards: [
+        ['✠ Foundation I', 'Primacy of Redemptive Grace', 'The Council defined forever that neither Gentiles nor Jews themselves attain justification through the ceremonial works of the Mosaic Law, but solely through living faith and the grace of Jesus Christ (Acts 15:11; Gal 2:16).'],
+        ['✠ Foundation II', 'Visible Birth of Catholicity', 'By exempting the Gentile peoples from the Mosaic ritual yoke, the Council prevented Christianity from being reduced to an ethnic intra-Jewish sect and opened the doors of the one Church to all nations on earth.'],
+        ['✠ Foundation III', 'Living Magisterium vs. Private Judgment', 'The first doctrinal crisis of Christianity was not settled by handing out biblical scrolls for each believer to interpret privately, but through the authoritative and binding ruling of the Apostolic College united to Peter.'],
+        ['✠ Foundation IV', 'Distinction between Dogma and Discipline', 'Already in 50 AD, the Church distinguished with maternal wisdom between irreformable dogmatic truth (the gratuitousness of salvation) and pastoral disciplinary norms enacted to safeguard fraternal charity.']
+      ],
+      footer: ['← Back to Directory of Councils', 'Continue to II. History →']
+    },
 
-  let cacheMapEn = {};
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) cacheMapEn = JSON.parse(saved) || {};
-  } catch (_) {}
+    'historia': {
+      kicker: 'Apostolic Chronicle',
+      h2: 'History of the Council',
+      intro: [
+        '<span class="accar-capitular">D</span>uring the earliest years after Pentecost, the Christian community consisted almost exclusively of devout Jews who frequented the Temple and observed Mosaic customs. The providential turning point began when God revealed directly to <strong>Saint Peter</strong> in Joppa and Caesarea (the conversion of the Roman centurion Cornelius, <em>Acts 10–11</em>) that the Holy Spirit descended upon uncircumcised Gentiles, making them full members of the Body of Christ through Baptism.',
+        'Following the flourishing growth of the Church at Antioch—where the disciples were first called “Christians” (Acts 11:26)—and the first missionary journey of Paul and Barnabas through Cyprus and Asia Minor, Christians from the party of the Pharisees came down from Judea to Antioch sowing a demand fatal to the Gospel: <em>“Unless you are circumcised according to the custom of Moses, you cannot be saved”</em> (Acts 15:1).'
+      ],
+      h3: 'Biblical chronology of the first doctrinal conflict',
+      timeline: [
+        ['~36–40 AD', 'Saint Peter baptizes Cornelius in Caesarea (Acts 10–11)', 'God personally chooses Peter—bearer of the keys of the Kingdom—to open the door of the Church to the Gentiles for the first time without requiring Mosaic circumcision beforehand.'],
+        ['~42–48 AD', 'Antioch of Syria and the First Missionary Journey', 'Antioch becomes a Jewish-Gentile missionary metropolis; Barnabas and Paul evangelize Cyprus, Pisidia, Iconium, Lystra, and Derbe, establishing churches with ordained presbyters (Acts 14:23).'],
+        ['~49 AD', 'Irruption of the Judaizers in Antioch (Acts 15:1–2)', '“Certain men who came down from Judea” without apostolic mandate teach that Baptism and faith in Christ are insufficient without circumcision and full observance of the Law of Moses.'],
+        ['~49–50 AD', 'Ascent of the delegation to Jerusalem (Acts 15:3–5; Gal 2:1–3)', 'Paul and Barnabas go up with Titus (a Gentile Greek who was not compelled to be circumcised) to lay the Gospel preached among the nations before the “pillars” of the Mother Church.'],
+        ['~50 AD', 'Plenary session and Apostolic Decree (Acts 15:6–29)', 'Following debate, the Petrine definition, and the pastoral motion of James, the assembly drafts the first Synodal Letter in Christian history, sealed with the authority of the Holy Spirit.'],
+        ['~50–51 AD', 'Joyful reception and delivery of the “Dogmata” (Acts 15:30; 16:4)', 'Judas and Silas read the decree in Antioch, filling the faithful with consolation; Paul then travels through Syria, Cilicia, and Lycaonia delivering the conciliar decisions for faithful observance.']
+      ],
+      footer: ['← Back to Directory of Councils', 'Continue to III. Context →']
+    },
 
-  const todosLosNodos = codexBody ? Array.from(codexBody.querySelectorAll(SELECTOR_NODOS)) : [];
+    'contexto': {
+      kicker: 'Theological Diagnosis',
+      h2: 'Context of the Judaizing Controversy',
+      intro: [
+        '<span class="accar-capitular">T</span>o measure the gravity of what was at stake in Jerusalem, one must note that the Judaizers did not verbally deny Jesus as Messiah: they were believers from the party of the Pharisees (Acts 15:5) backed by literal Old Testament passages calling circumcision an “everlasting covenant” (Gen 17:13–14). Their argument seemed biblically irrefutable: to inherit the promises of Israel’s Messiah, a Gentile had first to become a Jewish proselyte under the whole Law of Moses.',
+        'Yet beneath that pious appearance lay a radical denial of the New Testament: if the Blood of Christ shed on Calvary needed to be “completed” by the knife of circumcision and Levitical rites in order to save, then <strong>Christ died in vain</strong> (Gal 2:21).'
+      ],
+      callout: {
+        kicker: '✠ Magisterial Analysis · Biblical Theology of the Covenants ✠',
+        h4: 'The underlying error combated in Jerusalem',
+        p: '<strong>Old Testament legalism that nullifies the sufficiency of the Cross and the New Covenant.</strong> The Apostolic Council clarified that the ceremonial and judicial precepts of the Mosaic Law were pedagogical types ordered toward Christ (Gal 3:24; Col 2:17): once the reality of the Redeemer and the Baptism of the New Covenant arrived, imposing ancient shadows as a requirement for salvation is a betrayal of the Gospel.'
+      },
+      h3: 'Keys to an orthodox reading',
+      cards: [
+        ['✠ Key I', 'Moral Precepts vs. Ceremonial Precepts', 'Catholic theology distinguishes within the Old Law between natural <em>moral</em> precepts (the Decalogue, perennial and perfected by Christ, save for the ceremonial Sabbath sign transferred to the Lord’s Day) and <em>ceremonial</em> precepts (circumcision, sacrifices, and dietary purities), fulfilled and ended in Christ’s Passion.'],
+        ['✠ Key II', 'Baptism, the “Circumcision of Christ” (Col 2:11–12)', 'Carnal circumcision on the eighth day merely prefigured Christian Baptism of the eighth day (the Resurrection), the sacrament that inwardly regenerates the soul by water and the Holy Spirit without distinction between Jew and Greek.'],
+        ['✠ Key III', 'One Mystical Body and One Table', 'The Council prevented Christianity from splitting into two parallel, non-communicating churches (one Jewish-Christian and another Gentile), safeguarding Eucharistic and table unity among all the baptized (Eph 2:14–16).'],
+        ['✠ Key IV', 'Insufficiency of the Letter without the Magisterium', 'The Judaizers wielded literal biblical texts (Gen 17; Exod 12:48; Lev 17). It was the living authority of the Apostles assisted by the Holy Spirit that infallibly discerned how the Old Testament must be read in the light of Christ.'],
+        ['✠ Key V', 'Pastoral Charity toward Jewish Consciences', 'While on the dogmatic plane freedom from the ritual Law was absolute and non-negotiable, on the practical plane James asked Gentiles to avoid four practices that caused ritual revulsion among diaspora Jews so as to foster fraternal fellowship (Acts 15:19–21).'],
+        ['✠ Key VI', 'Saint Paul’s Submission to the Visible Church', 'Although Paul had received his Gospel by direct revelation from Jesus Christ (Gal 1:12), he humbly went up to Jerusalem to set it before Peter and the pillars “lest somehow I should be running or had run in vain” (Gal 2:2).']
+      ],
+      footer: ['← Back to Directory of Councils', 'Continue to IV. Proceedings →']
+    },
 
-  todosLosNodos.forEach(el => {
-    const limpioMd = el.innerHTML
+    'desarrollo': {
+      kicker: 'Exegesis of Acts 15',
+      h2: 'Proceedings and Hierarchical Harmony',
+      intro: [
+        '<span class="accar-capitular">S</span>aint Luke’s inspired account in <em>Acts 15:6–29</em> portrays with pinpoint precision both the divine and human dimensions of a Catholic council. There were no automatic magical oracles bypassing rational inquiry: first came “much debate” (<em>pollēs zētēseōs</em>, v. 7), theological investigation in which Pharisaic objections were heard; and at the decisive hour came the Petrine ministry followed by apostolic collegiality.',
+        'Observing the exact sequence of interventions in the hall of Jerusalem completely dismantles Protestant and Eastern Orthodox objections against the Primacy of Saint Peter.'
+      ],
+      h3: 'Step-by-step anatomy of the apostolic session',
+      cards: [
+        ['✠ Act I · Acts 15:6', '“The Apostles and the Presbyters were gathered together”', 'Saint Luke specifies who forms the deliberative body with doctrinal vote: not a plebiscitary ballot of the entire congregation, but exclusively the pastors constituted in Holy Orders (Apostles and presbyters).'],
+        ['✠ Act II · Acts 15:7–11', 'Peter rises and defines Dogmatic Faith', 'Amid heated controversy, Peter stands up, recalls that God chose him “among you” to open the faith to the Gentiles, brands the Mosaic imposition “putting God to the test,” and formulates the dogma: <em>“We believe that we shall be saved through the grace of the Lord Jesus, just as they will.”</em>'],
+        ['✠ Act III · Acts 15:12', '“And all the assembly kept silence”', 'Immediate effect of Peter’s judgment: tumult and doctrinal dispute cease at once. As Saint Jerome and Saint John Chrysostom emphasize, once Peter spoke, the controversy of faith was settled and the assembly listened in silence to Barnabas and Paul.'],
+        ['✠ Act IV · Acts 15:13–18', 'James ratifies “Simeon” through the Prophets', 'Saint James the Less—resident bishop of the host See of Jerusalem—takes the floor expressly building upon the Petrine ruling: <em>“Simeon has related how God first visited the Gentiles...”</em> (v. 14), confirming its harmony with the oracle of Amos 9:11–12.'],
+        ['✠ Act V · Acts 15:19–21', 'The Four Disciplinary Clauses of Fellowship', 'As direct pastor of the Jewish Christians, James suggests (“therefore my judgment is...”) asking the Gentile brethren to abstain from meats sacrificed to idols, unlawful unions (<em>porneia</em>), strangled animals, and blood, “for in every city Moses is read every Sabbath in the synagogues.”'],
+        ['✠ Act VI · Acts 15:22–29', 'Collegial and Infallible Promulgation', 'The Apostles and presbyters, in communion with the whole Church, send legates bearing the written decree prefaced with explicit awareness of their heaven-assisted infallibility: <em>“For it has seemed good to the Holy Spirit and to us to lay upon you no greater burden...”</em>']
+      ],
+      footer: ['← Back to Directory of Councils', 'Continue to V. Figures →']
+    },
+
+    'personajes': {
+      kicker: 'Pillars of the Mother Church',
+      h2: 'Apostolic Protagonists and Opponents',
+      intro: [
+        '<span class="accar-capitular">T</span>he great pillars of the New Testament (<em>Galatians 2:9</em>) converged in person at the Council of Jerusalem. Their interventions display the Catholic symphony uniting universal Primacy, the local episcopate, missionary charism, and the ministry of synodal legates.'
+      ],
+      h3: 'Apostles, legates, and promoters of error',
+      cards: [
+        ['✠ Prince of the Apostles', 'Saint Peter the Apostle (Simon Cephas)', 'Head of the Apostolic College (Matt 16:18–19; Luke 22:32). His dogmatic intervention in Acts 15:7–11 is Peter’s final appearance in the <em>Acts of the Apostles</em>, crowning his Jerusalem ministry by sealing the universality of grace.'],
+        ['✠ Bishop of Jerusalem', 'Saint James the Less (“Brother of the Lord”)', 'Pillar revered by the entire Jewish-Christian community and first resident bishop of the See of Jerusalem. With pastoral wisdom he harmonized the dogmatic freedom defined by Peter with delicate respect for believers of Hebrew origin.'],
+        ['✠ Apostle to the Gentiles', 'Saint Paul of Tarsus', 'Former Pharisee converted by the Risen Christ, tireless champion of evangelical freedom. He recounted before the assembly the wonders worked by God among the Gentiles and afterward zealously promulgated the conciliar decrees (Acts 16:4).'],
+        ['✠ Apostle and Mediator', 'Saint Barnabas', 'Cypriot Levite of immense prestige in the Mother Church of Jerusalem and spiritual father of the Antiochene mission. He went up alongside Paul defending, by the witness of divine signs, the full communion of Gentile converts.'],
+        ['✠ Apostolic Pillar and Disciple', 'Saint John the Evangelist &amp; Saint Titus', 'Saint Paul testifies in <em>Galatians 2:9</em> that <strong>John</strong> stood alongside Cephas and James extending the right hand of fellowship; and <strong>Titus</strong>, Paul’s Greek coworker, attended without being compelled to be circumcised as living proof of the conciliar judgment (Gal 2:3).'],
+        ['✠ First Conciliar Legates', 'Judas Barsabbas &amp; Silas (Silvanus)', 'Leading men and prophets of the Church of Jerusalem chosen by the Council to escort the Synodal Letter to Antioch and attest orally to its apostolic authenticity (Acts 15:22, 27, 32).'],
+        ['✠ Disavowed Opponents', '<span class="accar-heretic-name">The Judaizers (“False Brethren” of the Pharisaic Party)</span>', 'Christians from the party of the Pharisees (Acts 15:1, 5) whom Saint Paul sternly calls “false brethren secretly brought in, who slipped in to spy out our freedom which we have in Christ Jesus, that they might bring us into bondage” (Gal 2:4). The Apostolic Decree publicly disavowed them, declaring: <em>“to whom we gave no instruction”</em> (Acts 15:24).']
+      ],
+      footer: ['← Back to Directory of Councils', 'Continue to VI. Documents →']
+    },
+
+    'documentos': {
+      kicker: 'Inspired Acts · New Testament',
+      h2: 'The Apostolic Decree and Biblical Sources',
+      intro: [
+        '<span class="accar-capitular">T</span>he Council of Jerusalem enjoys the unique privilege of having its proceedings and synodal letter incorporated directly into the inspired canon of Sacred Scripture. Below are its four foundational texts for immediate study and apologetic use.'
+      ],
+      h3: 'Complete biblical texts of the Council',
+      docs: [
+        {
+          title: 'I. The Apostolic Decree (Synodal Letter · Acts 15:23–29)',
+          tags: ['First Conciliar Letter in History · Full Text', 'Acts 15:23–29'],
+          p: 'Complete text of the dogmatic and disciplinary epistle promulgated by the Council of Jerusalem:',
+          quote: '“The brethren, both the apostles and the presbyters, to the brethren who are of the Gentiles in Antioch and Syria and Cilicia, greeting.<br><br>Since we have heard that some persons from us, <strong>to whom we gave no mandate</strong>, have troubled you with words, unsettling your minds, it has seemed good to us, having come to one accord, to choose men and send them to you with our beloved Barnabas and Paul, men who have risked their lives for the sake of our Lord Jesus Christ. We have therefore sent Judas and Silas, who themselves will tell you the same things by word of mouth.<br><br><strong>For it has seemed good to the Holy Spirit and to us</strong> to lay upon you no greater burden than these necessary things: that you abstain from what has been sacrificed to idols and from blood and from what is strangled and from unlawful unions (<em>porneia</em>). If you keep yourselves from these, you will do well. Farewell.”'
+        },
+        {
+          title: 'II. The Dogmatic Definition of Saint Peter (Acts 15:7–11)',
+          tags: ['Primatial Petrine Intervention · Full Text'],
+          p: 'Address with which the Prince of the Apostles closed the dogmatic debate on justification:',
+          quote: '“And after there had been much debate, Peter rose and said to them: ‘Brethren, you know that in the early days God made choice among you, that by my mouth the Gentiles should hear the word of the Gospel and believe. And God, who knows the heart, bore witness to them, giving them the Holy Spirit just as He did to us; and He made no distinction between us and them, <strong>cleansing their hearts by faith</strong>.<br><br>Now therefore why do you make trial of God by putting a yoke upon the neck of the disciples which neither our fathers nor we have been able to bear? <strong>But we believe that we shall be saved through the grace of the Lord Jesus, just as they will</strong>.’”'
+        },
+        {
+          title: 'III. The Pastoral Discourse of Saint James the Less (Acts 15:13–21)',
+          tags: ['Scriptural Confirmation &amp; Disciplinary Canon'],
+          p: 'James ratifies Simon Peter’s exposition by citing Amos 9:11–12 on the rebuilding of the dwelling of David so that “the rest of men may seek the Lord, and all the Gentiles who are called by my name,” and proposes not troubling Gentile converts while prescribing the four practical abstentions out of regard for communities with synagogue presence.'
+        },
+        {
+          title: 'IV. Galatians 2:1–10 and the Promulgation of the “Dogmata” (Acts 16:4)',
+          tags: ['Pauline Testimony &amp; Ecclesial Reception'],
+          p: 'In <em>Galatians</em> 2:1–10 Saint Paul confirms as an eyewitness that Cephas (Peter), James, and John recognized the grace given to him, imposed nothing upon Titus, and sealed full communion of faith while asking him to remember the poor. And in <em>Acts</em> 16:4 Saint Luke records the binding juridical character of the Council: <em>“As they went on their way through the cities, they delivered to them for observance the decisions (ta dogmata) which had been reached by the apostles and presbyters who were at Jerusalem.”</em>'
+        }
+      ],
+      footer: ['← Back to Directory of Councils', 'Continue to VII. Errors →']
+    },
+
+    'herejias': {
+      kicker: 'Doctrinal Combat',
+      h2: 'Condemned Errors and Deviations',
+      intro: [
+        '<span class="accar-capitular">T</span>he apostolic judgment of Jerusalem severed at the root the first major internal heresy of early Christianity and judged beforehand all its ancient and contemporary revivals.'
+      ],
+      h3: 'Six errors refuted by the Apostolic Council',
+      cards: [
+        ['✠ Error I', 'The Judaizing Heresy (Necessity of Circumcision)', 'Held that faith in Christ and Baptism were insufficient for salvation without undergoing circumcision and observing Mosaic rites (Acts 15:1, 5). Condemned as “putting God to the test” and “unsettling souls” (vv. 10, 24).'],
+        ['✠ Error II', 'Subsequent Ebionism (1st–3rd Centuries)', 'When obstinate Judaizers rejected the conciliar ruling of Jerusalem, they degenerated into the heretical sect of the <span class="accar-heretic-name">Ebionites</span> (denounced by St. Irenaeus and Epiphanius), who enforced the Mosaic Law, repudiated St. Paul, and ended up denying Christ’s divinity and virginal conception.'],
+        ['✠ Error III', 'Preaching without Canonical Mission (“Without our mandate”)', 'The Synodal Letter identifies the formal root of disorder: individuals going out to teach doctrine <em>“to whom we gave no mandate”</em> (Acts 15:24; cf. Rom 10:15). No one may arrogate doctrinal ministry in the Church by self-appointment.'],
+        ['✠ Error IV', 'Nationalist Particularism against Catholicity', 'Sought to reduce the Messianic Kingdom to an exclusive carnal privilege of a single nation. The Council proclaimed that God cleanses the hearts of Jews and Gentiles alike, forming one universal People.'],
+        ['✠ Error V', 'Ecclesial Independentism (“Autonomous Congregations”)', 'Refutes at its root the Protestant model where each local pastor or congregation decides its own doctrine without higher appeal: not even the illustrious Church of Antioch with Paul and Barnabas deemed itself independent of central hierarchical judgment.'],
+        ['✠ Error VI', 'Modern “Hebrew Roots” and Sabbatarian Movements', 'Contemporary groups that intimidate Christians into keeping Levitical feasts, <em>kosher</em> diets, or the Mosaic Sabbath in order to be “true believers” fall squarely under the apostolic condemnation of Acts 15 and Galatians 5:1–4.']
+      ],
+      footer: ['← Back to Directory of Councils', 'Continue to VIII. Denzinger →']
+    },
+
+    'canones': {
+      kicker: 'Perennial Magisterium &amp; Patristics',
+      h2: 'Reception in Denzinger and the Holy Fathers',
+      intro: [
+        '<span class="accar-capitular">A</span>s a New Testament event, the Council of Jerusalem precedes the chronological opening of Denzinger’s <em>Enchiridion Symbolorum</em>; nevertheless, its formulas and determinations form the explicit scriptural foundation for landmark dogmatic definitions at the Councils of <strong>Florence</strong>, <strong>Trent</strong>, <strong>Vatican I</strong>, and <strong>Vatican II</strong>, as well as unanimous patristic exegesis.'
+      ],
+      h3: 'Eight magisterial and patristic milestones on Acts 15',
+      cards: [
+        ['✠ Council of Florence (1442) · DH 1348', 'Dogmatic Definition on the Clauses of Acts 15', 'In the bull <em>Cantate Domino</em>, the Church dogmatically defined that Mosaic ceremonies ceased with the Gospel and infallibly explained why the Apostles temporarily forbade “what is strangled and blood” in Acts 15: so as to build up one Church uniting Jews and Gentiles at a common table until ancient custom faded away.'],
+        ['✠ Council of Trent (1547) · DH 1521 &amp; 1532', 'Absolute Gratuitousness of Justification (Acts 15:11)', 'The Tridentine Decree on Justification echoes the heart of Saint Peter’s judgment in Jerusalem: neither Gentiles by the powers of nature nor Jews by the letter of the Law of Moses could be freed from sin apart from the prevenient grace of Jesus Christ.'],
+        ['✠ Vatican Councils I &amp; II · DH 3053 &amp; DH 4146', 'Biblical Foundation of the Episcopal College with its Head', 'Christ’s constitution mirrored in Jerusalem—the Apostles deliberating collegially together with Peter as their visible Head—is invoked by the Magisterium as the divine root of ecumenical councils presided over and confirmed by the Roman Pontiff.'],
+        ['✠ Conciliar Seal · Acts 15:28', '“Visum est Spiritui Sancto et nobis”', 'From the African synods of Saint Cyprian and the great Eastern councils down to Trent and the Vatican Councils, the Conciliar Fathers have stamped upon their decrees the very formula of Jerusalem as the expression of the infallible assistance promised in John 14:26 and 16:13.'],
+        ['✠ St. John Chrysostom (~347–407) · Hom. 32–33 in Acta', 'Peter Defines the Faith; James Governs the Local See', 'The great Greek Father stresses that Peter speaks first with boldness and supreme authority while debate raged, closing the dogmatic dispute; whereas James speaks afterward without contradicting him in anything because he held local episcopal office over the faithful of Jerusalem.'],
+        ['✠ St. Jerome (~347–420) · Epistle 112 to St. Augustine', '“Peter Was the Prince of That Decree”', 'Commenting on <em>Acts 15</em>, the Supreme Doctor of Sacred Scripture highlights that Peter spoke with his customary apostolic freedom, pronouncing the sentence to which James and all the elders adhered in common accord.'],
+        ['✠ St. Irenaeus of Lyons (~180 AD) · Adv. Haereses III, 12, 14', 'Proof against Marcion and against the Judaizers', 'Saint Irenaeus wields the Council of Jerusalem against two opposite heresies: against Judaizers it proves evangelical freedom, and against the Gnostic Marcion it demonstrates that Peter, James, and Paul worshiped the one and the same God of the Old and New Testaments.'],
+        ['✠ The 4 Clauses · Perennial Moral Law vs. Temporary Rite', 'Why one clause remains binding and three were transitory', 'Of the four abstentions in Acts 15:29, shunning formal idolatry and <em>porneia</em> (unlawful/incestuous sexual unions of Lev 18) belongs to perennial natural moral law; whereas abstaining from blood and strangled meat was a temporary positive ecclesiastical precept to avoid scandalizing Jewish Christians (cf. 1 Cor 8; 10:25–27; DH 1348).']
+      ],
+      footer: ['← Back to Directory of Councils', 'Continue to IX. Apologetics →']
+    },
+
+    'armadura': {
+      kicker: 'Militant Defense of the Faith',
+      h2: 'Apologetics Armor',
+      intro: [
+        '<span class="accar-capitular">F</span>ew chapters in the entire Bible prove as devastating against Protestant and sectarian doctrines as <em>Acts 15</em>. With the open Bible in hand, the Council of Jerusalem equips the Catholic with eight irrefutable arguments.'
+      ],
+      h3: 'Eight biblical swords forged in Acts 15',
+      cards: [
+        ['✠ Sword I · Against Protestant “Sola Scriptura”', 'The dispute was not settled by private interpretation', '<strong>Answer:</strong> In 50 AD the Judaizers appealed to Old Testament Scripture commanding circumcision (Gen 17:13–14). Had “Sola Scriptura” and private judgment sufficed, each Christian would have drawn his own conclusion. Instead, a living hierarchical Council was convoked whose interpretation bound all churches (Acts 16:4).'],
+        ['✠ Sword II · Answering “Did James preside rather than Peter?”', 'Exact distinction between dogmatic definition and local motion', '<strong>Answer:</strong> 1) While debate raged, no one silenced it until <strong>Peter</strong> stood up, defined the dogma of salvation by grace, and <em>“all the assembly kept silence”</em> (vv. 7–12). 2) <strong>James</strong> spoke afterward building on Peter (<em>“Simeon has related...”</em>, v. 14) and proposed the 4 practical measures because he was the local bishop of Jerusalem whence the troublemakers had come (v. 24). Both acted in seamless Catholic communion.'],
+        ['✠ Sword III · Against Jehovah’s Witnesses &amp; Blood Transfusions', 'Acts 15:29 addresses ritual diet, never medicine', '<strong>Answer:</strong> The Watchtower twists “abstain from blood” to forbid medical transfusions, letting patients die. False threefold: 1) The context is strictly dietary alongside “sacrificed meat and strangled animals” (unbled meat); 2) A transfusion is not digesting food but transplanting living tissue that <strong>saves</strong> life, a supreme good above every ritual precept (Matt 12:11–12); 3) The explicit motive was avoiding scandal to synagogue Jews (v. 21; cf. Mark 7:18–19; DH 1348).'],
+        ['✠ Sword IV · Against Adventists and Sabbatarians', 'The Council never imposed keeping the Jewish Sabbath', '<strong>Answer:</strong> Had observing the Mosaic Sabbath been required of Gentile Christians, the Council of Jerusalem would necessarily have included it in its exhaustive list of <em>“laying upon you no greater burden than these necessary things”</em> (Acts 15:28–29). It did not even mention it—confirming that Christians are not under the Mosaic Sabbath (Col 2:16) but celebrate the Lord’s Day (Acts 20:7).'],
+        ['✠ Sword V · Against Independent Congregationalism', 'Binding supra-local jurisdiction (Acts 16:4)', '<strong>Answer:</strong> In evangelical Protestantism each local congregation is autonomous. In the Bible the exact opposite occurs: a council held in Jerusalem enacts binding decrees (<em>dogmata</em>) for the churches of Antioch, Syria, Cilicia, and Galatia hundreds of miles away.'],
+        ['✠ Sword VI · Biblical Proof of Magisterial Infallibility', '“It has seemed good to the Holy Spirit and to us” (Acts 15:28)', '<strong>Answer:</strong> Protestants object that “sinful men cannot issue infallible decrees.” Acts 15:28 refutes that objection: frail men legitimately gathered as the Apostolic College speak with such divine assistance that their ruling is simultaneously the ruling of the Holy Spirit.'],
+        ['✠ Sword VII · Proof of the Ordained Hierarchy (“Presbyters”)', 'Doctrinal governance resides in Holy Orders', '<strong>Answer:</strong> Five times the sacred text repeats who judged and decreed doctrine: <em>“the apostles and the presbyters”</em> (15:2, 4, 6, 22, 23; 16:4), prefiguring the exact Catholic dyad of the episcopal order succeeding the Apostles assisted by the presbyteral order.'],
+        ['✠ Sword VIII · Living Faith vs. Lutheran “Sola Fide”', '“Cleansing their hearts by faith” (Acts 15:9; Gal 5:6)', '<strong>Answer:</strong> When Peter and Paul reject “works of the Law” (circumcision and Mosaic rites), they do not teach Luther’s dead faith devoid of charity and commandments, but a real inward cleansing of the heart: “In Christ Jesus neither circumcision nor uncircumcision is of any avail, but <strong>faith working through love</strong>” (Gal 5:6; James 2:24).']
+      ],
+      footer: ['← Back to Directory of Councils', 'Continue to X. Antioch &amp; Sects →']
+    },
+
+    'liturgia-cisma': {
+      kicker: 'Disputed Question · Galatians 2:11–14',
+      h2: 'The Incident at Antioch and the Neo-Judaizing Danger',
+      intro: [
+        '<span class="accar-capitular">T</span>here is a passage closely linked to the Council of Jerusalem that Protestants and opponents of the Papacy incessantly wield to deny papal infallibility: the so-called <strong>Incident at Antioch</strong> (<em>Galatians 2:11–14</em>), where Saint Paul relates that he “opposed Cephas (Peter) to his face” because Peter, after eating with the Gentiles, drew back out of fear of those who came from James.',
+        'Far from contradicting Catholic dogma, that episode confirms with luminous precision the theological distinction between <strong>magisterial infallibility</strong> and <strong>personal impeccability</strong>, while warning against the recurring temptation to relapse into Judaizing bondage.'
+      ],
+      h3: 'Six definitive theological keys on Galatians 2 and its relevance today',
+      cards: [
+        ['✠ Key I · Doctrine vs. Practical Conduct', 'Peter taught no dogmatic error', 'Saint Paul does not accuse Peter of preaching heresy, but of <em>“not walking straightforwardly according to the truth of the Gospel”</em> (Gal 2:14): a prudential fault in practical conduct (timidity in withdrawing from the Gentile table) whose outward example clashed with the true doctrine that Peter himself had defined at the Council.'],
+        ['✠ Key II · Infallibility Is Not Impeccability', 'Classic distinction of St. Thomas Aquinas and Vatican I', 'The Church has never taught that the Pope is impeccable or immune to prudential weaknesses in personal conduct (Peter confesses himself a sinner and his successors go to confession regularly). The charism of infallibility strictly prevents Peter and his successors from defining error when teaching faith or morals to the universal Church.'],
+        ['✠ Key III · Paul Appeals to Peter’s Own Doctrine', 'Implicit tribute to the Primacy of Cephas', 'Precisely because Peter was the visible rock of reference (whom even Barnabas imitated upon seeing him withdraw, Gal 2:13), his silent gesture at table carried public weight capable of confusing the faithful; and Paul reminds Peter of his own conciliar teaching (Gal 2:15–16 = Acts 15:10–11).'],
+        ['✠ Key IV · Peter’s Holy Humility (2 Peter 3:15)', 'Unbreakable communion between both Apostles', 'As Saint Augustine and Saint Gregory the Great admire, the Prince of the Apostles accepted Paul’s fraternal correction on conduct with exemplary humility, affectionately calling him in his encyclical epistle <em>“our beloved brother Paul”</em> (2 Pet 3:15), and both sealed their unity by martyrdom in Rome.'],
+        ['✠ Key V · Fraternal Correction vs. Schismatic Rebellion', 'Perennial model in Church history', 'Just as Saint Paul respectfully corrected a practical hesitation without ever denying Cephas’s authority or founding a separate “Pauline church”—as Saint Catherine of Siena would centuries later urge Gregory XI—the faithful Catholic never confuses filial counsel with schism.'],
+        ['✠ Key VI · Present-Day Warning against Neo-Judaizing Sects', '“Stand fast and do not submit again to a yoke of slavery” (Gal 5:1)', 'Against modern sects enticing Hispanic faithful with kippahs, shofars, mandatory Hebrew names, Levitical dietary bans, and contempt for Roman Catholic Tradition, the judgment of the Council of Jerusalem rings out intact: in Christ the shadows were fulfilled, and in His Catholic Church dwells the fullness of the New and Eternal Covenant.']
+      ],
+      banner: {
+        kicker: '✠ Eternal Seal of the Council of Jerusalem ✠',
+        p: '“For it has seemed good to the Holy Spirit and to us... We believe that we shall be saved through the grace of the Lord Jesus.” (Acts 15:11, 28)'
+      },
+      footer: ['← Back to Directory of Councils', '↑ Return to I. Initial Overview']
+    }
+  };
+
+  // Limpiar marcas markdown residuales en el español original y respaldar HTML nativo
+  function limpiarMdEs(html) {
+    return String(html || '')
       .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
       .replace(/(?<!\*)\*([^*\n<]+)\*(?!\*)/g, '<em>$1</em>')
       .replace(/`([^`]+)`/g, '$1')
       .trim();
-    el.innerHTML = limpioMd;
-    el.dataset.origHtmlEs = limpioMd;
-  });
-
-  function prepararFuenteParaTraducir(el) {
-    let src = el.dataset.origHtmlEs || '';
-    if (!/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/.test(el.textContent || '')) return '';
-    if (el.classList.contains('accar-dropcap-p')) {
-      src = src.replace(/<span class="accar-capitular">([\s\S]*?)<\/span>/i, '$1');
-    }
-    return src.replace(/\s+/g, ' ').trim();
   }
 
-  function envolverCapitular(htmlStr) {
-    return String(htmlStr || '').replace(
-      /^(\s*(?:<[^>]+>\s*)*["“«'‘]?\s*)([A-Za-zÁÉÍÓÚÜÑ])/,
-      '$1<span class="accar-capitular">$2</span>'
-    );
+  function setPar(el, valEn, en) {
+    if (!el) return;
+    if (el.dataset.esOrig === undefined) {
+      el.innerHTML = limpiarMdEs(el.innerHTML);
+      el.dataset.esOrig = el.innerHTML;
+    }
+    el.innerHTML = en ? valEn : el.dataset.esOrig;
   }
 
-  function pintarNodoSegunIdioma(el, en) {
-    if (!en) {
-      if (el.dataset.origHtmlEs !== undefined) el.innerHTML = el.dataset.origHtmlEs;
-      return;
-    }
-    const clave = prepararFuenteParaTraducir(el);
-    if (!clave) return;
-    const trad = cacheMapEn[clave];
-    if (trad) {
-      el.innerHTML = el.classList.contains('accar-dropcap-p') ? envolverCapitular(trad) : trad;
-    }
-  }
+  function aplicarIdiomaPaneles(en) {
+    Object.keys(CODEX_EN).forEach(key => {
+      const panel = document.getElementById('panel-' + key);
+      const d = CODEX_EN[key];
+      if (!panel || !d) return;
 
-  async function traducirSubconjuntoNodos(nodos) {
-    const faltantes = [];
-    nodos.forEach(el => {
-      const clave = prepararFuenteParaTraducir(el);
-      if (clave && !cacheMapEn[clave]) faltantes.push(clave);
-    });
-    const unicos = Array.from(new Set(faltantes));
-    if (unicos.length === 0) return;
+      setPar(panel.querySelector('.accar-codex-kicker'), d.kicker, en);
+      setPar(panel.querySelector('.accar-codex-h2'), d.h2, en);
+      setPar(panel.querySelector('.accar-codex-h3'), d.h3, en);
 
-    for (let i = 0; i < unicos.length; i += 45) {
-      const lote = unicos.slice(i, i + 45);
-      try {
-        const resp = await fetch('/api/santo?format=translate&lang=en', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ texts: lote })
-        });
-        if (resp.ok) {
-          const data = await resp.json();
-          if (Array.isArray(data.translations)) {
-            lote.forEach((orig, idx) => {
-              if (data.translations[idx]) cacheMapEn[orig] = data.translations[idx];
-            });
-          }
-        }
-      } catch (err) {
-        console.warn('Aviso traduciendo códice conciliar:', err);
+      if (d.intro) {
+        const ps = panel.querySelectorAll('.accar-codex-intro > p');
+        d.intro.forEach((txt, i) => setPar(ps[i], txt, en));
       }
-    }
 
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(cacheMapEn));
-    } catch (_) {}
+      if (d.stats) {
+        const plaques = panel.querySelectorAll('.accar-stat-plaque');
+        d.stats.forEach((st, i) => {
+          if (!plaques[i]) return;
+          setPar(plaques[i].querySelector('.accar-stat-num'), st[0], en);
+          setPar(plaques[i].querySelector('.accar-stat-lbl'), st[1], en);
+        });
+      }
+
+      if (d.registry) {
+        const box = panel.querySelector('.accar-registry-box');
+        if (box) {
+          setPar(box.querySelector('.accar-registry-head h4'), d.registry.head, en);
+          const lis = box.querySelectorAll('.accar-registry-list > li');
+          d.registry.items.forEach((it, i) => {
+            if (!lis[i]) return;
+            setPar(lis[i].querySelector('strong'), it[0], en);
+            setPar(lis[i].querySelector('span'), it[1], en);
+          });
+        }
+      }
+
+      if (d.callout) {
+        const co = panel.querySelector('.accar-callout-dogmatico');
+        if (co) {
+          setPar(co.querySelector('.accar-callout-kicker'), d.callout.kicker, en);
+          setPar(co.querySelector('h4'), d.callout.h4, en);
+          setPar(co.querySelector('p'), d.callout.p, en);
+        }
+      }
+
+      if (d.cards) {
+        const cards = panel.querySelectorAll('.accar-codex-card');
+        d.cards.forEach((c, i) => {
+          if (!cards[i]) return;
+          setPar(cards[i].querySelector('.accar-card-num'), c[0], en);
+          setPar(cards[i].querySelector('h4'), c[1], en);
+          setPar(cards[i].querySelector('p'), c[2], en);
+        });
+      }
+
+      if (d.timeline) {
+        const items = panel.querySelectorAll('.accar-tl-item');
+        d.timeline.forEach((tl, i) => {
+          if (!items[i]) return;
+          setPar(items[i].querySelector('.accar-tl-year'), tl[0], en);
+          setPar(items[i].querySelector('.accar-tl-card h4'), tl[1], en);
+          setPar(items[i].querySelector('.accar-tl-card p'), tl[2], en);
+        });
+      }
+
+      if (d.docs) {
+        const docItems = panel.querySelectorAll('.accar-doc-item');
+        d.docs.forEach((dc, i) => {
+          if (!docItems[i]) return;
+          setPar(docItems[i].querySelector('.accar-doc-title'), dc.title, en);
+          const tags = docItems[i].querySelectorAll('.accar-doc-tag');
+          (dc.tags || []).forEach((tg, j) => setPar(tags[j], tg, en));
+          setPar(docItems[i].querySelector('.accar-doc-content > p'), dc.p, en);
+          if (dc.quote) {
+            setPar(docItems[i].querySelector('.accar-credo-quote'), dc.quote, en);
+          }
+        });
+      }
+
+      if (d.banner) {
+        const bn = panel.querySelector('.accar-synthesis-banner');
+        if (bn) {
+          setPar(bn.querySelector('.accar-synthesis-kicker'), d.banner.kicker, en);
+          setPar(bn.querySelector('p'), d.banner.p, en);
+        }
+      }
+
+      if (d.footer) {
+        setPar(panel.querySelector('.accar-codex-btn-sec'), d.footer[0], en);
+        setPar(panel.querySelector('.accar-codex-btn-pri'), d.footer[1], en);
+      }
+    });
   }
 
-  let syncToken = 0;
-
-  async function sincronizarIdiomaConcilio() {
+  function sincronizarIdiomaConcilio() {
     if (!document.body.contains(root)) {
       if (window.__accarConcilioLangListener) {
         window.removeEventListener('accar:langchange', window.__accarConcilioLangListener);
@@ -2476,44 +2723,16 @@
       return;
     }
 
-    const miToken = ++syncToken;
     const en = esEn();
-
     aplicarPrefs();
     actualizarEtiquetaSeccion();
+    aplicarIdiomaPaneles(en);
 
     const h1El = root.querySelector('.accar-concilio-name');
     if (h1El) {
       const nom = en ? (h1El.getAttribute('data-en') || h1El.textContent) : (h1El.getAttribute('data-es') || h1El.textContent);
       document.title = `${nom.trim()} | ACCAR`;
     }
-
-    root.querySelectorAll('a[data-href-es][data-href-en]').forEach(a => {
-      const url = a.getAttribute(en ? 'data-href-en' : 'data-href-es');
-      if (url) a.href = url;
-    });
-
-    if (!en) {
-      todosLosNodos.forEach(el => pintarNodoSegunIdioma(el, false));
-      return;
-    }
-
-    // Pintar de inmediato lo que ya esté en caché
-    todosLosNodos.forEach(el => pintarNodoSegunIdioma(el, true));
-
-    // 1. Priorizar el panel visible actual para respuesta casi instantánea
-    const panelActivo = root.querySelector('.accar-concilio-panel.active');
-    if (panelActivo) {
-      const nodosActivos = Array.from(panelActivo.querySelectorAll(SELECTOR_NODOS));
-      await traducirSubconjuntoNodos(nodosActivos);
-      if (miToken !== syncToken || !document.body.contains(root)) return;
-      nodosActivos.forEach(el => pintarNodoSegunIdioma(el, esEn()));
-    }
-
-    // 2. Completar en segundo plano los otros 9 capítulos
-    await traducirSubconjuntoNodos(todosLosNodos);
-    if (miToken !== syncToken || !document.body.contains(root)) return;
-    todosLosNodos.forEach(el => pintarNodoSegunIdioma(el, esEn()));
   }
 
   if (window.__accarConcilioLangListener) {
