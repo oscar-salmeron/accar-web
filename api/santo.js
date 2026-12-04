@@ -105,10 +105,35 @@ function limpiarEtiquetasHtmlTraducidas(str) {
     .replace(/<\s*(\/?)\s*(strong|b|em|i|u|p|br|span)\b([^>]*)>/gi, (_, slash, tag, attrs) => {
       const cleanTag = tag.toLowerCase();
       if (cleanTag === 'br') return '<br>';
-      return `<${slash ? '/' : ''}${cleanTag}${attrs || ''}>`;
+      if (cleanTag === 'span' && !slash && /heretic/i.test(attrs || '')) {
+        return '<span class="accar-heretic-name">';
+      }
+      return `<${slash ? '/' : ''}${cleanTag}${slash ? '' : (attrs || '')}>`;
     })
     .replace(/&\s*nbsp\s*;/gi, ' ')
     .replace(/\(\s*CIC\s+(\d+)/g, '(CCC $1')
+    .replace(/\bSantiago\s+the\s+Less(?:er)?\b/gi, 'Saint James the Less')
+    .replace(/\bSantiago\b(?!\s+de\b)/g, 'James')
+    .replace(/\bArrio\b/g, 'Arius')
+    .replace(/\bOsio\s+de\s+C[óo]rdoba\b/gi, 'Hosius of Cordoba')
+    .replace(/\bOsio\b/g, 'Hosius')
+    .replace(/\bNicene\s+Symbol\b/gi, 'Nicene Creed')
+    .replace(/\bSymbol\s+of\s+Nicaea\b/gi, 'Creed of Nicaea')
+    .replace(/\bDogmatic\s+Symbol\b/gi, 'Dogmatic Creed')
+    .replace(/\(Symbol\)/g, '(Creed)')
+    .replace(/\bconsubstantial\s+to\s+the\s+Father\b/gi, 'consubstantial with the Father')
+    .replace(/\b(?:generated|engendered),\s*not\s+made\b/gi, 'begotten, not made')
+    .replace(/(\d)\s*d\.\s*C\./gi, '$1 AD')
+    .replace(/(\d)\s*a\.\s*C\./gi, '$1 BC')
+    .replace(/\bHch\s+(\d)/g, 'Acts $1')
+    .replace(/\bG[áa]l\s+(\d)/g, 'Gal $1')
+    .replace(/\bG[ée]n\s+(\d)/g, 'Gen $1')
+    .replace(/\b[ÉE]x\s+(\d)/g, 'Exod $1')
+    .replace(/\bFlp\s+(\d)/g, 'Phil $1')
+    .replace(/\bMc\s+(\d)/g, 'Mark $1')
+    .replace(/\bLc\s+(\d)/g, 'Luke $1')
+    .replace(/\bJn\s+(\d)/g, 'John $1')
+    .replace(/\b([12])\s*Pe\s+(\d)/g, '$1 Pet $2')
     .replace(/\s+([,.;:?!])/g, '$1')
     .trim();
 }
