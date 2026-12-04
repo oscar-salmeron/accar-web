@@ -1,4 +1,104 @@
 const CACHE_SANTOS_EN = new Map();
+const CACHE_LIBROS_EN = new Map();
+const CACHE_PERSONAJES_EN = new Map();
+const CACHE_TEXTOS_EN = new Map();
+
+const LIBROS_CANON_EN = {
+  genesis: 'Genesis',
+  exodo: 'Exodus',
+  levitico: 'Leviticus',
+  numeros: 'Numbers',
+  deuteronomio: 'Deuteronomy',
+  josue: 'Joshua',
+  jueces: 'Judges',
+  rut: 'Ruth',
+  '1samuel': '1 Samuel',
+  '1_samuel': '1 Samuel',
+  '2samuel': '2 Samuel',
+  '2_samuel': '2 Samuel',
+  '1reyes': '1 Kings',
+  '1_reyes': '1 Kings',
+  '2reyes': '2 Kings',
+  '2_reyes': '2 Kings',
+  '1cronicas': '1 Chronicles',
+  '1_cronicas': '1 Chronicles',
+  '2cronicas': '2 Chronicles',
+  '2_cronicas': '2 Chronicles',
+  esdras: 'Ezra',
+  nehemias: 'Nehemiah',
+  tobias: 'Tobit',
+  judit: 'Judith',
+  ester: 'Esther',
+  '1macabeos': '1 Maccabees',
+  '1_macabeos': '1 Maccabees',
+  '2macabeos': '2 Maccabees',
+  '2_macabeos': '2 Maccabees',
+  job: 'Job',
+  salmos: 'Psalms',
+  proverbios: 'Proverbs',
+  eclesiastes: 'Ecclesiastes',
+  cantares: 'Song of Songs',
+  cantar: 'Song of Songs',
+  sabiduria: 'Wisdom',
+  eclesiastico: 'Sirach (Ecclesiasticus)',
+  siracida: 'Sirach (Ecclesiasticus)',
+  isaias: 'Isaiah',
+  jeremias: 'Jeremiah',
+  lamentaciones: 'Lamentations',
+  baruc: 'Baruch',
+  ezequiel: 'Ezekiel',
+  daniel: 'Daniel',
+  oseas: 'Hosea',
+  joel: 'Joel',
+  amos: 'Amos',
+  abdias: 'Obadiah',
+  jonas: 'Jonah',
+  miqueas: 'Micah',
+  nahum: 'Nahum',
+  habacuc: 'Habakkuk',
+  sofonias: 'Zephaniah',
+  ageo: 'Haggai',
+  zacarias: 'Zechariah',
+  malaquias: 'Malachi',
+  mateo: 'Matthew',
+  marcos: 'Mark',
+  lucas: 'Luke',
+  juan: 'John',
+  hechos: 'Acts of the Apostles',
+  romanos: 'Romans',
+  '1corintios': '1 Corinthians',
+  '1_corintios': '1 Corinthians',
+  '2corintios': '2 Corinthians',
+  '2_corintios': '2 Corinthians',
+  galatas: 'Galatians',
+  efesios: 'Ephesians',
+  filipenses: 'Philippians',
+  colosenses: 'Colossians',
+  '1tesalonicenses': '1 Thessalonians',
+  '1_tesalonicenses': '1 Thessalonians',
+  '2tesalonicenses': '2 Thessalonians',
+  '2_tesalonicenses': '2 Thessalonians',
+  '1timoteo': '1 Timothy',
+  '1_timoteo': '1 Timothy',
+  '2timoteo': '2 Timothy',
+  '2_timoteo': '2 Timothy',
+  tito: 'Titus',
+  filemon: 'Philemon',
+  hebreos: 'Hebrews',
+  santiago: 'James',
+  '1pedro': '1 Peter',
+  '1_pedro': '1 Peter',
+  '2pedro': '2 Peter',
+  '2_pedro': '2 Peter',
+  '1juan': '1 John',
+  '1_juan': '1 John',
+  '2juan': '2 John',
+  '2_juan': '2 John',
+  '3juan': '3 John',
+  '3_juan': '3 John',
+  judas: 'Jude',
+  apocalipsis: 'Revelation'
+};
 
 function limpiarEtiquetasHtmlTraducidas(str) {
   return String(str || '')
@@ -8,6 +108,7 @@ function limpiarEtiquetasHtmlTraducidas(str) {
       return `<${slash ? '/' : ''}${cleanTag}${attrs || ''}>`;
     })
     .replace(/&\s*nbsp\s*;/gi, ' ')
+    .replace(/\(\s*CIC\s+(\d+)/g, '(CCC $1')
     .replace(/\s+([,.;:?!])/g, '$1')
     .trim();
 }
@@ -34,7 +135,7 @@ function pulirNombreSantoEn(str) {
 async function traducirSegmentoGTX(texto) {
   if (!texto || !String(texto).trim()) return '';
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 5500);
+  const timer = setTimeout(() => controller.abort(), 6000);
   try {
     const params = new URLSearchParams();
     params.append('q', String(texto));
@@ -71,68 +172,191 @@ async function traducirSegmentoGTX(texto) {
 async function traducirTextoLargo(texto) {
   const limpio = String(texto || '').trim();
   if (!limpio) return '';
+  if (CACHE_TEXTOS_EN.has(limpio)) return CACHE_TEXTOS_EN.get(limpio);
+
+  let resultado = '';
   if (limpio.length <= 3600) {
-    return (await traducirSegmentoGTX(limpio)) || limpio;
+    resultado = (await traducirSegmentoGTX(limpio)) || limpio;
+  } else {
+    const parrafos = limpio.split(/\n\s*\n/);
+    const bloques = [];
+    let actual = '';
+
+    for (const p of parrafos) {
+      if ((actual + '\n\n' + p).length > 3400 && actual) {
+        bloques.push(actual);
+        actual = p;
+      } else {
+        actual = actual ? `${actual}\n\n${p}` : p;
+      }
+    }
+    if (actual) bloques.push(actual);
+
+    const traducidos = await Promise.all(bloques.map((b) => traducirSegmentoGTX(b)));
+    resultado = traducidos.map((t, i) => t || bloques[i]).join('\n\n');
   }
 
-  const parrafos = limpio.split(/\n\s*\n/);
-  const bloques = [];
-  let actual = '';
+  if (resultado && resultado !== limpio && CACHE_TEXTOS_EN.size < 4000) {
+    CACHE_TEXTOS_EN.set(limpio, resultado);
+  }
+  return resultado;
+}
 
-  for (const p of parrafos) {
-    if ((actual + '\n\n' + p).length > 3400 && actual) {
-      bloques.push(actual);
-      actual = p;
-    } else {
-      actual = actual ? `${actual}\n\n${p}` : p;
+async function traducirChunkUnido(valores) {
+  if (!valores.length) return [];
+  if (valores.length === 1) {
+    return [(await traducirTextoLargo(valores[0])) || valores[0]];
+  }
+
+  const SEP = '\n\n[[9482]]\n\n';
+  const unido = valores.join(SEP);
+  const resUnido = await traducirSegmentoGTX(unido);
+
+  if (resUnido) {
+    const partes = resUnido.split(/\s*\[\s*\[\s*9482\s*\]\s*\]\s*/);
+    if (partes.length === valores.length) {
+      return partes.map((p, idx) => p.trim() || valores[idx]);
     }
   }
-  if (actual) bloques.push(actual);
 
-  const traducidos = await Promise.all(bloques.map((b) => traducirSegmentoGTX(b)));
-  return traducidos.map((t, i) => t || bloques[i]).join('\n\n');
+  return Promise.all(valores.map(async (v) => (await traducirTextoLargo(v)) || v));
 }
 
 async function traducirListaTextos(lista) {
   if (!Array.isArray(lista) || lista.length === 0) return [];
   const limpios = lista.map((x) => String(x || '').trim());
-  const indicesNoVacios = [];
-  const valoresNoVacios = [];
+  const salida = [...limpios];
+
+  const pendientesIdx = [];
+  const pendientesVal = [];
 
   limpios.forEach((val, idx) => {
-    if (val) {
-      indicesNoVacios.push(idx);
-      valoresNoVacios.push(val);
+    if (!val) return;
+    if (CACHE_TEXTOS_EN.has(val)) {
+      salida[idx] = CACHE_TEXTOS_EN.get(val);
+    } else {
+      pendientesIdx.push(idx);
+      pendientesVal.push(val);
     }
   });
 
-  if (valoresNoVacios.length === 0) return limpios;
+  if (pendientesVal.length === 0) return salida;
 
-  const SEP = '\n\n[[9482]]\n\n';
-  const unido = valoresNoVacios.join(SEP);
+  const chunksVal = [];
+  const chunksIdx = [];
+  let actualVal = [];
+  let actualIdx = [];
+  let largoActual = 0;
 
-  let traducidos = [];
-  if (unido.length <= 3500) {
-    const resUnido = await traducirSegmentoGTX(unido);
-    if (resUnido) {
-      const partes = resUnido.split(/\s*\[\s*\[\s*9482\s*\]\s*\]\s*/);
-      if (partes.length === valoresNoVacios.length) {
-        traducidos = partes.map((p) => p.trim());
+  for (let i = 0; i < pendientesVal.length; i++) {
+    const txt = pendientesVal[i];
+    const extra = txt.length + 14;
+    if (actualVal.length > 0 && (largoActual + extra > 2800 || actualVal.length >= 25)) {
+      chunksVal.push(actualVal);
+      chunksIdx.push(actualIdx);
+      actualVal = [];
+      actualIdx = [];
+      largoActual = 0;
+    }
+    actualVal.push(txt);
+    actualIdx.push(pendientesIdx[i]);
+    largoActual += extra;
+  }
+
+  if (actualVal.length > 0) {
+    chunksVal.push(actualVal);
+    chunksIdx.push(actualIdx);
+  }
+
+  const resultadosChunks = await Promise.all(chunksVal.map((c) => traducirChunkUnido(c)));
+
+  resultadosChunks.forEach((tradChunk, cIdx) => {
+    tradChunk.forEach((textoTrad, i) => {
+      const origIdx = chunksIdx[cIdx][i];
+      const origTxt = chunksVal[cIdx][i];
+      const finalTxt = textoTrad || origTxt;
+      salida[origIdx] = finalTxt;
+      if (finalTxt && finalTxt !== origTxt && CACHE_TEXTOS_EN.size < 4000) {
+        CACHE_TEXTOS_EN.set(origTxt, finalTxt);
       }
-    }
-  }
-
-  if (traducidos.length !== valoresNoVacios.length) {
-    traducidos = await Promise.all(
-      valoresNoVacios.map(async (v) => (await traducirTextoLargo(v)) || v)
-    );
-  }
-
-  const salida = [...limpios];
-  indicesNoVacios.forEach((origIdx, i) => {
-    salida[origIdx] = traducidos[i] || valoresNoVacios[i];
+    });
   });
+
   return salida;
+}
+
+async function traducirArregloTest(testArr) {
+  if (!Array.isArray(testArr) || testArr.length === 0) return [];
+
+  const plano = [];
+  const mapa = [];
+
+  testArr.forEach((q) => {
+    const opciones = Array.isArray(q?.opciones)
+      ? q.opciones
+      : Array.isArray(q?.options)
+      ? q.options
+      : [];
+
+    const idxPregunta = plano.length;
+    plano.push(String(q?.pregunta || q?.question || ''));
+
+    const idxJust = plano.length;
+    plano.push(String(q?.justificacion || ''));
+
+    const idxOpciones = opciones.map((opt) => {
+      const pos = plano.length;
+      plano.push(String(opt || ''));
+      return pos;
+    });
+
+    mapa.push({
+      correcta: q?.correcta !== undefined ? q.correcta : q?.correct,
+      idxPregunta,
+      idxJust,
+      idxOpciones
+    });
+  });
+
+  const traducidos = await traducirListaTextos(plano);
+
+  return mapa.map((m) => ({
+    pregunta: traducidos[m.idxPregunta] || plano[m.idxPregunta],
+    opciones: m.idxOpciones.map((pos) => traducidos[pos] || plano[pos]),
+    correcta: m.correcta,
+    justificacion: traducidos[m.idxJust] || plano[m.idxJust]
+  }));
+}
+
+function firestoreValueToJs(val) {
+  if (!val || typeof val !== 'object') return null;
+  if ('stringValue' in val) return val.stringValue;
+  if ('integerValue' in val) return Number(val.integerValue);
+  if ('doubleValue' in val) return Number(val.doubleValue);
+  if ('booleanValue' in val) return Boolean(val.booleanValue);
+  if ('nullValue' in val) return null;
+  if ('arrayValue' in val) {
+    const arr = val.arrayValue?.values;
+    return Array.isArray(arr) ? arr.map(firestoreValueToJs) : [];
+  }
+  if ('mapValue' in val) {
+    const f = val.mapValue?.fields || {};
+    const out = {};
+    for (const k of Object.keys(f)) {
+      out[k] = firestoreValueToJs(f[k]);
+    }
+    return out;
+  }
+  return null;
+}
+
+function firestoreDocToJs(docData) {
+  const fields = docData?.fields || {};
+  const out = {};
+  for (const k of Object.keys(fields)) {
+    out[k] = firestoreValueToJs(fields[k]);
+  }
+  return out;
 }
 
 function extraerString(fields, key) {
@@ -160,7 +384,6 @@ async function construirTraduccionSanto(id, fields) {
   const leccionesEs = extraerArrayStrings(fields, 'lecciones');
   const adicionalesEs = extraerArrayStrings(fields, 'santos_adicionales').map(prepararNombreSantoEs);
 
-  // Respetar campos en inglés si algún documento en Firestore ya los tuviera cargados manualmente
   const nombreManual = extraerString(fields, 'nombre_completo_en') || extraerString(fields, 'nombre_en');
   const patronazgoManual = extraerString(fields, 'patronazgo_en');
   const biografiaManual = extraerString(fields, 'biografia_en');
@@ -205,8 +428,122 @@ async function construirTraduccionSanto(id, fields) {
   return resultado;
 }
 
+async function construirTraduccionLibro(id, docJs) {
+  if (CACHE_LIBROS_EN.has(id)) {
+    return CACHE_LIBROS_EN.get(id);
+  }
+
+  const ft = docJs.ficha_tecnica || {};
+  const claveLibro = String(id || '').toLowerCase();
+  const tituloCanon = LIBROS_CANON_EN[claveLibro] || '';
+
+  const [cortos, contextoEn, exegesisEn, tipologicoEn, liturgicoEn, versiculosEn, testEn] = await Promise.all([
+    traducirListaTextos([
+      tituloCanon ? '' : String(docJs.titulo || ''),
+      String(docJs.subtitulo_corto || ''),
+      String(ft.autoria || ''),
+      String(ft.fecha || ''),
+      String(ft.destinatarios || ''),
+      String(ft.generos || '')
+    ]),
+    traducirTextoLargo(docJs.contexto_proposito || ''),
+    traducirTextoLargo(docJs.exegesis_hermeneutica || ''),
+    traducirTextoLargo(docJs.sentido_tipologico || ''),
+    traducirTextoLargo(docJs.uso_liturgico || ''),
+    traducirTextoLargo(docJs.versiculos_clave || ''),
+    traducirArregloTest(docJs.test || [])
+  ]);
+
+  const resultado = {
+    id,
+    titulo: tituloCanon || cortos[0] || docJs.titulo || '',
+    subtitulo_corto: cortos[1] || docJs.subtitulo_corto || '',
+    ficha_tecnica: {
+      autoria: cortos[2] || ft.autoria || '',
+      fecha: cortos[3] || ft.fecha || '',
+      destinatarios: cortos[4] || ft.destinatarios || '',
+      generos: cortos[5] || ft.generos || ''
+    },
+    contexto_proposito: contextoEn || docJs.contexto_proposito || '',
+    exegesis_hermeneutica: exegesisEn || docJs.exegesis_hermeneutica || '',
+    sentido_tipologico: tipologicoEn || docJs.sentido_tipologico || '',
+    uso_liturgico: liturgicoEn || docJs.uso_liturgico || '',
+    versiculos_clave: versiculosEn || docJs.versiculos_clave || '',
+    test: testEn
+  };
+
+  CACHE_LIBROS_EN.set(id, resultado);
+  return resultado;
+}
+
+async function construirTraduccionPersonaje(id, docJs) {
+  if (CACHE_PERSONAJES_EN.has(id)) {
+    return CACHE_PERSONAJES_EN.get(id);
+  }
+
+  const ft = docJs.ficha_tecnica || {};
+
+  const [cortos, relatoEn, importanciaEn, testEn] = await Promise.all([
+    traducirListaTextos([
+      String(docJs.nombre || ''),
+      String(docJs.titulo || ''),
+      String(docJs.subtitulo || ''),
+      String(ft.nombre || ''),
+      String(ft.significado || ''),
+      String(ft.linaje || ''),
+      String(ft.referencia || '')
+    ]),
+    traducirTextoLargo(docJs.relato_biblico || ''),
+    traducirTextoLargo(docJs.importancia_teologica || ''),
+    traducirArregloTest(docJs.test || [])
+  ]);
+
+  const resultado = {
+    id,
+    nombre: cortos[0] || docJs.nombre || '',
+    titulo: cortos[1] || docJs.titulo || cortos[0] || '',
+    subtitulo: cortos[2] || docJs.subtitulo || '',
+    ficha_tecnica: {
+      nombre: cortos[3] || ft.nombre || '',
+      significado: cortos[4] || ft.significado || '',
+      linaje: cortos[5] || ft.linaje || '',
+      referencia: cortos[6] || ft.referencia || ''
+    },
+    relato_biblico: relatoEn || docJs.relato_biblico || '',
+    importancia_teologica: importanciaEn || docJs.importancia_teologica || '',
+    test: testEn
+  };
+
+  CACHE_PERSONAJES_EN.set(id, resultado);
+  return resultado;
+}
+
+async function leerBodyJson(req) {
+  if (req.body && typeof req.body === 'object') return req.body;
+  if (typeof req.body === 'string' && req.body.trim()) {
+    try {
+      return JSON.parse(req.body);
+    } catch (_) {
+      return {};
+    }
+  }
+  const chunks = [];
+  for await (const chunk of req) {
+    chunks.push(typeof chunk === 'string' ? Buffer.from(chunk) : chunk);
+  }
+  if (!chunks.length) return {};
+  try {
+    return JSON.parse(Buffer.concat(chunks).toString('utf8'));
+  } catch (_) {
+    return {};
+  }
+}
+
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
   }
@@ -214,13 +551,31 @@ export default async function handler(req, res) {
   const BASE_URL = 'https://www.apologeticaccar.com';
   const PROJECT_ID = 'accar-web';
 
-  const rawId = req.query?.id || '';
-  const id = String(rawId).replace(/[^a-zA-Z0-9_-]/g, '');
   const formatParam = String(req.query?.format || '').toLowerCase();
+  const tipoParam = String(req.query?.tipo || 'santo').toLowerCase();
   const langParam = String(req.query?.lang || 'es').toLowerCase() === 'en' ? 'en' : 'es';
 
   // =========================================================
-  // MODO 1: API JSON DE TRADUCCIÓN HAGIOGRÁFICA (ES -> EN)
+  // MODO 0: TRADUCCIÓN POR LOTES (POST ?format=translate)
+  // =========================================================
+  if (req.method === 'POST' && formatParam === 'translate') {
+    try {
+      const body = await leerBodyJson(req);
+      const texts = Array.isArray(body?.texts) ? body.texts.slice(0, 250) : [];
+      const translations = await traducirListaTextos(texts);
+      res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=2592000');
+      return res.status(200).json({ translations });
+    } catch (err) {
+      console.error('Error en traducción por lotes:', err.message);
+      return res.status(500).json({ error: 'Error traduciendo lote de textos' });
+    }
+  }
+
+  const rawId = req.query?.id || '';
+  const id = String(rawId).replace(/[^a-zA-Z0-9_-]/g, '');
+
+  // =========================================================
+  // MODO 1: API JSON DE TRADUCCIÓN DOCTRINAL / HAGIOGRÁFICA
   // =========================================================
   if (formatParam === 'json') {
     if (!id) {
@@ -228,6 +583,41 @@ export default async function handler(req, res) {
     }
 
     try {
+      // 1A. Libro del Canon Bíblico
+      if (tipoParam === 'libro') {
+        if (CACHE_LIBROS_EN.has(id)) {
+          res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=2592000, stale-while-revalidate=2592000');
+          return res.status(200).json(CACHE_LIBROS_EN.get(id));
+        }
+
+        const libroUrl = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/canon_biblico/libros/registros/${encodeURIComponent(id)}`;
+        const resp = await fetch(libroUrl);
+        if (!resp.ok) return res.status(404).json({ error: 'Libro no encontrado' });
+
+        const docData = await resp.json();
+        const traduccion = await construirTraduccionLibro(id, firestoreDocToJs(docData));
+        res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=2592000, stale-while-revalidate=2592000');
+        return res.status(200).json(traduccion);
+      }
+
+      // 1B. Personaje Bíblico
+      if (tipoParam === 'personaje') {
+        if (CACHE_PERSONAJES_EN.has(id)) {
+          res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=2592000, stale-while-revalidate=2592000');
+          return res.status(200).json(CACHE_PERSONAJES_EN.get(id));
+        }
+
+        const persUrl = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/directorio_biblico/personajes/registros/${encodeURIComponent(id)}`;
+        const resp = await fetch(persUrl);
+        if (!resp.ok) return res.status(404).json({ error: 'Personaje no encontrado' });
+
+        const docData = await resp.json();
+        const traduccion = await construirTraduccionPersonaje(id, firestoreDocToJs(docData));
+        res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=2592000, stale-while-revalidate=2592000');
+        return res.status(200).json(traduccion);
+      }
+
+      // 1C. Santo del Día / Santoral
       if (langParam === 'en' && CACHE_SANTOS_EN.has(id)) {
         res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=2592000, stale-while-revalidate=2592000');
         return res.status(200).json(CACHE_SANTOS_EN.get(id));
@@ -247,8 +637,8 @@ export default async function handler(req, res) {
       res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=2592000, stale-while-revalidate=2592000');
       return res.status(200).json(traduccion);
     } catch (err) {
-      console.error('Error traduciendo ficha del santo:', err.message);
-      return res.status(500).json({ error: 'No fue posible traducir la ficha del santo' });
+      console.error('Error traduciendo documento:', err.message);
+      return res.status(500).json({ error: 'No fue posible traducir el documento solicitado' });
     }
   }
 
