@@ -274,13 +274,15 @@
   align-items: center;
 }
 
-#app-santoral.accar-santo-ficha .accar-santo-portrait img {
+#app-santoral.accar-santo-ficha .accar-santo-portrait img,
+#app-santoral.accar-santo-ficha .accar-santo-portrait video {
   max-width: 100%;
   width: auto;
   height: auto;
   max-height: 350px;
   border-radius: 14px;
   object-fit: contain;
+  display: block;
   filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.86));
 }
 
@@ -395,6 +397,50 @@
 #app-santoral.accar-santo-ficha .accar-santo-article strong {
   color: #eed076;
   font-weight: 700;
+}
+
+/* ===== CLAVES E ICONOGRAFÍA DEL RETRATO ===== */
+#app-santoral.accar-santo-ficha .accar-iconografia-box {
+  margin: 8px 0 6px;
+  padding: 22px 24px;
+  border-radius: 16px;
+  border: 1px solid rgba(212, 175, 55, 0.32);
+  background: linear-gradient(180deg, rgba(212, 175, 55, 0.07) 0%, rgba(3, 8, 22, 0.62) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 238, 186, 0.10);
+}
+
+#app-santoral.accar-santo-ficha .accar-iconografia-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+#app-santoral.accar-santo-ficha .accar-iconografia-list li {
+  position: relative;
+  padding: 2px 0 13px 28px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+  color: #efe5cc;
+  font-size: 1.01rem;
+  line-height: 1.74;
+  text-align: left;
+}
+
+#app-santoral.accar-santo-ficha .accar-iconografia-list li:last-child {
+  padding-bottom: 2px;
+  border-bottom: none;
+}
+
+#app-santoral.accar-santo-ficha .accar-iconografia-list li::before {
+  content: "✦";
+  position: absolute;
+  left: 2px;
+  top: 3px;
+  color: #d4af37;
+  font-size: 0.92rem;
+  line-height: 1.65;
 }
 
 /* ===== RELICARIO DE LA FRASE ESPIRITUAL ===== */
@@ -578,7 +624,8 @@
     width: 100%;
   }
 
-  #app-santoral.accar-santo-ficha .accar-santo-portrait img {
+  #app-santoral.accar-santo-ficha .accar-santo-portrait img,
+  #app-santoral.accar-santo-ficha .accar-santo-portrait video {
     max-height: 280px;
   }
 
@@ -601,6 +648,10 @@
 
   #app-santoral.accar-santo-ficha .accar-santo-section-title {
     font-size: 1.18rem;
+  }
+
+  #app-santoral.accar-santo-ficha .accar-iconografia-box {
+    padding: 18px 16px;
   }
 
   #app-santoral.accar-santo-ficha .accar-santo-quote {
@@ -682,9 +733,9 @@ window.navegarDesdeSanto = function(vista, mesRetorno = null) {
   loadView(vista);
 };
 
-function normalizarImagenSanto(ruta) {
+function normalizarRutaRecurso(ruta) {
   if (!ruta) return "";
-  let limpia = ruta.trim();
+  let limpia = String(ruta).trim();
   if (limpia.startsWith("../../")) limpia = "/" + limpia.slice(6);
   else if (limpia.startsWith("../")) limpia = "/" + limpia.slice(3);
   else if (!limpia.startsWith("/") && !limpia.startsWith("http://") && !limpia.startsWith("https://")) {
@@ -810,6 +861,9 @@ function renderizarFichaSanto(data) {
     ? (data.oracion_en || data.oracion || "")
     : (data.oracion || "");
 
+  const listaIconografia = (en && Array.isArray(data.iconografia_en) && data.iconografia_en.length)
+    ? data.iconografia_en
+    : data.iconografia;
   const listaLecciones = (en && Array.isArray(data.lecciones_en) && data.lecciones_en.length)
     ? data.lecciones_en
     : data.lecciones;
@@ -823,6 +877,10 @@ function renderizarFichaSanto(data) {
     ? `<a href="/ver/santoral" onclick="event.preventDefault(); window.navegarDesdeSanto('views/santos/inicio-santos.html', '${infoFecha.mesEs}');">${en ? infoFecha.mesEn : infoFecha.mesEs}</a> <span class="accar-bc-sep">›</span>`
     : "";
 
+  const iconografiaHTML = Array.isArray(listaIconografia) && listaIconografia.length
+    ? listaIconografia.map(item => `<li>${formatearLeccion(item)}</li>`).join("")
+    : "";
+
   const leccionesHTML = Array.isArray(listaLecciones) && listaLecciones.length
     ? listaLecciones.map(lec => `<li>${formatearLeccion(lec)}</li>`).join("")
     : "";
@@ -831,7 +889,20 @@ function renderizarFichaSanto(data) {
     ? listaAdicionales.map(santo => `<li>${santo}</li>`).join("")
     : "";
 
-  const imgPath = normalizarImagenSanto(data.imagen);
+  const imgPath = normalizarRutaRecurso(data.imagen);
+  const videoPath = normalizarRutaRecurso(data.video);
+
+  const retratoHTML = videoPath
+    ? `
+      <div class="accar-santo-portrait">
+        <video src="${videoPath}" ${imgPath ? `poster="${imgPath}"` : ""} autoplay loop muted playsinline preload="metadata" aria-label="${nombreMostrar}"></video>
+      </div>`
+    : (imgPath
+      ? `
+      <div class="accar-santo-portrait">
+        <img src="${imgPath}" alt="${nombreMostrar}" onerror="this.onerror=null; this.parentElement.style.display='none';">
+      </div>`
+      : "");
 
   document.title = `${nombreMostrar || (en ? "Saint of the Day" : "Santo del Día")} | ACCAR`;
 
@@ -848,10 +919,7 @@ function renderizarFichaSanto(data) {
     </div>
 
     <header class="accar-santo-hero">
-      ${imgPath ? `
-      <div class="accar-santo-portrait">
-        <img src="${imgPath}" alt="${nombreMostrar}" onerror="this.onerror=null; this.parentElement.style.display='none';">
-      </div>` : ""}
+      ${retratoHTML}
 
       <div class="accar-santo-head">
         ${infoFecha.fechaMostrar ? `<div class="accar-santo-kicker"><span>✠</span><span>${infoFecha.fechaMostrar}</span><span>✠</span></div>` : ""}
@@ -866,6 +934,12 @@ function renderizarFichaSanto(data) {
       <div class="accar-santo-prose">
         ${formatearProsaSagrada(biografiaMostrar)}
       </div>
+
+      ${iconografiaHTML ? `
+      <h2 class="accar-santo-section-title">${en ? "Iconography of the Portrait" : "Iconografía del Retrato"}</h2>
+      <div class="accar-iconografia-box">
+        <ul class="accar-iconografia-list">${iconografiaHTML}</ul>
+      </div>` : ""}
 
       ${fraseMostrar ? `
       <blockquote class="accar-santo-quote">
@@ -900,6 +974,24 @@ function renderizarFichaSanto(data) {
       <ul class="accar-santos-adicionales">${santosAdicionalesHTML}</ul>` : ""}
     </div>
   `;
+
+  // Respaldo automático a imagen fija si el video de una Solemnidad no logra cargar
+  const videoEl = container.querySelector(".accar-santo-portrait video");
+  if (videoEl) {
+    videoEl.addEventListener("error", () => {
+      const wrap = videoEl.parentElement;
+      if (!wrap) return;
+      if (imgPath) {
+        const imgFallback = document.createElement("img");
+        imgFallback.src = imgPath;
+        imgFallback.alt = nombreMostrar;
+        imgFallback.onerror = () => { wrap.style.display = "none"; };
+        wrap.replaceChildren(imgFallback);
+      } else {
+        wrap.style.display = "none";
+      }
+    });
+  }
 }
 
 async function alCambiarIdiomaSanto() {
