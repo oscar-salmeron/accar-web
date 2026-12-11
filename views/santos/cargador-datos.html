@@ -8,16 +8,17 @@
         body {
             background-color: #050b1a; color: #f5f2eb; font-family: Arial, sans-serif;
             display: flex; flex-direction: column; align-items: center; justify-content: center;
-            height: 100vh; margin: 0; text-align: center;
+            min-height: 100vh; margin: 0; padding: 20px; box-sizing: border-box; text-align: center;
         }
         .container {
             background: rgba(11, 22, 48, 0.8); border: 1px solid #D4AF37;
             padding: 40px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-            width: 80%; max-width: 800px;
+            width: 100%; max-width: 800px; box-sizing: border-box;
         }
         h1 { color: #D4AF37; margin-top: 0; }
+        .subtitulo { color: #cbd5e1; font-size: 14px; margin-top: -8px; margin-bottom: 20px; }
         textarea {
-            width: 100%; height: 300px; margin-bottom: 20px;
+            width: 100%; height: 320px; margin-bottom: 20px;
             background-color: #1a2642; color: #f5f2eb; border: 1px solid #D4AF37;
             border-radius: 8px; padding: 15px; font-family: monospace; font-size: 14px;
             resize: vertical; box-sizing: border-box;
@@ -28,19 +29,20 @@
             text-transform: uppercase; transition: all 0.3s ease;
         }
         button:hover { background-color: #ffffff; transform: translateY(-2px); }
-        #mensaje { margin-top: 20px; font-size: 18px; font-weight: bold; }
+        button:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+        #mensaje { margin-top: 20px; font-size: 16px; font-weight: bold; line-height: 1.5; }
         .exito { color: #4ade80; } .error { color: #f87171; }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <h1>Subir Santo al Santoral</h1>
-        <p>Pega aquí el bloque JSON del santo (ej: San Óscar Romero) y presiona subir.</p>
+        <h1>Subir o Actualizar Santo</h1>
+        <p class="subtitulo">Acepta fichas completas o actualizaciones parciales (como <code>iconografia</code> o <code>video</code>) sin borrar datos existentes.</p>
         
-        <textarea id="jsonInput" placeholder="Pega el objeto JSON del santo aquí..."></textarea>
+        <textarea id="jsonInput" placeholder="Pega el objeto JSON del santo (o varios santos) aquí..."></textarea>
         <br>
-        <button id="btnSubir">Subir Santo a la Base de Datos</button>
+        <button id="btnSubir">Guardar en Firestore</button>
         
         <div id="mensaje"></div>
     </div>
@@ -76,21 +78,34 @@
             }
 
             btnSubir.disabled = true;
-            btnSubir.innerText = "Subiendo a Firestore...";
+            btnSubir.innerText = "Guardando en Firestore...";
             mensajeDiv.innerHTML = "";
 
             try {
-                let datos = JSON.parse(textoEntrada);
-                
-                let contador = 0;
+                const datos = JSON.parse(textoEntrada);
 
-                for (const [id, datosSanto] of Object.entries(datos)) {
+                if (!datos || typeof datos !== 'object' || Array.isArray(datos)) {
+                    throw new Error("El JSON debe ser un objeto con el formato { \"id-del-santo\": { ... } }.");
+                }
+
+                const entradas = Object.entries(datos);
+                if (entradas.length === 0) {
+                    throw new Error("El objeto JSON está vacío.");
+                }
+
+                const idsGuardados = [];
+
+                for (const [id, datosSanto] of entradas) {
+                    if (!datosSanto || typeof datosSanto !== 'object' || Array.isArray(datosSanto)) {
+                        throw new Error(`El contenido para "${id}" no es un objeto válido.`);
+                    }
                     const docRef = doc(db, 'santos', id);
-                    await setDoc(docRef, datosSanto);
-                    contador++;
+                    // merge: true crea el santo si es nuevo o agrega/actualiza solo los campos enviados si ya existe
+                    await setDoc(docRef, datosSanto, { merge: true });
+                    idsGuardados.push(id);
                 }
                 
-                mensajeDiv.innerHTML = `¡Éxito! ${contador} santo(s) guardado(s) correctamente.`;
+                mensajeDiv.innerHTML = `¡Éxito! ${idsGuardados.length} santo(s) guardado(s)/actualizado(s):<br><small>${idsGuardados.join(', ')}</small>`;
                 mensajeDiv.className = "exito";
                 btnSubir.innerText = "Subir otro santo";
                 btnSubir.disabled = false;
@@ -100,9 +115,9 @@
                 console.error("Error detallado: ", error);
                 
                 if (error instanceof SyntaxError) {
-                    mensajeDiv.innerHTML = "Error de formato JSON. Verifica el texto pegado.";
+                    mensajeDiv.innerHTML = "Error de formato JSON. Verifica que las llaves y comillas estén bien cerradas.";
                 } else {
-                    mensajeDiv.innerHTML = "Error de Firebase: " + error.message;
+                    mensajeDiv.innerHTML = "Error: " + error.message;
                 }
                 
                 mensajeDiv.className = "error";
