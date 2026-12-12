@@ -286,6 +286,88 @@
   filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.86));
 }
 
+/* ===== MARCO ATMOSFÉRICO EXCLUSIVO PARA SOLEMNIDADES (3D + LUZ + PARTÍCULAS) ===== */
+#app-santoral.accar-santo-ficha .accar-solemnidad-marco {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 2px solid rgba(212, 175, 55, 0.85);
+  box-shadow:
+    0 18px 36px rgba(0, 0, 0, 0.72),
+    0 0 28px rgba(212, 175, 55, 0.34),
+    inset 0 0 18px rgba(255, 232, 160, 0.16);
+}
+
+#app-santoral.accar-santo-ficha .accar-solemnidad-marco img {
+  position: relative;
+  z-index: 1;
+  border-radius: 0;
+  filter: none;
+}
+
+#app-santoral.accar-santo-ficha .accar-solemnidad-marco::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    rgba(255, 230, 150, 0.20) 0%,
+    rgba(255, 204, 98, 0.07) 46%,
+    transparent 74%
+  );
+  animation: accarResplandorSacro 7s ease-in-out infinite alternate;
+}
+
+#app-santoral.accar-santo-ficha .accar-solemnidad-marco::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  pointer-events: none;
+  z-index: 3;
+  background: linear-gradient(
+    115deg,
+    transparent 42%,
+    rgba(255, 242, 196, 0.16) 50%,
+    transparent 58%
+  );
+  transform: translateX(-65%);
+  animation: accarHazSolemnidad 11s ease-in-out infinite;
+}
+
+#app-santoral.accar-santo-ficha .accar-solemnidad-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+@keyframes accarResplandorSacro {
+  0%   { opacity: 0.42; transform: scale(0.98); }
+  100% { opacity: 1;    transform: scale(1.03); }
+}
+
+@keyframes accarHazSolemnidad {
+  0%, 20%   { transform: translateX(-65%); opacity: 0; }
+  45%       { opacity: 0.85; }
+  75%, 100% { transform: translateX(65%);  opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #app-santoral.accar-santo-ficha .accar-solemnidad-marco::before,
+  #app-santoral.accar-santo-ficha .accar-solemnidad-marco::after {
+    animation: none;
+  }
+}
+
 #app-santoral.accar-santo-ficha .accar-santo-head {
   position: relative;
   z-index: 2;
@@ -835,6 +917,175 @@ let cachedSantoData = null;
 let estadoCargaSanto = "loading";
 let renderToken = 0;
 
+const SOLEMNIDADES_IDS = new Set([
+  "nuestra-senora-de-guadalupe",
+  "virgen-de-guadalupe",
+  "santa-maria-de-guadalupe",
+  "cristo-rey",
+  "jesucristo-rey-del-universo",
+  "inmaculada-concepcion",
+  "inmaculada-concepcion-de-maria",
+  "inmaculada-concepcion-de-la-virgen-maria",
+  "natividad-del-senor",
+  "navidad",
+  "santa-maria-madre-de-dios",
+  "epifania-del-senor",
+  "epifania",
+  "san-jose",
+  "san-jose-esposo-de-la-virgen-maria",
+  "anunciacion-del-senor",
+  "natividad-de-san-juan-bautista",
+  "santos-pedro-y-pablo",
+  "san-pedro-y-san-pablo",
+  "asuncion-de-la-virgen-maria",
+  "asuncion-de-maria",
+  "todos-los-santos",
+  "sagrado-corazon-de-jesus",
+  "corpus-christi",
+  "santisima-trinidad",
+  "pentecostes",
+  "ascension-del-senor",
+  "pascua-de-resurreccion",
+  "domingo-de-resurreccion"
+]);
+
+function normalizarTextoSolemnidad(txt = "") {
+  return String(txt).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+}
+
+async function obtenerIndiceSantoralSeguro() {
+  if (window.__accarSantoralIndexCache) return window.__accarSantoralIndexCache;
+  try {
+    const res = await fetch("/assets/data/santoral-index.json");
+    if (res.ok) {
+      const json = await res.json();
+      window.__accarSantoralIndexCache = json;
+      return json;
+    }
+  } catch (_) {}
+  return null;
+}
+
+function esSolemnidadActual(id, data) {
+  const idNorm = normalizarTextoSolemnidad(id);
+  if (data) {
+    if (data.solemnidad === true) return true;
+    const rangoDoc = normalizarTextoSolemnidad(data.rango || data.grado || "");
+    if (rangoDoc.includes("solemnidad")) return true;
+  }
+
+  const indexCache = window.__accarSantoralIndexCache;
+  if (indexCache && typeof indexCache === "object") {
+    const entrada = Object.values(indexCache).find(
+      item => item && normalizarTextoSolemnidad(item.id) === idNorm
+    );
+    if (entrada) {
+      if (entrada.solemnidad === true) return true;
+      const rangoIdx = normalizarTextoSolemnidad(entrada.rango || entrada.grado || entrada.tipo || "");
+      if (rangoIdx.includes("solemnidad")) return true;
+    }
+  }
+
+  return SOLEMNIDADES_IDS.has(idNorm);
+}
+
+function detenerParticulasSolemnidad() {
+  if (window.__accarSolemnidadRafId) {
+    cancelAnimationFrame(window.__accarSolemnidadRafId);
+    window.__accarSolemnidadRafId = null;
+  }
+  if (window.__accarSolemnidadObserver) {
+    window.__accarSolemnidadObserver.disconnect();
+    window.__accarSolemnidadObserver = null;
+  }
+}
+
+function iniciarParticulasSolemnidad(marco) {
+  detenerParticulasSolemnidad();
+  if (!marco) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const canvas = document.createElement("canvas");
+  canvas.className = "accar-solemnidad-canvas";
+  marco.appendChild(canvas);
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const particulas = [];
+  const total = 24;
+
+  function crearParticula(inicial = false) {
+    const w = canvas.width || 240;
+    const h = canvas.height || 350;
+    return {
+      x: Math.random() * w,
+      y: inicial ? Math.random() * h : h + 10,
+      r: 0.9 + Math.random() * 1.8,
+      vy: 0.14 + Math.random() * 0.26,
+      vx: (Math.random() - 0.5) * 0.14,
+      alpha: 0.22 + Math.random() * 0.52,
+      fase: Math.random() * Math.PI * 2
+    };
+  }
+
+  function ajustarTamano() {
+    const w = marco.clientWidth;
+    const h = marco.clientHeight;
+    if (w > 0 && h > 0) {
+      canvas.width = w;
+      canvas.height = h;
+      if (!particulas.length) {
+        for (let i = 0; i < total; i++) particulas.push(crearParticula(true));
+      }
+    }
+  }
+
+  const img = marco.querySelector("img");
+  if (img && !img.complete) {
+    img.addEventListener("load", ajustarTamano, { once: true });
+  }
+  ajustarTamano();
+
+  if (typeof ResizeObserver === "function") {
+    const obs = new ResizeObserver(ajustarTamano);
+    obs.observe(marco);
+    window.__accarSolemnidadObserver = obs;
+  }
+
+  function animar() {
+    if (!canvas.isConnected || !document.getElementById("app-santoral")) {
+      detenerParticulasSolemnidad();
+      return;
+    }
+
+    if (canvas.width > 0 && canvas.height > 0) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const p of particulas) {
+        p.y -= p.vy;
+        p.fase += 0.015;
+        p.x += p.vx + Math.sin(p.fase) * 0.12;
+
+        const brillo = p.alpha * (0.65 + 0.35 * Math.sin(p.fase * 1.4));
+        const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.5);
+        grad.addColorStop(0, `rgba(255, 244, 200, ${brillo})`);
+        grad.addColorStop(0.5, `rgba(235, 190, 85, ${brillo * 0.45})`);
+        grad.addColorStop(1, "rgba(235, 190, 85, 0)");
+
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r * 2.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (p.y < -12) Object.assign(p, crearParticula(false));
+      }
+    }
+
+    window.__accarSolemnidadRafId = requestAnimationFrame(animar);
+  }
+
+  window.__accarSolemnidadRafId = requestAnimationFrame(animar);
+}
+
 function renderizarFichaSanto(data) {
   if (!container || !data) return;
   const en = esEn();
@@ -891,6 +1142,7 @@ function renderizarFichaSanto(data) {
 
   const imgPath = normalizarRutaRecurso(data.imagen);
   const videoPath = normalizarRutaRecurso(data.video);
+  const esSolemnidad = esSolemnidadActual(santoID, data);
 
   const retratoHTML = videoPath
     ? `
@@ -898,10 +1150,17 @@ function renderizarFichaSanto(data) {
         <video src="${videoPath}" ${imgPath ? `poster="${imgPath}"` : ""} autoplay loop muted playsinline preload="metadata" aria-label="${nombreMostrar}"></video>
       </div>`
     : (imgPath
-      ? `
+      ? (esSolemnidad
+        ? `
+      <div class="accar-santo-portrait">
+        <div class="accar-solemnidad-marco">
+          <img src="${imgPath}" alt="${nombreMostrar}" onerror="this.onerror=null; this.closest('.accar-santo-portrait').style.display='none';">
+        </div>
+      </div>`
+        : `
       <div class="accar-santo-portrait">
         <img src="${imgPath}" alt="${nombreMostrar}" onerror="this.onerror=null; this.parentElement.style.display='none';">
-      </div>`
+      </div>`)
       : "");
 
   document.title = `${nombreMostrar || (en ? "Saint of the Day" : "Santo del Día")} | ACCAR`;
@@ -975,6 +1234,14 @@ function renderizarFichaSanto(data) {
     </div>
   `;
 
+  // Activar o detener la atmósfera luminosa de Solemnidades
+  const marcoSolemnidad = container.querySelector(".accar-solemnidad-marco");
+  if (marcoSolemnidad) {
+    iniciarParticulasSolemnidad(marcoSolemnidad);
+  } else {
+    detenerParticulasSolemnidad();
+  }
+
   // Respaldo automático a imagen fija si el video de una Solemnidad no logra cargar
   const videoEl = container.querySelector(".accar-santo-portrait video");
   if (videoEl) {
@@ -986,7 +1253,15 @@ function renderizarFichaSanto(data) {
         imgFallback.src = imgPath;
         imgFallback.alt = nombreMostrar;
         imgFallback.onerror = () => { wrap.style.display = "none"; };
-        wrap.replaceChildren(imgFallback);
+        if (esSolemnidad) {
+          const marco = document.createElement("div");
+          marco.className = "accar-solemnidad-marco";
+          marco.appendChild(imgFallback);
+          wrap.replaceChildren(marco);
+          iniciarParticulasSolemnidad(marco);
+        } else {
+          wrap.replaceChildren(imgFallback);
+        }
       } else {
         wrap.style.display = "none";
       }
@@ -1093,6 +1368,8 @@ if (santoID) {
           mainSantoral.classList.add("santo-lienzo-claro");
         }
       }
+
+      await obtenerIndiceSantoralSeguro();
 
       if (esEn()) {
         await asegurarTraduccionIngles(santoID, data);
