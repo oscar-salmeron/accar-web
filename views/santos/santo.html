@@ -41,13 +41,24 @@
   transition: background 0.4s ease;
 }
 
-/* 1. Santísima Virgen María: Celeste Cielo Luminoso */
+/* 1. Santísima Virgen María: Azul Mariano Real combinado con Celeste Luminoso */
 #app-santoral.accar-santo-ficha.santo-tema-celeste {
-  --santo-bg-top: #e6f4fe;
-  --santo-bg-mid: #bce3fb;
-  --santo-bg-deep: #88c7f2;
-  --santo-halo: rgba(125, 211, 252, 0.30);
-  --santo-prayer-bg: linear-gradient(165deg, rgba(14, 52, 96, 0.94) 0%, rgba(5, 18, 38, 0.98) 100%);
+  --santo-bg-top: #1d5ca8;
+  --santo-bg-mid: #0b2552;
+  --santo-bg-deep: #020816;
+  --santo-halo: rgba(86, 178, 245, 0.32);
+  --santo-prayer-bg: linear-gradient(165deg, rgba(16, 54, 108, 0.94) 0%, rgba(4, 16, 38, 0.98) 100%);
+  background:
+    radial-gradient(ellipse 76% 42% at 50% 0%, rgba(78, 176, 248, 0.42) 0%, rgba(29, 92, 168, 0.24) 48%, transparent 80%),
+    radial-gradient(circle at 18% 22%, rgba(42, 134, 218, 0.28) 0%, transparent 54%),
+    radial-gradient(circle at 82% 28%, rgba(26, 94, 178, 0.22) 0%, transparent 56%),
+    linear-gradient(180deg, #133e7c 0%, #0a234e 42%, #05112a 76%, #020816 100%) !important;
+}
+
+#app-santoral.accar-santo-ficha.santo-tema-celeste .accar-santo-hero {
+  background:
+    radial-gradient(circle at 24% 48%, rgba(78, 176, 248, 0.30) 0%, transparent 56%),
+    linear-gradient(135deg, rgba(16, 52, 108, 0.90) 0%, rgba(7, 22, 52, 0.94) 55%, rgba(3, 9, 24, 0.97) 100%);
 }
 
 /* 2. Santas Vírgenes: Blanco Hueso Patinado con Destello Dorado Suave */
@@ -1333,7 +1344,7 @@ if (santoID) {
         String(txt).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
       const todosLosTemas = ["rojo", "blanco", "blanco-hueso", "crema", "verde", "morado", "celeste", "negro", "realeza", "gloria"];
-      const temasClaros = ["celeste", "blanco-hueso", "crema", "blanco", "gloria"];
+      const temasClaros = ["blanco-hueso", "crema", "blanco", "gloria"];
 
       const colorRaw = sinAcentos(data.color || "blanco").trim();
       const nombreClave = sinAcentos(data.nombre_completo || "");
