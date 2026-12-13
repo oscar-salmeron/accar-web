@@ -853,7 +853,7 @@ function formatearLeccion(lec) {
   const str = String(lec || "").trim();
   if (!str || /<strong[\s>]/i.test(str)) return str;
   const idx = str.indexOf(":");
-  if (idx > 0 && idx < 68) {
+  if (idx > 0 && idx < 95) {
     return `<strong>${str.slice(0, idx + 1)}</strong>${str.slice(idx + 1)}`;
   }
   return str;
@@ -884,20 +884,29 @@ function parsearFechaLiturgica(fechaRawEs, fechaRawEn) {
   };
 }
 
+function tieneTraduccionCompletaSanto(trObj, docBase) {
+  if (!trObj || !trObj.biografia_en) return false;
+  const requiereIcono = Array.isArray(docBase?.iconografia) && docBase.iconografia.length > 0;
+  if (requiereIcono && (!Array.isArray(trObj.iconografia_en) || trObj.iconografia_en.length === 0)) {
+    return false;
+  }
+  return true;
+}
+
 async function asegurarTraduccionIngles(id, dataObj) {
   if (!id || !dataObj) return dataObj;
-  if (dataObj.biografia_en) return dataObj;
+  if (tieneTraduccionCompletaSanto(dataObj, dataObj)) return dataObj;
 
-  if (window.__accarSantosEnCache[id]) {
+  if (tieneTraduccionCompletaSanto(window.__accarSantosEnCache[id], dataObj)) {
     Object.assign(dataObj, window.__accarSantosEnCache[id]);
     return dataObj;
   }
 
   try {
-    const guardado = sessionStorage.getItem("accar_santo_en_" + id);
+    const guardado = sessionStorage.getItem("accar_santo_en_v2_" + id);
     if (guardado) {
       const parsed = JSON.parse(guardado);
-      if (parsed && parsed.biografia_en) {
+      if (tieneTraduccionCompletaSanto(parsed, dataObj)) {
         window.__accarSantosEnCache[id] = parsed;
         Object.assign(dataObj, parsed);
         return dataObj;
@@ -906,14 +915,14 @@ async function asegurarTraduccionIngles(id, dataObj) {
   } catch (_) {}
 
   try {
-    const resp = await fetch(`/api/santo?id=${encodeURIComponent(id)}&format=json&lang=en`);
+    const resp = await fetch(`/api/santo?id=${encodeURIComponent(id)}&format=json&lang=en&v=2`);
     if (resp.ok) {
       const tr = await resp.json();
       if (tr && !tr.error) {
         window.__accarSantosEnCache[id] = tr;
         Object.assign(dataObj, tr);
         try {
-          sessionStorage.setItem("accar_santo_en_" + id, JSON.stringify(tr));
+          sessionStorage.setItem("accar_santo_en_v2_" + id, JSON.stringify(tr));
         } catch (_) {}
       }
     }
@@ -1293,7 +1302,7 @@ async function alCambiarIdiomaSanto() {
   const miToken = ++renderToken;
 
   if (estadoCargaSanto === "ok" && cachedSantoData) {
-    if (en && !cachedSantoData.biografia_en) {
+    if (en && !tieneTraduccionCompletaSanto(cachedSantoData, cachedSantoData)) {
       if (loading && container) {
         loading.innerHTML = "✠ Opening the Roman Martyrology...";
         loading.style.display = "block";
@@ -1307,6 +1316,7 @@ async function alCambiarIdiomaSanto() {
       }
     }
     renderizarFichaSanto(cachedSantoData);
+  }
   } else if (loading) {
     if (estadoCargaSanto === "notfound") {
       loading.innerHTML = en
