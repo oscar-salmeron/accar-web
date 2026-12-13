@@ -406,6 +406,7 @@ async function construirTraduccionSanto(id, fields) {
   const citaEs = extraerString(fields, 'cita_biblica');
   const meditacionEs = extraerString(fields, 'meditacion');
   const oracionEs = extraerString(fields, 'oracion');
+  const iconografiaEs = extraerArrayStrings(fields, 'iconografia');
   const leccionesEs = extraerArrayStrings(fields, 'lecciones');
   const adicionalesEs = extraerArrayStrings(fields, 'santos_adicionales').map(prepararNombreSantoEs);
 
@@ -416,10 +417,11 @@ async function construirTraduccionSanto(id, fields) {
   const citaManual = extraerString(fields, 'cita_biblica_en');
   const meditacionManual = extraerString(fields, 'meditacion_en');
   const oracionManual = extraerString(fields, 'oracion_en');
+  const iconografiaManual = extraerArrayStrings(fields, 'iconografia_en');
   const leccionesManual = extraerArrayStrings(fields, 'lecciones_en');
   const adicionalesManual = extraerArrayStrings(fields, 'santos_adicionales_en');
 
-  const [loteCortos, bioTrad, medTrad, oraTrad, lecTrad, adicTrad] = await Promise.all([
+  const [loteCortos, bioTrad, medTrad, oraTrad, icoTrad, lecTrad, adicTrad] = await Promise.all([
     traducirListaTextos([
       nombreManual ? '' : nombreEs,
       patronazgoManual ? '' : patronazgoEs,
@@ -429,6 +431,7 @@ async function construirTraduccionSanto(id, fields) {
     biografiaManual ? Promise.resolve(biografiaManual) : traducirTextoLargo(biografiaEs),
     meditacionManual ? Promise.resolve(meditacionManual) : traducirTextoLargo(meditacionEs),
     oracionManual ? Promise.resolve(oracionManual) : traducirTextoLargo(oracionEs),
+    iconografiaManual.length ? Promise.resolve(iconografiaManual) : traducirListaTextos(iconografiaEs),
     leccionesManual.length ? Promise.resolve(leccionesManual) : traducirListaTextos(leccionesEs),
     adicionalesManual.length ? Promise.resolve(adicionalesManual) : traducirListaTextos(adicionalesEs)
   ]);
@@ -442,6 +445,7 @@ async function construirTraduccionSanto(id, fields) {
     cita_biblica_en: citaManual || loteCortos[3] || citaEs,
     meditacion_en: medTrad || meditacionEs,
     oracion_en: oraTrad || oracionEs,
+    iconografia_en: Array.isArray(icoTrad) && icoTrad.length ? icoTrad : iconografiaEs,
     lecciones_en: Array.isArray(lecTrad) && lecTrad.length ? lecTrad : leccionesEs,
     santos_adicionales_en: (Array.isArray(adicTrad) && adicTrad.length ? adicTrad : adicionalesEs).map(pulirNombreSantoEn)
   };
