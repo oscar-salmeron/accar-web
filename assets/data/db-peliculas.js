@@ -8,9 +8,12 @@ window.dbMultimedia = {
         {
             titulo: "Cero A.D. (Tráiler Oficial)",
             imagen: "dios_cero_ad.jpg",
-            url: "https://youtu.be/lRF1Etsd4wo?si=uT5rhemAh3In5cqM",
             ano: "2026",
-            sinopsis: "Tráiler oficial de la película 'Cero A.D. El nacimiento de Cristo', que retrata los acontecimientos históricos y espirituales en torno al nacimiento de Nuestro Señor Jesucristo."
+            sinopsis: "Tráiler oficial de la película 'Cero A.D. El nacimiento de Cristo', que retrata los acontecimientos históricos y espirituales en torno al nacimiento de Nuestro Señor Jesucristo.",
+            playlist: [
+                { titulo_parte: "Español — Tráiler Oficial", url: "https://youtu.be/43CX-Hn9U7o?si=mw4tsPV7plBWyyuC" },
+                { titulo_parte: "English — Official Trailer", url: "https://youtu.be/lRF1Etsd4wo?si=uT5rhemAh3In5cqM" }
+            ]
         },
         {
             titulo: "El Gran Milagro",
