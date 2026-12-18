@@ -6,13 +6,18 @@ window.dbMultimedia = {
     // 1. Nuestro Señor Jesucristo
     "dios": [
         {
+            titulo: "Cero A.D. (Tráiler Oficial)",
+            imagen: "dios_cero_ad.jpg",
+            url: "https://youtu.be/lRF1Etsd4wo?si=uT5rhemAh3In5cqM",
+            ano: "2026",
+            sinopsis: "Tráiler oficial de la película 'Cero A.D. El nacimiento de Cristo', que retrata los acontecimientos históricos y espirituales en torno al nacimiento de Nuestro Señor Jesucristo."
+        },
+        {
             titulo: "El Gran Milagro",
-            titulo_en: "The Greatest Miracle",
             imagen: "dios_gran_milagro.jpg",
             url: "https://drive.google.com/file/d/161mgc7H6twluV4DaMVKSzdQ-TsHEgRuU/view?usp=drive_link",
             ano: "2011",
-            sinopsis: "Una inspiradora historia que revela el significado espiritual y los misterios ocultos detrás de la celebración de la Santa Misa.",
-            sinopsis_en: "An inspiring story that unveils the spiritual meaning and unseen heavenly mysteries behind the celebration of Holy Mass."
+            sinopsis: "Una inspiradora historia que revela el significado espiritual y los misterios ocultos detrás de la celebración de la Santa Misa."
         },
         {
             titulo: "La Pasión de Cristo",
