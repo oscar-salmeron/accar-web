@@ -7,9 +7,11 @@ window.dbMultimedia = {
     "dios": [
         {
             titulo: "Cero A.D. (Tráiler Oficial)",
+            titulo_en: "Zero A.D. (Official Trailer)",
             imagen: "dios_cero_ad.jpg",
             ano: "2026",
             sinopsis: "Tráiler oficial de la película 'Cero A.D. El nacimiento de Cristo', que retrata los acontecimientos históricos y espirituales en torno al nacimiento de Nuestro Señor Jesucristo.",
+            sinopsis_en: "Official trailer for the film 'Zero A.D.', portraying the historical and spiritual events surrounding the birth of Our Lord Jesus Christ.",
             playlist: [
                 { titulo_parte: "Español — Tráiler Oficial", url: "https://youtu.be/43CX-Hn9U7o?si=mw4tsPV7plBWyyuC" },
                 { titulo_parte: "English — Official Trailer", url: "https://youtu.be/lRF1Etsd4wo?si=uT5rhemAh3In5cqM" }
@@ -17,10 +19,12 @@ window.dbMultimedia = {
         },
         {
             titulo: "El Gran Milagro",
+            titulo_en: "The Greatest Miracle",
             imagen: "dios_gran_milagro.jpg",
             url: "https://drive.google.com/file/d/161mgc7H6twluV4DaMVKSzdQ-TsHEgRuU/view?usp=drive_link",
             ano: "2011",
-            sinopsis: "Una inspiradora historia que revela el significado espiritual y los misterios ocultos detrás de la celebración de la Santa Misa."
+            sinopsis: "Una inspiradora historia que revela el significado espiritual y los misterios ocultos detrás de la celebración de la Santa Misa.",
+            sinopsis_en: "An inspiring story that reveals the spiritual meaning and hidden mysteries behind the celebration of the Holy Mass."
         },
         {
             titulo: "La Pasión de Cristo",
@@ -86,10 +90,13 @@ window.dbMultimedia = {
             titulo: "Marcelino Pan y Vino",
             titulo_en: "Miracle of Marcelino (Bread and Wine)",
             imagen: "dios_marcelino.jpg",
-            url: "https://drive.google.com/file/d/1EOa3Kwe6kZzatH2r8_HD-nAfwCe4Vss8/view?usp=drive_link",
             ano: "1955",
             sinopsis: "Conmovedora historia de un niño huérfano criado por frailes franciscanos y su milagrosa amistad con Cristo crucificado.",
-            sinopsis_en: "Heartwarming classic about an orphan boy raised by Franciscan friars and his miraculous friendship with the Crucified Christ."
+            sinopsis_en: "Heartwarming classic about an orphan boy raised by Franciscan friars and his miraculous friendship with the Crucified Christ.",
+            playlist: [
+                { titulo_parte: "Español — Película Completa", url: "https://drive.google.com/file/d/1EOa3Kwe6kZzatH2r8_HD-nAfwCe4Vss8/view?usp=drive_link" },
+                { titulo_parte: "English — Full Movie", url: "https://drive.google.com/file/d/1dkKl_waCvzYkoNolARi4kEv3uF64fjo_/view?usp=drive_link" }
+            ]
         }
     ],
 
