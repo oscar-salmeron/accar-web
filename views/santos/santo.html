@@ -387,11 +387,19 @@
   text-align: left;
 }
 
+#app-santoral.accar-santo-ficha .accar-santo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
 #app-santoral.accar-santo-ficha .accar-santo-kicker {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  margin-bottom: 14px;
+  margin-bottom: 0;
   padding: 6px 16px;
   border-radius: 999px;
   border: 1px solid rgba(212, 175, 55, 0.62);
@@ -402,6 +410,36 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.42);
+}
+
+#app-santoral.accar-santo-ficha .accar-santo-rango {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.46);
+  background: rgba(212, 175, 55, 0.12);
+  color: #f6e3a4;
+  font-size: 0.70rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.36);
+}
+
+#app-santoral.accar-santo-ficha .accar-santo-rango.rango-fiesta {
+  border-color: rgba(238, 208, 118, 0.78);
+  background: rgba(212, 175, 55, 0.22);
+  color: #fff4cf;
+}
+
+#app-santoral.accar-santo-ficha .accar-santo-rango.rango-solemnidad {
+  border-color: rgba(255, 226, 138, 0.96);
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.36) 0%, rgba(140, 98, 18, 0.44) 100%);
+  color: #fff9e2;
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.45),
+    0 0 14px rgba(212, 175, 55, 0.30);
 }
 
 #app-santoral.accar-santo-ficha .accar-santo-title {
@@ -722,8 +760,8 @@
     max-height: 280px;
   }
 
-  #app-santoral.accar-santo-ficha .accar-santo-head {
-    text-align: center;
+  #app-santoral.accar-santo-ficha .accar-santo-meta {
+    justify-content: center;
   }
 
   #app-santoral.accar-santo-ficha .accar-santo-rule {
@@ -1006,7 +1044,72 @@ function esSolemnidadActual(id, data) {
     }
   }
 
-  return SOLEMNIDADES_IDS.has(idNorm);
+  function obtenerRangoLiturgico(id, data, en = false) {
+  const idNorm = normalizarTextoSolemnidad(id);
+  let rangoRaw = "";
+
+  if (data && (data.rango || data.grado)) {
+    rangoRaw = String(data.rango || data.grado).trim();
+  }
+
+  if (!rangoRaw) {
+    const indexCache = window.__accarSantoralIndexCache;
+    if (indexCache && typeof indexCache === "object") {
+      let entrada = null;
+
+      if (data && data.fecha_texto) {
+        const m = String(data.fecha_texto).trim().match(/^(\d{1,2})\s+de\s+([A-Za-zÁÉÍÓÚáéíóúñÑ]+)$/i);
+        if (m) {
+          const dia = String(m[1]).padStart(2, "0");
+          const mesIdx = MESES_MAP.findIndex(item => item.es.toLowerCase() === m[2].trim().toLowerCase());
+          if (mesIdx >= 0) {
+            const clave = `${String(mesIdx + 1).padStart(2, "0")}-${dia}`;
+            if (indexCache[clave] && normalizarTextoSolemnidad(indexCache[clave].id) === idNorm) {
+              entrada = indexCache[clave];
+            }
+          }
+        }
+      }
+
+      if (!entrada) {
+        entrada = Object.values(indexCache).find(
+          item => item && normalizarTextoSolemnidad(item.id) === idNorm
+        );
+      }
+
+      if (entrada && (entrada.rango || entrada.grado || entrada.tipo)) {
+        rangoRaw = String(entrada.rango || entrada.grado || entrada.tipo).trim();
+      }
+    }
+  }
+
+  if (!rangoRaw && esSolemnidadActual(id, data)) {
+    rangoRaw = "Solemnidad";
+  }
+
+  if (!rangoRaw) return null;
+
+  const rNorm = normalizarTextoSolemnidad(rangoRaw);
+  if (rNorm.includes("solemnidad")) {
+    return { texto: en ? "Solemnity" : "Solemnidad", clase: "rango-solemnidad" };
+  }
+  if (rNorm.includes("fiesta")) {
+    return { texto: en ? "Feast" : "Fiesta", clase: "rango-fiesta" };
+  }
+  if (rNorm.includes("memoria libre") || rNorm.includes("opcional")) {
+    return { texto: en ? "Optional Memorial" : "Memoria libre", clase: "rango-memoria" };
+  }
+  if (rNorm.includes("memoria")) {
+    return { texto: en ? "Memorial" : "Memoria", clase: "rango-memoria" };
+  }
+  if (rNorm.includes("conmemoracion")) {
+    return { texto: en ? "Commemoration" : "Conmemoración", clase: "rango-conmemoracion" };
+  }
+  if (rNorm.includes("feria")) {
+    return { texto: en ? "Weekday" : "Feria", clase: "rango-memoria" };
+  }
+
+  return { texto: rangoRaw, clase: "rango-memoria" };
 }
 
 function detenerParticulasSolemnidad() {
@@ -1163,6 +1266,7 @@ function renderizarFichaSanto(data) {
   const imgPath = normalizarRutaRecurso(data.imagen);
   const videoPath = normalizarRutaRecurso(data.video);
   const esSolemnidad = esSolemnidadActual(santoID, data);
+  const rangoInfo = obtenerRangoLiturgico(santoID, data, en);
 
   const retratoHTML = videoPath
     ? `
@@ -1201,7 +1305,11 @@ function renderizarFichaSanto(data) {
       ${retratoHTML}
 
       <div class="accar-santo-head">
-        ${infoFecha.fechaMostrar ? `<div class="accar-santo-kicker"><span>✠</span><span>${infoFecha.fechaMostrar}</span><span>✠</span></div>` : ""}
+        ${(infoFecha.fechaMostrar || rangoInfo) ? `
+        <div class="accar-santo-meta">
+          ${infoFecha.fechaMostrar ? `<div class="accar-santo-kicker"><span>✠</span><span>${infoFecha.fechaMostrar}</span><span>✠</span></div>` : ""}
+          ${rangoInfo ? `<div class="accar-santo-rango ${rangoInfo.clase}">${rangoInfo.texto}</div>` : ""}
+        </div>` : ""}
         <h1 class="accar-santo-title santo-nombre">${nombreMostrar}</h1>
         <div class="accar-santo-rule" aria-hidden="true"></div>
         ${patronazgoMostrar ? `<p class="accar-santo-subtitle">${patronazgoMostrar}</p>` : ""}
