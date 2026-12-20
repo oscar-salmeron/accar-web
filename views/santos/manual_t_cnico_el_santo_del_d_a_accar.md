@@ -8,12 +8,13 @@
 
 * **Sitio web:** ACCAR (`accar-web.firebaseapp.com`), portal católico bilingüe (ES | EN).
 * **Base de datos:** Firebase Firestore, colección `santos`. El ID de cada documento debe coincidir **letra por letra** con el campo `"id"` registrado en `santoral-index.json`.
-* **Índice maestro (`assets/data/santoral-index.json`):** Define los 365 días (`MM-DD`) con su `"id"`, `"color"` litúrgico y `"rango"` (`Solemnidad`, `Fiesta`, `Memoria`, `Memoria libre`, `Conmemoracion`). **Siempre se respeta estrictamente este índice** (además de la fiesta móvil `cristo-rey` calculada por script).
-* **Cargador de datos (`cargador-datos.html`):** Utiliza `setDoc(docRef, datosSanto, { merge: true })`. Permite subir fichas completas o parches parciales (como `iconografia`) sin borrar campos previos.
+* **Índice maestro (`assets/data/santoral-index.json`):** Define los 365 días (`MM-DD`) con su `"id"`, `"color"` litúrgico y `"rango"` (`Solemnidad`, `Fiesta`, `Memoria`, `Memoria libre`, `Conmemoracion`, `Feria`). **Siempre se respeta estrictamente este índice** (además de la fiesta móvil `cristo-rey` calculada por script).
+* **Cargador de datos (`cargador-datos.html`):** Utiliza `setDoc(docRef, datosSanto, { merge: true })`. Permite subir fichas completas o parches parciales (como `iconografia` o `rango`) sin borrar campos previos.
 * **Ficha pública (`santo.html`):**
+  * **Rango litúrgico visible:** Muestra obligatoriamente la etiqueta de rango del día (`Solemnidad`, `Fiesta`, `Memoria`, `Memoria libre`, `Conmemoración` o `Feria`) en la cabecera de la ficha, leyéndola del campo `rango` del JSON en Firestore (con respaldo automático en `santoral-index.json`).
   * Renderiza automáticamente el bloque **Iconografía del Retrato** (`iconografia` / `iconografia_en`).
   * Aplica el **marco atmosférico dorado con resplandor y partículas en canvas** exclusivamente a las **Solemnidades** (evitando videos pesados).
-  * Aplica el **fondo mariano combinado** (celeste luminoso superior, azul real medio y azul marino profundo en la base) en `santo-tema-celeste`, con migas de pan en dorado y marfil.
+  * **Control estricto del tema mariano (`santo-tema-celeste`):** El fondo mariano combinado (celeste luminoso superior, azul real medio y azul marino profundo en la base) se activa **única y exclusivamente** cuando el titular real de la celebración es la Santísima Virgen María. Quedan excluidos explícitamente los santos, beatos, esposos o fundadores de órdenes marianas cuyo título mencione a María (como *Los Siete Santos Fundadores de los Siervos de María* o *San José, Esposo de la Virgen María*).
   * Soporta el tema litúrgico `negro` (`santo-tema-negro`) para la Conmemoración de Todos los Fieles Difuntos (`11-02`).
 * **Imágenes:** Se guardan en `assets/img/santos/` en formato **`.png`**, con el nombre exacto del `id` en minúsculas y guiones medios (salvo excepciones históricas ya registradas en noviembre: `dedicacion-basilicas-pedro-pablo.png` y `virgen-medalla-milagrosa.png`).
 
@@ -22,10 +23,13 @@
 ## 2. Reglas de Trabajo e Interacción (Obligatorias)
 
 1. **Proponer siempre la mejor solución:** No ofrecer listas de opciones abiertas para que el usuario elija; diagnosticar y ejecutar directamente la opción más viable en lo técnico, pastoral y estético.
-2. **Entrega completa por día:** Cada entrega diaria debe incluir **siempre** el retrato `.png` y el bloque **JSON** listo para pegar en `cargador-datos.html`. Nunca omitir la imagen.
+2. **Orden estricto de entrega por día:** Cada entrega diaria debe incluir **siempre y sin omitir ninguna parte** los tres elementos en este orden exacto:
+   1. **JSON completo** listo para pegar en `cargador-datos.html` (verificado contra `santoral-index.json`).
+   2. **Nombre exacto del archivo** de imagen `.png` para `assets/img/santos/`.
+   3. **Imagen al final**.
 3. **Regla estricta para modificaciones de código:**
-   * Para **reemplazar** código: entregar estrictamente **Bloque malo** (lo que se debe borrar) y **Bloque bueno** (lo que se pone en su lugar).
-   * Para **agregar** código: entregar estrictamente **Bloque de referencia** (no se borra) indicando con claridad si el **Bloque bueno** se pega **arriba** o **abajo** de esa referencia.
+   * Para **reemplazar** código: entregar únicamente **Bloque malo** (lo que se debe borrar) y **Bloque bueno** (lo que se pone en su lugar). **No** agregar bloque de referencia en reemplazos.
+   * Para **agregar** código nuevo sin borrar nada: entregar **Bloque de referencia** (no se borra) indicando con claridad si el **Bloque bueno** se pega **arriba** o **abajo** de esa referencia.
    * Si se reemplaza un archivo completo: indicarlo de forma explícita (`Ctrl + A`, borrar todo y pegar).
    * Nunca asumir el contenido actual de un archivo sin haberlo revisado.
 
@@ -52,7 +56,7 @@
 
 ## 4. Estructura Obligatoria del JSON (Firestore)
 
-Cada ficha debe seguir exactamente este esquema, con rigor histórico, teológico y apologético superior al de Wikipedia:
+Cada ficha debe seguir exactamente este esquema, con rigor histórico, teológico y apologético superior al de Wikipedia, **incluyendo siempre el rango litúrgico del día**:
 
 ```json
 {
@@ -61,6 +65,7 @@ Cada ficha debe seguir exactamente este esquema, con rigor histórico, teológic
     "patronazgo": "Títulos principales, obra y patronazgos destacados",
     "imagen": "../../assets/img/santos/id-exacto-del-indice.png",
     "fecha_texto": "D de Mes",
+    "rango": "Solemnidad | Fiesta | Memoria | Memoria libre | Conmemoracion | Feria",
     "color": "blanco | rojo | morado | verde | celeste | negro | gloria | realeza",
     "biografia": "4 párrafos sólidos separados por <br><br>. Debe incluir: (1) contexto histórico y vida con fechas reales; (2) obra, muerte y reconocimiento oficial (SIEMPRE incluir el Papa y el año de beatificación, canonización o confirmación en el Martirologio Romano); (3) párrafo dedicado que inicie con <strong>Apunte Apologético:</strong> defendiendo la fe católica frente a errores o distorsiones actuales; (4) cierre litúrgico y espiritual.",
     "iconografia": [
@@ -89,7 +94,9 @@ Cada ficha debe seguir exactamente este esquema, con rigor histórico, teológic
 * **Noviembre (`11-01` al `11-30`):** ✅ Completado al 100 % (incluyendo renovación del bloque `11-15` al `11-30`, `11-02` en color `negro`, `11-01` Todos los Santos en 3D natural y `cristo-rey` en 3D natural).
 * **Diciembre (`12-01` al `12-31`):** ✅ Completado al 100 % (con `iconografia` integrada y Solemnidades en 3D: Inmaculada Concepción `12-08`, Guadalupe `12-12` y Natividad `12-25`).
 * **Enero (`01-01` al `01-31`):** ✅ Completado al 100 % (con `iconografia` integrada, `01-30` corregido a `santa-martina` y Solemnidades en 3D: Santa María Madre de Dios `01-01` y Epifanía `01-06`).
-* **Febrero (`02-01` al `02-28`):** 🔄 En progreso.
-  * ✅ `02-01`: Santa Brígida de Irlanda (`santa-brigida-de-irlanda`, `blanco`, `Memoria libre`).
-  * ➡️ **Próximo día a generar:** `02-02` — La Presentación del Señor (`presentacion-del-senor`, `blanco`, `Fiesta`).
-* **Marzo a Octubre (`03-01` al `10-31`):** ⏳ Pendientes según `santoral-index.json`.
+* **Febrero (`02-01` al `02-28`):** ✅ Completado al 100 % (todos los días integrados con JSON e imágenes barrocas en `assets/img/santos/`, incluyendo `02-17` Los Siete Santos Fundadores con tema `crema` corregido en `santo.html`, `02-18` San Juan Pedro Néel, `02-19` Beato Álvaro de Córdoba, `02-20` Santos Francisco y Jacinta Marto, `02-22` La Cátedra de San Pedro y `02-28` San Leandro de Sevilla).
+  * *Nota para años bisiestos (`02-29`, próximo en 2028):* Pendiente opcional agregar `"02-29"` (`san-hilario-papa`, `blanco`, `Memoria libre`) a `santoral-index.json` y Firebase.
+* **Marzo (`03-01` al `03-31`):** 🔄 En progreso.
+  * ✅ `03-01`: San David de Gales (`san-david-de-gales`, `blanco`, `Memoria libre`).
+  * ➡️ **Próximo día a generar:** `03-02` — Santa Inés de Praga (`santa-ines-de-praga`, `blanco`, `Memoria libre`).
+* **Abril a Octubre (`04-01` al `10-31`):** ⏳ Pendientes según `santoral-index.json`.
