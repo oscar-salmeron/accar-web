@@ -1480,15 +1480,37 @@ if (santoID) {
       const esSantaMujer = /\b(santa|santas|beata|beatas|sor|madre)\b/.test(nombreClave) &&
         !/\b(san|santo|santos|beato|beatos)\b/.test(nombreClave);
 
+      const idClave = sinAcentos(santoID || "").trim();
+
+      // Bloquea que santos, beatos, esposos o fundadores de órdenes marianas hereden el azul de la Madre de Dios
+      const esFichaDeOtroSanto =
+        /^(san|santo|santos|beato|beatos|beata|beatas|los-siete-santos|siete-santos)-/.test(idClave) ||
+        /^(san|santo|santos|santas|beato|beatos|beata|beatas|sor|padre|fray|hermano|hermana|los siete santos|siete santos)\b/.test(nombreClave) ||
+        (/\bsanta\b/.test(nombreClave) && !/^santa maria\b/.test(nombreClave)) ||
+        /^santa maria\s+(magdalena|goretti|de jesus|de la cruz|eufrasia|faustina|soledad|micaela|josefa|teresa|bernardita|mazzarello|de mattias|del transito|de cervello|egipciaca|de cleofas|salome)\b/.test(nombreClave);
+
+      const esTitularVirgenMaria =
+        data.es_mariana === true ||
+        (!esFichaDeOtroSanto && (
+          /^(nuestra-senora|virgen-de|virgen-del|santisima-virgen|bienaventurada-virgen|santa-maria-madre-de-dios|santa-maria-la-mayor|santa-maria-de-guadalupe|inmaculada-concepcion|asuncion-de-la-virgen|asuncion-de-maria|presentacion-de-la-virgen|presentacion-de-maria|visitacion-de-la-virgen|visitacion-de-maria|natividad-de-la-virgen|natividad-de-maria|inmaculado-corazon|corazon-inmaculado|dulce-nombre-de-maria|maria-auxiliadora|maria-madre-de-la-iglesia)/.test(idClave) ||
+          /^(nuestra senora|santisima virgen|bienaventurada virgen|la virgen|virgen de|virgen del|santa maria,? madre de dios|santa maria la mayor|santa maria de guadalupe|inmaculada concepcion|asuncion de (la )?(santisima )?virgen|asuncion de maria|presentacion de (la )?(santisima )?virgen|visitacion de (la )?(santisima )?virgen|natividad de (la )?(santisima )?virgen|inmaculado corazon de maria|corazon inmaculado de maria|dulce nombre de maria|maria,? madre de la iglesia|maria auxiliadora)\b/.test(nombreClave)
+        ));
+
+      const esTitularDelSenor =
+        !esFichaDeOtroSanto && !esTitularVirgenMaria &&
+        /^(jesucristo|nuestro senor|la presentacion del senor|presentacion del senor|la anunciacion del senor|anunciacion del senor|la transfiguracion del senor|transfiguracion del senor|la ascension del senor|ascension del senor|la epifania del senor|epifania del senor|la natividad del senor|natividad del senor|el bautismo del senor|bautismo del senor|santisima trinidad|la santisima trinidad|corpus christi|sagrado corazon de jesus|el sagrado corazon de jesus|sagrada familia|la sagrada familia)\b/.test(nombreClave);
+
       let temaElegido = "crema";
-      if (["rojo", "verde", "morado", "negro", "realeza", "gloria", "celeste", "crema", "blanco-hueso"].includes(colorRaw)) {
+      if (["rojo", "verde", "morado", "negro", "realeza", "gloria", "crema", "blanco-hueso"].includes(colorRaw)) {
         temaElegido = colorRaw;
+      } else if (colorRaw === "celeste") {
+        temaElegido = esTitularVirgenMaria ? "celeste" : "crema";
       } else if (colorRaw === "hueso" || colorRaw === "virgen") {
         temaElegido = "blanco-hueso";
       } else {
-        if (/\b(virgen maria|santisima virgen|nuestra senora|madre de dios|inmaculada concepcion|asuncion de la|presentacion de la virgen|visitacion de la virgen|natividad de la virgen|bienaventurada virgen|corazon inmaculado|dulce nombre de maria|santa maria la mayor|virgen de|virgen del)\b/.test(nombreClave)) {
+        if (esTitularVirgenMaria) {
           temaElegido = "celeste";
-        } else if (/\b(jesucristo|nuestro senor|santisima trinidad|corpus christi|sagrado corazon de jesus|transfiguracion|ascension del senor|epifania|natividad del senor|bautismo del senor|sagrada familia)\b/.test(nombreClave)) {
+        } else if (esTitularDelSenor) {
           temaElegido = "gloria";
         } else if (esSantaMujer && /\b(virgen|virgenes|monja|religiosa|abadesa|consagrada|carmelita|clarisa)\b/.test(textoClave) && !/\b(reina|viuda|esposa)\b/.test(textoClave)) {
           temaElegido = "blanco-hueso";
