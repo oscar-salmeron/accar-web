@@ -389,10 +389,10 @@
 
 #app-santoral.accar-santo-ficha .accar-santo-meta {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 14px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 16px;
 }
 
 #app-santoral.accar-santo-ficha .accar-santo-kicker {
@@ -407,6 +407,7 @@
   color: #e8cb72;
   font-size: 0.72rem;
   font-weight: 700;
+  line-height: 1.2;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.42);
@@ -415,31 +416,32 @@
 #app-santoral.accar-santo-ficha .accar-santo-rango {
   display: inline-flex;
   align-items: center;
-  padding: 6px 15px;
+  padding: 5px 14px;
   border-radius: 999px;
-  border: 1px solid rgba(212, 175, 55, 0.46);
-  background: rgba(212, 175, 55, 0.12);
-  color: #f6e3a4;
-  font-size: 0.70rem;
+  border: 1px solid rgba(212, 175, 55, 0.44);
+  background: rgba(4, 9, 28, 0.68);
+  color: #e8cb72;
+  font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.36);
 }
 
 #app-santoral.accar-santo-ficha .accar-santo-rango.rango-fiesta {
-  border-color: rgba(238, 208, 118, 0.78);
-  background: rgba(212, 175, 55, 0.22);
-  color: #fff4cf;
+  border-color: rgba(238, 208, 118, 0.72);
+  background: rgba(212, 175, 55, 0.14);
+  color: #f8e7b4;
 }
 
 #app-santoral.accar-santo-ficha .accar-santo-rango.rango-solemnidad {
-  border-color: rgba(255, 226, 138, 0.96);
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.36) 0%, rgba(140, 98, 18, 0.44) 100%);
-  color: #fff9e2;
+  border-color: rgba(245, 214, 122, 0.88);
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.22) 0%, rgba(16, 22, 42, 0.86) 100%);
+  color: #fff6d6;
   box-shadow:
-    0 4px 14px rgba(0, 0, 0, 0.45),
-    0 0 14px rgba(212, 175, 55, 0.30);
+    0 4px 12px rgba(0, 0, 0, 0.42),
+    0 0 12px rgba(212, 175, 55, 0.24);
 }
 
 #app-santoral.accar-santo-ficha .accar-santo-title {
@@ -765,7 +767,7 @@
   }
 
   #app-santoral.accar-santo-ficha .accar-santo-meta {
-    justify-content: center;
+    align-items: center;
   }
 
   #app-santoral.accar-santo-ficha .accar-santo-rule {
