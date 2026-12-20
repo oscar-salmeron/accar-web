@@ -760,6 +760,10 @@
     max-height: 280px;
   }
 
+  #app-santoral.accar-santo-ficha .accar-santo-head {
+    text-align: center;
+  }
+
   #app-santoral.accar-santo-ficha .accar-santo-meta {
     justify-content: center;
   }
@@ -1044,7 +1048,10 @@ function esSolemnidadActual(id, data) {
     }
   }
 
-  function obtenerRangoLiturgico(id, data, en = false) {
+  return SOLEMNIDADES_IDS.has(idNorm);
+}
+
+function obtenerRangoLiturgico(id, data, en = false) {
   const idNorm = normalizarTextoSolemnidad(id);
   let rangoRaw = "";
 
