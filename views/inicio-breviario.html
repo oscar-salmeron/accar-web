@@ -1495,33 +1495,64 @@ window.irALecturasDesdeBreviario = function() {
   loadView('views/inicio-lecturas.html');
 };
 
-window.shareBreviarioACCAR = function(btnEl) {
+window.shareBreviarioACCAR = async function(btnEl) {
   const en = esEn();
-  const title = tituloTarget?.textContent || (en ? 'Liturgy of the Hours' : 'Liturgia de las Horas');
-  const tempDiv = document.createElement('div');
-  tempDiv.innerHTML = textContainer?.innerHTML || '';
-  let textBody = (tempDiv.textContent || tempDiv.innerText || '').replace(/\s+/g, ' ').trim();
-  if (textBody.length > 300) textBody = textBody.substring(0, 300) + '...';
+  const title = tituloTarget?.textContent?.trim() || (en ? 'Liturgy of the Hours' : 'Liturgia de las Horas');
+  const sub = subtituloTarget?.textContent?.trim() || '';
+  const semanaTxt = semanaTarget?.textContent?.trim() || '';
+  const fechaTxt = badgeFecha?.textContent?.trim() || currentDate;
+  const encabezadoLit = [semanaTxt, fechaTxt].filter(Boolean).join(' · ');
 
-  const shareData = {
-    title: `ACCAR - ${title}`,
-    text: en
-      ? `*Liturgy of the Hours · ${title}*\n\n${textBody}\n\nPray in full at:`
-      : `*Liturgia de las Horas · ${title}*\n\n${textBody}\n\nReza completa en:`,
-    url: window.location.href
-  };
+  const tempDiv = document.createElement('div');
+  tempDiv.innerHTML = (textContainer?.innerHTML || '')
+    .replace(/<br\s*\/?>/gi, ' ')
+    .replace(/<\/p>/gi, ' ');
+  tempDiv.querySelectorAll('.accar-brev-seccion').forEach(el => el.remove());
+
+  let textBody = (tempDiv.textContent || '').replace(/\s+/g, ' ').trim();
+  if (textBody.length > 280) {
+    textBody = `${textBody.slice(0, 277).replace(/\s+\S*$/, '')}...`;
+  }
+
+  const qs = new URLSearchParams();
+  if (currentHora) qs.set('hora', currentHora);
+  if (currentDate) qs.set('fecha', currentDate);
+  if (semanaTxt) qs.set('sem', semanaTxt);
+  if (en) qs.set('lang', 'en');
+  const shareUrl = `https://www.apologeticaccar.com/ver/breviario?${qs.toString()}`;
+
+  const lineas = [];
+  if (encabezadoLit) lineas.push(`✠ ${encabezadoLit}`);
+  lineas.push(en ? `*Liturgy of the Hours · ${title}*` : `*Liturgia de las Horas · ${title}*`);
+  if (sub) lineas.push(`_${sub}_`);
+  if (textBody) lineas.push(`\n«${textBody}»`);
+  lineas.push(en ? '\nPray this Canonical Hour in full on ACCAR:' : '\nReza este oficio completo en ACCAR:');
+
+  const textoFinal = lineas.join('\n');
 
   if (navigator.share) {
-    navigator.share(shareData).catch(() => {});
-  } else if (navigator.clipboard) {
-    navigator.clipboard.writeText(`${shareData.text} ${shareData.url}`).then(() => {
+    try {
+      await navigator.share({
+        title: en ? `${title} · Liturgy of the Hours | ACCAR` : `${title} · Liturgia de las Horas | ACCAR`,
+        text: textoFinal,
+        url: shareUrl
+      });
+      return;
+    } catch (err) {
+      if (err?.name === 'AbortError') return;
+    }
+  }
+
+  if (navigator.clipboard) {
+    try {
+      await navigator.clipboard.writeText(`${textoFinal}\n${shareUrl}`);
       const span = btnEl?.querySelector('span');
       if (span) {
         const previo = span.textContent;
         span.textContent = en ? '✓ Liturgy copied' : '✓ Liturgia copiada';
         setTimeout(() => { span.textContent = previo; }, 2600);
       }
-    });
+    } catch (_) {}
   }
 };
 
@@ -1688,6 +1719,17 @@ if (datePicker) {
       cargarHora(currentHora);
     }
   });
+}
+
+if (window.__accarBreviarioParams) {
+  if (window.__accarBreviarioParams.fecha && /^\d{4}-\d{2}-\d{2}$/.test(window.__accarBreviarioParams.fecha)) {
+    currentDate = window.__accarBreviarioParams.fecha;
+    if (datePicker) datePicker.value = currentDate;
+  }
+  if (window.__accarBreviarioParams.hora && NOMBRES_HORAS[window.__accarBreviarioParams.hora]) {
+    currentHora = window.__accarBreviarioParams.hora;
+  }
+  window.__accarBreviarioParams = null;
 }
 
 sincronizarAtributosBreviario();
