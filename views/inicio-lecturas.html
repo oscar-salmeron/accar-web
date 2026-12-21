@@ -1522,7 +1522,7 @@ window.irALiturgiaHorasDesdeLecturas = function() {
   loadView('views/inicio-breviario.html');
 };
 
-window.shareLecturaACCAR = async function(btnEl) {
+window.shareLecturaACCAR = async function() {
   const en = esEn();
   const title = titleTarget?.textContent?.trim() || (en ? 'Daily Reading' : 'Lectura del día');
   const ref = (refTarget && refTarget.style.display !== 'none') ? (refTarget.textContent || '').trim() : '';
@@ -1537,15 +1537,13 @@ window.shareLecturaACCAR = async function(btnEl) {
   tempDiv.querySelectorAll('.accar-aclamacion-final, .accar-antifona-label').forEach(el => el.remove());
 
   let textBody = (tempDiv.textContent || '').replace(/\s+/g, ' ').trim();
-  if (textBody.length > 280) {
-    textBody = `${textBody.slice(0, 277).replace(/\s+\S*$/, '')}...`;
+  if (textBody.length > 260) {
+    textBody = `${textBody.slice(0, 257).replace(/\s+\S*$/, '')}...`;
   }
 
   const qs = new URLSearchParams();
   if (currentTarget) qs.set('lec', currentTarget);
   if (currentDate) qs.set('fecha', currentDate);
-  if (ref) qs.set('cita', ref);
-  if (semanaTxt) qs.set('sem', semanaTxt);
   if (en) qs.set('lang', 'en');
   const shareUrl = `https://www.apologeticaccar.com/ver/lecturas?${qs.toString()}`;
 
@@ -1555,31 +1553,15 @@ window.shareLecturaACCAR = async function(btnEl) {
   if (textBody) lineas.push(`\n«${textBody}»`);
   lineas.push(en ? '\nRead today’s full Mass readings on ACCAR:' : '\nLee las lecturas completas de hoy en ACCAR:');
 
-  const textoFinal = lineas.join('\n');
-
-  if (navigator.share) {
-    try {
-      await navigator.share({
-        title: ref ? `${title} (${ref}) | ACCAR` : `${title} | ACCAR`,
-        text: textoFinal,
-        url: shareUrl
-      });
-      return;
-    } catch (err) {
-      if (err?.name === 'AbortError') return;
-    }
-  }
-
-  if (navigator.clipboard) {
-    try {
-      await navigator.clipboard.writeText(`${textoFinal}\n${shareUrl}`);
-      const span = btnEl?.querySelector('span');
-      if (span) {
-        const previo = span.textContent;
-        span.textContent = en ? '✓ Reading copied' : '✓ Lectura copiada';
-        setTimeout(() => { span.textContent = previo; }, 2600);
-      }
-    } catch (_) {}
+  if (typeof window.abrirModalCompartirAccar === 'function') {
+    window.abrirModalCompartirAccar({
+      title: ref ? `${title} (${ref}) | ACCAR` : `${title} | ACCAR`,
+      season: encabezadoLit ? `✠ ${encabezadoLit}` : '',
+      text: lineas.join('\n'),
+      url: shareUrl,
+      image: '/assets/img/portada-accar.jpg',
+      isPortrait: false
+    });
   }
 };
 
