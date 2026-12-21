@@ -1613,7 +1613,7 @@ window.compartirPaginaActual = async function(btn) {
     image: imgPreview,
     isPortrait: esRetrato
   });
-};let cacheMetaCompartir = { path: '', title: '', img: '' };
+};
 
 window.loadView = async function(url, pushHistory = true) {
   try {
