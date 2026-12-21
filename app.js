@@ -1177,7 +1177,7 @@ function inicializarBotonCompartirUniversal() {
       position: fixed;
       right: 22px;
       bottom: 22px;
-      z-index: 9999;
+      z-index: 200600;
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -1516,6 +1516,9 @@ window.compartirPaginaActual = async function(btn) {
   }
   if (vistaActualPath.includes('inicio-lecturas.html') && typeof window.shareLecturaACCAR === 'function') {
     return window.shareLecturaACCAR(btn);
+  }
+  if (vistaActualPath.includes('peliculas.html') && typeof window.sharePeliculaACCAR === 'function') {
+    if (window.sharePeliculaACCAR(btn) === true) return;
   }
 
   const esEn = window.getAccarLang() === 'en';
@@ -2039,18 +2042,30 @@ function cargarVistaDesdeURL() {
   let santoParam = params.get('santo');
   let libroParam = params.get('libro');
   let personajeParam = params.get('personaje');
+  let peliculaParam = params.get('pelicula');
+  let catMmParam = params.get('cat');
   let verParam = params.get('ver');
   let vistaParam = params.get('vista');
 
   if (!santoParam && path.startsWith('/santo/')) santoParam = decodeURIComponent(path.slice(7));
   if (!libroParam && path.startsWith('/libro/')) libroParam = decodeURIComponent(path.slice(7));
   if (!personajeParam && path.startsWith('/personaje/')) personajeParam = decodeURIComponent(path.slice(11));
+  if (!peliculaParam && path.startsWith('/pelicula/')) peliculaParam = decodeURIComponent(path.slice(10));
   if (!verParam && path.startsWith('/ver/')) verParam = decodeURIComponent(path.slice(5));
   if (!vistaParam && path.startsWith('/vista/')) vistaParam = decodeURIComponent(path.slice(7));
+
+  if (peliculaParam || (verParam === 'peliculas' && catMmParam)) {
+    window.__accarPeliculaParams = {
+      pelicula: peliculaParam || '',
+      cat: catMmParam || ''
+    };
+  }
 
   if (santoParam) {
     window.santoID = santoParam;
     loadView('/views/santos/santo.html', false);
+  } else if (peliculaParam) {
+    loadView('/views/multimedia/peliculas.html', false);
   } else if (libroParam) {
     localStorage.setItem('libroSeleccionado', libroParam);
     loadView('/views/canon_biblico/libro.html', false);
