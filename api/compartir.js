@@ -445,6 +445,59 @@ export default async function handler(req, res) {
           if (dEs) description = recortar(dEs);
         }
       }
+    } else if (tipo === 'pelicula') {
+      const slug = rawId.replace(/[^a-zA-Z0-9_-]/g, '').toLowerCase();
+      if (slug) {
+        shareUrl = anexarQuery(`${BASE_URL}/pelicula/${encodeURIComponent(slug)}`, { lang: esEn ? 'en' : '' });
+        redirectUrl = anexarQuery(`${BASE_URL}/?pelicula=${encodeURIComponent(slug)}`, { lang: esEn ? 'en' : '' });
+
+        try {
+          const rDb = await fetch(`${BASE_URL}/assets/data/db-peliculas.js`);
+          if (rDb.ok) {
+            const jsCode = await rDb.text();
+            const sandbox = {};
+            new Function('window', jsCode)(sandbox);
+            const dbPelis = sandbox.dbMultimedia || {};
+            const catsEs = sandbox.titulosCategorias || {};
+            const catsEn = sandbox.titulosCategoriasEn || {};
+
+            const obtenerSlugPeli = (it, cId, idx) => {
+              const base = String(it?.imagen || '').replace(/\.[a-z0-9]+$/i, '').replace(/[^a-zA-Z0-9_-]/g, '').toLowerCase();
+              return base || `${cId}_${idx}`;
+            };
+
+            let hallada = null;
+            let catHallada = '';
+            for (const cId of Object.keys(dbPelis)) {
+              const arr = dbPelis[cId] || [];
+              for (let i = 0; i < arr.length; i++) {
+                if (obtenerSlugPeli(arr[i], cId, i) === slug) {
+                  hallada = arr[i];
+                  catHallada = cId;
+                  break;
+                }
+              }
+              if (hallada) break;
+            }
+
+            if (hallada) {
+              const titPeli = esEn ? (hallada.titulo_en || hallada.titulo || '') : (hallada.titulo || '');
+              const sinPeli = limpiarTexto(esEn ? (hallada.sinopsis_en || hallada.sinopsis || '') : (hallada.sinopsis || ''));
+              const nomCat = esEn ? (catsEn[catHallada] || 'Catholic Cinema') : (catsEs[catHallada] || 'Cine Católico');
+
+              if (titPeli) title = `${titPeli} | ACCAR`;
+              if (sinPeli) {
+                description = recortar(`✠ ${nomCat} · ${sinPeli}`, 190);
+              }
+              if (hallada.imagen) {
+                imgInfo = construirOgImagen(`assets/img/${hallada.imagen}`, 'libro');
+              }
+            }
+          }
+        } catch (ePeli) {
+          console.warn('Aviso leyendo db-peliculas en compartir.js:', ePeli.message);
+        }
+      }
     } else if (tipo === 'santo') {
       const id = rawId.replace(/[^a-zA-Z0-9_-]/g, '');
       if (id) {
@@ -527,10 +580,29 @@ export default async function handler(req, res) {
           if (semanaAuto) description = recortar(`✠ ${semanaAuto} · ${description}`, 190);
         }
 
+        const catParam = slug === 'peliculas' ? String(req.query.cat || '').replace(/[^a-z]/gi, '').toLowerCase() : '';
+        const CATS_MM_OG = {
+          dios:         { es: 'Nuestro Señor Jesucristo', en: 'Our Lord Jesus Christ', img: 'assets/img/cat_madre_dios_eucaristia.jpg' },
+          maria:        { es: 'Santa María Madre de Dios', en: 'Holy Mary, Mother of God', img: 'assets/img/cat_madre_santa_maria.jpg' },
+          santos:       { es: 'Vida de los Santos', en: 'Lives of the Saints', img: 'assets/img/cat_madre_vida_santos.jpg' },
+          iglesia:      { es: 'Iglesia, Fe y Vocación', en: 'Church, Faith & Vocation', img: 'assets/img/cat_madre_iglesia_fe.jpg' },
+          biblia:       { es: 'Personajes de la Biblia', en: 'Biblical Figures', img: 'assets/img/cat_madre_personajes_biblia.jpg' },
+          documentales: { es: 'Series y Documentales', en: 'Series & Documentaries', img: 'assets/img/cat_madre_series_documentales.jpg' },
+          papas:        { es: 'Sucesores de Pedro (Papas)', en: 'Successors of Peter (Popes)', img: 'assets/img/cat_madre_sucesores_pedro.jpg' },
+          catequesis:   { es: 'Catequesis Respuestas', en: 'Catechesis & Answers', img: 'assets/img/cat_madre_catequesis_respuestas.jpg' },
+          apologetica:  { es: 'Apologética Católica', en: 'Catholic Apologetics', img: 'assets/img/cat_madre_apologetica_catolica.jpg' }
+        };
+        if (slug === 'peliculas' && CATS_MM_OG[catParam]) {
+          const infoC = CATS_MM_OG[catParam];
+          title = esEn ? `${infoC.en} · Multimedia Catalog | ACCAR` : `${infoC.es} · Catálogo Multimedia | ACCAR`;
+          imgInfo = construirOgImagen(infoC.img, 'libro');
+        }
+
         const cleanParams = {
           hora: slug === 'breviario' ? horaParam : '',
           lec: slug === 'lecturas' ? lecParam : '',
           fecha: (slug === 'breviario' || slug === 'lecturas') ? fechaParam : '',
+          cat: (slug === 'peliculas' && CATS_MM_OG[catParam]) ? catParam : '',
           lang: esEn ? 'en' : ''
         };
 
