@@ -17,6 +17,10 @@
       "destination": "/api/compartir?tipo=personaje&id=:id"
     },
     {
+      "source": "/pelicula/:id",
+      "destination": "/api/compartir?tipo=pelicula&id=:id"
+    },
+    {
       "source": "/ver/:id",
       "destination": "/api/compartir?tipo=seccion&id=:id"
     },
