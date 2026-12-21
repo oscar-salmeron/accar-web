@@ -1295,62 +1295,94 @@ function precalentarVistaCompartir(cleanPath) {
 }
 
 window.compartirPaginaActual = async function(btn) {
+  // Delegar directamente en las salas con motor litúrgico propio
+  if (vistaActualPath.includes('santo.html') && typeof window.shareSantoACCAR === 'function') {
+    return window.shareSantoACCAR(btn);
+  }
+  if (vistaActualPath.includes('inicio-breviario.html') && typeof window.shareBreviarioACCAR === 'function') {
+    return window.shareBreviarioACCAR(btn);
+  }
+  if (vistaActualPath.includes('inicio-lecturas.html') && typeof window.shareLecturaACCAR === 'function') {
+    return window.shareLecturaACCAR(btn);
+  }
+
   const esEn = window.getAccarLang() === 'en';
   const rutaShare = calcularRutaCompartir(vistaActualPath);
-  const shareUrl = `${BASE_PUBLIC_URL}${rutaShare}`;
+  const shareUrl = `${BASE_PUBLIC_URL}${rutaShare}${esEn ? (rutaShare.includes('?') ? '&lang=en' : '?lang=en') : ''}`;
   const diccTitulos = esEn ? TITULOS_SECCION_EN : TITULOS_SECCION;
 
   let shareTitle = (!esEn && cacheMetaCompartir.path === rutaShare && cacheMetaCompartir.title)
     ? cacheMetaCompartir.title
     : (document.title || (esEn ? 'ACCAR - Catholic Apologetics' : 'ACCAR - Apologética Católica'));
-  let shareText = esEn
-    ? 'I share with you this Catholic Apologetics resource on ACCAR:'
-    : 'Te comparto este contenido de Apologética Católica en ACCAR:';
+
+  const extraerParrafoVisible = (selectores) => {
+    for (const sel of selectores) {
+      const nodos = document.querySelectorAll(sel);
+      for (const n of nodos) {
+        if (!n.offsetParent && getComputedStyle(n).display === 'none') continue;
+        const txt = (n.innerText || n.textContent || '').replace(/\s+/g, ' ').trim();
+        if (txt.length >= 36 && !/cargando|conectando|abriendo|loading/i.test(txt)) {
+          return txt.length > 240 ? `${txt.slice(0, 237).replace(/\s+\S*$/, '')}...` : txt;
+        }
+      }
+    }
+    return '';
+  };
+
+  const kickerVisible = (
+    document.querySelector('#spa-content .accar-papa-kicker, #spa-content .accar-padre-kicker, #spa-content .accar-concilio-kicker, #spa-content .accar-home-kicker')?.innerText || ''
+  ).replace(/✠/g, '').replace(/\s+/g, ' ').trim();
+
+  let encabezado = kickerVisible ? `✠ ${kickerVisible}` : '✠ ACCAR';
+  let tituloLimpio = shareTitle.replace(/\s*\|\s*ACCAR$/i, '').trim();
+  let extracto = extraerParrafoVisible([
+    '#spa-content .accar-papa-lead',
+    '#spa-content .accar-padre-lead',
+    '#spa-content .accar-concilio-lead',
+    '#spa-content #subtitulo-libro',
+    '#spa-content .hero-text .subtitle',
+    '#spa-content #main-content p',
+    '#spa-content p'
+  ]);
 
   if (vistaActualPath === 'views/inicio.html') {
-    shareTitle = esEn
-      ? 'ACCAR - Christian Catholic Roman Apostolic Apologetics'
-      : 'ACCAR - Apologética Católica Cristiana Apostólica Romana';
-    shareText = esEn
-      ? 'Visit the portal for Catholic Apologetics, Saints, Daily Gospel, and Eucharistic Adoration on ACCAR:'
-      : 'Visita el portal de Apologética Católica, Santoral, Evangelio y Adoración en ACCAR:';
+    const semInicio = (document.getElementById('semana-liturgia')?.innerText || '').replace(/✠/g, '').trim();
+    if (semInicio) encabezado = `✠ ${semInicio}`;
+    tituloLimpio = esEn
+      ? 'ACCAR · Christian Catholic Roman Apostolic Apologetics'
+      : 'ACCAR · Apologética Católica Cristiana Apostólica Romana';
+    extracto = esEn
+      ? 'Defense and formation in the Catholic faith in fidelity to Sacred Scripture, Sacred Tradition, and the Magisterium.'
+      : 'Defensa y formación en la fe católica en fidelidad a la Sagrada Escritura, la Tradición y el Magisterio.';
   } else if (vistaActualPath.includes('libro.html')) {
-    const tituloLibro = document.getElementById('titulo-libro')?.innerText?.trim();
-    if (tituloLibro && !/cargando|loading/i.test(tituloLibro)) {
-      shareTitle = esEn ? `${tituloLibro} | Biblical Canon - ACCAR` : `${tituloLibro} | Canon Bíblico - ACCAR`;
-      shareText = esEn
-        ? `Study the Book of ${tituloLibro} through Catholic exegesis on ACCAR:`
-        : `Estudia el libro de ${tituloLibro} desde la exégesis católica en ACCAR:`;
+    const tLib = document.getElementById('titulo-libro')?.innerText?.trim();
+    if (tLib) {
+      encabezado = esEn ? '✠ Catholic Biblical Canon' : '✠ Canon Bíblico Católico';
+      tituloLimpio = tLib;
+      shareTitle = esEn ? `${tLib} | Biblical Canon - ACCAR` : `${tLib} | Canon Bíblico - ACCAR`;
     }
   } else if (vistaActualPath.includes('personaje.html')) {
-    const nombrePers = document.querySelector('.hero-text h1')?.innerText?.trim();
-    if (nombrePers && !/cargando|loading/i.test(nombrePers)) {
-      shareTitle = esEn ? `${nombrePers} | Biblical Directory - ACCAR` : `${nombrePers} | Directorio Bíblico - ACCAR`;
-      shareText = esEn
-        ? `Discover the history and theological meaning of ${nombrePers} on ACCAR:`
-        : `Conoce la historia y el sentido teológico de ${nombrePers} en ACCAR:`;
+    const nPers = document.querySelector('.hero-text h1')?.innerText?.trim();
+    if (nPers) {
+      encabezado = esEn ? '✠ Biblical Figures Directory' : '✠ Directorio de Personajes Bíblicos';
+      tituloLimpio = nPers;
+      shareTitle = esEn ? `${nPers} | Biblical Directory - ACCAR` : `${nPers} | Directorio Bíblico - ACCAR`;
     }
-  } else if (vistaActualPath.includes('santo.html')) {
-    const nodoSanto = document.querySelector('.accar-santo-title') || document.querySelector('.santo-nombre');
-    const nombreSanto = nodoSanto?.innerText?.trim() || shareTitle.replace(/\s*\|\s*ACCAR$/i, '');
-    if (nombreSanto && !/martirologio|santoral|saints/i.test(nombreSanto)) {
-      shareTitle = `${nombreSanto} | ACCAR`;
-      shareText = esEn
-        ? `Discover the life, apologetics lessons, and prayer of ${nombreSanto} on ACCAR:`
-        : `Conoce la vida, lecciones apologéticas y oración de ${nombreSanto} en ACCAR:`;
-    }
-  } else if (VISTA_A_SLUG[vistaActualPath] && diccTitulos[VISTA_A_SLUG[vistaActualPath]]) {
-    shareTitle = diccTitulos[VISTA_A_SLUG[vistaActualPath]];
-    shareText = esEn
-      ? `${shareTitle.replace(' | ACCAR', '')} on ACCAR:`
-      : `${shareTitle.replace(' | ACCAR', '')} en ACCAR:`;
   } else {
     const h1Interno = document.querySelector('#spa-content h1')?.innerText?.trim();
     if (h1Interno && !/cargando|abriendo|loading/i.test(h1Interno)) {
+      tituloLimpio = h1Interno;
       shareTitle = `${h1Interno} | ACCAR`;
-      shareText = esEn ? `${h1Interno} on ACCAR:` : `${h1Interno} en ACCAR:`;
+    } else if (VISTA_A_SLUG[vistaActualPath] && diccTitulos[VISTA_A_SLUG[vistaActualPath]]) {
+      shareTitle = diccTitulos[VISTA_A_SLUG[vistaActualPath]];
+      tituloLimpio = shareTitle.replace(/\s*\|\s*ACCAR$/i, '');
     }
   }
+
+  const lineas = [encabezado, `*${tituloLimpio}*`];
+  if (extracto) lineas.push(`\n«${extracto}»`);
+  lineas.push(esEn ? '\nExplore in full on ACCAR:' : '\nExplora el contenido completo en ACCAR:');
+  const shareText = lineas.join('\n');
 
   if (navigator.share) {
     try {
@@ -1362,18 +1394,18 @@ window.compartirPaginaActual = async function(btn) {
   }
 
   try {
-    await navigator.clipboard.writeText(`${shareText} ${shareUrl}`);
+    await navigator.clipboard.writeText(`${shareText}\n${shareUrl}`);
     const label = btn?.querySelector('.accar-share-fab-label');
     if (label) {
       label.dataset.copying = '1';
-      label.textContent = esEn ? '✓ Link copied' : '✓ Enlace copiado';
+      label.textContent = esEn ? '✓ Copied' : '✓ Copiado';
       setTimeout(() => {
         delete label.dataset.copying;
         actualizarTextoBotonCompartir();
       }, 2500);
     }
   } catch (err) {
-    prompt(esEn ? 'Copy this link to share:' : 'Copia este enlace para compartir:', `${shareText} ${shareUrl}`);
+    prompt(esEn ? 'Copy this link to share:' : 'Copia este enlace para compartir:', `${shareText}\n${shareUrl}`);
   }
 };
 
@@ -1778,6 +1810,25 @@ window.__accarStatsApi = {
 function cargarVistaDesdeURL() {
   const params = new URLSearchParams(window.location.search);
   const path = window.location.pathname.replace(/\/+$/, '');
+
+  const langUrl = params.get('lang');
+  if (langUrl === 'en' || langUrl === 'es') {
+    try { localStorage.setItem(ACCAR_LANG_KEY, langUrl); } catch (_) {}
+    window.applyAccarTranslations(document);
+  }
+
+  if (params.get('hora') || params.get('fecha')) {
+    window.__accarBreviarioParams = {
+      hora: params.get('hora') || '',
+      fecha: params.get('fecha') || ''
+    };
+  }
+  if (params.get('lec') || params.get('fecha')) {
+    window.__accarLecturasParams = {
+      lec: params.get('lec') || '',
+      fecha: params.get('fecha') || ''
+    };
+  }
 
   let santoParam = params.get('santo');
   let libroParam = params.get('libro');
