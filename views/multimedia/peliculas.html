@@ -185,10 +185,23 @@
             <div id="accar-ficha-playlist" class="accar-playlist-box" style="display: none;"></div>
           </div>
 
-          <a id="accar-enlace-externo" href="#" target="_blank" rel="noopener noreferrer" class="accar-btn-externo">
-            <span data-es="Abrir en pestaña externa" data-en="Open in new tab">Abrir en pestaña externa</span>
-            <span aria-hidden="true">↗</span>
-          </a>
+          <div class="accar-ficha-acciones">
+            <button type="button" id="accar-btn-compartir-peli" onclick="window.sharePeliculaACCAR(this)" class="accar-btn-compartir-ficha">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+              </svg>
+              <span data-es="Compartir película" data-en="Share film">Compartir película</span>
+            </button>
+
+            <a id="accar-enlace-externo" href="#" target="_blank" rel="noopener noreferrer" class="accar-btn-externo">
+              <span data-es="Abrir en pestaña externa" data-en="Open in new tab">Abrir en pestaña externa</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -805,14 +818,55 @@
   font-weight: 700;
 }
 
+.accar-ficha-acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+  flex-shrink: 0;
+}
+
+.accar-btn-compartir-ficha {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1px solid #eed076;
+  background: linear-gradient(180deg, #e8c668 0%, #c79c32 100%);
+  color: #050b1a;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 250, 224, 0.65);
+  transition: all 0.26s ease;
+}
+
+.accar-btn-compartir-ficha svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.accar-btn-compartir-ficha:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.07);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.68), 0 0 18px rgba(212, 175, 55, 0.35);
+}
+
 .accar-btn-externo {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   width: 100%;
-  margin-top: auto;
-  padding: 12px 18px;
+  padding: 11px 18px;
   border-radius: 999px;
   border: 1px solid #e8cb72;
   background: linear-gradient(180deg, rgba(212, 175, 55, 0.30) 0%, rgba(128, 96, 20, 0.26) 100%);
@@ -1290,6 +1344,15 @@
       enlaceExterno.href = pelicula.url;
     }
 
+    const slugPeli = obtenerSlugPelicula(pelicula, idCategoria, index);
+    const rutaPeli = '/pelicula/' + encodeURIComponent(slugPeli) + (en ? '?lang=en' : '');
+    try {
+      window.history.replaceState({ url: '/views/multimedia/peliculas.html' }, '', rutaPeli);
+    } catch (_) {}
+    if (typeof window.precalentarUrlCompartirAccar === 'function') {
+      window.precalentarUrlCompartirAccar(rutaPeli);
+    }
+
     lightbox.style.display = 'flex';
     lightbox.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -1301,6 +1364,95 @@
     lightbox.setAttribute('aria-hidden', 'true');
     iframeRep.src = '';
     document.body.style.overflow = '';
+    try {
+      const rutaBase = categoriaActiva
+        ? '/ver/peliculas?cat=' + encodeURIComponent(categoriaActiva)
+        : '/ver/peliculas';
+      window.history.replaceState({ url: '/views/multimedia/peliculas.html' }, '', rutaBase);
+    } catch (_) {}
+  };
+
+  function obtenerSlugPelicula(item, idCat, idx) {
+    const base = String(item?.imagen || '')
+      .replace(/\.[a-z0-9]+$/i, '')
+      .replace(/[^a-zA-Z0-9_-]/g, '')
+      .toLowerCase();
+    return base || (idCat + '_' + idx);
+  }
+
+  window.sharePeliculaACCAR = function() {
+    if (typeof window.abrirModalCompartirAccar !== 'function') return false;
+    const en = esEn();
+    const BASE_URL = 'https://www.apologeticaccar.com';
+
+    // Caso 1: Hay una película abierta en el Modo Cine
+    if (teatroActivo && window.dbMultimedia) {
+      const { idCategoria, index } = teatroActivo;
+      const pelicula = window.dbMultimedia[idCategoria]?.[index];
+      if (pelicula) {
+        const slug = obtenerSlugPelicula(pelicula, idCategoria, index);
+        const tituloPeli = obtenerTituloPelicula(pelicula);
+        const sinopsisPeli = obtenerSinopsisPelicula(pelicula);
+        const nombreCat = obtenerNombreCategoria(idCategoria);
+        const shareUrl = `${BASE_URL}/pelicula/${encodeURIComponent(slug)}${en ? '?lang=en' : ''}`;
+        const encabezado = `✠ ACCAR · ${nombreCat}`;
+        const invitacion = en
+          ? '🎬 Watch it for free on ACCAR and share it with your family and friends to spread the Catholic faith:'
+          : '🎬 Mírala gratis en ACCAR y compártela con tus familiares y amigos para difundir la fe católica:';
+
+        const lineas = [
+          encabezado,
+          `*${tituloPeli}*`,
+          '',
+          `«${sinopsisPeli}»`,
+          '',
+          invitacion
+        ];
+
+        window.abrirModalCompartirAccar({
+          title: `${tituloPeli} | ACCAR`,
+          season: encabezado,
+          text: lineas.join('\n'),
+          url: shareUrl,
+          image: `/assets/img/${pelicula.imagen}`,
+          isPortrait: true
+        });
+        return true;
+      }
+    }
+
+    // Caso 2: Hay una categoría abierta (sin película abierta)
+    if (categoriaActiva && vistaDetalle && vistaDetalle.style.display === 'block') {
+      const IMG_CATS = {
+        dios: 'cat_madre_dios_eucaristia.jpg',
+        maria: 'cat_madre_santa_maria.jpg',
+        santos: 'cat_madre_vida_santos.jpg',
+        iglesia: 'cat_madre_iglesia_fe.jpg',
+        biblia: 'cat_madre_personajes_biblia.jpg',
+        documentales: 'cat_madre_series_documentales.jpg',
+        papas: 'cat_madre_sucesores_pedro.jpg',
+        catequesis: 'cat_madre_catequesis_respuestas.jpg',
+        apologetica: 'cat_madre_apologetica_catolica.jpg'
+      };
+      const nomCat = obtenerNombreCategoria(categoriaActiva);
+      const shareUrl = `${BASE_URL}/ver/peliculas?cat=${encodeURIComponent(categoriaActiva)}${en ? '&lang=en' : ''}`;
+      const encabezado = en ? '✠ ACCAR · Multimedia Catalog' : '✠ ACCAR · Catálogo Multimedia';
+      const descCat = en
+        ? 'Explore Catholic films, documentaries, and doctrinal series faithful to the Magisterium of the Church, and share them with others:'
+        : 'Explora películas, series y documentales fieles al Magisterio de la Iglesia y compártelos para difundir la fe:';
+
+      window.abrirModalCompartirAccar({
+        title: `${nomCat} | ACCAR`,
+        season: encabezado,
+        text: `${encabezado}\n*${nomCat}*\n\n${descCat}`,
+        url: shareUrl,
+        image: `/assets/img/${IMG_CATS[categoriaActiva] || 'portada-accar.jpg'}`,
+        isPortrait: true
+      });
+      return true;
+    }
+
+    return false;
   };
 
   function sincronizarAtributosMultimedia() {
@@ -1349,6 +1501,36 @@
   document.addEventListener('keydown', window._accarTeatroEsc);
 
   sincronizarAtributosMultimedia();
-  asegurarBaseDatos(function() {});
+  asegurarBaseDatos(function() {
+    const paramsUrl = new URLSearchParams(window.location.search);
+    const pathActual = window.location.pathname.replace(/\/+$/, '');
+    const guardados = window.__accarPeliculaParams || {};
+    window.__accarPeliculaParams = null;
+
+    let slugObjetivo = guardados.pelicula || paramsUrl.get('pelicula') || '';
+    if (!slugObjetivo && pathActual.startsWith('/pelicula/')) {
+      slugObjetivo = decodeURIComponent(pathActual.slice(10));
+    }
+    slugObjetivo = slugObjetivo.replace(/[^a-zA-Z0-9_-]/g, '').toLowerCase();
+
+    const catObjetivo = (guardados.cat || paramsUrl.get('cat') || '').replace(/[^a-z]/gi, '').toLowerCase();
+
+    if (slugObjetivo && window.dbMultimedia) {
+      for (const cId of Object.keys(window.dbMultimedia)) {
+        const lista = window.dbMultimedia[cId] || [];
+        for (let i = 0; i < lista.length; i++) {
+          if (obtenerSlugPelicula(lista[i], cId, i) === slugObjetivo) {
+            categoriaActiva = cId;
+            renderizarCategoriaActiva(false);
+            window.abrirTeatro(cId, i);
+            return;
+          }
+        }
+      }
+    } else if (catObjetivo && window.dbMultimedia && window.dbMultimedia[catObjetivo]) {
+      categoriaActiva = catObjetivo;
+      renderizarCategoriaActiva(false);
+    }
+  });
 })();
 </script>
