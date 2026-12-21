@@ -1495,7 +1495,7 @@ window.irALecturasDesdeBreviario = function() {
   loadView('views/inicio-lecturas.html');
 };
 
-window.shareBreviarioACCAR = async function(btnEl) {
+window.shareBreviarioACCAR = async function() {
   const en = esEn();
   const title = tituloTarget?.textContent?.trim() || (en ? 'Liturgy of the Hours' : 'Liturgia de las Horas');
   const sub = subtituloTarget?.textContent?.trim() || '';
@@ -1510,14 +1510,13 @@ window.shareBreviarioACCAR = async function(btnEl) {
   tempDiv.querySelectorAll('.accar-brev-seccion').forEach(el => el.remove());
 
   let textBody = (tempDiv.textContent || '').replace(/\s+/g, ' ').trim();
-  if (textBody.length > 280) {
-    textBody = `${textBody.slice(0, 277).replace(/\s+\S*$/, '')}...`;
+  if (textBody.length > 260) {
+    textBody = `${textBody.slice(0, 257).replace(/\s+\S*$/, '')}...`;
   }
 
   const qs = new URLSearchParams();
   if (currentHora) qs.set('hora', currentHora);
   if (currentDate) qs.set('fecha', currentDate);
-  if (semanaTxt) qs.set('sem', semanaTxt);
   if (en) qs.set('lang', 'en');
   const shareUrl = `https://www.apologeticaccar.com/ver/breviario?${qs.toString()}`;
 
@@ -1528,31 +1527,15 @@ window.shareBreviarioACCAR = async function(btnEl) {
   if (textBody) lineas.push(`\n«${textBody}»`);
   lineas.push(en ? '\nPray this Canonical Hour in full on ACCAR:' : '\nReza este oficio completo en ACCAR:');
 
-  const textoFinal = lineas.join('\n');
-
-  if (navigator.share) {
-    try {
-      await navigator.share({
-        title: en ? `${title} · Liturgy of the Hours | ACCAR` : `${title} · Liturgia de las Horas | ACCAR`,
-        text: textoFinal,
-        url: shareUrl
-      });
-      return;
-    } catch (err) {
-      if (err?.name === 'AbortError') return;
-    }
-  }
-
-  if (navigator.clipboard) {
-    try {
-      await navigator.clipboard.writeText(`${textoFinal}\n${shareUrl}`);
-      const span = btnEl?.querySelector('span');
-      if (span) {
-        const previo = span.textContent;
-        span.textContent = en ? '✓ Liturgy copied' : '✓ Liturgia copiada';
-        setTimeout(() => { span.textContent = previo; }, 2600);
-      }
-    } catch (_) {}
+  if (typeof window.abrirModalCompartirAccar === 'function') {
+    window.abrirModalCompartirAccar({
+      title: en ? `${title} · Liturgy of the Hours | ACCAR` : `${title} · Liturgia de las Horas | ACCAR`,
+      season: encabezadoLit ? `✠ ${encabezadoLit}` : '',
+      text: lineas.join('\n'),
+      url: shareUrl,
+      image: en ? '/assets/img/og_liturgia_horas_en.webp' : '/assets/img/og_liturgia_horas_es.webp',
+      isPortrait: false
+    });
   }
 };
 
