@@ -470,6 +470,52 @@
   line-height: 1.55;
 }
 
+#app-santoral.accar-santo-ficha .accar-santo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+#app-santoral.accar-santo-ficha .accar-btn-share-santo {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.58);
+  background: rgba(6, 15, 38, 0.92);
+  color: #eed076;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.36);
+  transition: all 0.25s ease;
+}
+
+#app-santoral.accar-santo-ficha .accar-btn-share-santo svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+#app-santoral.accar-santo-ficha .accar-btn-share-santo:hover {
+  background: #0d214f;
+  border-color: #d4af37;
+  color: #fff9ec;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+  #app-santoral.accar-santo-ficha .accar-santo-actions {
+    justify-content: center;
+  }
+}
+
 /* ===== CUERPO EDITORIAL DE LECTURA EN PENUMBRA SACRA ===== */
 #app-santoral.accar-santo-ficha .accar-santo-article {
   position: relative;
@@ -868,6 +914,67 @@ window.navegarDesdeSanto = function(vista, mesRetorno = null) {
     window.mesRetornoSantoral = mesRetorno;
   }
   loadView(vista);
+};
+
+window.shareSantoACCAR = async function(btnEl) {
+  const en = esEn();
+  const nombre = container?.querySelector(".accar-santo-title")?.textContent?.trim()
+    || (en ? "Saint of the Day" : "Santo del Día");
+  const subtitulo = container?.querySelector(".accar-santo-subtitle")?.textContent?.trim() || "";
+  const kickers = Array.from(container?.querySelectorAll(".accar-santo-head .accar-santo-kicker") || [])
+    .map(el => (el.textContent || "").replace(/✠/g, "").replace(/\s+/g, " ").trim())
+    .filter(Boolean);
+  const fechaRango = kickers.join(" · ");
+
+  let tiempoHeader = "";
+  if (!window.santoDelDiaID || santoID === window.santoDelDiaID) {
+    const tickerItem = document.querySelector("#siteHeader [id*='lit'], #siteHeader [class*='ticker'], #siteHeader [class*='liturg']");
+    const rawTicker = (tickerItem?.textContent || "").split("✠").map(s => s.trim()).filter(Boolean)[0] || "";
+    if (rawTicker && rawTicker.length < 75) {
+      tiempoHeader = rawTicker.replace(/\s*·\s*Ciclo.*$/i, "").replace(/\s*·\s*Cycle.*$/i, "").trim();
+    }
+  }
+
+  const encabezadoLit = [tiempoHeader, fechaRango].filter(Boolean).join(" · ")
+    || (en ? "Roman Martyrology" : "Martirologio Romano");
+
+  const primerParrafo = container?.querySelector(".accar-santo-prose p")?.textContent?.replace(/\s+/g, " ")?.trim() || "";
+  const extracto = primerParrafo.length > 260
+    ? `${primerParrafo.slice(0, 257).replace(/\s+\S*$/, "")}...`
+    : primerParrafo;
+
+  const qs = new URLSearchParams();
+  if (encabezadoLit) qs.set("sem", encabezadoLit);
+  if (en) qs.set("lang", "en");
+  const shareUrl = `https://www.apologeticaccar.com/santo/${encodeURIComponent(santoID)}${qs.toString() ? "?" + qs.toString() : ""}`;
+
+  const lineas = [`✠ ${encabezadoLit}`, `*${nombre}*`];
+  if (subtitulo) lineas.push(`_${subtitulo}_`);
+  if (extracto) lineas.push(`\n«${extracto}»`);
+  lineas.push(en ? "\nRead full biography and prayer on ACCAR:" : "\nLee su biografía espiritual y oración en ACCAR:");
+
+  const textoFinal = lineas.join("\n");
+
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: `${nombre} | ACCAR`, text: textoFinal, url: shareUrl });
+      return;
+    } catch (err) {
+      if (err?.name === "AbortError") return;
+    }
+  }
+
+  if (navigator.clipboard) {
+    try {
+      await navigator.clipboard.writeText(`${textoFinal}\n${shareUrl}`);
+      const span = btnEl?.querySelector("span");
+      if (span) {
+        const previo = span.textContent;
+        span.textContent = en ? "✓ Saint copied" : "✓ Santo copiado";
+        setTimeout(() => { span.textContent = previo; }, 2600);
+      }
+    } catch (_) {}
+  }
 };
 
 function normalizarRutaRecurso(ruta) {
@@ -1322,6 +1429,18 @@ function renderizarFichaSanto(data) {
         <h1 class="accar-santo-title santo-nombre">${nombreMostrar}</h1>
         <div class="accar-santo-rule" aria-hidden="true"></div>
         ${patronazgoMostrar ? `<p class="accar-santo-subtitle">${patronazgoMostrar}</p>` : ""}
+        <div class="accar-santo-actions">
+          <button type="button" class="accar-btn-share-santo" onclick="window.shareSantoACCAR(this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+            <span>${en ? "Share Saint" : "Compartir santo"}</span>
+          </button>
+        </div>
       </div>
     </header>
 
