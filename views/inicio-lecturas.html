@@ -1522,34 +1522,64 @@ window.irALiturgiaHorasDesdeLecturas = function() {
   loadView('views/inicio-breviario.html');
 };
 
-window.shareLecturaACCAR = function(btnEl) {
+window.shareLecturaACCAR = async function(btnEl) {
   const en = esEn();
-  const title = titleTarget?.textContent || (en ? 'Daily Reading' : 'Lectura del día');
-  const ref = refTarget?.textContent || '';
-  const tempDiv = document.createElement('div');
-  tempDiv.innerHTML = textContainer?.innerHTML || '';
-  let textBody = (tempDiv.textContent || tempDiv.innerText || '').replace(/\s+/g, ' ').trim();
-  if (textBody.length > 300) textBody = textBody.substring(0, 300) + '...';
+  const title = titleTarget?.textContent?.trim() || (en ? 'Daily Reading' : 'Lectura del día');
+  const ref = (refTarget && refTarget.style.display !== 'none') ? (refTarget.textContent || '').trim() : '';
+  const semanaTxt = semanaTarget?.textContent?.trim() || '';
+  const fechaTxt = document.getElementById('lecturas-fecha-actual')?.textContent?.trim() || currentDate;
+  const encabezadoLit = [semanaTxt, fechaTxt].filter(Boolean).join(' · ');
 
-  const shareData = {
-    title: `ACCAR - ${title}`,
-    text: en
-      ? `*${title}*\n${ref}\n\n${textBody}\n\nRead in full at:`
-      : `*${title}*\n${ref}\n\n${textBody}\n\nLee completa en:`,
-    url: window.location.href
-  };
+  const tempDiv = document.createElement('div');
+  tempDiv.innerHTML = (textContainer?.innerHTML || '')
+    .replace(/<br\s*\/?>/gi, ' ')
+    .replace(/<\/p>/gi, ' ');
+  tempDiv.querySelectorAll('.accar-aclamacion-final, .accar-antifona-label').forEach(el => el.remove());
+
+  let textBody = (tempDiv.textContent || '').replace(/\s+/g, ' ').trim();
+  if (textBody.length > 280) {
+    textBody = `${textBody.slice(0, 277).replace(/\s+\S*$/, '')}...`;
+  }
+
+  const qs = new URLSearchParams();
+  if (currentTarget) qs.set('lec', currentTarget);
+  if (currentDate) qs.set('fecha', currentDate);
+  if (ref) qs.set('cita', ref);
+  if (semanaTxt) qs.set('sem', semanaTxt);
+  if (en) qs.set('lang', 'en');
+  const shareUrl = `https://www.apologeticaccar.com/ver/lecturas?${qs.toString()}`;
+
+  const lineas = [];
+  if (encabezadoLit) lineas.push(`✠ ${encabezadoLit}`);
+  lineas.push(ref ? `*${title} · ${ref}*` : `*${title}*`);
+  if (textBody) lineas.push(`\n«${textBody}»`);
+  lineas.push(en ? '\nRead today’s full Mass readings on ACCAR:' : '\nLee las lecturas completas de hoy en ACCAR:');
+
+  const textoFinal = lineas.join('\n');
 
   if (navigator.share) {
-    navigator.share(shareData).catch(() => {});
-  } else if (navigator.clipboard) {
-    navigator.clipboard.writeText(`${shareData.text} ${shareData.url}`).then(() => {
+    try {
+      await navigator.share({
+        title: ref ? `${title} (${ref}) | ACCAR` : `${title} | ACCAR`,
+        text: textoFinal,
+        url: shareUrl
+      });
+      return;
+    } catch (err) {
+      if (err?.name === 'AbortError') return;
+    }
+  }
+
+  if (navigator.clipboard) {
+    try {
+      await navigator.clipboard.writeText(`${textoFinal}\n${shareUrl}`);
       const span = btnEl?.querySelector('span');
       if (span) {
         const previo = span.textContent;
         span.textContent = en ? '✓ Reading copied' : '✓ Lectura copiada';
         setTimeout(() => { span.textContent = previo; }, 2600);
       }
-    });
+    } catch (_) {}
   }
 };
 
@@ -1838,6 +1868,17 @@ if (datePicker) {
   datePicker.addEventListener('change', (e) => {
     if (e.target.value) cargarLecturas(e.target.value);
   });
+}
+
+if (window.__accarLecturasParams) {
+  if (window.__accarLecturasParams.fecha && /^\d{4}-\d{2}-\d{2}$/.test(window.__accarLecturasParams.fecha)) {
+    currentDate = window.__accarLecturasParams.fecha;
+    if (datePicker) datePicker.value = currentDate;
+  }
+  if (window.__accarLecturasParams.lec && TITULOS_LECTURA[window.__accarLecturasParams.lec]) {
+    currentTarget = window.__accarLecturasParams.lec;
+  }
+  window.__accarLecturasParams = null;
 }
 
 sincronizarAtributosLecturas();
